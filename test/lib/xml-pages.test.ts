@@ -6,6 +6,8 @@ import {
   groupByOwner,
   kindsForType,
   luaFunctionsTargeting,
+  luaFunctionsTypedWith,
+  mergeNames,
   metafilesForType,
   sourceHref,
 } from '../../src/lib/xml-pages';
@@ -47,6 +49,14 @@ test('byInitial and baseName', () => {
   expect(byInitial(['beta', 'Alpha', '_x'], (s) => s).map((g) => g.initial)).toEqual(['#', 'A', 'B']);
   expect(baseName('data/xml/gameobjectfiles.xml')).toBe('gameobjectfiles.xml');
   expect(baseName('data/xml/enum/')).toBe('enum');
+});
+
+test('luaFunctionsTypedWith finds a parameter typed with the alias inside a union', () => {
+  const found = luaFunctionsTypedWith(fx.model, 'AbilityType');
+  expect(found).toContain('Has_Ability');
+  expect(found).not.toContain('ScriptMessage');
+  expect(luaFunctionsTypedWith(fx.model, 'Faction')).toEqual([]);
+  expect(mergeNames(['b', 'a'], ['a', 'c'])).toEqual(['a', 'b', 'c']);
 });
 
 test('type relations from the fixture', () => {

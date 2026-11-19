@@ -14,7 +14,7 @@ import { textLines } from '../../../lib/inline';
 import { pageDescription } from '../../../lib/page-meta';
 import { formatCount, sourceGroup } from '../../../lib/rail';
 import { resolveText } from '../../../lib/text';
-import { luaFunctionsTargeting } from '../../../lib/xml-pages';
+import { luaFunctionsTargeting, luaFunctionsTypedWith, mergeNames } from '../../../lib/xml-pages';
 import { tagsUsingEnum } from '../../../loaders/xml';
 import type { EnumFile } from '../../../loaders/xml-types';
 import { getRefIndex, getSiteModel } from '../../../model/build-context';
@@ -33,7 +33,7 @@ const name = entry.name;
 const file = `enums/${name}.yaml`;
 const values = entry.values ?? [];
 const tags = tagsUsingEnum(model.xml, name);
-const lua = luaFunctionsTargeting(model, 'Enum', name);
+const lua = mergeNames(luaFunctionsTargeting(model, 'Enum', name), luaFunctionsTypedWith(model, name));
 const text = resolveText(entry.description, lang);
 const yes = t('site.value.yes', undefined, locals);
 

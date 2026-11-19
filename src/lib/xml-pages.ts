@@ -31,6 +31,20 @@ export function luaFunctionsTargeting(model: SiteModel, kind: 'XmlObject' | 'Enu
   return [...new Set(names)].sort(byEn);
 }
 
+/**
+ * Names of Lua functions with a parameter or return typed with the alias, as one member of a
+ * union or optional type (`LuaType.members`: `AbilityType|nil`, `AbilityType?`).
+ */
+export function luaFunctionsTypedWith(model: SiteModel, aliasName: string): string[] {
+  const names = allFunctions(model.lua)
+    .filter((fn) => [...fn.params, ...fn.returns].some((p) => p.type.members.includes(aliasName)))
+    .map((fn) => fn.name);
+  return [...new Set(names)].sort(byEn);
+}
+
+/** Sorted union of name lists, without duplicates. */
+export const mergeNames = (...lists: string[][]): string[] => [...new Set(lists.flat())].sort(byEn);
+
 /** Rules whose `elements` name the type (engine spelling mapped by `matchElementToType`). */
 export function diagnosticsForType(model: SiteModel, typeName: string): DiagnosticRule[] {
   const typeNames = model.xml.types.map((t) => t.typeName);
