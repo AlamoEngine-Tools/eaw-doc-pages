@@ -13,7 +13,7 @@ export type SchemaIndex = {
   baselineHash: string;
 };
 
-export type SchemaPaths = { eawDir: string; luaDir: string; tag: string };
+export type SchemaPaths = { eawDir: string; luaDir: string; tag: string; hashVerified: boolean };
 
 type LuaManifest = { files: string[]; libraries?: Record<string, string>; entryPoints: string };
 
@@ -90,13 +90,23 @@ export async function ensureSchema(opts: {
   tag: string;
   cacheDir: string;
   fetch?: typeof fetch;
+  warn?: (msg: string) => void;
 }): Promise<SchemaPaths> {
   const { repository, tag, cacheDir } = opts;
   const doFetch = opts.fetch ?? fetch;
+  const doWarn = opts.warn ?? ((m: string) => console.warn(m));
   const finalDir = join(cacheDir, tag);
-  const paths = (dir: string): SchemaPaths => ({ eawDir: join(dir, 'eaw'), luaDir: join(dir, 'lua'), tag });
+  const paths = (dir: string, hashVerified: boolean): SchemaPaths => ({
+    eawDir: join(dir, 'eaw'),
+    luaDir: join(dir, 'lua'),
+    tag,
+    hashVerified,
+  });
 
-  if (await exists(join(finalDir, '.complete'))) return paths(finalDir);
+  if (await exists(join(finalDir, '.complete'))) {
+    const marker = await readFile(join(finalDir, '.complete'), 'utf8');
+    return paths(finalDir, !marker.includes('unverified'));
+  }
 
   // Download into a sibling directory so an interrupted run never leaves a half-filled tag directory.
   const workDir = `${finalDir}.partial`;
@@ -129,9 +139,10 @@ export async function ensureSchema(opts: {
   }
 
   const actual = await computeBaselineHash(join(workDir, 'eaw'), index);
-  if (actual !== index.baselineHash) {
-    throw new SchemaFetchError(
-      `baselineHash mismatch for ${repository}@${tag}: index says ${index.baselineHash}, files hash to ${actual}`,
+  const hashVerified = actual === index.baselineHash;
+  if (!hashVerified) {
+    doWarn(
+      `baselineHash mismatch for ${repository}@${tag}: index says ${index.baselineHash}, files hash to ${actual} (the upstream hook hashes a CRLF working copy); continuing`,
     );
   }
 
@@ -142,8 +153,8 @@ export async function ensureSchema(opts: {
   for (const rel of manifest.files) await download(`lua/${rel}`);
   await download(`lua/${manifest.entryPoints}`);
 
-  await writeFile(join(workDir, '.complete'), `${repository}@${tag}\n`);
+  await writeFile(join(workDir, '.complete'), `${repository}@${tag}\n${hashVerified ? 'verified' : 'unverified'}\n`);
   await rm(finalDir, { recursive: true, force: true });
   await rename(workDir, finalDir);
-  return paths(finalDir);
+  return paths(finalDir, hashVerified);
 }

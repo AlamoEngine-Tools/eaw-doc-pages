@@ -3,7 +3,7 @@ import type { Loader } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { docsLoader } from '@astrojs/starlight/loaders';
 import { docsSchema } from '@astrojs/starlight/schema';
-import { getSiteModel } from './model/build-context';
+import { getSiteModel, warn } from './model/build-context';
 import type { SiteModel } from './model/site-model';
 
 /** An entity ready for the store: its id (the URL slug) and plain, serialisable data. */
@@ -59,7 +59,11 @@ export const collections = {
       const out = new Map<string, Entity>();
       const add = (library: string, items: SiteModel['lua']['engine'][number]['items']) => {
         for (const item of items) {
-          if (item.kind === 'function') out.set(item.fn.name, { id: item.fn.name, data: { library, fn: item.fn } });
+          if (item.kind === 'function') {
+            const prior = out.get(item.fn.name)?.data.fn as { file: string } | undefined;
+            if (prior) warn(`lua: function ${item.fn.name} is defined in both ${prior.file} and ${item.fn.file}; keeping the latter`);
+            out.set(item.fn.name, { id: item.fn.name, data: { library, fn: item.fn } });
+          }
         }
       };
       for (const stub of m.lua.engine) add('engine', stub.items);

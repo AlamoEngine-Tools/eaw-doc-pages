@@ -66,6 +66,7 @@ test('ensureSchema downloads every listed file through the given fetch and verif
   ];
   expect([...requested].sort()).toEqual([...expected].sort());
   expect(paths.tag).toBe(tag);
+  expect(paths.hashVerified).toBe(true);
   expect(paths.eawDir).toBe(join(cacheDir, tag, 'eaw'));
   expect(paths.luaDir).toBe(join(cacheDir, tag, 'lua'));
   expect(await readFile(join(paths.eawDir, 'tags', 'Faction.yaml'))).toEqual(
@@ -81,13 +82,19 @@ test('ensureSchema throws SchemaFetchError naming the missing path', async () =>
   expect(err.message).toContain('tags/Faction.yaml');
 });
 
-test('ensureSchema throws on baselineHash mismatch', async () => {
+test('ensureSchema warns on baselineHash mismatch and reports hashVerified false', async () => {
   const original = await readFile(fixture('eaw/tags/Faction.yaml'));
   const altered = Buffer.concat([original, Buffer.from('# tampered\n')]);
   const { impl } = fakeFetch({ 'eaw/tags/Faction.yaml': altered });
-  const err = await ensureSchema({ repository, tag, cacheDir, fetch: impl }).catch((e) => e);
-  expect(err).toBeInstanceOf(SchemaFetchError);
-  expect(err.message).toContain('baselineHash mismatch');
+  const warnings: string[] = [];
+  const paths = await ensureSchema({ repository, tag, cacheDir, fetch: impl, warn: (m) => warnings.push(m) });
+  expect(paths.hashVerified).toBe(false);
+  expect(warnings).toHaveLength(1);
+  expect(warnings[0]).toContain('baselineHash mismatch');
+  // the verdict survives a cache hit
+  const again = await ensureSchema({ repository, tag, cacheDir, fetch: impl, warn: (m) => warnings.push(m) });
+  expect(again.hashVerified).toBe(false);
+  expect(warnings).toHaveLength(1);
 });
 
 test('ensureSchema names eaw/_index.json when it is not JSON', async () => {

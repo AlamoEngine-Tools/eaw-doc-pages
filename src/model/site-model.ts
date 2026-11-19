@@ -13,6 +13,7 @@ export type Sources = {
 
 export type SiteModel = {
   schemaTag: string;
+  schemaHashVerified: boolean;
   xml: XmlSchema;
   tagGroups: TagGroup[];
   lua: LuaApi;
@@ -37,6 +38,7 @@ export async function loadSiteModel(opts: LoadSiteModelOptions): Promise<SiteMod
     tag: sources.schema.tag,
     cacheDir,
     fetch: opts.fetch,
+    warn,
   });
   const xml = await loadXmlSchema(paths.eawDir, warn);
   const tagGroups = groupTagsByName(xml);
@@ -53,7 +55,7 @@ export async function loadSiteModel(opts: LoadSiteModelOptions): Promise<SiteMod
     warn(`diagnostics: ${sources.diagnostics.file} not found; no diagnostic pages`);
   }
 
-  return { schemaTag: paths.tag, xml, tagGroups, lua, diagnostics, diagnosticsVersion };
+  return { schemaTag: paths.tag, schemaHashVerified: paths.hashVerified, xml, tagGroups, lua, diagnostics, diagnosticsVersion };
 }
 
 /** Lower-case, runs of characters outside [a-z0-9] become one dash. */
