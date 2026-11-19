@@ -98,6 +98,12 @@ test('resolveLuaType links class members and leaves nil as text', () => {
   expect(resolveLuaType(idx, luaType('Faction'))).toEqual([{ member: 'Faction' }]);
 });
 
+test('buildRefIndex lists the owner of a tag file whose stem is not a type, once, with the tag file', () => {
+  const owners = idx.unresolved.filter((u) => u.kind === 'xmlType' && u.name === 'StoryPlotManifest');
+  expect(owners).toEqual([{ kind: 'xmlType', name: 'StoryPlotManifest', source: { file: 'tags/StoryPlotManifest.yaml', context: 'StoryPlotManifest' } }]);
+  expect(idx.unresolved.find((u) => u.kind === 'xmlType' && u.name === 'GameObjectType')).toBeUndefined();
+});
+
 test('buildRefIndex lists the fixture unresolved aetref with file and line', () => {
   const fn = allFunctions(model.lua).find((f) => f.name === 'ScriptMessage')!;
   expect(idx.unresolved).toContainEqual({
