@@ -43,7 +43,7 @@ const source = (p: { name: string }) => ({ file: fn.file, line: fn.line, context
   hasParams && (
     <>
       <SectionHeading level={headingLevel} icon="setting" label={t('site.heading.parameters', undefined, locals)} />
-      <table class="lua-table">
+      <div class="lua-table-scroll"><table class="lua-table">
         <thead>
           <tr>
             <th scope="col">{t('site.table.name', undefined, locals)}</th>
@@ -81,7 +81,7 @@ const source = (p: { name: string }) => ({ file: fn.file, line: fn.line, context
             </tr>
           )}
         </tbody>
-      </table>
+      </table></div>
     </>
   )
 }
@@ -89,7 +89,7 @@ const source = (p: { name: string }) => ({ file: fn.file, line: fn.line, context
   fn.returns.length > 0 && (
     <>
       <SectionHeading level={headingLevel} icon="right-arrow" label={t('site.heading.returns', undefined, locals)} />
-      <table class="lua-table">
+      <div class="lua-table-scroll"><table class="lua-table">
         <thead>
           <tr>
             <th scope="col">{t('site.table.type', undefined, locals)}</th>
@@ -104,13 +104,17 @@ const source = (p: { name: string }) => ({ file: fn.file, line: fn.line, context
             </tr>
           ))}
         </tbody>
-      </table>
+      </table></div>
     </>
   )
 }
 {fn.returnCast && <p class="return-cast">{t('site.lua.returnCast', { value: fn.returnCast }, locals)}</p>}
 
 <style>
+  .lua-table-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+  }
   .lua-table {
     display: table;
     width: 100%;

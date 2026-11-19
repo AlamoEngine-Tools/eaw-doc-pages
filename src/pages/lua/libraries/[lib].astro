@@ -1,0 +1,56 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { getCollection } from 'astro:content';
+import Datasheet from '../../../components/Datasheet.astro';
+import type { FactGroup } from '../../../components/FactsRail.astro';
+import LuaLibraryBody from '../../../components/LuaLibraryBody.astro';
+import SourceNote from '../../../components/SourceNote.astro';
+import { pageLang, t } from '../../../lib/i18n';
+import { libraryContent, libraryRequires } from '../../../lib/lua-pages';
+import { pageDescription } from '../../../lib/page-meta';
+import { formatCount, sourceGroup } from '../../../lib/rail';
+import { assertCaseUnique, sourceHref } from '../../../lib/xml-pages';
+import { getRefIndex, getSiteModel } from '../../../model/build-context';
+
+export async function getStaticPaths() {
+  const libs = await getCollection('luaLibraries');
+  assertCaseUnique(libs.map((l) => l.id), 'lua/libraries');
+  return libs.map((l) => ({ params: { lib: l.id }, props: { name: l.id } }));
+}
+
+const { name } = Astro.props as { name: string };
+const model = await getSiteModel();
+const index = await getRefIndex();
+const locals = Astro.locals;
+const lang = pageLang(Astro.currentLocale);
+const { file, items } = libraryContent(model, name)!;
+const functions = items.filter((i) => i.kind === 'function');
+const requires = libraryRequires(items.flatMap((i) => (i.kind === 'text' ? [i] : [])));
+
+const rail: FactGroup[] = [
+  {
+    title: t('site.rail.library', undefined, locals),
+    icon: 'document',
+    rows: [
+      { key: t('site.rail.functions', undefined, locals), value: formatCount(functions.length, lang) },
+      ...requires.map((r) => ({ key: t('site.rail.requires', undefined, locals), value: { kind: 'luaLibrary' as const, name: r } })),
+    ],
+  },
+  sourceGroup(model.schemaTag, locals, [{ file }]),
+];
+const headings = functions.map((i) => ({ depth: 2, slug: i.fn.name, text: i.fn.name }));
+const title = name;
+const description = pageDescription('luaLibrary', { name, count: functions.length }, locals, lang);
+const subtitle = t('site.subtitle.luaLibrary', undefined, locals);
+---
+<StarlightPage frontmatter={{ title, description, tableOfContents: false }} headings={headings}>
+  <Datasheet rail={rail} title={title} subtitle={subtitle} outline={headings}>
+    <LuaLibraryBody items={items} index={index} />
+    <SourceNote
+      kind="schema"
+      version={model.schemaTag}
+      href={sourceHref(model.schemaTag, { file, context: '' }) ?? ''}
+      file={file}
+    />
+  </Datasheet>
+</StarlightPage>

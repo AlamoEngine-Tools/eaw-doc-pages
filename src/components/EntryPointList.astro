@@ -1,0 +1,83 @@
+---
+/** The entry points the game or a library calls, grouped by caller: name, kinds, libraries and the description as prose. */
+import { t } from '../lib/i18n';
+import { groupEntryPoints } from '../lib/lua-pages';
+import type { EntryPoint } from '../loaders/lua-types';
+import type { RefIndex } from '../model/refs';
+import ChipList from './ChipList.astro';
+import Prose from './Prose.astro';
+import SectionHeading from './SectionHeading.astro';
+
+interface Props {
+  entries: EntryPoint[];
+  index: RefIndex;
+}
+
+const { entries, index } = Astro.props;
+const locals = Astro.locals;
+const groups = groupEntryPoints(entries);
+---
+{
+  groups.map((g) => (
+    <section class="entry-points" data-caller={g.caller}>
+      <SectionHeading level={2} icon="moon" label={t(`site.caller.${g.caller}`, undefined, locals)} id={g.caller} />
+      {g.entries.map((e) => (
+        <article class="entry-point" id={e.name}>
+          <h3 class="entry-point__name">{e.name}</h3>
+          <dl class="entry-point__facts">
+            {
+              e.kinds.length > 0 && (
+                <>
+                  <dt>{t('site.table.kinds', undefined, locals)}</dt>
+                  <dd>{e.kinds.join(t('site.sep.list', undefined, locals))}</dd>
+                </>
+              )
+            }
+            {
+              (e.libraries?.length ?? 0) > 0 && (
+                <>
+                  <dt>{t('site.table.libraries', undefined, locals)}</dt>
+                  <dd><ChipList kind="luaLibrary" names={e.libraries ?? []} index={index} /></dd>
+                </>
+              )
+            }
+          </dl>
+          <Prose lines={[e.description]} />
+        </article>
+      ))}
+    </section>
+  ))
+}
+
+<style>
+  .entry-point {
+    margin-block: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .entry-point__name {
+    margin: 0 0 0.35rem;
+    font-family: var(--font-mono);
+    font-size: var(--sl-text-lg);
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+  .entry-point__facts {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 0.25rem 1rem;
+    margin: 0 0 0.5rem;
+    font-size: var(--sl-text-sm);
+  }
+  .entry-point__facts dt {
+    margin: 0;
+    color: var(--muted);
+  }
+  .entry-point__facts dd {
+    margin: 0;
+    min-width: 0;
+  }
+  .entry-point__facts :global(.chip-list) {
+    margin: 0;
+  }
+</style>

@@ -11,6 +11,10 @@ export type Described = {
   set: { name: string; count: number; description?: LocalisedText };
   kind: { name: string; description?: LocalisedText };
   diagnostic: { id: string; group: string; description?: string };
+  luaFunction: { name: string; description?: string };
+  luaClass: { name: string; count: number };
+  luaLibrary: { name: string; count: number };
+  diagnosticGroup: { group: string; count: number };
 };
 
 export const MAX_DESCRIPTION = 160;
@@ -71,6 +75,19 @@ function compose<K extends keyof Described>(kind: K, entity: Described[K], local
     case 'diagnostic': {
       const d = entity as Described['diagnostic'];
       return d.description || t('site.describe.diagnostic', { id: d.id, group: d.group }, locals);
+    }
+    case 'luaFunction': {
+      const f = entity as Described['luaFunction'];
+      return f.description || t('site.describe.luaFunction', { name: f.name }, locals);
+    }
+    case 'diagnosticGroup': {
+      const g = entity as Described['diagnosticGroup'];
+      return t('site.describe.diagnosticGroup', { group: g.group, count: count(g.count, lang) }, locals);
+    }
+    case 'luaClass':
+    case 'luaLibrary': {
+      const e = entity as Described['luaClass'];
+      return t(`site.describe.${kind}`, { name: e.name, count: count(e.count, lang) }, locals);
     }
     case 'kind': {
       const k = entity as Described['kind'];

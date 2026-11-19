@@ -1,0 +1,64 @@
+---
+/** The whole page for one Lua index list (`/lua/functions/`, `/lua/classes/`, `/lua/libraries/`): a datasheet of chips. */
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { pageLang, t } from '../lib/i18n';
+import { standaloneFunctions } from '../lib/lua-pages';
+import { toAscii, truncate } from '../lib/page-meta';
+import { formatCount, sourceGroup } from '../lib/rail';
+import { byInitial, schemaTreeUrl } from '../lib/xml-pages';
+import { classIndex } from '../loaders/lua';
+import { getRefIndex, getSiteModel } from '../model/build-context';
+import type { RefKind } from '../model/refs';
+import ChipList from './ChipList.astro';
+import Datasheet from './Datasheet.astro';
+import SectionHeading from './SectionHeading.astro';
+import SourceNote from './SourceNote.astro';
+
+interface Props {
+  list: 'functions' | 'classes' | 'libraries';
+}
+
+const { list } = Astro.props;
+const model = await getSiteModel();
+const index = await getRefIndex();
+const locals = Astro.locals;
+const lang = pageLang(Astro.currentLocale);
+const byEn = (a: string, b: string) => a.localeCompare(b, 'en');
+
+const SOURCES: Record<Props['list'], { kind: RefKind; names: () => string[]; title: string }> = {
+  functions: { kind: 'luaFunction', names: () => standaloneFunctions(model).map((f) => f.name), title: 'luaFunctions' },
+  classes: { kind: 'luaClass', names: () => [...classIndex(model.lua).keys()], title: 'luaClasses' },
+  libraries: { kind: 'luaLibrary', names: () => model.lua.libraries.map((l) => l.name), title: 'luaLibraries' },
+};
+const { kind, title: titleKey } = SOURCES[list];
+const names = SOURCES[list].names().sort(byEn);
+const count = formatCount(names.length, lang);
+const letters = byInitial(names, (n) => n);
+const slug = (initial: string) => (initial === '#' ? 'other' : initial);
+// Functions are grouped by first letter like the tags index; the shorter lists only when long.
+const lettered = list === 'functions' || names.length > 40;
+const headings = lettered ? letters.map((l) => ({ depth: 2, slug: slug(l.initial), text: l.initial })) : [];
+const title = t(`site.title.${titleKey}`, undefined, locals);
+const description = truncate(toAscii(t(`site.describe.${titleKey}`, { count }, locals)));
+const rail = [
+  { title: t('site.rail.counts', undefined, locals), icon: 'moon' as const, rows: [{ key: t('site.rail.count', undefined, locals), value: count }] },
+  sourceGroup(model.schemaTag, locals),
+];
+---
+<StarlightPage frontmatter={{ title, description, tableOfContents: false }} headings={headings}>
+  <Datasheet rail={rail} title={title} outline={headings} identifier={false}>
+    {
+      lettered ? (
+        letters.map((l) => (
+          <section>
+            <SectionHeading level={2} label={l.initial} id={slug(l.initial)} identifier />
+            <ChipList kind={kind} names={l.items} index={index} />
+          </section>
+        ))
+      ) : (
+        <ChipList kind={kind} names={names} index={index} />
+      )
+    }
+    <SourceNote kind="schema" version={model.schemaTag} href={schemaTreeUrl(model.schemaTag)} />
+  </Datasheet>
+</StarlightPage>

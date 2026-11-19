@@ -4,6 +4,15 @@ import { pageDescription } from '../src/lib/page-meta';
 
 const ascii = (d: string) => /^[\x20-\x7e]*$/.test(d);
 
+test('Lua and diagnostics kinds compose from the catalogue templates', () => {
+  expect(pageDescription('luaFunction', { name: 'FindPlanet' })).toBe('Lua function FindPlanet');
+  expect(pageDescription('luaFunction', { name: 'FindPlanet', description: 'Finds a planet by name.' })).toBe('Finds a planet by name.');
+  expect(pageDescription('luaClass', { name: 'GameObject', count: 1234 })).toBe('Lua class GameObject: 1,234 members');
+  expect(pageDescription('luaLibrary', { name: 'PGCommands', count: 12 })).toBe('Lua library PGCommands: 12 functions');
+  expect(pageDescription('diagnosticGroup', { group: 'Values', count: 3 })).toBe('Diagnostics Values: 3 rules');
+  expect(pageDescription('diagnostic', { id: 'aetswg-003-0069', group: 'Values' })).toBe('Diagnostic aetswg-003-0069 (Values)');
+});
+
 const owner = (typeName: string, entry: TagGroup['owners'][number]['entry']) => ({
   typeName,
   spelling: entry.tag,

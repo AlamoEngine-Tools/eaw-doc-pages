@@ -1,0 +1,19 @@
+---
+/** The content of a Lua library page: the stub's text blocks as prose and every function as an anchored entry, in stub order. */
+import type { LibraryItem } from '../lib/lua-pages';
+import type { RefIndex } from '../model/refs';
+import LuaFunctionEntry from './LuaFunctionEntry.astro';
+import Prose from './Prose.astro';
+
+interface Props {
+  items: LibraryItem[];
+  index: RefIndex;
+}
+
+const { items, index } = Astro.props;
+---
+{
+  items.map((item) =>
+    item.kind === 'text' ? <Prose lines={item.lines} /> : <LuaFunctionEntry fn={item.fn} index={index} headingLevel={2} />,
+  )
+}

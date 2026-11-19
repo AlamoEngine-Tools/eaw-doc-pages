@@ -1,0 +1,57 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import Datasheet from '../../../components/Datasheet.astro';
+import type { FactGroup } from '../../../components/FactsRail.astro';
+import LuaClassBody from '../../../components/LuaClassBody.astro';
+import SourceNote from '../../../components/SourceNote.astro';
+import { pageLang, t } from '../../../lib/i18n';
+import { classMembers } from '../../../lib/lua-pages';
+import { pageDescription } from '../../../lib/page-meta';
+import { formatCount, sourceGroup } from '../../../lib/rail';
+import { assertCaseUnique, sourceHref } from '../../../lib/xml-pages';
+import { classIndex } from '../../../loaders/lua';
+import type { LuaClass } from '../../../loaders/lua-types';
+import { getRefIndex, getSiteModel } from '../../../model/build-context';
+
+export async function getStaticPaths() {
+  const classes = [...classIndex((await getSiteModel()).lua).values()];
+  assertCaseUnique(classes.map((c) => c.name), 'lua/classes');
+  return classes.map((cls) => ({ params: { class: cls.name }, props: { cls } }));
+}
+
+const { cls } = Astro.props as { cls: LuaClass };
+const model = await getSiteModel();
+const index = await getRefIndex();
+const locals = Astro.locals;
+const lang = pageLang(Astro.currentLocale);
+const members = classMembers(model, cls.name);
+
+const rows: FactGroup['rows'] = [
+  ...(cls.parent ? [{ key: t('site.rail.parent', undefined, locals), value: { kind: 'luaClass' as const, name: cls.parent } }] : []),
+  ...(cls.fields.length > 0 ? [{ key: t('site.rail.fields', undefined, locals), value: formatCount(cls.fields.length, lang) }] : []),
+  ...(members.length > 0 ? [{ key: t('site.rail.members', undefined, locals), value: formatCount(members.length, lang) }] : []),
+];
+const rail: FactGroup[] = [
+  { title: t('site.rail.class', undefined, locals), icon: 'puzzle', rows },
+  sourceGroup(model.schemaTag, locals, [{ file: cls.file, line: cls.line || undefined }]),
+];
+const headings = members.map((fn) => {
+  const member = fn.name.slice(cls.name.length + 1);
+  return { depth: 2, slug: member, text: member };
+});
+const title = cls.name;
+const description = pageDescription('luaClass', { name: cls.name, count: members.length }, locals, lang);
+const subtitle = t('site.subtitle.luaClass', undefined, locals);
+---
+<StarlightPage frontmatter={{ title, description, tableOfContents: false }} headings={headings}>
+  <Datasheet rail={rail} title={title} subtitle={subtitle} outline={headings}>
+    <LuaClassBody cls={cls} members={members} index={index} />
+    <SourceNote
+      kind="schema"
+      version={model.schemaTag}
+      href={sourceHref(model.schemaTag, { file: cls.file, line: cls.line, context: '' }) ?? ''}
+      file={cls.file}
+      line={cls.line || undefined}
+    />
+  </Datasheet>
+</StarlightPage>

@@ -41,6 +41,22 @@ export default defineConfig({
             { label: 'Unresolved references', translations: {}, link: '/xml/unresolved-references/' },
           ],
         },
+        {
+          label: 'Lua',
+          translations: {},
+          items: [
+            { label: 'Overview', translations: {}, link: '/lua/' },
+            { label: 'Functions', translations: {}, link: '/lua/functions/' },
+            { label: 'Classes', translations: {}, link: '/lua/classes/' },
+            { label: 'Libraries', translations: {}, link: '/lua/libraries/' },
+            { label: 'Entry points', translations: {}, link: '/lua/entry-points/' },
+          ],
+        },
+        {
+          label: 'Editor',
+          translations: {},
+          items: [{ label: 'Diagnostics', translations: {}, link: '/editor/diagnostics/' }],
+        },
       ],
     }),
     sitemap(),
