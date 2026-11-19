@@ -4,6 +4,7 @@ description: "Set-up of the Empire at War language server for VS Code: installat
 ---
 
 import { Content as Suppression } from '../../snippets/suppression.md';
+import { Diagnostic } from '../../../components/embed';
 
 The Alamo Engine Tools extension for VS Code, Empire at War Edit, runs a language server for
 the game's XML and Lua files: completion, hover, diagnostics, go to definition, find all
@@ -43,8 +44,10 @@ The `.pgproj` is a JSON file at the root of the mod, with these keys:
 ## Problems panel
 
 Every diagnostic in the Problems panel carries an id of the form `aetswg-GGG-NNNN`: `GGG` is the
-group, `NNNN` the rule within the group, for example `aetswg-003-0007`. Each rule has a page
+group, `NNNN` the rule within the group, for example `aetswg-003-0069` below. Each rule has a page
 under [Diagnostics](/editor/diagnostics/) at `/editor/diagnostics/<id>/`.
+
+<Diagnostic id="aetswg-003-0069" />
 
 ## Suppression
 
