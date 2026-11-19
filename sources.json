@@ -1,0 +1,4 @@
+{
+  "schema": { "repository": "AlamoEngine-Tools/eaw-schema", "tag": "v2.3.1" },
+  "diagnostics": { "file": "data/diagnostics.sarif.json" }
+}
