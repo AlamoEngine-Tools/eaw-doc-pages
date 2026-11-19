@@ -28,6 +28,22 @@ The diagnostics catalogue, `data/diagnostics.sarif.json`, is written by a throwa
 in `tools/diagnostics-bridge/` from a checkout of the language server repository, until the
 server publishes the catalogue with its releases.
 
+## Following schema releases
+
+The `schema.tag` pin in `sources.json` is the only schema version the build reads.
+`.github/workflows/bump-sources.yml` moves it to the newest eaw-schema release: it runs when the
+schema repository dispatches `schema-released`, daily at 04:17 UTC as a fallback, and on demand
+(optionally with a tag). If the tag changed, it builds and checks the site and opens a pull
+request on `chore/bump-schema` titled `chore: eaw-schema <tag>`, with the release notes as its
+body; if the pin is current it ends without a pull request.
+
+To bump by hand:
+
+```
+node scripts/bump-sources.mjs --repo AlamoEngine-Tools/eaw-schema --tag vX.Y.Z
+npm run build && npm run check
+```
+
 ## URL scheme
 
 - `/xml/`: overview; `/xml/types/<TypeName>/`, `/xml/tags/<Tag_Name>/`, `/xml/enums/<Name>/`,

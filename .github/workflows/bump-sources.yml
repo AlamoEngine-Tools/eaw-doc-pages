@@ -1,0 +1,79 @@
+# Moves the eaw-schema pin in sources.json to the newest release and opens a pull request.
+# Triggered by a repository_dispatch of type `schema-released` (sent by the schema repository's
+# release workflow, an optional step there; the payload may carry `tag`), by the daily schedule
+# as a fallback, or by hand. When the pin is already current the job prints `unchanged` and ends.
+name: Bump schema release
+
+on:
+  repository_dispatch:
+    types: [schema-released]
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Schema release tag to pin (vX.Y.Z); empty for the newest release'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: bump-sources
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Bump the schema pin
+        id: bump
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REQUESTED_TAG: ${{ github.event.client_payload.tag || github.event.inputs.tag || '' }}
+        run: |
+          result=$(node scripts/bump-sources.mjs --repo AlamoEngine-Tools/eaw-schema --tag "$REQUESTED_TAG")
+          echo "$result"
+          echo "result=$result" >> "$GITHUB_OUTPUT"
+
+      - name: Build and check
+        if: startsWith(steps.bump.outputs.result, 'changed')
+        run: npm run build && npm run check
+
+      - name: Fetch the release notes
+        if: startsWith(steps.bump.outputs.result, 'changed')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ steps.bump.outputs.result }}
+        run: |
+          old=$(echo "$RESULT" | awk '{print $2}')
+          new=$(echo "$RESULT" | awk '{print $4}')
+          echo "OLD_TAG=$old" >> "$GITHUB_ENV"
+          echo "NEW_TAG=$new" >> "$GITHUB_ENV"
+          {
+            gh release view "$new" --repo AlamoEngine-Tools/eaw-schema --json body -q .body
+            echo
+            echo "Bumps the pinned eaw-schema release from $old to $new."
+          } > "$RUNNER_TEMP/release-notes.md"
+
+      - name: Open the pull request
+        if: startsWith(steps.bump.outputs.result, 'changed')
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: chore/bump-schema
+          delete-branch: true
+          commit-message: 'chore: eaw-schema ${{ env.NEW_TAG }}'
+          title: 'chore: eaw-schema ${{ env.NEW_TAG }}'
+          body-path: ${{ runner.temp }}/release-notes.md
+          add-paths: sources.json
