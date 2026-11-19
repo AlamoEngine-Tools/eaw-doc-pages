@@ -8,7 +8,8 @@
   ],
   "tags": [
     "tags/Faction.yaml",
-    "tags/GameObjectType.yaml"
+    "tags/GameObjectType.yaml",
+    "tags/StoryPlotManifest.yaml"
   ],
   "enums": [
     "enums/AbilityFlagType.yaml"
@@ -19,5 +20,5 @@
   "meta": [
     "meta/metafiles.yaml"
   ],
-  "baselineHash": "d4e51a2a96a2b4ad16bc9155626be834f14471e541e6f41635a3a4446cd96b46"
+  "baselineHash": "88566ac1fec57e15242a7f9655c9015e465d07fdb922d7b70432da372522a031"
 }

@@ -1,0 +1,6 @@
+tags:
+  - tag: Story_Plot_Name
+    type: NameReference
+    referenceKind: workspaceFile
+    description:
+      en: "Plot manifest whose file stem is not a declared type."
