@@ -98,6 +98,17 @@ test('resolveLuaType links class members and leaves nil as text', () => {
   expect(resolveLuaType(idx, luaType('Faction'))).toEqual([{ member: 'Faction' }]);
 });
 
+test('host globals and entry points resolve to their anchors', () => {
+  const m = structuredClone(model);
+  const type = { text: 'Player', members: ['Player'] };
+  m.lua.engine = [{ file: 'globals.d.lua', items: [{ kind: 'global', g: { name: 'PlayerObject', file: 'globals.d.lua', line: 1, type, doc: [] } }] }];
+  m.lua.entryPoints = [{ name: 'main', caller: 'engine', kinds: [], description: '' }];
+  const index = buildRefIndex(m);
+  expect(resolveRef(index, 'luaGlobal', 'PlayerObject')).toBe('/lua/globals/#PlayerObject');
+  expect(resolveRef(index, 'luaEntryPoint', 'main')).toBe('/lua/entry-points/#main');
+  expect(resolveRef(index, 'luaGlobal', 'Nope')).toBeUndefined();
+});
+
 test('buildRefIndex lists the owner of a tag file whose stem is not a type, once, with the tag file', () => {
   const owners = idx.unresolved.filter((u) => u.kind === 'xmlType' && u.name === 'StoryPlotManifest');
   expect(owners).toEqual([{ kind: 'xmlType', name: 'StoryPlotManifest', source: { file: 'tags/StoryPlotManifest.yaml', context: 'StoryPlotManifest' } }]);

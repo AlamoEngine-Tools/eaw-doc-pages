@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import sitemap from '@astrojs/sitemap';
-import { redirects } from './src/redirects.ts';
+import { luaLibraries, redirects } from './src/redirects.ts';
 
 export default defineConfig({
   site: 'https://aet-sweaw-modding.readthedocs.io',
@@ -84,14 +84,35 @@ export default defineConfig({
           translations: {},
           items: [
             { label: 'Overview', translations: {}, link: '/lua/' },
-            { label: 'Functions', translations: {}, link: '/lua/functions/' },
-            { label: 'Classes', translations: {}, link: '/lua/classes/' },
-            { label: 'Libraries', translations: {}, link: '/lua/libraries/' },
-            { label: 'Entry points', translations: {}, link: '/lua/entry-points/' },
-            { slug: 'lua/script-lifecycle' },
-            { slug: 'lua/script-categories' },
-            { slug: 'lua/tips' },
-            { slug: 'lua/known-issues' },
+            {
+              label: 'Engine functions',
+              translations: {},
+              items: [
+                { label: 'Overview', translations: {}, link: '/lua/engine/' },
+                { label: 'Functions', translations: {}, link: '/lua/functions/' },
+                { label: 'Classes', translations: {}, link: '/lua/classes/' },
+                { label: 'Globals', translations: {}, link: '/lua/globals/' },
+                { label: 'Entry points', translations: {}, link: '/lua/entry-points/' },
+              ],
+            },
+            {
+              label: 'Libraries',
+              translations: {},
+              items: [
+                { label: 'Overview', translations: {}, link: '/lua/libraries/' },
+                ...luaLibraries.map((name) => ({ label: name, translations: {}, link: `/lua/libraries/${name}/` })),
+              ],
+            },
+            {
+              label: 'Concepts',
+              translations: {},
+              items: [
+                { slug: 'lua/script-lifecycle' },
+                { slug: 'lua/script-categories' },
+                { slug: 'lua/tips' },
+                { slug: 'lua/known-issues' },
+              ],
+            },
           ],
         },
         {

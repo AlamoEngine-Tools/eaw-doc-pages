@@ -1,7 +1,7 @@
 /** Queries the generated Lua pages share: which functions get a page, what a class or library lists. */
 import type { IndexGroup } from '../components/IndexSheet.astro';
 import { allFunctions, classIndex } from '../loaders/lua';
-import type { EntryPoint, LuaFunction, LuaStub, LuaTextBlock } from '../loaders/lua-types';
+import type { EntryPoint, LuaFunction, LuaGlobal, LuaStub, LuaTextBlock } from '../loaders/lua-types';
 import type { SiteModel } from '../model/site-model';
 import { byInitial } from './xml-pages';
 
@@ -58,6 +58,41 @@ export function luaIndexGroups(model: SiteModel, list: LuaIndexList): IndexGroup
     label: l.initial,
     id: l.initial === '#' ? 'other' : l.initial,
   }));
+}
+
+/**
+ * The host globals per stub file, in `_files.json` order; a file without a global is left out.
+ * `intro` is the file's leading text blocks (before its first declaration), separated by a blank line.
+ */
+export function hostGlobals(model: SiteModel): { file: string; intro: string[]; globals: LuaGlobal[] }[] {
+  const files: { file: string; intro: string[]; globals: LuaGlobal[] }[] = [];
+  for (const stub of model.lua.engine) {
+    const globals = stub.items.flatMap((i) => (i.kind === 'global' ? [i.g] : []));
+    if (globals.length === 0) continue;
+    const lead: string[][] = [];
+    for (const item of stub.items) {
+      if (item.kind !== 'text') break;
+      lead.push(item.lines);
+    }
+    files.push({ file: stub.file, intro: lead.flatMap((lines, n) => (n > 0 ? ['', ...lines] : lines)), globals });
+  }
+  return files;
+}
+
+export type EngineList = 'functions' | 'classes' | 'globals' | 'entryPoints';
+
+/** One section of `/lua/engine/`: the list's total and its first `limit` names, with the page holding the full list. */
+export type EngineSection = { list: EngineList; kind: IndexGroup['kind']; total: number; names: string[]; href: string };
+
+export function engineOverview(model: SiteModel, limit: number): EngineSection[] {
+  const sorted = (names: string[]) => names.sort((a, b) => a.localeCompare(b, 'en'));
+  const lists: [EngineList, IndexGroup['kind'], string[], string][] = [
+    ['functions', 'luaFunction', sorted(standaloneFunctions(model).map((f) => f.name)), '/lua/functions/'],
+    ['classes', 'luaClass', sorted([...classIndex(model.lua).keys()]), '/lua/classes/'],
+    ['globals', 'luaGlobal', hostGlobals(model).flatMap((f) => f.globals.map((g) => g.name)), '/lua/globals/'],
+    ['entryPoints', 'luaEntryPoint', model.lua.entryPoints.map((e) => e.name), '/lua/entry-points/'],
+  ];
+  return lists.map(([list, kind, names, href]) => ({ list, kind, total: names.length, names: names.slice(0, limit), href }));
 }
 
 /** Entry points grouped by caller: the engine first, then libraries; each group in file order. */

@@ -96,6 +96,11 @@ export const luaFunctionUrl = (name: string) => {
   const dot = name.indexOf('.');
   return dot > 0 ? `${luaClassUrl(name.slice(0, dot))}#${name.slice(dot + 1)}` : `/lua/functions/${name}/`;
 };
+export const luaEngineUrl = () => '/lua/engine/';
+/** A host global anchors on the one globals page. */
+export const luaGlobalUrl = (name: string) => `/lua/globals/#${name}`;
+/** An entry point anchors on the one entry points page. */
+export const luaEntryPointUrl = (name: string) => `/lua/entry-points/#${name}`;
 export const luaLibraryUrl = (name: string) => `/lua/libraries/${name}/`;
 export const diagnosticUrl = (id: string) => `/editor/diagnostics/${id}/`;
 /** A group's slug: its name slugged, else `group-<number>` for a group the catalogue does not name. */

@@ -7,7 +7,9 @@ import {
   fileAnchor,
   kindUrl,
   luaClassUrl,
+  luaEntryPointUrl,
   luaFunctionUrl,
+  luaGlobalUrl,
   luaLibraryUrl,
   setUrl,
   tagUrl,
@@ -25,6 +27,8 @@ export type RefKind =
   | 'luaFunction'
   | 'luaClass'
   | 'luaAlias'
+  | 'luaGlobal'
+  | 'luaEntryPoint'
   | 'luaLibrary'
   | 'diagnostic';
 
@@ -48,7 +52,7 @@ export type SchemaRefResult = { kind: RefKind; name: string } | { textKey: strin
 
 const KINDS: RefKind[] = [
   'xmlType', 'xmlTag', 'xmlEnum', 'xmlSet', 'xmlKind', 'xmlFile',
-  'luaFunction', 'luaClass', 'luaAlias', 'luaLibrary', 'diagnostic',
+  'luaFunction', 'luaClass', 'luaAlias', 'luaGlobal', 'luaEntryPoint', 'luaLibrary', 'diagnostic',
 ];
 
 /** Catalogue keys describing reference kinds that have no page of their own, keyed lower-case. */
@@ -86,6 +90,7 @@ export function buildRefIndex(model: SiteModel, warn: (message: string) => void 
   for (const stub of [...model.lua.engine, ...model.lua.libraries.map((l) => l.stub)]) {
     for (const item of stub.items) {
       if (item.kind === 'class') maps.luaClass.set(item.c.name, luaClassUrl(item.c.name));
+      else if (item.kind === 'global') maps.luaGlobal.set(item.g.name, luaGlobalUrl(item.g.name));
       else if (item.kind === 'alias') {
         // An alias has no page of its own; it links to the XML set or enum it derives from.
         const url = maps.xmlSet.get(item.a.name) ?? maps.xmlEnum.get(item.a.name);
@@ -93,6 +98,7 @@ export function buildRefIndex(model: SiteModel, warn: (message: string) => void 
       }
     }
   }
+  for (const e of model.lua.entryPoints) maps.luaEntryPoint.set(e.name, luaEntryPointUrl(e.name));
   for (const r of model.diagnostics) maps.diagnostic.set(r.id, diagnosticUrl(r.id));
 
   const index: RefIndex = { maps, unresolved: [], warn };

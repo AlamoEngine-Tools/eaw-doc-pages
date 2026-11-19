@@ -1,0 +1,48 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import Datasheet from '../../../components/Datasheet.astro';
+import LuaGlobalsTable from '../../../components/LuaGlobalsTable.astro';
+import Prose from '../../../components/Prose.astro';
+import SectionHeading from '../../../components/SectionHeading.astro';
+import SourceNote from '../../../components/SourceNote.astro';
+import { pageLang, t } from '../../../lib/i18n';
+import { hostGlobals } from '../../../lib/lua-pages';
+import { toAscii, truncate } from '../../../lib/page-meta';
+import { formatCount, sourceGroup } from '../../../lib/rail';
+import { schemaTreeUrl } from '../../../lib/xml-pages';
+import { getRefIndex, getSiteModel } from '../../../model/build-context';
+import { slugify } from '../../../model/site-model';
+
+const model = await getSiteModel();
+const index = await getRefIndex();
+const locals = Astro.locals;
+const lang = pageLang(Astro.currentLocale);
+const files = hostGlobals(model);
+const count = formatCount(files.reduce((n, f) => n + f.globals.length, 0), lang);
+const slugOf = (file: string) => slugify(file);
+const headings = files.map((f) => ({ depth: 2, slug: slugOf(f.file), text: f.file }));
+const title = t('site.title.luaGlobals', undefined, locals);
+const description = truncate(toAscii(t('site.describe.luaGlobals', { count }, locals)));
+const rail = [
+  {
+    title: t('site.rail.counts', undefined, locals),
+    icon: 'moon' as const,
+    rows: [{ key: t('site.engine.globals', undefined, locals), value: count }],
+  },
+  sourceGroup(model.schemaTag, locals, files.map((f) => ({ file: f.file }))),
+];
+---
+<StarlightPage frontmatter={{ title, description, tableOfContents: false }} headings={headings}>
+  <Datasheet rail={rail} title={title} outline={headings} identifier={false} index={index}>
+    {
+      files.map((f) => (
+        <section>
+          <SectionHeading level={2} label={f.file} id={slugOf(f.file)} identifier />
+          <Prose lines={f.intro} />
+          <LuaGlobalsTable globals={f.globals} index={index} />
+        </section>
+      ))
+    }
+    <SourceNote kind="schema" version={model.schemaTag} href={schemaTreeUrl(model.schemaTag)} />
+  </Datasheet>
+</StarlightPage>

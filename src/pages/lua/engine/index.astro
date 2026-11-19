@@ -1,0 +1,46 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import ChipList from '../../../components/ChipList.astro';
+import Datasheet from '../../../components/Datasheet.astro';
+import SectionHeading from '../../../components/SectionHeading.astro';
+import SourceNote from '../../../components/SourceNote.astro';
+import { pageLang, t } from '../../../lib/i18n';
+import { engineOverview } from '../../../lib/lua-pages';
+import { toAscii, truncate } from '../../../lib/page-meta';
+import { formatCount, sourceGroup } from '../../../lib/rail';
+import { schemaTreeUrl } from '../../../lib/xml-pages';
+import { getRefIndex, getSiteModel } from '../../../model/build-context';
+
+const SAMPLE = 24;
+const model = await getSiteModel();
+const index = await getRefIndex();
+const locals = Astro.locals;
+const lang = pageLang(Astro.currentLocale);
+const sections = engineOverview(model, SAMPLE);
+const title = t('site.title.luaEngine', undefined, locals);
+const counts = Object.fromEntries(sections.map((s) => [s.list, formatCount(s.total, lang)]));
+const description = truncate(toAscii(t('site.describe.luaEngine', counts, locals)));
+const headings = sections.map((s) => ({ depth: 2, slug: s.list, text: t(`site.engine.${s.list}`, undefined, locals) }));
+const rail = [
+  {
+    title: t('site.rail.counts', undefined, locals),
+    icon: 'moon' as const,
+    rows: sections.map((s) => ({ key: t(`site.engine.${s.list}`, undefined, locals), value: counts[s.list] })),
+  },
+  sourceGroup(model.schemaTag, locals),
+];
+---
+<StarlightPage frontmatter={{ title, description, tableOfContents: false }} headings={headings}>
+  <Datasheet rail={rail} title={title} outline={headings} identifier={false} index={index}>
+    {
+      sections.filter((s) => s.total > 0).map((s) => (
+        <section>
+          <SectionHeading level={2} icon="moon" label={t(`site.engine.${s.list}`, undefined, locals)} id={s.list} />
+          <ChipList kind={s.kind} names={s.names} index={index} />
+          <p><a href={s.href}>{t(`site.engine.all.${s.list}`, undefined, locals)}</a></p>
+        </section>
+      ))
+    }
+    <SourceNote kind="schema" version={model.schemaTag} href={schemaTreeUrl(model.schemaTag)} />
+  </Datasheet>
+</StarlightPage>

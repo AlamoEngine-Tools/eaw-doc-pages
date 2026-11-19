@@ -17,7 +17,8 @@ test('every old Lua library slug maps to its library page', () => {
 
 test.skipIf(!existsSync(cachedFiles))('the library names are the schema libraries', () => {
   const files = JSON.parse(readFileSync(cachedFiles, 'utf8')) as { libraries: Record<string, string> };
-  expect([...luaLibraries].sort()).toEqual(Object.keys(files.libraries).sort());
+  // The sidebar lists them in this order, which is the `_files.json` order.
+  expect([...luaLibraries]).toEqual(Object.keys(files.libraries));
 });
 
 test('every redirect is an old /techdoc/ URL to a site URL', () => {

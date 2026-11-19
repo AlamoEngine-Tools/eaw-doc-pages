@@ -21,6 +21,8 @@ export const REQUIRED = [
   '/lua/functions/FindPlanet/',
   '/lua/classes/GameObject/',
   '/lua/libraries/PGCommands/',
+  '/lua/engine/',
+  '/lua/globals/',
   '/lua/entry-points/',
   '/editor/',
   '/editor/diagnostics/',

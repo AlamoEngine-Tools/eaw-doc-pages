@@ -10,7 +10,10 @@ import {
   fileAnchor,
   loadSiteModel,
   luaClassUrl,
+  luaEngineUrl,
+  luaEntryPointUrl,
   luaFunctionUrl,
+  luaGlobalUrl,
   slugify,
   tagUrl,
   type SiteModel,
@@ -86,6 +89,9 @@ test('url helpers follow the fixed scheme', () => {
   expect(luaFunctionUrl('GameObject.Get_Health')).toBe('/lua/classes/GameObject/#Get_Health');
   expect(luaFunctionUrl('ScriptMessage')).toBe('/lua/functions/ScriptMessage/');
   expect(luaClassUrl('GameObject')).toBe('/lua/classes/GameObject/');
+  expect(luaEngineUrl()).toBe('/lua/engine/');
+  expect(luaGlobalUrl('PlayerObject')).toBe('/lua/globals/#PlayerObject');
+  expect(luaEntryPointUrl('main')).toBe('/lua/entry-points/#main');
 });
 
 test('getSiteModel loads once per process', async () => {
