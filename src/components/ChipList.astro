@@ -46,13 +46,5 @@ const { kind, names, source, levels = {}, index } = Astro.props;
     max-width: 100%;
     margin: 0;
   }
-  /* A name longer than the column wraps inside its chip instead of widening the page. */
-  .chip-list :global(.ref-chip) {
-    max-width: 100%;
-  }
-  .chip-list :global(.ref-chip__label) {
-    min-width: 0;
-    overflow-wrap: anywhere;
-    white-space: normal;
-  }
+  /* A name never breaks inside the word: the chip is nowrap (Ref). */
 </style>

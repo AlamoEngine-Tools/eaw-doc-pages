@@ -27,6 +27,7 @@ export const REQUIRED = [
   '/editor/',
   '/editor/diagnostics/',
   '/editor/diagnostics/aetswg-003-0069/',
+  '/contributing/',
   '/xml/story-events-and-rewards/',
   '/lua/script-lifecycle/',
   '/techdoc/reference/lua/libraries/pgbase/',

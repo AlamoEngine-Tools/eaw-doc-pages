@@ -137,6 +137,11 @@ const source = (p: { name: string }) => ({ file: fn.file, line: fn.line, context
   }
   .mono {
     font-family: var(--font-mono);
+    overflow-wrap: normal;
+    white-space: nowrap;
+  }
+  td:first-child {
+    width: 1%;
   }
   .return-cast {
     color: var(--muted);

@@ -251,5 +251,19 @@
   "site.table.libraries": "Libraries",
   "site.diagnostics.none": "Catalogue: none",
   "site.diagnostics.unknownGroup": "Group {n}",
-  "site.diagnostics.syntaxBand": "Parser errors aetswg-012-0001 to aetswg-012-2999: mapped from the Loretta parser; no page per id"
+  "site.diagnostics.syntaxBand": "Parser errors aetswg-012-0001 to aetswg-012-2999: mapped from the Loretta parser; no page per id",
+  "site.footer.licence": "Alamo Engine Tools and contributors. MIT licence.",
+  "site.footer.links": "Project links",
+  "site.footer.organisation": "GitHub organisation",
+  "site.footer.repository": "This repository",
+  "site.footer.schema": "eaw-schema",
+  "site.footer.server": "pg-starwarsgame-lsp",
+  "site.footer.marketplace": "Marketplace",
+  "site.footer.licence": "Alamo Engine Tools and contributors. MIT licence.",
+  "site.footer.links": "Project links",
+  "site.footer.organisation": "GitHub organisation",
+  "site.footer.repository": "This repository",
+  "site.footer.schema": "eaw-schema",
+  "site.footer.server": "pg-starwarsgame-lsp",
+  "site.footer.marketplace": "Marketplace"
 }

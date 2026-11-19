@@ -21,15 +21,17 @@ interface Props {
   outline?: { slug: string; text: string }[];
   /** The title is an identifier (a type, tag or enum name) and is set in the monospace face. */
   identifier?: boolean;
+  /** Takes the full main column (up to 96rem) instead of the 60rem prose measure (default on). */
+  wide?: boolean;
   /** Overrides the build-wide index; for tests. */
   index?: RefIndex;
 }
 
-const { rail, title, subtitle, outline = [], identifier = true, index } = Astro.props;
+const { rail, title, subtitle, outline = [], identifier = true, wide = true, index } = Astro.props;
 const locals = Astro.locals;
 const railLabel = t('site.rail.facts', { title }, locals);
 ---
-<div class="datasheet" data-identifier={identifier ? '' : undefined}>
+<div class="datasheet" data-identifier={identifier ? '' : undefined} data-wide={wide ? '' : undefined}>
   {subtitle && <p class="datasheet__subtitle">{subtitle}</p>}
   <div class="datasheet__grid">
     <div class="datasheet__rail" role="complementary" aria-label={railLabel}>
@@ -58,9 +60,9 @@ const railLabel = t('site.rail.facts', { title }, locals);
 <HoverPreview />
 
 <style is:global>
-  /* A datasheet page is wider (rail plus content) and its title is an identifier. */
-  html:has(.datasheet) {
-    --sl-content-width: 66rem;
+  /* A wide datasheet page takes the full main column (rail plus content); its title is an identifier. */
+  html:has(.datasheet[data-wide]) {
+    --sl-content-width: 96rem;
   }
   html:has(.datasheet[data-identifier]) h1#_top {
     font-family: var(--font-mono);
@@ -80,7 +82,7 @@ const railLabel = t('site.rail.facts', { title }, locals);
   }
   .datasheet__grid {
     display: grid;
-    grid-template-columns: minmax(14rem, 18rem) minmax(0, 1fr);
+    grid-template-columns: 18rem minmax(0, 1fr);
     gap: 2rem;
     align-items: start;
   }

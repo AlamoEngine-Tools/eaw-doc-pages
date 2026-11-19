@@ -88,13 +88,9 @@ const shown = groups.filter((g) => g.rows.length > 0);
     min-width: 0;
     max-width: 100%;
     text-align: right;
-    overflow-wrap: anywhere;
-  }
-  dd :global(.ref-chip) {
-    max-width: 100%;
-  }
-  dd :global(.ref-chip__label) {
-    overflow: hidden;
-    text-overflow: ellipsis;
+    /* An identifier never breaks; a value wider than the space beside its key (flex-wrap) drops
+       under the key on a line of its own. */
+    overflow-wrap: normal;
+    white-space: nowrap;
   }
 </style>

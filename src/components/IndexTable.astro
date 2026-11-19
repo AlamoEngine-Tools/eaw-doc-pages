@@ -75,6 +75,10 @@ const plain = (text: string | undefined) => (text ?? '').replaceAll('`', '').toL
 }
 
 <style is:global>
+  /* The table scrolls inside its container at phone width rather than breaking names. */
+  .index-table {
+    overflow-x: auto;
+  }
   .index-table__letters {
     display: flex;
     flex-wrap: wrap;
@@ -99,7 +103,7 @@ const plain = (text: string | undefined) => (text ?? '').replaceAll('`', '').toL
   }
   .index-table th,
   .index-table td {
-    padding: 0.3rem 0.5rem;
+    padding: 0.35rem 0.5rem;
     border: 0;
     border-bottom: 1px solid var(--line);
     vertical-align: baseline;
@@ -112,10 +116,10 @@ const plain = (text: string | undefined) => (text ?? '').replaceAll('`', '').toL
     letter-spacing: 0.04em;
     text-transform: uppercase;
   }
-  /* A long path or identifier in a description breaks instead of widening the table. */
-  .index-table td,
+  /* Description text wraps normally; an identifier in it (code) stays whole. */
   .index-table td code {
-    overflow-wrap: anywhere;
+    overflow-wrap: normal;
+    white-space: nowrap;
   }
   .index-table tr[hidden] {
     display: none;
@@ -124,22 +128,12 @@ const plain = (text: string | undefined) => (text ?? '').replaceAll('`', '').toL
   .index-table tr[id] {
     scroll-margin-top: calc(var(--sl-nav-height, 3.5rem) + 1rem);
   }
-  /*
-   * Name column: as narrow as the names allow but room for about 30 characters, so most names
-   * stay on one line; a longer name wraps inside its chip instead of widening the page.
-   */
+  /* Name column: its content width; the description column takes the rest. */
   .index-table tbody th {
     width: 1%;
-    min-width: 16rem;
     font-weight: 400;
-  }
-  .index-table tbody th .ref-chip {
-    max-width: 100%;
-  }
-  .index-table tbody th .ref-chip__label {
-    min-width: 0;
-    overflow-wrap: anywhere;
-    white-space: normal;
+    overflow-wrap: normal;
+    white-space: nowrap;
   }
   .index-table__flag {
     margin-inline-start: 0.5rem;
@@ -152,12 +146,5 @@ const plain = (text: string | undefined) => (text ?? '').replaceAll('`', '').toL
     text-align: end;
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
-  }
-  /* A narrow column (a phone): the name gets half the width (a cell ignores a percentage min-width). */
-  @container datasheet (max-width: 32rem) {
-    .index-table tbody th {
-      width: 50%;
-      min-width: 0;
-    }
   }
 </style>

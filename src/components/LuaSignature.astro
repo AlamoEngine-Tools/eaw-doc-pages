@@ -68,8 +68,9 @@ const entry = fn.isEntryPoint
     background: none;
     font-family: var(--font-mono);
     font-size: var(--sl-text-sm);
-    overflow-wrap: anywhere;
-    white-space: pre-wrap;
+    overflow-wrap: normal;
+    overflow-x: auto;
+    white-space: nowrap;
   }
   .lua-signature__overload {
     color: var(--muted);

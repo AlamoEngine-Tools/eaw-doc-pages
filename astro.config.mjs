@@ -9,6 +9,8 @@ export default defineConfig({
     starlight({
       title: 'Empire at War modding documentation',
       favicon: '/aet_icon.png',
+      logo: { src: './public/aet_icon.png', alt: 'Alamo Engine Tools' },
+      social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/AlamoEngine-Tools' }],
       defaultLocale: 'root',
       locales: { root: { label: 'English', lang: 'en' } },
       customCss: [
@@ -31,6 +33,8 @@ export default defineConfig({
       components: {
         // Appends the Giscus thread to hand-written pages that set `comments: true`.
         MarkdownContent: './src/components/overrides/MarkdownContent.astro',
+        // Adds the identity line and the repository links under Starlight's footer.
+        Footer: './src/components/overrides/Footer.astro',
       },
       // Sidebar labels: `label` is the English (root locale) text; a further locale adds its
       // label under `translations` keyed by its language tag (Starlight's own mechanism).
@@ -124,6 +128,7 @@ export default defineConfig({
             { label: 'Diagnostics', translations: {}, link: '/editor/diagnostics/' },
           ],
         },
+        { slug: 'contributing' },
       ],
     }),
     sitemap(),

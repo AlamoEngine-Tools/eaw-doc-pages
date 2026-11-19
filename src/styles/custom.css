@@ -1,8 +1,8 @@
 /* Tone of the former Material theme: flat header, quiet chrome.
    Starlight custom properties only; a later task restyles the site. */
 :root {
-  /* Prose column width; Starlight's default is 45rem. */
-  --sl-content-width: 50rem;
+  /* Hand-written prose keeps a 60rem measure; generated pages (a Datasheet) widen it, see Datasheet. */
+  --sl-content-width: 60rem;
 }
 
 /* Flat header: no shadow, a hairline underneath. */

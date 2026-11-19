@@ -1,0 +1,56 @@
+---
+/**
+ * Starlight's footer (edit link, last updated, pagination), followed by the site's identity line
+ * and the links into the Alamo Engine Tools repositories. Every text is a `site.footer.` key.
+ */
+import Default from '@astrojs/starlight/components/Footer.astro';
+import { t } from '../../lib/i18n';
+
+const locals = Astro.locals;
+const links = [
+  { key: 'organisation', href: 'https://github.com/AlamoEngine-Tools' },
+  { key: 'repository', href: 'https://github.com/AlamoEngine-Tools/eaw-doc-pages' },
+  { key: 'schema', href: 'https://github.com/AlamoEngine-Tools/eaw-schema' },
+  { key: 'server', href: 'https://github.com/AlamoEngine-Tools/pg-starwarsgame-lsp' },
+  { key: 'marketplace', href: 'https://marketplace.visualstudio.com/items?itemName=AlamoEngineTools.aet-eaw-edit' },
+];
+---
+<Default><slot /></Default>
+<div class="site-footer">
+  <p class="site-footer__licence">{t('site.footer.licence', undefined, locals)}</p>
+  <nav aria-label={t('site.footer.links', undefined, locals)}>
+    <ul class="site-footer__links">
+      {links.map((l) => <li><a href={l.href}>{t(`site.footer.${l.key}`, undefined, locals)}</a></li>)}
+    </ul>
+  </nav>
+</div>
+
+<style>
+  .site-footer {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: var(--sl-text-sm);
+  }
+  .site-footer__licence {
+    margin: 0 0 0.4rem;
+  }
+  .site-footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .site-footer__links li {
+    margin: 0;
+  }
+  .site-footer__links a {
+    color: var(--ink);
+  }
+  .site-footer__links a:hover {
+    color: var(--accent);
+  }
+</style>

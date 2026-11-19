@@ -19,7 +19,7 @@ const locals = Astro.locals;
 ---
 {
   globals.length > 0 && (
-    <table class="lua-globals">
+    <div class="lua-globals-scroll"><table class="lua-globals">
       <thead>
         <tr>
           <th scope="col">{t('site.table.name', undefined, locals)}</th>
@@ -36,11 +36,15 @@ const locals = Astro.locals;
           </tr>
         ))}
       </tbody>
-    </table>
+    </table></div>
   )
 }
 
 <style>
+  .lua-globals-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+  }
   .lua-globals {
     display: table;
     width: 100%;
@@ -69,7 +73,11 @@ const locals = Astro.locals;
   }
   .mono {
     font-family: var(--font-mono);
-    overflow-wrap: anywhere;
+    overflow-wrap: normal;
+    white-space: nowrap;
+  }
+  tbody th {
+    width: 1%;
   }
   td :global(p) {
     margin: 0 0 0.4rem;

@@ -1,0 +1,62 @@
+---
+title: "Contributing"
+description: "How to edit these pages, where the generated content comes from, and how to run the site locally."
+---
+
+## Where to edit
+
+- Hand-written pages (tools, XML and Lua concepts, editor set-up): edit or add a Markdown file
+  under `src/content/docs/` in the
+  [documentation repository](https://github.com/AlamoEngine-Tools/eaw-doc-pages) and open a pull
+  request. Each such page carries an edit link in its footer that opens its source file.
+- XML tag, type, enum and set pages, and the Lua reference and library pages: generated; edit the
+  YAML and the stubs in the [schema repository](https://github.com/AlamoEngine-Tools/eaw-schema).
+  Each generated page links to its source.
+- Diagnostics text: edited in the
+  [language server repository](https://github.com/AlamoEngine-Tools/pg-starwarsgame-lsp).
+
+## Project
+
+Alamo Engine Tools and contributors; MIT licence. Related repositories in the
+[GitHub organisation](https://github.com/AlamoEngine-Tools):
+
+| Repository | Holds |
+| --- | --- |
+| [eaw-doc-pages](https://github.com/AlamoEngine-Tools/eaw-doc-pages) | This site: the hand-written pages and the site's code |
+| [eaw-schema](https://github.com/AlamoEngine-Tools/eaw-schema) | The XML schema and the Lua stubs the reference pages are generated from |
+| [pg-starwarsgame-lsp](https://github.com/AlamoEngine-Tools/pg-starwarsgame-lsp) | The language server and its diagnostics catalogue |
+| [eaw-emmyluadoc](https://github.com/AlamoEngine-Tools/eaw-emmyluadoc) | The EmmyLua documentation conventions for the engine's Lua |
+| [ModVerify](https://github.com/AlamoEngine-Tools/ModVerify) | The mod verification tool |
+
+## Running the site locally
+
+Node 24 or later:
+
+```sh
+npm install
+npm run dev
+```
+
+Before a pull request:
+
+```sh
+npm run build && npm run check
+```
+
+`npm run check` type-checks the site, runs the tests and inspects the built `dist/` for dead
+links, missing pages and leaked template strings.
+
+## Where generated content comes from
+
+- The schema release is pinned by tag in `sources.json` (`schema.tag`); the build downloads that
+  release of the schema repository and caches it.
+- The diagnostics catalogue is a SARIF file, `data/diagnostics.sarif.json`, generated from the
+  language server at the commit named in `sources.json` (`diagnostics.generatedFrom`).
+- A change to either source reaches the site by bumping that entry in `sources.json`.
+
+## Text rules
+
+- Labels and headings are nominal: a noun phrase, no sentence.
+- ASCII only in the source text.
+- Every UI string is a `site.` key in `src/content/i18n/en.json`, read through `t()`; no label is
+  written into a component.

@@ -73,23 +73,15 @@ const rows = tags.map((tag) => ({
     border-bottom: 1px solid var(--line);
     vertical-align: baseline;
   }
+  /* Identifiers (tag, type) never break; the first column takes its content width. */
   .mono {
     font-family: var(--font-mono);
-    overflow-wrap: break-word;
+    overflow-wrap: normal;
+    white-space: nowrap;
   }
-  /* Most tag names fit the first column whole; the very long ones wrap inside their chip. */
-  th:first-child {
-    min-width: 17rem;
-  }
-  th:nth-child(2) {
-    min-width: 12rem;
-  }
-  td:nth-child(2) {
-    overflow-wrap: anywhere;
-  }
-  td :global(.ref-chip) {
-    white-space: normal;
-    overflow-wrap: anywhere;
+  th:first-child,
+  td:first-child {
+    width: 1%;
   }
   .note-badge {
     display: inline-block;
