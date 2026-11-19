@@ -76,6 +76,37 @@ export async function computeBaselineHash(root: string, index: SchemaIndex): Pro
   return hash.digest('hex');
 }
 
+/** Waits between attempts: 500 ms, then 1500 ms (three attempts in all). */
+export const RETRY_DELAYS = [500, 1500];
+/** Per-attempt time limit. */
+const ATTEMPT_TIMEOUT = 20_000;
+
+/** 429 and 5xx are worth another attempt; any other failing status is final. */
+const retryable = (status: number) => status === 429 || status >= 500;
+
+/**
+ * GETs `url`, retrying on 429, 5xx and network errors (including the per-attempt timeout) after
+ * each of `delays`; a 404 or other client error fails at once. Throws `SchemaFetchError` naming `relPath`.
+ */
+async function fetchWithRetry(doFetch: typeof fetch, url: string, relPath: string, delays: number[]): Promise<Response> {
+  for (let attempt = 0; ; attempt++) {
+    let failure: string;
+    try {
+      const response = await doFetch(url, { signal: AbortSignal.timeout(ATTEMPT_TIMEOUT) });
+      if (response.ok) return response;
+      failure = `HTTP ${response.status}`;
+      if (!retryable(response.status)) throw new SchemaFetchError(`Could not fetch ${relPath} (${url}): ${failure}`);
+    } catch (e) {
+      if (e instanceof SchemaFetchError) throw e;
+      failure = (e as Error).message;
+    }
+    if (attempt >= delays.length) {
+      throw new SchemaFetchError(`Could not fetch ${relPath} (${url}) after ${attempt + 1} attempts: ${failure}`);
+    }
+    await new Promise((done) => setTimeout(done, delays[attempt]));
+  }
+}
+
 async function exists(path: string): Promise<boolean> {
   try {
     await access(path);
@@ -91,6 +122,8 @@ export async function ensureSchema(opts: {
   cacheDir: string;
   fetch?: typeof fetch;
   warn?: (msg: string) => void;
+  /** Waits between attempts of one download; defaults to `RETRY_DELAYS`. */
+  retryDelays?: number[];
 }): Promise<SchemaPaths> {
   const { repository, tag, cacheDir } = opts;
   const doFetch = opts.fetch ?? fetch;
@@ -114,15 +147,7 @@ export async function ensureSchema(opts: {
 
   const download = async (relPath: string): Promise<Buffer> => {
     const url = rawUrl(repository, tag, relPath);
-    let response: Response;
-    try {
-      response = await doFetch(url);
-    } catch (e) {
-      throw new SchemaFetchError(`Could not fetch ${relPath} (${url}): ${(e as Error).message}`);
-    }
-    if (!response.ok) {
-      throw new SchemaFetchError(`Could not fetch ${relPath} (${url}): HTTP ${response.status}`);
-    }
+    const response = await fetchWithRetry(doFetch, url, relPath, opts.retryDelays ?? RETRY_DELAYS);
     const bytes = Buffer.from(await response.arrayBuffer());
     const target = join(workDir, relPath);
     await mkdir(dirname(target), { recursive: true });

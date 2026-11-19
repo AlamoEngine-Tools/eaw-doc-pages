@@ -22,8 +22,11 @@ afterEach(async () => {
   await rm(cacheDir, { recursive: true, force: true });
 });
 
-/** A fetch that serves fixture bytes; `override` maps a relPath to a replacement body or a status. */
-function fakeFetch(override: Record<string, Buffer | number> = {}) {
+/**
+ * A fetch that serves fixture bytes; `override` maps a relPath to a replacement body, a status,
+ * or a list of statuses answered in turn before the fixture bytes (`'throw'`: a network error).
+ */
+function fakeFetch(override: Record<string, Buffer | number | (number | 'throw')[]> = {}) {
   const requested: string[] = [];
   const prefix = rawUrl(repository, tag, '');
   const impl = vi.fn(async (input: string | URL | Request) => {
@@ -32,8 +35,13 @@ function fakeFetch(override: Record<string, Buffer | number> = {}) {
     const rel = url.slice(prefix.length);
     requested.push(rel);
     const o = override[rel];
+    if (Array.isArray(o) && o.length > 0) {
+      const next = o.shift()!;
+      if (next === 'throw') throw new TypeError('fetch failed');
+      return new Response('busy', { status: next });
+    }
     if (typeof o === 'number') return new Response('nope', { status: o });
-    const body = o ?? (await readFile(fixture(rel)));
+    const body = Buffer.isBuffer(o) ? o : await readFile(fixture(rel));
     return new Response(new Uint8Array(body), { status: 200 });
   });
   return { impl: impl as unknown as typeof fetch, spy: impl, requested };
@@ -131,4 +139,37 @@ test('ensureSchema reuses a complete cache without calling fetch', async () => {
   const b = await ensureSchema({ repository, tag, cacheDir, fetch: second.impl });
   expect(second.spy).not.toHaveBeenCalled();
   expect(b).toEqual(a);
+});
+
+const calls = (spy: { mock: { calls: unknown[][] } }, rel: string) =>
+  spy.mock.calls.filter(([input]) => String(input).endsWith(`/${rel}`)).length;
+
+test('ensureSchema retries a 503 and a network error, then succeeds', async () => {
+  const { impl, spy } = fakeFetch({ 'eaw/tags/Faction.yaml': [503], 'lua/_files.json': ['throw'] });
+  const paths = await ensureSchema({ repository, tag, cacheDir, fetch: impl, retryDelays: [0, 0] });
+  expect(paths.hashVerified).toBe(true);
+  expect(calls(spy, 'eaw/tags/Faction.yaml')).toBe(2);
+  expect(calls(spy, 'lua/_files.json')).toBe(2);
+});
+
+test('ensureSchema gives up after three 503s with SchemaFetchError naming the path', async () => {
+  const { impl, spy } = fakeFetch({ 'eaw/tags/Faction.yaml': [503, 503, 503] });
+  const err = await ensureSchema({ repository, tag, cacheDir, fetch: impl, retryDelays: [0, 0] }).catch((e) => e);
+  expect(err).toBeInstanceOf(SchemaFetchError);
+  expect(err.message).toContain('tags/Faction.yaml');
+  expect(err.message).toContain('503');
+  expect(calls(spy, 'eaw/tags/Faction.yaml')).toBe(3);
+});
+
+test('ensureSchema does not retry a 404', async () => {
+  const { impl, spy } = fakeFetch({ 'eaw/tags/Faction.yaml': 404 });
+  const err = await ensureSchema({ repository, tag, cacheDir, fetch: impl, retryDelays: [0, 0] }).catch((e) => e);
+  expect(err).toBeInstanceOf(SchemaFetchError);
+  expect(calls(spy, 'eaw/tags/Faction.yaml')).toBe(1);
+});
+
+test('ensureSchema gives every attempt a timeout signal', async () => {
+  const { impl, spy } = fakeFetch();
+  await ensureSchema({ repository, tag, cacheDir, fetch: impl });
+  for (const call of spy.mock.calls) expect((call[1] as RequestInit | undefined)?.signal).toBeInstanceOf(AbortSignal);
 });
