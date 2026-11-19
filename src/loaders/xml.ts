@@ -247,9 +247,16 @@ export function groupTagsByName(schema: XmlSchema): TagGroup[] {
   return [...groups.entries()]
     .map(([key, owners]) => {
       owners.sort((a, b) => byEn(a.typeName, b.typeName));
-      return { key, canonical: owners[0].spelling, owners };
+      return { key, canonical: canonicalSpelling(owners), owners };
     })
     .sort((a, b) => byEn(a.key, b.key));
+}
+
+/** The spelling most owners use; a tie goes to the spelling first in code-point order (`Width` before `width`). */
+function canonicalSpelling(owners: TagOwner[]): string {
+  const counts = new Map<string, number>();
+  for (const o of owners) counts.set(o.spelling, (counts.get(o.spelling) ?? 0) + 1);
+  return [...counts.entries()].sort(([a, na], [b, nb]) => nb - na || (a < b ? -1 : a > b ? 1 : 0))[0][0];
 }
 
 function tagsWhere(schema: XmlSchema, predicate: (t: TagEntry) => boolean): TagRef[] {

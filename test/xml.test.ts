@@ -54,6 +54,8 @@ test('known value lists are exported', () => {
   expect(KNOWN_NOTE_KINDS).toEqual(['BuggedInEngine', 'Deprecated', 'Untested', 'Remark', 'Since']);
 });
 
+// One group per lower-cased name; owners in type-name order. Canonical spelling: the one most
+// owners use, a tie broken by code-point order (here a 1:1 tie, so `Texture_Name`).
 test('tagGroupsAreCaseInsensitive', () => {
   const g = groupTagsByName(schema).find((g) => g.key === 'texture_name')!;
   expect(g.owners.map((o) => o.typeName)).toEqual(['Faction', 'GameObjectType']);
@@ -62,6 +64,23 @@ test('tagGroupsAreCaseInsensitive', () => {
   expect(g.owners[0].file).toBe('tags/Faction.yaml');
   expect(g.owners[0].line).toBe(7);
   expect(g.owners[1].line).toBe(2);
+});
+
+test('canonical spelling is the majority spelling, not the first owner', () => {
+  const tag = (t: string) => ({ tag: t, type: 'String' });
+  const s: XmlSchema = {
+    ...schema,
+    tagFiles: [
+      { typeName: 'Alpha', file: 'tags/Alpha.yaml', tags: [tag('texture_name'), tag('width')] },
+      { typeName: 'Beta', file: 'tags/Beta.yaml', tags: [tag('Texture_Name'), tag('Width')] },
+      { typeName: 'Gamma', file: 'tags/Gamma.yaml', tags: [tag('Texture_Name')] },
+    ],
+  };
+  const groups = groupTagsByName(s);
+  const texture = groups.find((g) => g.key === 'texture_name')!;
+  expect(texture.owners.map((o) => o.typeName)).toEqual(['Alpha', 'Beta', 'Gamma']);
+  expect(texture.canonical).toBe('Texture_Name');
+  expect(groups.find((g) => g.key === 'width')!.canonical).toBe('Width');
 });
 
 test('groups are sorted by key', () => {
