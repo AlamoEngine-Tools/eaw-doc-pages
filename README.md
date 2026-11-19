@@ -17,7 +17,7 @@ Node 24 or later.
 | `npm install` | Install the dependencies |
 | `npm run dev` | Local server with live reload at `http://localhost:4321` |
 | `npm run build` | Static site in `dist/`; the schema release is fetched once and cached in `.cache/` |
-| `npm run check` | `astro check` (types, content) and the Vitest suite |
+| `npm run check` | `astro check` (types, content), the Vitest suite and `scripts/check-dist.mjs` (dead links, required routes in `dist/`); needs a prior build, so run `npm run build && npm run check` |
 
 ## Sources
 

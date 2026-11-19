@@ -1,0 +1,95 @@
+import { mkdtemp, mkdir, writeFile, rm, readdir } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join, dirname } from 'node:path';
+import { afterEach, describe, expect, it } from 'vitest';
+// @ts-expect-error plain ESM script without types
+import { checkDist, findCollisions, REQUIRED } from '../scripts/check-dist.mjs';
+
+const dirs: string[] = [];
+afterEach(async () => {
+  while (dirs.length) await rm(dirs.pop()!, { recursive: true, force: true });
+});
+
+async function put(root: string, rel: string, body = ''): Promise<void> {
+  const file = join(root, rel);
+  await mkdir(dirname(file), { recursive: true });
+  await writeFile(file, body);
+}
+
+const page = (body: string) => `<!doctype html><html><body>${body}</body></html>`;
+
+async function fakeDist(extra: Record<string, string> = {}): Promise<string> {
+  const root = await mkdtemp(join(tmpdir(), 'check-dist-'));
+  dirs.push(root);
+  for (const path of REQUIRED as string[]) {
+    const rel = path.endsWith('/') ? `${path}index.html` : path;
+    await put(root, rel.replace(/^\//, ''), page('<p>ok</p>'));
+  }
+  for (const [rel, body] of Object.entries(extra)) await put(root, rel, body);
+  return root;
+}
+
+describe('checkDist', () => {
+  it('passes a clean tree', async () => {
+    const root = await fakeDist({ 'a/index.html': page('<a href="/xml/#top">x</a><img src="/xml/">') });
+    const r = checkDist(root);
+    expect(r.ok).toBe(true);
+    expect(r.deadLinks).toEqual([]);
+  });
+
+  it('reports a dead link with page and href', async () => {
+    const root = await fakeDist({ 'a/index.html': page('<a href="/nope/">x</a>') });
+    const r = checkDist(root);
+    expect(r.ok).toBe(false);
+    expect(r.deadLinks).toEqual([{ page: '/a/index.html', href: '/nope/' }]);
+  });
+
+  it('fails when a required path is missing', async () => {
+    const root = await fakeDist();
+    await rm(join(root, 'lua', 'entry-points'), { recursive: true });
+    const r = checkDist(root);
+    expect(r.ok).toBe(false);
+    expect(r.missing).toContain('/lua/entry-points/');
+  });
+
+  it('detects names that differ only by case', () => {
+    expect(findCollisions(['Foo', 'bar', 'foo'])).toEqual([['Foo', 'foo']]);
+    expect(findCollisions(['Foo', 'bar'])).toEqual([]);
+  });
+
+  it('fails on case-variant tag directories', async () => {
+    const root = await fakeDist({
+      'xml/tags/Foo/index.html': page(''),
+      'xml/tags/foo/index.html': page(''),
+    });
+    const r = checkDist(root);
+    // A case-insensitive filesystem (Windows, macOS) cannot hold both directories.
+    const both = (await readdir(join(root, 'xml', 'tags'))).length === 2;
+    if (!both) return;
+    expect(r.ok).toBe(false);
+    expect(r.collisions.length).toBe(1);
+  });
+
+  it('fails on leaked site. keys but not inside scripts', async () => {
+    const leaky = await fakeDist({ 'a/index.html': page('<p>site.foo.bar</p>') });
+    const r = checkDist(leaky);
+    expect(r.ok).toBe(false);
+    expect(r.leaks.length).toBe(1);
+    const fine = await fakeDist({ 'a/index.html': page('<script>var x = site.foo.bar;</script>') });
+    expect(checkDist(fine).ok).toBe(true);
+  });
+
+  it('fails on undefined, NaN and [object Object] text', async () => {
+    for (const bad of ['undefined', 'NaN', '[object Object]']) {
+      const root = await fakeDist({ 'a/index.html': page(`<p>${bad}</p>`) });
+      expect(checkDist(root).ok).toBe(false);
+    }
+  });
+
+  it('ignores external and protocol-relative links', async () => {
+    const root = await fakeDist({
+      'a/index.html': page('<a href="https://example.com/x">x</a><a href="//cdn.example/y">y</a><a href="mailto:a@b.c">m</a>'),
+    });
+    expect(checkDist(root).ok).toBe(true);
+  });
+});

@@ -1,0 +1,140 @@
+// Inspects a built site (dist/) for dead internal links, missing required
+// routes, case-colliding directories and leaked template strings.
+// Usage: node scripts/check-dist.mjs [distDir]   (default: dist)
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { join, extname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+export const REQUIRED = [
+  '/',
+  '/xml/',
+  '/xml/types/GameObjectType/',
+  '/xml/tags/Max_Speed/',
+  '/xml/tags/Texture_Name/',
+  '/xml/enums/AbilityFlagType/',
+  '/xml/sets/AbilityType/',
+  '/xml/kinds/Planet/',
+  '/xml/files/',
+  '/xml/unresolved-references/',
+  '/lua/',
+  '/lua/functions/FindPlanet/',
+  '/lua/classes/GameObject/',
+  '/lua/libraries/PGCommands/',
+  '/lua/entry-points/',
+  '/editor/',
+  '/editor/diagnostics/',
+  '/xml/story-events-and-rewards/',
+  '/lua/script-lifecycle/',
+  '/techdoc/reference/lua/libraries/pgbase/',
+  '/sitemap-index.xml',
+  '/404.html',
+];
+
+const CASE_DIRS = ['xml/tags', 'lua/classes', 'lua/functions'];
+// `undefined` only counts when it is a whole text node (`<td>undefined</td>`):
+// documentation prose legitimately says "an undefined flag".
+const LEAK = /\bsite\.[a-z][A-Za-z0-9.]*|\bNaN\b|\[object Object\]/;
+const BARE_UNDEFINED = /(?:^|>)\s*undefined\s*(?:<|$)/;
+
+function walk(dir, out = []) {
+  for (const name of readdirSync(dir)) {
+    const full = join(dir, name);
+    if (statSync(full).isDirectory()) walk(full, out);
+    else out.push(full);
+  }
+  return out;
+}
+
+function exists(dist, path) {
+  let p = path;
+  try {
+    p = decodeURIComponent(path);
+  } catch {
+    // keep raw path
+  }
+  const target = join(dist, p);
+  if (p.endsWith('/')) return existsSync(join(target, 'index.html'));
+  if (extname(p)) return existsSync(target) && statSync(target).isFile();
+  return existsSync(join(target, 'index.html')) || (existsSync(target) && statSync(target).isFile());
+}
+
+function visibleText(html) {
+  return html
+    .replace(/<!--[\s\S]*?-->/g, ' ')
+    .replace(/<(script|style)\b[\s\S]*?<\/\1\s*>/gi, ' ')
+    .replace(/<[^>]*>/g, () => '<>');
+}
+
+/** Pairs of names that differ only by case. */
+export function findCollisions(names) {
+  const seen = new Map();
+  const pairs = [];
+  for (const name of names) {
+    const key = name.toLowerCase();
+    if (seen.has(key)) pairs.push([seen.get(key), name]);
+    else seen.set(key, name);
+  }
+  return pairs;
+}
+
+export function checkDist(dir = 'dist') {
+  const dist = resolve(dir);
+  const files = existsSync(dist) ? walk(dist) : [];
+  const htmlFiles = files.filter((f) => f.endsWith('.html'));
+  const deadLinks = [];
+  const leaks = [];
+  let linksChecked = 0;
+
+  for (const file of htmlFiles) {
+    const html = readFileSync(file, 'utf8');
+    const page = '/' + file.slice(dist.length + 1).replaceAll('\\', '/');
+    for (const m of html.matchAll(/\b(?:href|src)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)) {
+      const raw = (m[1] ?? m[2]).trim();
+      if (!raw.startsWith('/') || raw.startsWith('//')) continue;
+      const path = raw.split('#')[0].split('?')[0];
+      if (path === '') continue;
+      linksChecked++;
+      if (!exists(dist, path)) deadLinks.push({ page, href: raw });
+    }
+    const text = visibleText(html);
+    const hit = text.match(LEAK) ?? (BARE_UNDEFINED.test(text) ? ['undefined'] : null);
+    if (hit) leaks.push({ page, text: hit[0] });
+  }
+
+  const missing = REQUIRED.filter((p) => !exists(dist, p));
+
+  const collisions = [];
+  for (const rel of CASE_DIRS) {
+    const base = join(dist, rel);
+    if (!existsSync(base)) continue;
+    const names = readdirSync(base).filter((n) => statSync(join(base, n)).isDirectory());
+    for (const names2 of findCollisions(names)) collisions.push({ dir: '/' + rel, names: names2 });
+  }
+
+  const largest = htmlFiles
+    .map((f) => ({ page: '/' + f.slice(dist.length + 1).replaceAll('\\', '/'), size: statSync(f).size }))
+    .sort((a, b) => b.size - a.size)
+    .slice(0, 10);
+
+  const ok = !deadLinks.length && !missing.length && !collisions.length && !leaks.length;
+  return { ok, deadLinks, missing, collisions, leaks, pages: htmlFiles.length, linksChecked, largest };
+}
+
+function main() {
+  const r = checkDist(process.argv[2] ?? 'dist');
+  console.log(`Pages scanned: ${r.pages}`);
+  console.log(`Links checked: ${r.linksChecked}`);
+  console.log(`${r.deadLinks.length} dead links`);
+  for (const d of r.deadLinks) console.log(`  ${d.page} -> ${d.href}`);
+  console.log(`${r.missing.length} missing required paths`);
+  for (const p of r.missing) console.log(`  ${p}`);
+  console.log(`${r.collisions.length} case collisions`);
+  for (const c of r.collisions) console.log(`  ${c.dir}: ${c.names.join(' vs ')}`);
+  console.log(`${r.leaks.length} leaked strings`);
+  for (const l of r.leaks) console.log(`  ${l.page}: ${l.text}`);
+  console.log('Largest HTML files:');
+  for (const f of r.largest) console.log(`  ${(f.size / 1024).toFixed(1)} KiB  ${f.page}`);
+  if (!r.ok) process.exit(1);
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();
