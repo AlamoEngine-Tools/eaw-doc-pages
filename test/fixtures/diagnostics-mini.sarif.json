@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "aetswg",
+          "version": "1.4.2",
+          "rules": [
+            {
+              "id": "aetswg-003-0069",
+              "name": "ValueOutOfRange",
+              "shortDescription": { "text": "Value is out of range." },
+              "fullDescription": { "text": "The value is outside the range allowed by the schema." },
+              "helpUri": "https://example.test/docs/aetswg-003-0069",
+              "defaultConfiguration": { "level": "warning" },
+              "properties": {
+                "group": "Values",
+                "validationId": "range-check",
+                "tags": ["values", "range"],
+                "elements": ["Unit", "Faction"],
+                "retired": false
+              }
+            },
+            { "id": "aetswg-001-0001", "name": "MinimalRule" },
+            {
+              "id": "aetswg-012-0007",
+              "name": "OldSyntaxRule",
+              "properties": { "retired": true }
+            },
+            {
+              "id": "aetswg-007-0012",
+              "name": "CombatBonusLink",
+              "properties": { "elements": ["combat_bonus_ability"] }
+            },
+            { "id": "bogus-id", "name": "Broken" }
+          ]
+        }
+      },
+      "results": []
+    }
+  ]
+}
