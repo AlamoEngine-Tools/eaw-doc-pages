@@ -1,4 +1,4 @@
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
@@ -99,10 +99,13 @@ test('ensureSchema warns on baselineHash mismatch and reports hashVerified false
   expect(paths.hashVerified).toBe(false);
   expect(warnings).toHaveLength(1);
   expect(warnings[0]).toContain('baselineHash mismatch');
-  // the verdict survives a cache hit
+  // the verdict survives a cache hit, and a cached build warns again
   const again = await ensureSchema({ repository, tag, cacheDir, fetch: impl, warn: (m) => warnings.push(m) });
   expect(again.hashVerified).toBe(false);
-  expect(warnings).toHaveLength(1);
+  expect(warnings).toHaveLength(2);
+  expect(warnings[1]).toContain('baselineHash mismatch');
+  expect(warnings[1]).toContain(`${repository}@${tag}`);
+  expect(warnings[1]).toContain(warnings[0].match(/files hash to (\w+)/)![1]);
 });
 
 test('ensureSchema names eaw/_index.json when it is not JSON', async () => {
@@ -172,4 +175,24 @@ test('ensureSchema gives every attempt a timeout signal', async () => {
   const { impl, spy } = fakeFetch();
   await ensureSchema({ repository, tag, cacheDir, fetch: impl });
   for (const call of spy.mock.calls) expect((call[1] as RequestInit | undefined)?.signal).toBeInstanceOf(AbortSignal);
+});
+
+test('a cache hit with an old marker hashes the cached files to repeat the warning', async () => {
+  const original = await readFile(fixture('eaw/tags/Faction.yaml'));
+  const { impl } = fakeFetch({ 'eaw/tags/Faction.yaml': Buffer.concat([original, Buffer.from('# tampered\n')]) });
+  const warnings: string[] = [];
+  await ensureSchema({ repository, tag, cacheDir, fetch: impl, warn: (m) => warnings.push(m) });
+  await writeFile(join(cacheDir, tag, '.complete'), `${repository}@${tag}\nunverified\n`);
+  const again = await ensureSchema({ repository, tag, cacheDir, fetch: impl, warn: (m) => warnings.push(m) });
+  expect(again.hashVerified).toBe(false);
+  expect(warnings[1].replace(' (cached download)', '')).toBe(warnings[0]);
+});
+
+test('a verified cache hit does not warn', async () => {
+  const { impl } = fakeFetch();
+  await ensureSchema({ repository, tag, cacheDir, fetch: impl });
+  const warnings: string[] = [];
+  const again = await ensureSchema({ repository, tag, cacheDir, fetch: impl, warn: (m) => warnings.push(m) });
+  expect(again.hashVerified).toBe(true);
+  expect(warnings).toEqual([]);
 });

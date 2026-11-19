@@ -136,9 +136,26 @@ export async function ensureSchema(opts: {
     hashVerified,
   });
 
+  const mismatch = (expected: string, actual: string) =>
+    `baselineHash mismatch for ${repository}@${tag}: index says ${expected}, files hash to ${actual} (the upstream hook hashes a CRLF working copy); continuing`;
+
   if (await exists(join(finalDir, '.complete'))) {
-    const marker = await readFile(join(finalDir, '.complete'), 'utf8');
-    return paths(finalDir, !marker.includes('unverified'));
+    // `.complete`: `<repository>@<tag>`, `verified` or `unverified`, then for an unverified
+    // download the index hash and the files' hash, so a cached build repeats the warning.
+    const [, verdict = '', expected = '', actual = ''] = (await readFile(join(finalDir, '.complete'), 'utf8'))
+      .split(/\r?\n/)
+      .map((line) => line.trim());
+    const hashVerified = verdict !== 'unverified';
+    if (!hashVerified) {
+      if (expected && actual) doWarn(`${mismatch(expected, actual)} (cached download)`);
+      else {
+        // A marker written before the hashes were recorded: hash the cached files again.
+        const eawDir = join(finalDir, 'eaw');
+        const index = checkIndex(parseJson('eaw/_index.json', await readFile(join(eawDir, '_index.json'), 'utf8')), 'eaw/_index.json');
+        doWarn(`${mismatch(index.baselineHash, await computeBaselineHash(eawDir, index))} (cached download)`);
+      }
+    }
+    return paths(finalDir, hashVerified);
   }
 
   // Download into a sibling directory so an interrupted run never leaves a half-filled tag directory.
@@ -165,11 +182,7 @@ export async function ensureSchema(opts: {
 
   const actual = await computeBaselineHash(join(workDir, 'eaw'), index);
   const hashVerified = actual === index.baselineHash;
-  if (!hashVerified) {
-    doWarn(
-      `baselineHash mismatch for ${repository}@${tag}: index says ${index.baselineHash}, files hash to ${actual} (the upstream hook hashes a CRLF working copy); continuing`,
-    );
-  }
+  if (!hashVerified) doWarn(mismatch(index.baselineHash, actual));
 
   const manifest = checkLuaManifest(
     parseJson('lua/_files.json', (await download('lua/_files.json')).toString('utf8')),
@@ -178,7 +191,8 @@ export async function ensureSchema(opts: {
   for (const rel of manifest.files) await download(`lua/${rel}`);
   await download(`lua/${manifest.entryPoints}`);
 
-  await writeFile(join(workDir, '.complete'), `${repository}@${tag}\n${hashVerified ? 'verified' : 'unverified'}\n`);
+  const verdict = hashVerified ? 'verified\n' : `unverified\n${index.baselineHash}\n${actual}\n`;
+  await writeFile(join(workDir, '.complete'), `${repository}@${tag}\n${verdict}`);
   await rm(finalDir, { recursive: true, force: true });
   await rename(workDir, finalDir);
   return paths(finalDir, hashVerified);
