@@ -6,6 +6,8 @@ import type { TagRef } from '../loaders/xml';
 import type { KindEntry, MetafileEntry, TagEntry } from '../loaders/xml-types';
 import { resolveRef, resolveSchemaRef, type RefIndex, type RefKind, type RefSource, type SchemaRefInput } from '../model/refs';
 import { SCHEMA_REPOSITORY, type SiteModel } from '../model/site-model';
+import type { IndexRow } from './index-table';
+import { resolveText } from './text';
 
 const byEn = (a: string, b: string) => a.localeCompare(b, 'en');
 
@@ -151,15 +153,33 @@ export function tagDiagnostics(
   return { validating, crossTag };
 }
 
-/** Items grouped under their upper-cased first letter (non-letters under `#`), in order. */
-export function byInitial<T>(items: T[], name: (item: T) => string): { initial: string; items: T[] }[] {
-  const groups = new Map<string, T[]>();
-  for (const item of items) {
-    const first = name(item).charAt(0).toUpperCase();
-    const initial = /[A-Z]/.test(first) ? first : '#';
-    const list = groups.get(initial) ?? [];
-    list.push(item);
-    groups.set(initial, list);
+export type XmlIndexList = 'types' | 'enums' | 'sets' | 'kinds';
+
+/** The rows of an XML index table: name, schema description and the list's count (tags or values; none for kinds). */
+export function xmlIndexRows(model: SiteModel, list: XmlIndexList, lang: string): IndexRow[] {
+  switch (list) {
+    case 'types':
+      return model.xml.types.map((x) => ({
+        name: x.typeName,
+        kind: 'xmlType',
+        description: resolveText(x.description, lang),
+        count: tagsOfType(model, x.typeName).length,
+      }));
+    case 'enums':
+      return model.xml.enums.map((x) => ({ name: x.name, kind: 'xmlEnum', description: resolveText(x.description, lang), count: x.values?.length ?? 0 }));
+    case 'sets':
+      return model.xml.sets.map((x) => ({ name: x.name, kind: 'xmlSet', description: resolveText(x.description, lang), count: x.values.length }));
+    case 'kinds':
+      return model.xml.kinds.map((x) => ({ name: x.kind, kind: 'xmlKind', description: resolveText(x.description, lang) }));
   }
-  return [...groups.entries()].sort(([a], [b]) => byEn(a, b)).map(([initial, list]) => ({ initial, items: list }));
+}
+
+/** The rows of the tag index: canonical name, the first owner's description, and the number of owning types. */
+export function tagIndexRows(model: SiteModel, lang: string): IndexRow[] {
+  return model.tagGroups.map((g) => ({
+    name: g.canonical,
+    kind: 'xmlTag',
+    description: g.owners.map((o) => resolveText(o.entry.description, lang)).find(Boolean),
+    count: g.owners.length,
+  }));
 }

@@ -98,6 +98,7 @@ export default defineConfig({
             {
               label: 'Libraries',
               translations: {},
+              collapsed: true,
               items: [
                 { label: 'Overview', translations: {}, link: '/lua/libraries/' },
                 ...luaLibraries.map((name) => ({ label: name, translations: {}, link: `/lua/libraries/${name}/` })),

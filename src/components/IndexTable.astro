@@ -1,0 +1,163 @@
+---
+/**
+ * The table of a generated index page: Name (a reference chip with swatch and hover preview, or a
+ * plain link), Description (its first sentence; empty when the entity has none) and an optional count
+ * column. Rows are sorted by name in code-point order and carry `data-name` and `data-text`
+ * (lower-cased) for the filter above the table. A table over `LETTER_THRESHOLD` rows gets letter
+ * jump links to `letter-<x>` anchors on the first row of each initial. The styles are global under
+ * `.index-table`, with no cell classes: scoped styles would put the scope attribute on every cell
+ * of the tag index's 2768 rows.
+ */
+import { pageLang, t } from '../lib/i18n';
+import { inlineHtml } from '../lib/inline';
+import { firstSentence, LETTER_THRESHOLD, letterId, letterStarts, sortRows, type IndexRow } from '../lib/index-table';
+import { formatCount } from '../lib/rail';
+import type { RefIndex } from '../model/refs';
+import IndexFilter from './IndexFilter.astro';
+import Ref from './Ref.astro';
+
+interface Props {
+  rows: IndexRow[];
+  /** The count column's header (`Tags`, `Values`, ...); no count column without it. */
+  countLabel?: string;
+  /** The filter box above the table (off when the page places one filter over several tables). */
+  filter?: boolean;
+  lang?: string;
+  /** Overrides the build-wide index; for tests. */
+  index?: RefIndex;
+}
+
+const { rows, countLabel, filter = true, index } = Astro.props;
+const lang = Astro.props.lang ?? pageLang(Astro.currentLocale);
+const locals = Astro.locals;
+const sorted = sortRows(rows).map((row) => ({ ...row, description: firstSentence(row.description) }));
+const starts = sorted.length > LETTER_THRESHOLD ? letterStarts(sorted) : new Map<number, string>();
+const plain = (text: string | undefined) => (text ?? '').replaceAll('`', '').toLowerCase();
+---
+{
+  sorted.length > 0 && (
+    <div class="index-table">
+      {starts.size > 0 && (
+        <nav class="index-table__letters" aria-label={t('site.index.letters', undefined, locals)}>
+          {[...starts.values()].map((letter) => <a href={`#${letterId(letter)}`}>{letter}</a>)}
+        </nav>
+      )}
+      {filter && <IndexFilter total={sorted.length} lang={lang} />}
+      <table class={countLabel ? 'index-table--count' : undefined}>
+        <thead>
+          <tr>
+            <th scope="col">{t('site.table.name', undefined, locals)}</th>
+            <th scope="col">{t('site.table.description', undefined, locals)}</th>
+            {countLabel && <th scope="col">{countLabel}</th>}
+          </tr>
+        </thead>
+        <tbody>
+          {sorted.map((row, i) => (
+            <tr id={starts.has(i) ? letterId(starts.get(i)!) : undefined} data-name={row.name.toLowerCase()} data-text={plain(row.description)}>
+              <th scope="row">
+                {row.kind ? (
+                  <Ref kind={row.kind} name={row.name} level={row.level} strict={false} chip icon={false} index={index} />
+                ) : row.href ? (
+                  <a href={row.href}>{row.name}</a>
+                ) : (
+                  row.name
+                )}
+                {row.flag && <span class="index-table__flag">{row.flag}</span>}
+              </th>
+              <td set:html={row.description ? inlineHtml(row.description) : ''} />
+              {countLabel && <td>{row.count === undefined ? '' : formatCount(row.count, lang)}</td>}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+<style is:global>
+  .index-table__letters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.15rem 0.6rem;
+    margin: 0 0 0.75rem;
+    font-family: var(--font-mono);
+    font-size: var(--sl-text-sm);
+  }
+  .index-table__letters a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .index-table__letters a:hover {
+    color: var(--accent);
+  }
+  .index-table table {
+    display: table;
+    width: 100%;
+    margin: 0;
+    border-collapse: collapse;
+    font-size: var(--sl-text-sm);
+  }
+  .index-table th,
+  .index-table td {
+    padding: 0.3rem 0.5rem;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    vertical-align: baseline;
+    text-align: start;
+  }
+  .index-table thead th {
+    color: var(--muted);
+    font-size: var(--text-group);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  /* A long path or identifier in a description breaks instead of widening the table. */
+  .index-table td,
+  .index-table td code {
+    overflow-wrap: anywhere;
+  }
+  .index-table tr[hidden] {
+    display: none;
+  }
+  /* A letter anchor scrolls below the sticky header. */
+  .index-table tr[id] {
+    scroll-margin-top: calc(var(--sl-nav-height, 3.5rem) + 1rem);
+  }
+  /*
+   * Name column: as narrow as the names allow but room for about 30 characters, so most names
+   * stay on one line; a longer name wraps inside its chip instead of widening the page.
+   */
+  .index-table tbody th {
+    width: 1%;
+    min-width: 16rem;
+    font-weight: 400;
+  }
+  .index-table tbody th .ref-chip {
+    max-width: 100%;
+  }
+  .index-table tbody th .ref-chip__label {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+  .index-table__flag {
+    margin-inline-start: 0.5rem;
+    color: var(--muted);
+    font-size: var(--sl-text-xs);
+  }
+  .index-table--count th:last-child,
+  .index-table--count td:last-child {
+    width: 1%;
+    text-align: end;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  /* A narrow column (a phone): the name gets half the width (a cell ignores a percentage min-width). */
+  @container datasheet (max-width: 32rem) {
+    .index-table tbody th {
+      width: 50%;
+      min-width: 0;
+    }
+  }
+</style>

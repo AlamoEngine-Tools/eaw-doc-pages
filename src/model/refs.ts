@@ -90,7 +90,8 @@ export function buildRefIndex(model: SiteModel, warn: (message: string) => void 
   for (const stub of [...model.lua.engine, ...model.lua.libraries.map((l) => l.stub)]) {
     for (const item of stub.items) {
       if (item.kind === 'class') maps.luaClass.set(item.c.name, luaClassUrl(item.c.name));
-      else if (item.kind === 'global') maps.luaGlobal.set(item.g.name, luaGlobalUrl(item.g.name));
+      // `/lua/globals/` lists the engine stubs' globals only; a library global has no row there.
+      else if (item.kind === 'global' && model.lua.engine.includes(stub)) maps.luaGlobal.set(item.g.name, luaGlobalUrl(item.g.name));
       else if (item.kind === 'alias') {
         // An alias has no page of its own; it links to the XML set or enum it derives from.
         const url = maps.xmlSet.get(item.a.name) ?? maps.xmlEnum.get(item.a.name);

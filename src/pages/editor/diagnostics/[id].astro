@@ -57,7 +57,7 @@ if (isGroupProps(props)) {
   <Datasheet rail={rail} title={title} subtitle={subtitle} identifier={!isGroupProps(props)}>
     {
       isGroupProps(props) ? (
-        <DiagnosticsBody group={props.group} lang={lang} />
+        <DiagnosticsBody group={props.group} lang={lang} index={index} />
       ) : (
         <>
           <DiagnosticRule

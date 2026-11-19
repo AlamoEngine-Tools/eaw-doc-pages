@@ -61,6 +61,11 @@
   "site.table.name": "Name",
   "site.table.type": "Type",
   "site.table.description": "Description",
+  "site.index.filter": "Filter",
+  "site.index.filterPlaceholder": "Name or description",
+  "site.index.rows": "Rows: {count}",
+  "site.index.letters": "Initials",
+  "site.heading.indexes": "Index pages",
 
   "site.predicate.behaviors": "Behaviors, any",
   "site.predicate.flags": "Flags true, any",

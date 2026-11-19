@@ -32,3 +32,9 @@ test('no globals render no table and no heading', async () => {
   const html = await render(LuaGlobalsTable, { globals: [], index: fx.index });
   expect(html.trim()).toBe('');
 });
+
+test('rows carry lower-cased data-name and data-text for the page filter', async () => {
+  const html = await render(LuaGlobalsTable, { globals, index: fx.index });
+  expect(html).toMatch(/<tr id="PlayerObject" data-name="playerobject" data-text="gameobject\|nil the ai player, see `player`."/);
+  expect(html).toContain('data-name="lua_path"');
+});

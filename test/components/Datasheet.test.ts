@@ -56,26 +56,19 @@ test('ColourKey names every kind with a localised word and a glyph', async () =>
   expect(html).toContain('aria-label="Key"');
 });
 
-test('XmlIndexLists renders types, enums, sets and kinds as chips under headings', async () => {
-  const html = await render(XmlIndexLists, { model: fx.model, index: fx.index });
-  expect(html).toContain('href="/xml/types/GameObjectType/"');
-  expect(html).toContain('href="/xml/enums/AbilityFlagType/"');
-  expect(html).toContain('href="/xml/sets/AbilityType/"');
-  expect(html).toContain('ref-chip');
-  for (const h of ['Types', 'Enums', 'Sets', 'Kinds']) expect(html).toMatch(new RegExp(`<h2[^>]*>[\\s\\S]*?${h}</h2>`));
+test('XmlIndexLists links each index page with its entry count, no chips', async () => {
+  const html = await render(XmlIndexLists, { model: fx.model });
+  for (const [list, n] of [['types', fx.model.xml.types.length], ['enums', fx.model.xml.enums.length], ['sets', fx.model.xml.sets.length], ['kinds', fx.model.xml.kinds.length]] as const) {
+    expect(html).toMatch(new RegExp(`<tr data-list="${list}"[^>]*>[\\s\\S]*?href="/xml/${list}/"[\\s\\S]*?>${n}</td>`));
+  }
+  expect(html).toContain('>Index pages<');
+  expect(html).not.toContain('ref-chip');
 });
 
-test('XmlIndexLists renders one list without heading on request', async () => {
-  const html = await render(XmlIndexLists, { model: fx.model, index: fx.index, lists: ['enums'], headings: false });
-  expect(html).toContain('/xml/enums/AbilityFlagType/');
-  expect(html).not.toContain('/xml/types/');
-  expect(html).not.toContain('<h2');
-  expect(html).not.toContain('colour-key');
-});
-
-test('XmlIndexLists places the colour key under the first list on request', async () => {
-  const html = await render(XmlIndexLists, { model: fx.model, index: fx.index, colourKey: true });
-  const key = html.indexOf('colour-key');
-  expect(key).toBeGreaterThan(html.indexOf('/xml/types/GameObjectType/'));
-  expect(key).toBeLessThan(html.indexOf('/xml/enums/AbilityFlagType/'));
+test('XmlIndexLists leaves out a list without entries', async () => {
+  const model = structuredClone(fx.model);
+  model.xml.sets = [];
+  const html = await render(XmlIndexLists, { model });
+  expect(html).not.toContain('/xml/sets/');
+  expect(html).toContain('/xml/types/');
 });

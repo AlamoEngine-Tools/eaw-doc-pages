@@ -1,6 +1,7 @@
 ---
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import Datasheet from '../../../components/Datasheet.astro';
+import IndexFilter from '../../../components/IndexFilter.astro';
 import LuaGlobalsTable from '../../../components/LuaGlobalsTable.astro';
 import Prose from '../../../components/Prose.astro';
 import SectionHeading from '../../../components/SectionHeading.astro';
@@ -18,7 +19,8 @@ const index = await getRefIndex();
 const locals = Astro.locals;
 const lang = pageLang(Astro.currentLocale);
 const files = hostGlobals(model);
-const count = formatCount(files.reduce((n, f) => n + f.globals.length, 0), lang);
+const total = files.reduce((n, f) => n + f.globals.length, 0);
+const count = formatCount(total, lang);
 const slugOf = (file: string) => slugify(file);
 const headings = files.map((f) => ({ depth: 2, slug: slugOf(f.file), text: f.file }));
 const title = t('site.title.luaGlobals', undefined, locals);
@@ -34,6 +36,7 @@ const rail = [
 ---
 <StarlightPage frontmatter={{ title, description, tableOfContents: false }} headings={headings}>
   <Datasheet rail={rail} title={title} outline={headings} identifier={false} index={index}>
+    {total > 0 && <IndexFilter total={total} lang={lang} />}
     {
       files.map((f) => (
         <section>

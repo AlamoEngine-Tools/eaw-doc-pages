@@ -2,7 +2,6 @@ import { afterAll, beforeAll, expect, test } from 'vitest';
 import {
   assertCaseUnique,
   baseName,
-  byInitial,
   groupByOwner,
   kindsForType,
   luaFunctionsTargeting,
@@ -11,6 +10,8 @@ import {
   metafilesForType,
   ownerAnchors,
   sourceHref,
+  tagIndexRows,
+  xmlIndexRows,
 } from '../../src/lib/xml-pages';
 import { loadFixture, type Fixture } from '../components/helpers';
 
@@ -46,8 +47,28 @@ test('groupByOwner groups and sorts', () => {
   ]);
 });
 
-test('byInitial and baseName', () => {
-  expect(byInitial(['beta', 'Alpha', '_x'], (s) => s).map((g) => g.initial)).toEqual(['#', 'A', 'B']);
+test('xmlIndexRows gives each entity its kind, schema description and count', () => {
+  const types = xmlIndexRows(fx.model, 'types', 'en');
+  expect(types).toHaveLength(fx.model.xml.types.length);
+  const faction = types.find((r) => r.name === 'Faction')!;
+  expect(faction.kind).toBe('xmlType');
+  expect(faction.count).toBe(fx.model.xml.tagFiles.find((f) => f.typeName === 'Faction')?.tags.length ?? 0);
+  const enumRow = xmlIndexRows(fx.model, 'enums', 'en')[0];
+  expect(enumRow.count).toBe(fx.model.xml.enums[0].values?.length ?? 0);
+  expect(xmlIndexRows(fx.model, 'sets', 'en')[0].count).toBe(fx.model.xml.sets[0].values.length);
+  expect(xmlIndexRows(fx.model, 'kinds', 'en').every((r) => r.count === undefined && r.kind === 'xmlKind')).toBe(true);
+});
+
+test('tagIndexRows counts owners and takes the first owner description', () => {
+  const rows = tagIndexRows(fx.model, 'en');
+  expect(rows).toHaveLength(fx.model.tagGroups.length);
+  const group = fx.model.tagGroups.find((g) => g.owners.length > 0)!;
+  const row = rows.find((r) => r.name === group.canonical)!;
+  expect(row.count).toBe(group.owners.length);
+  expect(row.kind).toBe('xmlTag');
+});
+
+test('baseName', () => {
   expect(baseName('data/xml/gameobjectfiles.xml')).toBe('gameobjectfiles.xml');
   expect(baseName('data/xml/enum/')).toBe('enum');
 });

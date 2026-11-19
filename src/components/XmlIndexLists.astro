@@ -1,53 +1,81 @@
 ---
 /**
- * The generated index lists of the XML reference: types, enums, sets and kinds as chips, each
- * under its section heading. Used inside `src/content/docs/xml/index.mdx` and by the index pages.
+ * The generated XML index pages as one short table on the `/xml/` intro: each list (types, enums,
+ * sets, kinds) links to its sorted, filterable index page, with its entry count. A list without
+ * entries is left out. Used inside `src/content/docs/xml/index.mdx`.
  */
-import { t } from '../lib/i18n';
-import { getRefIndex, getSiteModel } from '../model/build-context';
-import type { RefIndex, RefKind } from '../model/refs';
+import { pageLang, t } from '../lib/i18n';
+import { formatCount } from '../lib/rail';
+import { getSiteModel } from '../model/build-context';
 import type { SiteModel } from '../model/site-model';
-import ChipList from './ChipList.astro';
-import ColourKey from './ColourKey.astro';
-import HoverPreview from './HoverPreview.astro';
 import SectionHeading from './SectionHeading.astro';
 
-export type IndexList = 'types' | 'enums' | 'sets' | 'kinds';
-
 interface Props {
-  lists?: IndexList[];
-  /** Section headings above each list (off when the page title already names the one list). */
-  headings?: boolean;
-  /** The colour key under the first list (for pages without a datasheet, which carries its own). */
-  colourKey?: boolean;
-  /** Override the build's model and index; for tests. */
+  /** Overrides the build's model; for tests. */
   model?: SiteModel;
-  index?: RefIndex;
 }
 
-const { lists = ['types', 'enums', 'sets', 'kinds'], headings = true, colourKey = false } = Astro.props;
 const model = Astro.props.model ?? (await getSiteModel());
-const index = Astro.props.index ?? (await getRefIndex());
 const locals = Astro.locals;
-const byEn = (a: string, b: string) => a.localeCompare(b, 'en');
-
-const SOURCES: Record<IndexList, { kind: RefKind; names: () => string[]; icon: 'puzzle' | 'list-format' | 'database' | 'analytics' }> = {
-  types: { kind: 'xmlType', names: () => model.xml.types.map((x) => x.typeName), icon: 'puzzle' },
-  enums: { kind: 'xmlEnum', names: () => model.xml.enums.map((x) => x.name), icon: 'list-format' },
-  sets: { kind: 'xmlSet', names: () => model.xml.sets.map((x) => x.name), icon: 'database' },
-  kinds: { kind: 'xmlKind', names: () => model.xml.kinds.map((x) => x.kind), icon: 'analytics' },
-};
-const sections = lists
-  .map((list) => ({ list, ...SOURCES[list], items: SOURCES[list].names().sort(byEn) }))
-  .filter((s) => s.items.length > 0);
+const lang = pageLang(Astro.currentLocale);
+const lists = [
+  { list: 'types', href: '/xml/types/', count: model.xml.types.length },
+  { list: 'enums', href: '/xml/enums/', count: model.xml.enums.length },
+  { list: 'sets', href: '/xml/sets/', count: model.xml.sets.length },
+  { list: 'kinds', href: '/xml/kinds/', count: model.xml.kinds.length },
+].filter((l) => l.count > 0);
 ---
 {
-  sections.map((s, i) => (
-    <section class="xml-index-list" data-list={s.list}>
-      {headings && <SectionHeading level={2} icon={s.icon} label={t(`site.heading.${s.list}`, undefined, locals)} id={s.list} />}
-      <ChipList kind={s.kind} names={s.items} index={index} />
-      {colourKey && i === 0 && <ColourKey />}
+  lists.length > 0 && (
+    <section class="xml-index-lists">
+      <SectionHeading level={2} icon="list-format" label={t('site.heading.indexes', undefined, locals)} id="indexes" />
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">{t('site.table.name', undefined, locals)}</th>
+            <th scope="col" class="count">{t('site.rail.count', undefined, locals)}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {lists.map((l) => (
+            <tr data-list={l.list}>
+              <th scope="row"><a href={l.href}>{t(`site.heading.${l.list}`, undefined, locals)}</a></th>
+              <td class="count">{formatCount(l.count, lang)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </section>
-  ))
+  )
 }
-<HoverPreview />
+
+<style>
+  table {
+    display: table;
+    width: auto;
+    min-width: min(20rem, 100%);
+    border-collapse: collapse;
+    font-size: var(--sl-text-sm);
+  }
+  th,
+  td {
+    padding: 0.3rem 0.75rem 0.3rem 0;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    text-align: start;
+  }
+  thead th {
+    color: var(--muted);
+    font-size: var(--text-group);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  tbody th {
+    font-weight: 400;
+  }
+  .count {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+  }
+</style>

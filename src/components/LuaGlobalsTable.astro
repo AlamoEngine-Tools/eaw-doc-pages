@@ -1,5 +1,8 @@
 ---
-/** Host globals as one table: Name (the row's anchor), Type (class members linked), Description (stub doc as prose). */
+/**
+ * Host globals as one table: Name (the row's anchor), Type (class members linked), Description
+ * (stub doc as prose). Rows carry `data-name` and `data-text` (type and doc) for the page's `IndexFilter`.
+ */
 import { t } from '../lib/i18n';
 import type { LuaGlobal } from '../loaders/lua-types';
 import type { RefIndex } from '../model/refs';
@@ -26,7 +29,7 @@ const locals = Astro.locals;
       </thead>
       <tbody>
         {globals.map((g) => (
-          <tr id={g.name}>
+          <tr id={g.name} data-name={g.name.toLowerCase()} data-text={`${g.type.text} ${g.doc.join(' ')}`.replace(/\s+/g, ' ').trim().toLowerCase()}>
             <th scope="row" class="mono">{g.name}</th>
             <td><LuaTypeLinks type={g.type} index={index} /></td>
             <td><Prose lines={g.doc} /></td>
@@ -60,6 +63,9 @@ const locals = Astro.locals;
   }
   tbody th {
     font-weight: 500;
+  }
+  tr[hidden] {
+    display: none;
   }
   .mono {
     font-family: var(--font-mono);

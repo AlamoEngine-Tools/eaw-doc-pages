@@ -1,33 +1,30 @@
 ---
-/** The whole page for one XML index list (`/xml/types/`, `/xml/enums/`, ...): the shared index page with one chip group. */
+/** The whole page for one XML index list (`/xml/types/`, `/xml/enums/`, ...): the shared index page with its table. */
 import { pageLang, t } from '../lib/i18n';
-import { formatCount } from '../lib/rail';
+import { xmlIndexRows, type XmlIndexList } from '../lib/xml-pages';
 import { getSiteModel } from '../model/build-context';
-import type { RefKind } from '../model/refs';
 import IndexPage from './IndexPage.astro';
-import type { IndexList } from './XmlIndexLists.astro';
 
 interface Props {
-  list: IndexList;
+  list: XmlIndexList;
 }
 
 const { list } = Astro.props;
 const model = await getSiteModel();
 const locals = Astro.locals;
-const byEn = (a: string, b: string) => a.localeCompare(b, 'en');
-const SOURCES: Record<IndexList, { kind: RefKind; names: string[]; icon: 'puzzle' | 'list-format' | 'database' | 'analytics' }> = {
-  types: { kind: 'xmlType', names: model.xml.types.map((x) => x.typeName), icon: 'list-format' },
-  enums: { kind: 'xmlEnum', names: model.xml.enums.map((x) => x.name), icon: 'list-format' },
-  sets: { kind: 'xmlSet', names: model.xml.sets.map((x) => x.name), icon: 'list-format' },
-  kinds: { kind: 'xmlKind', names: model.xml.kinds.map((x) => x.kind), icon: 'list-format' },
+// The count column per list: tags of a type, values of an enum or set; kinds have none.
+const COUNT_KEYS: Record<XmlIndexList, string | undefined> = {
+  types: 'site.rail.tags',
+  enums: 'site.rail.values',
+  sets: 'site.rail.values',
+  kinds: undefined,
 };
-const { kind, names, icon } = SOURCES[list];
-const count = formatCount(names.length, pageLang(Astro.currentLocale));
+const countKey = COUNT_KEYS[list];
 ---
 <IndexPage
-  title={t(`site.title.${list}`, undefined, locals)}
-  description={t(`site.describe.${list}`, { count }, locals)}
-  count={count}
-  icon={icon}
-  groups={[{ kind, names: [...names].sort(byEn) }]}
+  titleKey={`site.title.${list}`}
+  describeKey={`site.describe.${list}`}
+  icon="list-format"
+  rows={xmlIndexRows(model, list, pageLang(Astro.currentLocale))}
+  countLabel={countKey && t(countKey, undefined, locals)}
 />
