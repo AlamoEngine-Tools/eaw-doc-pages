@@ -69,3 +69,10 @@ test('XmlTagEntry owner heading keeps the identifier case, no uppercase transfor
   expect(heading).toContain('section-heading--identifier');
   expect(heading).not.toContain('section-heading--caps');
 });
+
+test('XmlTagEntry heading takes the given anchor', async () => {
+  const g = group({ tag: 'Bare_Tag', type: 'Float' });
+  const html = await render(XmlTagEntry, { owner: g.owners[0], group: g, model: fx.model, index: fx.index, showHeading: true, anchor: 'GameObjectType-2' });
+  expect(html).toContain('id="GameObjectType-2"');
+  expect(html).not.toContain('id="GameObjectType"');
+});

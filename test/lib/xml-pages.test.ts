@@ -9,6 +9,7 @@ import {
   luaFunctionsTypedWith,
   mergeNames,
   metafilesForType,
+  ownerAnchors,
   sourceHref,
 } from '../../src/lib/xml-pages';
 import { loadFixture, type Fixture } from '../components/helpers';
@@ -65,4 +66,8 @@ test('type relations from the fixture', () => {
   expect(kindsForType(fx.model, 'Faction').map((k) => k.kind)).not.toContain('Planet');
   expect(luaFunctionsTargeting(fx.model, 'XmlObject', 'Nowhere')).toEqual(['ScriptMessage']);
   expect(luaFunctionsTargeting(fx.model, 'Enum', 'Nowhere')).toEqual([]);
+});
+
+test('ownerAnchors numbers a second owner of the same type', () => {
+  expect(ownerAnchors([{ typeName: 'A' }, { typeName: 'B' }, { typeName: 'A' }, { typeName: 'A' }])).toEqual(['A', 'B', 'A-2', 'A-3']);
 });

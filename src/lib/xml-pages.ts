@@ -108,6 +108,19 @@ export function assertCaseUnique(params: string[], what: string): void {
   }
 }
 
+/**
+ * The section anchor of each owner on a tag page: the type name, and `<Type>-<n>` from the second
+ * owner of the same type on (two spellings of one name in one tag file).
+ */
+export function ownerAnchors(owners: { typeName: string }[]): string[] {
+  const seen = new Map<string, number>();
+  return owners.map((o) => {
+    const n = (seen.get(o.typeName) ?? 0) + 1;
+    seen.set(o.typeName, n);
+    return n === 1 ? o.typeName : `${o.typeName}-${n}`;
+  });
+}
+
 const COMPLETES: RefKind[] = ['xmlEnum', 'xmlSet', 'xmlType', 'xmlKind'];
 
 /** A tag entry's value target: the input `SchemaTarget` renders, its resolution, and whether the editor completes it. */

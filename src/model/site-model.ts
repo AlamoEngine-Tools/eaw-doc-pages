@@ -49,7 +49,7 @@ export async function loadSiteModel(opts: LoadSiteModelOptions): Promise<SiteMod
     warn,
   });
   const xml = await loadXmlSchema(paths.eawDir, warn);
-  const tagGroups = groupTagsByName(xml);
+  const tagGroups = groupTagsByName(xml, warn);
   const lua = await loadLuaApi(paths.luaDir);
 
   const file = resolve(opts.root ?? process.cwd(), sources.diagnostics.file);

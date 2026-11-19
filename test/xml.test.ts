@@ -83,6 +83,17 @@ test('canonical spelling is the majority spelling, not the first owner', () => {
   expect(groups.find((g) => g.key === 'width')!.canonical).toBe('Width');
 });
 
+test('a tag listed twice in one file keeps one owner, the first, and warns with file and tag', () => {
+  const warn = vi.fn();
+  const g = groupTagsByName(schema, warn).find((g) => g.key === 'text_id')!;
+  expect(g.owners.map((o) => o.typeName)).toEqual(['Faction']);
+  expect(g.owners[0].line).toBe(2);
+  expect(g.owners[0].entry.type).toBe('NameReference');
+  expect(warn).toHaveBeenCalledTimes(1);
+  expect(warn).toHaveBeenCalledWith(expect.stringContaining('tags/Faction.yaml'));
+  expect(warn).toHaveBeenCalledWith(expect.stringContaining('Text_ID'));
+});
+
 test('groups are sorted by key', () => {
   const keys = groupTagsByName(schema).map((g) => g.key);
   expect(keys).toEqual([...keys].sort((a, b) => a.localeCompare(b, 'en')));

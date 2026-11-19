@@ -27,9 +27,11 @@ interface Props {
   model: SiteModel;
   index: RefIndex;
   showHeading: boolean;
+  /** The section's id; defaults to the owner's type name. */
+  anchor?: string;
 }
 
-const { owner, group, model, index, showHeading } = Astro.props;
+const { owner, group, model, index, showHeading, anchor = owner.typeName } = Astro.props;
 const { entry } = owner;
 const locals = Astro.locals;
 const lang = pageLang(Astro.currentLocale);
@@ -53,7 +55,7 @@ const since = entry.notes?.find((n) => n.kind === 'Since')?.value;
 const otherNotes = entry.notes?.filter((n) => n.kind !== 'Since');
 ---
 <section class="xml-tag-entry" data-owner={owner.typeName}>
-  {showHeading && <SectionHeading level={2} icon="puzzle" label={owner.typeName} id={owner.typeName} identifier />}
+  {showHeading && <SectionHeading level={2} icon="puzzle" label={owner.typeName} id={anchor} identifier />}
   <HoverCard>
     <code slot="header">{owner.typeName}::{owner.spelling}</code>
     <span slot="status" class="status">

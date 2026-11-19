@@ -227,10 +227,20 @@ export async function loadXmlSchema(eawDir: string, warn: Warn): Promise<XmlSche
   return schema;
 }
 
-export function groupTagsByName(schema: XmlSchema): TagGroup[] {
+/**
+ * Tag entries grouped by lower-cased name, one owner per type and spelling: an entry a tag file
+ * lists again under the same spelling is dropped (the first wins) with a warning naming the file.
+ */
+export function groupTagsByName(schema: XmlSchema, warn: (message: string) => void = () => {}): TagGroup[] {
   const groups = new Map<string, TagOwner[]>();
   for (const file of schema.tagFiles) {
+    const seen = new Set<string>();
     for (const entry of file.tags) {
+      if (seen.has(entry.tag)) {
+        warn(`${file.file}: tag ${entry.tag} is listed more than once; keeping the first entry`);
+        continue;
+      }
+      seen.add(entry.tag);
       const key = entry.tag.toLowerCase();
       const owner: TagOwner = {
         typeName: file.typeName,

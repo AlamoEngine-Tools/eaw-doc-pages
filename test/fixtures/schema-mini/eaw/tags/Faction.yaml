@@ -26,3 +26,7 @@
     referenceKind: SomethingNew
     description:
       en: "Reference kind the site does not know yet."
+  - tag: Text_ID
+    type: String
+    description:
+      en: "Listed a second time; the first entry wins."
