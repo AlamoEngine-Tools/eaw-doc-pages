@@ -64,6 +64,36 @@ function exists(dist, path) {
   return existsSync(join(target, 'index.html')) || (existsSync(target) && statSync(target).isFile());
 }
 
+/** The HTML file a link path is served from, or undefined when it is not a page. */
+function pageFile(dist, path) {
+  let p = path;
+  try {
+    p = decodeURIComponent(path);
+  } catch {
+    // keep raw path
+  }
+  const target = join(dist, p);
+  if (p.endsWith('/')) return join(target, 'index.html');
+  if (extname(p)) return extname(p) === '.html' ? target : undefined;
+  return existsSync(join(target, 'index.html')) ? join(target, 'index.html') : undefined;
+}
+
+const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
+const decodeEntities = (s) =>
+  s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (whole, e) =>
+    e[0] === '#' ? String.fromCodePoint(Number(e[1] === 'x' || e[1] === 'X' ? `0${e.slice(1)}` : e.slice(1))) : (ENTITIES[e] ?? whole),
+  );
+
+/** Every `id` attribute value of an HTML file. */
+function idsOf(file) {
+  const ids = new Set();
+  for (const m of readFileSync(file, 'utf8').matchAll(/\sid\s*=\s*(?:"([^"]*)"|'([^']*)')/g)) ids.add(decodeEntities(m[1] ?? m[2]));
+  return ids;
+}
+
+/** Fragments every page has: none (top of page) and the HTML `top` keyword. */
+const IMPLICIT_FRAGMENTS = new Set(['', 'top']);
+
 function visibleText(html) {
   return html
     .replace(/<!--[\s\S]*?-->/g, ' ')
@@ -88,8 +118,11 @@ export function checkDist(dir = 'dist') {
   const files = existsSync(dist) ? walk(dist) : [];
   const htmlFiles = files.filter((f) => f.endsWith('.html'));
   const deadLinks = [];
+  const deadFragments = [];
   const leaks = [];
+  const idCache = new Map();
   let linksChecked = 0;
+  let fragmentsChecked = 0;
 
   for (const file of htmlFiles) {
     const html = readFileSync(file, 'utf8');
@@ -100,7 +133,24 @@ export function checkDist(dir = 'dist') {
       const path = raw.split('#')[0].split('?')[0];
       if (path === '') continue;
       linksChecked++;
-      if (!exists(dist, path)) deadLinks.push({ page, href: raw });
+      if (!exists(dist, path)) {
+        deadLinks.push({ page, href: raw });
+        continue;
+      }
+      const hash = raw.indexOf('#');
+      if (hash < 0) continue;
+      let fragment = raw.slice(hash + 1);
+      try {
+        fragment = decodeURIComponent(fragment);
+      } catch {
+        // keep raw fragment
+      }
+      if (IMPLICIT_FRAGMENTS.has(fragment)) continue;
+      const target = pageFile(dist, path);
+      if (!target) continue;
+      fragmentsChecked++;
+      if (!idCache.has(target)) idCache.set(target, idsOf(target));
+      if (!idCache.get(target).has(fragment)) deadFragments.push({ page, href: raw });
     }
     const text = visibleText(html);
     const hit = text.match(LEAK) ?? (BARE_UNDEFINED.test(text) ? ['undefined'] : null);
@@ -128,8 +178,8 @@ export function checkDist(dir = 'dist') {
     .sort((a, b) => b.size - a.size)
     .slice(0, 10);
 
-  const ok = !deadLinks.length && !missing.length && !missingText.length && !collisions.length && !leaks.length;
-  return { ok, deadLinks, missing, missingText, collisions, leaks, pages: htmlFiles.length, linksChecked, largest };
+  const ok = !deadLinks.length && !deadFragments.length && !missing.length && !missingText.length && !collisions.length && !leaks.length;
+  return { ok, deadLinks, deadFragments, missing, missingText, collisions, leaks, pages: htmlFiles.length, linksChecked, fragmentsChecked, largest };
 }
 
 function main() {
@@ -138,6 +188,9 @@ function main() {
   console.log(`Links checked: ${r.linksChecked}`);
   console.log(`${r.deadLinks.length} dead links`);
   for (const d of r.deadLinks) console.log(`  ${d.page} -> ${d.href}`);
+  console.log(`Fragments checked: ${r.fragmentsChecked}`);
+  console.log(`${r.deadFragments.length} dead fragments`);
+  for (const d of r.deadFragments) console.log(`  ${d.page} -> ${d.href}`);
   console.log(`${r.missing.length} missing required paths`);
   for (const p of r.missing) console.log(`  ${p}`);
   console.log(`${r.missingText.length} missing required texts`);

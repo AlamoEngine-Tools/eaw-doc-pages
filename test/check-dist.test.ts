@@ -47,6 +47,26 @@ describe('checkDist', () => {
     expect(r.deadLinks).toEqual([{ page: '/a/index.html', href: '/nope/' }]);
   });
 
+  it('reports a link to a fragment the target page lacks', async () => {
+    const root = await fakeDist({
+      'a/index.html': page('<a href="/b/#Missing">x</a>'),
+      'b/index.html': page('<h2 id="Present">p</h2>'),
+    });
+    const r = checkDist(root);
+    expect(r.ok).toBe(false);
+    expect(r.deadFragments).toEqual([{ page: '/a/index.html', href: '/b/#Missing' }]);
+  });
+
+  it('passes a link to a fragment the target page has, after decoding', async () => {
+    const root = await fakeDist({
+      'a/index.html': page('<a href="/b/#Present">x</a><a href="/b/#a%20b">y</a><a href="/b/#top">z</a>'),
+      'b/index.html': page('<h2 id="Present">p</h2><h2 id="a b">q</h2>'),
+    });
+    const r = checkDist(root);
+    expect(r.deadFragments).toEqual([]);
+    expect(r.ok).toBe(true);
+  });
+
   it('fails when a required path is missing', async () => {
     const root = await fakeDist();
     await rm(join(root, 'lua', 'entry-points'), { recursive: true });
