@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "2.3.1",
+  "types": [
+    "types.yaml"
+  ],
+  "kinds": [
+    "kinds.yaml"
+  ],
+  "tags": [
+    "tags/Faction.yaml",
+    "tags/GameObjectType.yaml"
+  ],
+  "enums": [
+    "enums/AbilityFlagType.yaml"
+  ],
+  "hardcoded": [
+    "hardcoded/AbilityType.yaml"
+  ],
+  "meta": [
+    "meta/metafiles.yaml"
+  ],
+  "baselineHash": "2b34d0e36ce4da1ff98ba7a2b1927a349b1722bbbf702ef30fffc577deab1838"
+}

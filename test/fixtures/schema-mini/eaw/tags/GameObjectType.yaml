@@ -1,0 +1,38 @@
+tags:
+  - tag: texture_name
+    type: NameReference
+    referenceKind: textureFile
+    description:
+      en: "Texture used for this object."
+  - tag: Owner_Faction
+    type: FactionReference
+    referenceKind: xmlObject
+    referenceType: Faction
+    description:
+      en: "Faction that owns the object."
+  - tag: Locomotor_Name
+    type: NameReference
+    referenceKind: hardcodedSet
+    referenceType: AbilityType
+    valueGroup: Locomotor
+    description:
+      en: "Hardcoded-set reference."
+  - tag: Damage_Absorb_Amount
+    type: Float
+    validationOverride:
+      validationId: non-negative-value
+    description:
+      en: "Flat amount of damage absorbed."
+  - tag: Special_Weapon
+    type: NameReferenceList
+    multipleAllowed: true
+    repeatMode: add
+    description:
+      en: "Multiple special weapons are not supported by the game engine."
+    notes:
+      - kind: Deprecated
+        text:
+          en: "Only the A slot is read."
+      - kind: Remark
+        text:
+          en: "Type annotation is a best guess."

@@ -1,0 +1,28 @@
+﻿tags:
+  - tag: Text_ID
+    type: NameReference
+    referenceKind: localisationKey
+    description:
+      en: "Localisation string key for the display name."
+  - tag: Texture_Name
+    type: NameReference
+    referenceKind: textureFile
+    description:
+      en: "Texture used for this faction."
+  - tag: Force_Alignment
+    type: DynamicEnumValue
+    referenceKind: enum
+    enumName: AbilityFlagType
+    description:
+      en: "Enum-valued example."
+  - tag: Rebel_Story_Name
+    type: NameReference
+    referenceKind: workspaceFile
+    referenceType: StoryPlotManifest
+    description:
+      en: "Story plot manifest file; a file reference, not an object name."
+  - tag: Special_Weapon
+    type: NameReference
+    referenceKind: SomethingNew
+    description:
+      en: "Reference kind the site does not know yet."

@@ -1,0 +1,10 @@
+name: AbilityType
+description:
+  en: "Engine ability behaviour identifiers."
+values:
+  - name: AFTERBURNER
+    description:
+      en: "Afterburner speed boost ability."
+  - name: AREA_EFFECT_HEAL
+    description:
+      en: "Area-of-effect healing ability."

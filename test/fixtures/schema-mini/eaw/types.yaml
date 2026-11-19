@@ -1,0 +1,9 @@
+﻿types:
+  - typeName: Faction
+    nameTag: Name
+    description:
+      en: "A playable or neutral faction."
+  - typeName: GameObjectType
+    nameTag: Name
+    description:
+      en: "All game object types."
