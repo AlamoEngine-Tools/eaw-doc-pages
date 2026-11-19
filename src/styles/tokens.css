@@ -1,0 +1,140 @@
+/* Design tokens for both themes (spec: "Visual direction").
+   Starlight toggles `data-theme` on <html>; these rules are unlayered, so they win over
+   Starlight's layered defaults. Every colour a component uses comes from a token here. */
+
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  /* Palette, light */
+  --ground: #f6f7fa;
+  --panel: #ffffff;
+  --sidebar: #eef1f5;
+  --ink: #1c2430;
+  --muted: #5b6878;
+  --line: #d8dee6;
+  --line-strong: #b9c3cf;
+  --accent: #0b63c5;
+  --accent-soft: #dbe9f8;
+
+  /* Kind colours, light */
+  --kind-type: #0b63c5;
+  --kind-kind: #0b63c5;
+  --kind-enum: #2a7f4f;
+  --kind-set: #2a7f4f;
+  --kind-lua: #b35f0b;
+  --kind-warning: #9a7b00;
+  --kind-error: #c8321e;
+  --kind-note: #5b6878;
+  --kind-tag: #5b6878;
+
+  --shadow-card: 0 1px 2px rgb(28 36 48 / 0.06), 0 4px 12px rgb(28 36 48 / 0.08);
+
+  /* Starlight mapping, light */
+  --sl-color-white: var(--ink);
+  --sl-color-gray-1: var(--ink);
+  --sl-color-gray-2: #2b3644;
+  --sl-color-gray-3: var(--muted);
+  --sl-color-gray-4: #8a95a3;
+  --sl-color-gray-5: var(--line);
+  --sl-color-gray-6: var(--sidebar);
+  --sl-color-gray-7: var(--ground);
+  --sl-color-black: var(--panel);
+  --sl-color-accent-low: var(--accent-soft);
+  --sl-color-accent: var(--accent);
+  --sl-color-accent-high: #084c98;
+  --sl-color-text: var(--ink);
+  --sl-color-text-accent: var(--accent);
+  --sl-color-bg: var(--ground);
+  --sl-color-bg-nav: var(--panel);
+  --sl-color-bg-sidebar: var(--sidebar);
+  --sl-color-bg-inline-code: var(--sidebar);
+  --sl-color-hairline: var(--line);
+  --sl-color-hairline-light: var(--line);
+  --sl-color-hairline-shade: var(--line);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Palette, dark */
+  --ground: #1e1f22;
+  --panel: #252629;
+  --sidebar: #19191b;
+  --ink: #cccccc;
+  --muted: #9a9a9a;
+  --line: #2b2d31;
+  --line-strong: #45484e;
+  --accent: #4daafc;
+  --accent-soft: #10375c;
+
+  /* Kind colours, dark */
+  --kind-type: #3794ff;
+  --kind-kind: #3794ff;
+  --kind-enum: #89d185;
+  --kind-set: #89d185;
+  --kind-lua: #d18616;
+  --kind-warning: #cca700;
+  --kind-error: #f14c4c;
+  --kind-note: #9a9a9a;
+  --kind-tag: #9a9a9a;
+
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 14px rgb(0 0 0 / 0.35);
+
+  /* Starlight mapping, dark */
+  --sl-color-white: #ececec;
+  --sl-color-gray-1: #dddddd;
+  --sl-color-gray-2: var(--ink);
+  --sl-color-gray-3: var(--muted);
+  --sl-color-gray-4: #6b6d72;
+  --sl-color-gray-5: #3a3c41;
+  --sl-color-gray-6: var(--line);
+  --sl-color-black: var(--ground);
+  --sl-color-accent-low: var(--accent-soft);
+  --sl-color-accent: var(--accent);
+  --sl-color-accent-high: #a8d4fe;
+  --sl-color-text: var(--ink);
+  --sl-color-text-accent: var(--accent);
+  --sl-color-bg: var(--ground);
+  --sl-color-bg-nav: var(--sidebar);
+  --sl-color-bg-sidebar: var(--sidebar);
+  --sl-color-bg-inline-code: var(--panel);
+  --sl-color-hairline: var(--line);
+  --sl-color-hairline-light: var(--line);
+  --sl-color-hairline-shade: var(--sidebar);
+}
+
+:root {
+  /* Type: IBM Plex, self-hosted through @fontsource (see astro.config.mjs customCss). */
+  --sl-font: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
+  --sl-font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', 'Courier New',
+    monospace;
+  --font-mono: var(--__sl-font-mono);
+
+  /* Geometry */
+  --radius-card: 4px;
+  --radius-chip: 999px;
+  --swatch: 7px;
+  --text-chip: 0.75rem;
+  --text-group: 0.75rem;
+}
+
+/* Keyboard focus is always visible, in the accent colour. */
+:where(a, button, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* No motion for readers who ask for none. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
