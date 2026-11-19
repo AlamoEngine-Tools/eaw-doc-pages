@@ -173,7 +173,7 @@
   "site.table.kind": "Kind",
   "site.table.file": "File",
   "site.table.line": "Line",
-  "site.unresolved.none": "No unresolved references",
+  "site.unresolved.none": "Unresolved references: none",
 
   "site.subtitle.tag": "XML tag of {owners}",
   "site.subtitle.type": "XML object type",
