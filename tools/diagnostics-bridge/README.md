@@ -45,3 +45,17 @@ npx --yes ajv-cli@5 validate --spec=draft7 --strict=false -s .cache/sarif-2.1.0.
 ```
 
 Tests: `npx vitest run test/bridge.test.ts` (fixture in `test/fixtures/lsp-mini/`).
+
+## Removal
+
+When the server publishes the catalogue, remove the bridge and everything that exists only for it:
+
+- `tools/diagnostics-bridge/` (this directory).
+- `test/bridge.test.ts` and its fixture `test/fixtures/lsp-mini/`.
+- The `test/fixtures/lsp-mini/** -text` line in `.gitattributes`.
+- `data/diagnostics.sarif.json`, the bridge's output, and its `data/diagnostics.sarif.json -text`
+  line in `.gitattributes`; `diagnostics.file` in `sources.json` then names the server's catalogue.
+- `diagnostics.generatedFrom` and `diagnostics.repository` in `sources.json`, with their handling
+  (`Sources.diagnostics`, `diagnosticsSourceUrl` in `src/model/site-model.ts`, its use on
+  `src/pages/editor/diagnostics/[id].astro` and the test in `test/site-model.test.ts`), when the
+  catalogue's own URL replaces the file as the diagnostic pages' source link.
