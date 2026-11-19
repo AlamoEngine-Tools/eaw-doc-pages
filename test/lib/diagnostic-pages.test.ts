@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, expect, test } from 'vitest';
-import { diagnosticPaths, isGroupProps, ruleRail } from '../../src/lib/diagnostic-pages';
+import { diagnosticPaths, groupName, isGroupProps, ruleRail } from '../../src/lib/diagnostic-pages';
+import { diagnosticGroupUrl } from '../../src/model/site-model';
 import { loadFixture, type Fixture } from '../components/helpers';
 
 let fx: Fixture;
@@ -38,4 +39,15 @@ test('one path per rule and per group, the group slugged, props telling them apa
 
 test('an empty catalogue has no paths', () => {
   expect(diagnosticPaths({ ...fx.model, diagnostics: [] })).toEqual([]);
+});
+
+test('a group without a name is named and slugged from its number', () => {
+  const unnamed = { groupNumber: 99 };
+  expect(groupName(unnamed)).toBe('Group 99');
+  expect(diagnosticGroupUrl(unnamed)).toBe('/editor/diagnostics/group-99/');
+  expect(groupName({ group: 'Values', groupNumber: 3 })).toBe('Values');
+  expect(diagnosticGroupUrl({ group: 'Values', groupNumber: 3 })).toBe('/editor/diagnostics/values/');
+  const model = { ...fx.model, diagnostics: [{ ...rule('aetswg-001-0001'), id: 'aetswg-099-0001', group: undefined, groupNumber: 99 }] };
+  expect(diagnosticPaths(model).map((p) => p.params.id)).toEqual(['aetswg-099-0001', 'group-99']);
+  expect(ruleRail(model.diagnostics[0], model).rows).toContainEqual({ key: 'Group', value: 'Group 99' });
 });

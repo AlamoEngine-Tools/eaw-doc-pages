@@ -20,6 +20,7 @@ import {
   typeUrl,
   type SiteModel,
 } from '../model/site-model';
+import { groupName } from './diagnostic-pages';
 import { t } from './i18n';
 import { classMembers, libraryContent, libraryRequires } from './lua-pages';
 import { formatCount } from './rail';
@@ -180,7 +181,7 @@ export function previewFor<K extends PreviewKind>(
       const status = [level, rule.retired && l('site.diagnostic.retired')].filter(Boolean).join(l('site.sep.facts'));
       return data(rule.id, diagnosticUrl(rule.id), [
         fact('site.diagnostic.name', rule.name),
-        fact('site.diagnostic.group', rule.group),
+        fact('site.diagnostic.group', groupName(rule, locals)),
         ...(rule.validationId ? [fact('site.diagnostic.validation', rule.validationId)] : []),
       ], status || undefined, rule.shortDescription ?? rule.fullDescription);
     }

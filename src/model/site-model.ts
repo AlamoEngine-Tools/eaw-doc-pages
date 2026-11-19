@@ -98,7 +98,9 @@ export const luaFunctionUrl = (name: string) => {
 };
 export const luaLibraryUrl = (name: string) => `/lua/libraries/${name}/`;
 export const diagnosticUrl = (id: string) => `/editor/diagnostics/${id}/`;
-export const diagnosticGroupUrl = (group: string) => `/editor/diagnostics/${slugify(group)}/`;
+/** A group's slug: its name slugged, else `group-<number>` for a group the catalogue does not name. */
+export const diagnosticGroupSlug = (g: { group?: string; groupNumber: number }) => (g.group ? slugify(g.group) : `group-${g.groupNumber}`);
+export const diagnosticGroupUrl = (g: { group?: string; groupNumber: number }) => `/editor/diagnostics/${diagnosticGroupSlug(g)}/`;
 
 export const SCHEMA_REPOSITORY = 'AlamoEngine-Tools/eaw-schema';
 /** The schema YAML on GitHub at the pinned tag; `file` is relative to `eaw/`, `line` 1-based (0: no anchor). */

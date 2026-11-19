@@ -5,7 +5,7 @@ import DiagnosticRule from '../../../components/DiagnosticRule.astro';
 import DiagnosticsBody from '../../../components/DiagnosticsBody.astro';
 import type { FactGroup } from '../../../components/FactsRail.astro';
 import SourceNote from '../../../components/SourceNote.astro';
-import { diagnosticPaths, isGroupProps, ruleRail, type DiagnosticProps } from '../../../lib/diagnostic-pages';
+import { diagnosticPaths, groupName, isGroupProps, ruleRail, type DiagnosticProps } from '../../../lib/diagnostic-pages';
 import { pageLang, t } from '../../../lib/i18n';
 import { pageDescription } from '../../../lib/page-meta';
 import { formatCount } from '../../../lib/rail';
@@ -33,8 +33,9 @@ let subtitle: string;
 let rail: FactGroup[];
 if (isGroupProps(props)) {
   const { group } = props;
-  title = t('site.title.diagnosticGroup', { group: group.group }, locals);
-  description = pageDescription('diagnosticGroup', { group: group.group, count: group.rules.length }, locals, lang);
+  const name = groupName(group, locals);
+  title = t('site.title.diagnosticGroup', { group: name }, locals);
+  description = pageDescription('diagnosticGroup', { group: name, count: group.rules.length }, locals, lang);
   subtitle = t('site.subtitle.diagnosticGroup', undefined, locals);
   rail = [
     {
@@ -46,8 +47,9 @@ if (isGroupProps(props)) {
 } else {
   const { rule } = props;
   title = rule.id;
-  description = pageDescription('diagnostic', { id: rule.id, group: rule.group, description: rule.shortDescription }, locals, lang);
-  subtitle = t('site.subtitle.diagnostic', { group: rule.group }, locals);
+  const name = groupName(rule, locals);
+  description = pageDescription('diagnostic', { id: rule.id, group: name, description: rule.shortDescription }, locals, lang);
+  subtitle = t('site.subtitle.diagnostic', { group: name }, locals);
   rail = [ruleRail(rule, model, locals)];
 }
 ---

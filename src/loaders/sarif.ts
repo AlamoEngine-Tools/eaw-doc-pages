@@ -5,7 +5,8 @@ export type DiagnosticLevel = 'error' | 'warning' | 'note' | 'none';
 export type DiagnosticRule = {
   id: string;
   name: string;
-  group: string;
+  /** The group's name; undefined when the catalogue names none and the number is unknown (the page names it). */
+  group?: string;
   groupNumber: number;
   number: number;
   shortDescription?: string;
@@ -83,14 +84,8 @@ export async function loadDiagnostics(
     }
     const groupNumber = Number(m[1]);
     const props = obj(r.properties) ?? {};
-    let group = str(props.group);
-    if (!group) {
-      group = GROUP_NAMES[groupNumber];
-      if (!group) {
-        group = `Group ${groupNumber}`;
-        warn(`${file}: ${id}: unknown group number ${groupNumber}`);
-      }
-    }
+    const group = str(props.group) ?? GROUP_NAMES[groupNumber];
+    if (!group) warn(`${file}: ${id}: unknown group number ${groupNumber}`);
     const rawLevel = obj(r.defaultConfiguration)?.level;
     let level: DiagnosticLevel | undefined;
     if (rawLevel !== undefined) {
@@ -100,7 +95,6 @@ export async function loadDiagnostics(
     const rule: DiagnosticRule = {
       id,
       name: str(r.name) ?? id,
-      group,
       groupNumber,
       number: Number(m[2]),
       tags: strings(props.tags),
@@ -111,6 +105,7 @@ export async function loadDiagnostics(
     const full = str(obj(r.fullDescription)?.text);
     const helpUri = str(r.helpUri);
     const validationId = str(props.validationId);
+    if (group) rule.group = group;
     if (short) rule.shortDescription = short;
     if (full) rule.fullDescription = full;
     if (helpUri) rule.helpUri = helpUri;
@@ -123,8 +118,8 @@ export async function loadDiagnostics(
 
 export function groupRules(
   rules: DiagnosticRule[],
-): { group: string; groupNumber: number; rules: DiagnosticRule[] }[] {
-  const byNumber = new Map<number, { group: string; groupNumber: number; rules: DiagnosticRule[] }>();
+): { group?: string; groupNumber: number; rules: DiagnosticRule[] }[] {
+  const byNumber = new Map<number, { group?: string; groupNumber: number; rules: DiagnosticRule[] }>();
   for (const r of rules) {
     let g = byNumber.get(r.groupNumber);
     if (!g) byNumber.set(r.groupNumber, (g = { group: r.group, groupNumber: r.groupNumber, rules: [] }));

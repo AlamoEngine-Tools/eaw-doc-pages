@@ -231,5 +231,6 @@
   "site.table.kinds": "Kinds",
   "site.table.libraries": "Libraries",
   "site.diagnostics.none": "Catalogue: none",
+  "site.diagnostics.unknownGroup": "Group {n}",
   "site.diagnostics.syntaxBand": "Parser errors aetswg-012-0001 to aetswg-012-2999: mapped from the Loretta parser; no page per id"
 }

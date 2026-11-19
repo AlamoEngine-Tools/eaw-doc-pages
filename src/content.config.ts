@@ -89,6 +89,6 @@ export const collections = {
   }),
   diagnostics: defineCollection({
     loader: modelLoader('diagnostics', (m) => m.diagnostics.map((r) => ({ id: r.id, data: { ...r } }))),
-    schema: z.looseObject({ id: z.string(), name: z.string(), group: z.string() }),
+    schema: z.looseObject({ id: z.string(), name: z.string(), group: z.string().optional() }),
   }),
 };

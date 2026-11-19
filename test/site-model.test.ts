@@ -80,7 +80,7 @@ test('a missing diagnostics file warns and yields no rules', async () => {
 
 test('url helpers follow the fixed scheme', () => {
   expect(tagUrl({ canonical: 'Texture_Name' } as TagGroup)).toBe('/xml/tags/Texture_Name/');
-  expect(diagnosticGroupUrl('CrossTag')).toBe('/editor/diagnostics/crosstag/');
+  expect(diagnosticGroupUrl({ group: 'CrossTag', groupNumber: 7 })).toBe('/editor/diagnostics/crosstag/');
   expect(fileAnchor('data/xml/gameobjectfiles.xml')).toBe('/xml/files/#data-xml-gameobjectfiles-xml');
   expect(slugify('A  b_C.d')).toBe('a-b-c-d');
   expect(luaFunctionUrl('GameObject.Get_Health')).toBe('/lua/classes/GameObject/#Get_Health');

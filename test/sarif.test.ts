@@ -90,7 +90,9 @@ test('unknown group number, bad level and malformed files', async () => {
   );
   const warnings: string[] = [];
   const { rules } = await loadDiagnostics(good, (m) => warnings.push(m));
-  expect(rules[0].group).toBe('Group 99');
+  // No catalogue text in the loader: the page names an unknown group from its number.
+  expect(rules[0].group).toBeUndefined();
+  expect(rules[0].groupNumber).toBe(99);
   expect(rules[0].level).toBeUndefined();
   expect(warnings).toHaveLength(2);
 
