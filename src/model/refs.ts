@@ -1,0 +1,160 @@
+import { allFunctions } from '../loaders/lua';
+import type { LuaType } from '../loaders/lua-types';
+import { matchElementToType } from '../loaders/sarif';
+import {
+  diagnosticUrl,
+  enumUrl,
+  fileAnchor,
+  kindUrl,
+  luaFunctionUrl,
+  luaLibraryUrl,
+  setUrl,
+  tagUrl,
+  typeUrl,
+  type SiteModel,
+} from './site-model';
+
+export type RefKind =
+  | 'xmlType'
+  | 'xmlTag'
+  | 'xmlEnum'
+  | 'xmlSet'
+  | 'xmlKind'
+  | 'xmlFile'
+  | 'luaFunction'
+  | 'luaClass'
+  | 'luaAlias'
+  | 'luaLibrary'
+  | 'diagnostic';
+
+export type RefSource = { file: string; line?: number; context: string };
+export type UnresolvedRef = { kind: RefKind; name: string; source: RefSource };
+
+export type RefIndex = {
+  /** URL per kind and name; xmlTag keys are lower-cased. */
+  maps: Record<RefKind, Map<string, string>>;
+  /** Every reference in the sources that resolves to nothing, computed once by `buildRefIndex`. */
+  unresolved: UnresolvedRef[];
+  warn: (message: string) => void;
+};
+
+export type SchemaRefInput = { referenceKind?: string; referenceType?: string; enumName?: string };
+export type SchemaRefResult = { kind: RefKind; name: string } | { text: string };
+
+const KINDS: RefKind[] = [
+  'xmlType', 'xmlTag', 'xmlEnum', 'xmlSet', 'xmlKind', 'xmlFile',
+  'luaFunction', 'luaClass', 'luaAlias', 'luaLibrary', 'diagnostic',
+];
+
+/** Descriptions of reference kinds that have no page of their own, keyed lower-case. */
+const KIND_TEXT: Record<string, string> = {
+  texturefile: 'texture file',
+  modelfile: 'model file',
+  audiofile: 'audio file',
+  mapfile: 'map file',
+  bonename: 'bone',
+  localisationkey: 'localisation key',
+  workspacefile: 'workspace file',
+  unknown: 'unknown',
+};
+
+const keyOf = (kind: RefKind, name: string) => (kind === 'xmlTag' ? name.toLowerCase() : name);
+
+export function buildRefIndex(model: SiteModel, warn: (message: string) => void = () => {}): RefIndex {
+  const maps = Object.fromEntries(KINDS.map((k) => [k, new Map<string, string>()])) as RefIndex['maps'];
+
+  for (const t of model.xml.types) maps.xmlType.set(t.typeName, typeUrl(t.typeName));
+  for (const g of model.tagGroups) maps.xmlTag.set(g.key, tagUrl(g));
+  for (const e of model.xml.enums) maps.xmlEnum.set(e.name, enumUrl(e.name));
+  for (const s of model.xml.sets) maps.xmlSet.set(s.name, setUrl(s.name));
+  for (const k of model.xml.kinds) maps.xmlKind.set(k.kind, kindUrl(k.kind));
+  for (const m of model.xml.metafiles) maps.xmlFile.set(m.path, fileAnchor(m.path));
+  for (const d of model.xml.scannedDirectories) maps.xmlFile.set(d.path, fileAnchor(d.path));
+  for (const f of allFunctions(model.lua)) maps.luaFunction.set(f.name, luaFunctionUrl(f.name));
+  for (const lib of model.lua.libraries) maps.luaLibrary.set(lib.name, luaLibraryUrl(lib.name));
+  for (const stub of [...model.lua.engine, ...model.lua.libraries.map((l) => l.stub)]) {
+    for (const item of stub.items) {
+      if (item.kind === 'class') maps.luaClass.set(item.c.name, `/lua/classes/${item.c.name}/`);
+      else if (item.kind === 'alias') maps.luaAlias.set(item.a.name, `/lua/aliases/${item.a.name}/`);
+    }
+  }
+  for (const r of model.diagnostics) maps.diagnostic.set(r.id, diagnosticUrl(r.id));
+
+  const index: RefIndex = { maps, unresolved: [], warn };
+  index.unresolved = collectUnresolved(model, index);
+  return index;
+}
+
+export function resolveRef(index: RefIndex, kind: RefKind, name: string): string | undefined {
+  return index.maps[kind].get(keyOf(kind, name));
+}
+
+function classify(index: RefIndex, ref: SchemaRefInput, warn?: (m: string) => void): SchemaRefResult {
+  const kind = ref.referenceKind;
+  const lower = kind?.toLowerCase();
+  if (lower === 'xmlobject') {
+    const name = ref.referenceType ?? '';
+    return { kind: !index.maps.xmlType.has(name) && index.maps.xmlKind.has(name) ? 'xmlKind' : 'xmlType', name };
+  }
+  if (lower === 'enum') return { kind: 'xmlEnum', name: ref.enumName ?? '' };
+  if (lower === 'hardcodedset') return { kind: 'xmlSet', name: ref.referenceType ?? '' };
+  if (lower && lower in KIND_TEXT) return { text: KIND_TEXT[lower] };
+  if (kind) warn?.(`unknown referenceKind '${kind}'`);
+  return { text: kind ?? KIND_TEXT.unknown };
+}
+
+export function resolveSchemaRef(index: RefIndex, ref: SchemaRefInput): SchemaRefResult {
+  return classify(index, ref, index.warn);
+}
+
+export function resolveLuaType(index: RefIndex, type: LuaType): { member: string; url?: string }[] {
+  return type.members.map((member) => {
+    const url = resolveRef(index, 'luaClass', member) ?? resolveRef(index, 'luaAlias', member);
+    return url ? { member, url } : { member };
+  });
+}
+
+function collectUnresolved(model: SiteModel, index: RefIndex): UnresolvedRef[] {
+  const found = new Map<string, UnresolvedRef>();
+  const check = (kind: RefKind, name: string, source: RefSource) => {
+    if (!name || resolveRef(index, kind, name)) return;
+    found.set(`${kind}\0${name}\0${source.file}\0${source.line ?? ''}`, { kind, name, source });
+  };
+  const checkSchema = (ref: SchemaRefInput, source: RefSource) => {
+    const r = classify(index, ref);
+    if ('kind' in r) check(r.kind, r.name, source);
+  };
+
+  for (const g of model.tagGroups) {
+    for (const o of g.owners) {
+      const where = `${o.typeName}.${o.spelling}`;
+      const source = { file: o.file, line: o.line || undefined, context: where };
+      checkSchema(o.entry, source);
+      for (const slot of o.entry.slots ?? []) checkSchema(slot, { ...source, context: `${where} slot ${slot.label}` });
+    }
+  }
+
+  for (const fn of allFunctions(model.lua)) {
+    for (const p of fn.params) {
+      if (!p.aetref?.target) continue;
+      const source = { file: fn.file, line: fn.line, context: `${fn.name} parameter ${p.name}` };
+      const kind = p.aetref.kind.toLowerCase();
+      if (kind === 'xmlobject') {
+        checkSchema({ referenceKind: 'xmlObject', referenceType: p.aetref.target }, source);
+      } else if (kind === 'enum') {
+        check('xmlEnum', p.aetref.target, source);
+      }
+    }
+  }
+
+  const typeNames = model.xml.types.map((t) => t.typeName);
+  for (const rule of model.diagnostics) {
+    const source = { file: 'diagnostics', context: `rule ${rule.id}` };
+    for (const tag of rule.tags) check('xmlTag', tag, source);
+    for (const element of rule.elements) check('xmlType', matchElementToType(element, typeNames) ?? element, source);
+  }
+
+  return [...found.values()].sort(
+    (a, b) => a.source.file.localeCompare(b.source.file, 'en') || (a.source.line ?? 0) - (b.source.line ?? 0),
+  );
+}

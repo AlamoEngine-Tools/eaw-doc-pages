@@ -1,0 +1,59 @@
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { experimental_AstroContainer as AstroContainer } from 'astro/container';
+import { afterAll, beforeAll, expect, test } from 'vitest';
+import Ref from '../../src/components/Ref.astro';
+import { rawUrl } from '../../src/loaders/schema-fetch';
+import { buildRefIndex, type RefIndex } from '../../src/model/refs';
+import { loadSiteModel } from '../../src/model/site-model';
+
+const repository = 'AlamoEngine-Tools/eaw-schema';
+const tag = 'v2.3.1';
+const fixtureRoot = join(import.meta.dirname, '..', 'fixtures');
+const prefix = rawUrl(repository, tag, '');
+const fakeFetch = (async (input: string | URL | Request) => {
+  const rel = String(input).slice(prefix.length);
+  return new Response(new Uint8Array(await readFile(join(fixtureRoot, 'schema-mini', rel))), { status: 200 });
+}) as typeof fetch;
+
+let cacheDir: string;
+let index: RefIndex;
+beforeAll(async () => {
+  cacheDir = await mkdtemp(join(tmpdir(), 'ref-comp-'));
+  const model = await loadSiteModel({
+    sources: { schema: { repository, tag }, diagnostics: { file: join(fixtureRoot, 'diagnostics-mini.sarif.json') } },
+    cacheDir,
+    warn: () => {},
+    fetch: fakeFetch,
+  });
+  index = buildRefIndex(model);
+});
+afterAll(() => rm(cacheDir, { recursive: true, force: true }));
+
+const render = async (props: Record<string, unknown>) => {
+  const container = await AstroContainer.create();
+  return container.renderToString(Ref, { props: { index, ...props } });
+};
+
+test('a resolved Ref renders a link', async () => {
+  const html = await render({ kind: 'xmlType', name: 'Faction' });
+  expect(html).toContain('href="/xml/types/Faction/"');
+  expect(html).toContain('data-kind="xmlType"');
+  expect(html).toContain('>Faction<');
+});
+
+test('label overrides the link text', async () => {
+  expect(await render({ kind: 'xmlType', name: 'Faction', label: 'the faction' })).toContain('>the faction<');
+});
+
+test('strict Ref throws with the source file', async () => {
+  await expect(render({ kind: 'xmlType', name: 'Nope', source: { file: 'x.mdx', context: '' } })).rejects.toThrow('x.mdx');
+});
+
+test('lenient Ref renders the name as text', async () => {
+  const html = await render({ kind: 'xmlType', name: 'Nope', strict: false });
+  expect(html).toContain('<code');
+  expect(html).toContain('>Nope<');
+  expect(html).not.toContain('href');
+});

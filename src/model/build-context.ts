@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { buildRefIndex, type RefIndex } from './refs';
 import { loadSiteModel, type SiteModel, type Sources } from './site-model';
 
 /** Every warning the loaders raised during this build, in order. */
@@ -30,4 +31,15 @@ export function getSiteModel(load: typeof loadSiteModel = loadSiteModel, root = 
 
 export function resetSiteModel(): void {
   delete holder[MEMO];
+  delete refHolder[REFS];
+}
+
+const REFS = Symbol.for('eaw-docs.refIndex');
+type RefHolder = { [REFS]?: Promise<RefIndex> };
+const refHolder = globalThis as unknown as RefHolder;
+
+/** The build's reference index, built once from the site model. */
+export function getRefIndex(): Promise<RefIndex> {
+  refHolder[REFS] ??= getSiteModel().then((model) => buildRefIndex(model, warn));
+  return refHolder[REFS];
 }

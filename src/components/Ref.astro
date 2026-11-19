@@ -1,0 +1,19 @@
+---
+import { getRefIndex } from '../model/build-context';
+import { resolveRef, type RefIndex, type RefKind, type RefSource } from '../model/refs';
+
+interface Props {
+  kind: RefKind;
+  name: string;
+  strict?: boolean;
+  source?: RefSource;
+  label?: string;
+  /** Overrides the build-wide index; for tests. */
+  index?: RefIndex;
+}
+
+const { kind, name, strict = true, source, label, index } = Astro.props;
+const url = resolveRef(index ?? (await getRefIndex()), kind, name);
+if (!url && strict) throw new Error(`Unresolved reference ${kind}:${name} in ${source?.file ?? 'page'}`);
+---
+{url ? <a href={url} data-kind={kind}>{label ?? name}</a> : <code data-kind={kind}>{label ?? name}</code>}

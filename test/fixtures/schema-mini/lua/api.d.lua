@@ -7,6 +7,7 @@
 Player = {}
 
 ---@param message string
+---@aetref XmlObject:Nowhere
 function ScriptMessage(message) end
 
 --- Called once when the script state is created.
