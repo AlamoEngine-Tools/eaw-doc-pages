@@ -1,7 +1,81 @@
 import { defineCollection } from 'astro:content';
+import type { Loader } from 'astro/loaders';
+import { z } from 'astro/zod';
 import { docsLoader } from '@astrojs/starlight/loaders';
 import { docsSchema } from '@astrojs/starlight/schema';
+import { getSiteModel } from './model/build-context';
+import type { SiteModel } from './model/site-model';
+
+/** An entity ready for the store: its id (the URL slug) and plain, serialisable data. */
+type Entity = { id: string; data: Record<string, unknown> };
+
+/**
+ * A collection loader fed by the site model. The loader types are already validated when the
+ * schema is read, so the Zod schemas only pin the ids and the data round-trip.
+ */
+function modelLoader(name: string, entities: (model: SiteModel) => Entity[]): Loader {
+  return {
+    name,
+    load: async ({ store, parseData, logger }) => {
+      const model = await getSiteModel();
+      store.clear();
+      const list = entities(model);
+      for (const { id, data } of list) {
+        store.set({ id, data: await parseData({ id, data }) });
+      }
+      logger.info(`${list.length} entries`);
+      console.log(`[docs] collection ${name}: ${list.length}`);
+    },
+  };
+}
+
+const loose = z.looseObject({});
 
 export const collections = {
   docs: defineCollection({ loader: docsLoader(), schema: docsSchema() }),
+
+  xmlTypes: defineCollection({
+    loader: modelLoader('xmlTypes', (m) => m.xml.types.map((t) => ({ id: t.typeName, data: { ...t } }))),
+    schema: z.looseObject({ typeName: z.string() }),
+  }),
+  xmlTags: defineCollection({
+    loader: modelLoader('xmlTags', (m) => m.tagGroups.map((g) => ({ id: g.key, data: { ...g } }))),
+    schema: z.looseObject({ key: z.string(), canonical: z.string(), owners: z.array(z.any()) }),
+  }),
+  xmlEnums: defineCollection({
+    loader: modelLoader('xmlEnums', (m) => m.xml.enums.map((e) => ({ id: e.name, data: { ...e } }))),
+    schema: z.looseObject({ name: z.string() }),
+  }),
+  xmlSets: defineCollection({
+    loader: modelLoader('xmlSets', (m) => m.xml.sets.map((s) => ({ id: s.name, data: { ...s } }))),
+    schema: z.looseObject({ name: z.string() }),
+  }),
+  xmlKinds: defineCollection({
+    loader: modelLoader('xmlKinds', (m) => m.xml.kinds.map((k) => ({ id: k.kind, data: { ...k } }))),
+    schema: z.looseObject({ kind: z.string() }),
+  }),
+  luaFunctions: defineCollection({
+    loader: modelLoader('luaFunctions', (m) => {
+      const out = new Map<string, Entity>();
+      const add = (library: string, items: SiteModel['lua']['engine'][number]['items']) => {
+        for (const item of items) {
+          if (item.kind === 'function') out.set(item.fn.name, { id: item.fn.name, data: { library, fn: item.fn } });
+        }
+      };
+      for (const stub of m.lua.engine) add('engine', stub.items);
+      for (const lib of m.lua.libraries) add(lib.name, lib.stub.items);
+      return [...out.values()];
+    }),
+    schema: z.object({ library: z.string(), fn: loose }),
+  }),
+  luaLibraries: defineCollection({
+    loader: modelLoader('luaLibraries', (m) =>
+      m.lua.libraries.map((l) => ({ id: l.name, data: { name: l.name, file: l.file, items: l.stub.items } })),
+    ),
+    schema: z.object({ name: z.string(), file: z.string(), items: z.array(z.any()) }),
+  }),
+  diagnostics: defineCollection({
+    loader: modelLoader('diagnostics', (m) => m.diagnostics.map((r) => ({ id: r.id, data: { ...r } }))),
+    schema: z.looseObject({ id: z.string(), name: z.string(), group: z.string() }),
+  }),
 };

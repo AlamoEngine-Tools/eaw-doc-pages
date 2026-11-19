@@ -1,0 +1,74 @@
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { loadDiagnostics, type DiagnosticRule } from '../loaders/sarif';
+import { ensureSchema } from '../loaders/schema-fetch';
+import { loadLuaApi } from '../loaders/lua';
+import type { LuaApi } from '../loaders/lua-types';
+import { groupTagsByName, loadXmlSchema, type TagGroup, type XmlSchema } from '../loaders/xml';
+
+export type Sources = {
+  schema: { repository: string; tag: string };
+  diagnostics: { file: string };
+};
+
+export type SiteModel = {
+  schemaTag: string;
+  xml: XmlSchema;
+  tagGroups: TagGroup[];
+  lua: LuaApi;
+  diagnostics: DiagnosticRule[];
+  diagnosticsVersion?: string;
+};
+
+export type LoadSiteModelOptions = {
+  sources: Sources;
+  cacheDir: string;
+  warn: (m: string) => void;
+  /** Injectable for tests; defaults to the global fetch. */
+  fetch?: typeof fetch;
+  /** Directory the diagnostics file is resolved against; defaults to the working directory. */
+  root?: string;
+};
+
+export async function loadSiteModel(opts: LoadSiteModelOptions): Promise<SiteModel> {
+  const { sources, cacheDir, warn } = opts;
+  const paths = await ensureSchema({
+    repository: sources.schema.repository,
+    tag: sources.schema.tag,
+    cacheDir,
+    fetch: opts.fetch,
+  });
+  const xml = await loadXmlSchema(paths.eawDir, warn);
+  const tagGroups = groupTagsByName(xml);
+  const lua = await loadLuaApi(paths.luaDir);
+
+  const file = resolve(opts.root ?? process.cwd(), sources.diagnostics.file);
+  let diagnostics: DiagnosticRule[] = [];
+  let diagnosticsVersion: string | undefined;
+  if (existsSync(file)) {
+    const result = await loadDiagnostics(file, warn);
+    diagnostics = result.rules;
+    diagnosticsVersion = result.toolVersion;
+  } else {
+    warn(`diagnostics: ${sources.diagnostics.file} not found; no diagnostic pages`);
+  }
+
+  return { schemaTag: paths.tag, xml, tagGroups, lua, diagnostics, diagnosticsVersion };
+}
+
+/** Lower-case, runs of characters outside [a-z0-9] become one dash. */
+export function slugify(text: string): string {
+  return text.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+}
+
+export const typeUrl = (name: string) => `/xml/types/${name}/`;
+export const tagUrl = (group: Pick<TagGroup, 'canonical'>) => `/xml/tags/${group.canonical}/`;
+export const enumUrl = (name: string) => `/xml/enums/${name}/`;
+export const setUrl = (name: string) => `/xml/sets/${name}/`;
+export const kindUrl = (name: string) => `/xml/kinds/${name}/`;
+export const filesUrl = '/xml/files/';
+export const fileAnchor = (path: string) => `${filesUrl}#${slugify(path)}`;
+export const luaFunctionUrl = (name: string) => `/lua/functions/${name}/`;
+export const luaLibraryUrl = (name: string) => `/lua/libraries/${name}/`;
+export const diagnosticUrl = (id: string) => `/editor/diagnostics/${id}/`;
+export const diagnosticGroupUrl = (group: string) => `/editor/diagnostics/${slugify(group)}/`;
