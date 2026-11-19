@@ -11,14 +11,16 @@ interface Props {
   of: SchemaRefInput;
   index: RefIndex;
   source?: RefSource;
+  /** The chip's kind icon (default on). */
+  icon?: boolean;
 }
 
-const { of, index, source } = Astro.props;
+const { of, index, source, icon = true } = Astro.props;
 const target = resolveSchemaRef(index, of);
 ---
 {
   'kind' in target ? (
-    <Ref kind={target.kind} name={target.name} strict={false} chip source={source} index={index} />
+    <Ref kind={target.kind} name={target.name} strict={false} chip icon={icon} source={source} index={index} />
   ) : 'textKey' in target ? (
     <span class="schema-target-text">{t(target.textKey, undefined, Astro.locals)}</span>
   ) : (

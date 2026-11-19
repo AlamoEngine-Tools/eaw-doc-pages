@@ -105,3 +105,11 @@ test('lenient Ref renders the name as text', async () => {
   expect(html).toContain('>Nope<');
   expect(html).not.toContain('href');
 });
+
+test('a chip with icon off keeps swatch, data-kind and title but renders no svg', async () => {
+  const html = await render({ kind: 'xmlEnum', name: 'AbilityFlagType', chip: true, icon: false });
+  expect(html).toContain('ref-chip__swatch');
+  expect(html).toContain('data-kind="xmlEnum"');
+  expect(html).not.toContain('<svg');
+  expect(html).toContain('title="Enum: AbilityFlagType"');
+});

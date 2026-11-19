@@ -28,3 +28,11 @@ test('an unlabelled group is a bare chip list without section headings', async (
 test('luaIndexGroups keeps short class and library lists in one group', () => {
   expect(luaIndexGroups(fx.model, 'libraries')).toEqual([{ kind: 'luaLibrary', names: ['PGBase'] }]);
 });
+
+test('index chips carry no inline icons', async () => {
+  const groups = luaIndexGroups(fx.model, 'functions');
+  const html = await render(IndexSheet, { title: 'Lua functions', count: '1', icon: 'moon', groups, schemaTag: 'v2.3.1', index: fx.index });
+  const chips = html.match(/<a class="ref-chip"[\s\S]*?<\/a>/g) ?? [];
+  expect(chips.length).toBeGreaterThan(0);
+  for (const chip of chips) expect(chip).not.toContain('<svg');
+});

@@ -17,13 +17,15 @@ interface Props {
   source?: RefSource;
   label?: string;
   chip?: boolean;
+  /** The kind icon inside the chip (default on). Dense chip lists and tables leave it out; swatch and title stay. */
+  icon?: boolean;
   /** A diagnostic's level: colours the chip and picks the severity glyph (default: warning colour). */
   level?: DiagnosticLevel;
   /** Overrides the build-wide index; for tests. */
   index?: RefIndex;
 }
 
-const { kind, name, strict = true, source, label, chip = false, level, index } = Astro.props;
+const { kind, name, strict = true, source, label, chip = false, icon = true, level, index } = Astro.props;
 const severity = kind === 'diagnostic' && level && level !== 'none' ? level : undefined;
 const url = resolveRef(index ?? (await getRefIndex()), kind, name);
 if (!url && strict) throw new Error(`Unresolved reference ${kind}:${name} in ${source?.file ?? 'page'}`);
@@ -37,11 +39,11 @@ const title = chip ? t('site.ref.title', { kind: t(`site.kind.${kind}`, undefine
   chip ? (
     url ? (
       <a class="ref-chip" href={url} data-kind={kind} data-level={severity} data-preview={preview} title={title}>
-        <span class="ref-chip__swatch" aria-hidden="true" /><KindIcon kind={severity ?? kind} /><span class="ref-chip__label">{text}</span>
+        <span class="ref-chip__swatch" aria-hidden="true" />{icon && <KindIcon kind={severity ?? kind} />}<span class="ref-chip__label">{text}</span>
       </a>
     ) : (
       <span class="ref-chip ref-chip--unresolved" data-kind={kind} data-level={severity} title={title}>
-        <span class="ref-chip__swatch" aria-hidden="true" /><KindIcon kind={severity ?? kind} /><span class="ref-chip__label">{text}</span>
+        <span class="ref-chip__swatch" aria-hidden="true" />{icon && <KindIcon kind={severity ?? kind} />}<span class="ref-chip__label">{text}</span>
       </span>
     )
   ) : url ? (

@@ -1,5 +1,9 @@
 ---
-/** A wrapping list of reference chips (lenient: an unknown name renders as a dashed chip). */
+/**
+ * A wrapping list of reference chips (lenient: an unknown name renders as a dashed chip). The
+ * chips leave out the kind icon: the lists run to thousands of chips, and swatch, colour and title
+ * already carry the kind.
+ */
 import type { DiagnosticLevel } from '../loaders/sarif';
 import type { RefIndex, RefKind, RefSource } from '../model/refs';
 import Ref from './Ref.astro';
@@ -21,7 +25,7 @@ const { kind, names, source, levels = {}, index } = Astro.props;
     <ul class="chip-list">
       {names.map((name) => (
         <li>
-          <Ref kind={kind} name={name} level={levels[name]} strict={false} chip source={source} index={index} />
+          <Ref kind={kind} name={name} level={levels[name]} strict={false} chip icon={false} source={source} index={index} />
         </li>
       ))}
     </ul>
