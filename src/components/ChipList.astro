@@ -46,5 +46,9 @@ const { kind, names, source, levels = {}, index } = Astro.props;
     max-width: 100%;
     margin: 0;
   }
-  /* A name never breaks inside the word: the chip is nowrap (Ref). */
+  /* A name never breaks inside the word: the chip is nowrap (Ref); one wider than the column
+     scrolls inside its item instead of widening the page. */
+  .chip-list li {
+    overflow-x: auto;
+  }
 </style>
