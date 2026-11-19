@@ -1,0 +1,82 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { getCollection } from 'astro:content';
+import Datasheet from '../../../components/Datasheet.astro';
+import type { FactGroup } from '../../../components/FactsRail.astro';
+import SourceNote from '../../../components/SourceNote.astro';
+import XmlTagEntry from '../../../components/XmlTagEntry.astro';
+import { pageLang, t } from '../../../lib/i18n';
+import { pageDescription } from '../../../lib/page-meta';
+import { editorGroup, sourceGroup } from '../../../lib/rail';
+import { assertCaseUnique, schemaTreeUrl, tagDiagnostics, tagTarget } from '../../../lib/xml-pages';
+import type { TagGroup } from '../../../loaders/xml';
+import { getRefIndex, getSiteModel } from '../../../model/build-context';
+import { schemaSourceUrl } from '../../../model/site-model';
+
+export async function getStaticPaths() {
+  const groups = (await getCollection('xmlTags')).map((e) => e.data as TagGroup);
+  assertCaseUnique(groups.map((g) => g.canonical), 'xml/tags');
+  return groups.map((group) => ({ params: { tag: group.canonical }, props: { group } }));
+}
+
+const { group } = Astro.props as { group: TagGroup };
+const model = await getSiteModel();
+const index = await getRefIndex();
+const locals = Astro.locals;
+const lang = pageLang(Astro.currentLocale);
+const { owners } = group;
+const several = owners.length > 1;
+const list = t('site.sep.list', undefined, locals);
+const distinct = (values: string[]) => [...new Set(values)];
+
+const rules = distinct(owners.flatMap((o) => {
+  const d = tagDiagnostics(model, o.entry, group.key);
+  return [...d.validating, ...d.crossTag].map((r) => r.id);
+})).map((id) => model.diagnostics.find((d) => d.id === id)!);
+const completes = owners.some((o) => tagTarget(index, o.entry).completes);
+
+const rail: FactGroup[] = [
+  {
+    title: t('site.rail.value', undefined, locals),
+    icon: 'document',
+    rows: [
+      ...distinct(owners.map((o) => o.entry.type)).map((value) => ({ key: t('site.rail.shape', undefined, locals), value })),
+      { key: t('site.rail.names', undefined, locals), value: distinct(owners.map((o) => o.spelling)).join(list) },
+      ...(owners.some((o) => o.entry.multipleAllowed)
+        ? [{ key: t('site.rail.repeats', undefined, locals), value: t('site.value.yes', undefined, locals) }]
+        : []),
+    ],
+  },
+  {
+    title: t('site.rail.owner', undefined, locals),
+    icon: 'puzzle',
+    rows: owners.map((o) => ({ key: t('site.rail.type', undefined, locals), value: { kind: 'xmlType' as const, name: o.typeName } })),
+  },
+  editorGroup(rules, completes, locals),
+  sourceGroup(model.schemaTag, locals, owners.map((o) => ({ file: o.file, line: o.line || undefined }))),
+];
+
+const headings = several ? owners.map((o) => ({ depth: 2, slug: o.typeName, text: o.typeName })) : [];
+const title = group.canonical;
+const description = pageDescription('tag', group, locals, lang);
+const subtitle = t('site.subtitle.tag', { owners: owners.map((o) => o.typeName).join(list) }, locals);
+const only = several ? undefined : owners[0];
+---
+<StarlightPage frontmatter={{ title, description, tableOfContents: false }} headings={headings}>
+  <Datasheet rail={rail} title={title} subtitle={subtitle} outline={headings}>
+    {owners.map((owner) => <XmlTagEntry owner={owner} group={group} model={model} index={index} showHeading={several} />)}
+    {
+      only ? (
+        <SourceNote
+          kind="schema"
+          version={model.schemaTag}
+          href={schemaSourceUrl(model.schemaTag, only.file, only.line)}
+          file={only.file}
+          line={only.line || undefined}
+        />
+      ) : (
+        <SourceNote kind="schema" version={model.schemaTag} href={schemaTreeUrl(model.schemaTag)} />
+      )
+    }
+  </Datasheet>
+</StarlightPage>

@@ -1,0 +1,177 @@
+---
+/**
+ * The generated pages' layout inside StarlightPage: a sticky facts rail on the left (facts,
+ * optional outline, colour key), the content on the right. Below 50rem of viewport, or when the
+ * page column itself is too narrow for two columns, the rail folds above the content as a short
+ * list. Hand-written pages do not use it.
+ */
+import { t } from '../lib/i18n';
+import type { RefIndex } from '../model/refs';
+import ColourKey from './ColourKey.astro';
+import FactsRail, { type FactGroup } from './FactsRail.astro';
+
+interface Props {
+  rail: FactGroup[];
+  /** The page title; names the rail for assistive technology. */
+  title: string;
+  /** One nominal line under the title (`XML tag; owners: 2`). */
+  subtitle?: string;
+  /** Section links listed in the rail (the page outline), when the page has several. */
+  outline?: { slug: string; text: string }[];
+  /** The title is an identifier (a type, tag or enum name) and is set in the monospace face. */
+  identifier?: boolean;
+  /** Overrides the build-wide index; for tests. */
+  index?: RefIndex;
+}
+
+const { rail, title, subtitle, outline = [], identifier = true, index } = Astro.props;
+const locals = Astro.locals;
+const railLabel = t('site.rail.facts', { title }, locals);
+---
+<div class="datasheet" data-identifier={identifier ? '' : undefined}>
+  {subtitle && <p class="datasheet__subtitle">{subtitle}</p>}
+  <div class="datasheet__grid">
+    <div class="datasheet__rail" role="complementary" aria-label={railLabel}>
+      <FactsRail groups={rail} index={index} />
+      {
+        outline.length > 1 && (
+          <nav class="datasheet__outline" aria-label={t('site.rail.contents', undefined, locals)}>
+            <h2 class="datasheet__outline-title">{t('site.rail.contents', undefined, locals)}</h2>
+            <ul>
+              {outline.map((h) => (
+                <li>
+                  <a href={`#${h.slug}`}>{h.text}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )
+      }
+      <ColourKey />
+    </div>
+    <div class="datasheet__content">
+      <slot />
+    </div>
+  </div>
+</div>
+
+<style is:global>
+  /* A datasheet page is wider (rail plus content) and its title is an identifier. */
+  html:has(.datasheet) {
+    --sl-content-width: 66rem;
+  }
+  html:has(.datasheet[data-identifier]) h1#_top {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+</style>
+
+<style>
+  .datasheet {
+    container: datasheet / inline-size;
+  }
+  .datasheet__subtitle {
+    margin: 0 0 1.25rem;
+    color: var(--muted);
+    font-size: var(--sl-text-sm);
+  }
+  .datasheet__grid {
+    display: grid;
+    grid-template-columns: minmax(14rem, 18rem) minmax(0, 1fr);
+    gap: 2rem;
+    align-items: start;
+  }
+  .datasheet__rail {
+    position: sticky;
+    top: calc(var(--sl-nav-height, 3.5rem) + 1.5rem);
+    max-height: calc(100vh - var(--sl-nav-height, 3.5rem) - 3rem);
+    overflow-y: auto;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    background: var(--panel);
+  }
+  .datasheet__rail > :global(* + *) {
+    margin-top: 1.25rem;
+  }
+  .datasheet__content {
+    min-width: 0;
+  }
+  .datasheet__content > :global(:first-child) {
+    margin-top: 0;
+  }
+  /* The entity's description, when the page opens with it. */
+  .datasheet__content :global(.lead) {
+    font-size: var(--sl-text-lg);
+  }
+  .datasheet__outline-title {
+    margin: 0 0 0.25rem;
+    color: var(--muted);
+    font-size: var(--text-group);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+  .datasheet__outline ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.1rem 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--sl-text-sm);
+  }
+  .datasheet__outline li {
+    margin: 0;
+    padding-block: 0.15rem;
+  }
+  .datasheet__outline a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .datasheet__outline a:hover {
+    color: var(--accent);
+  }
+
+  /* Folded: the rail is a short list above the content, its groups side by side when they fit. */
+  @container datasheet (max-width: 46rem) {
+    .datasheet__grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.25rem;
+    }
+    .datasheet__rail {
+      position: static;
+      max-height: none;
+      overflow: visible;
+    }
+    .datasheet__rail :global(.facts-rail) {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+      gap: 0.75rem 1.5rem;
+    }
+    .datasheet__rail :global(.facts-rail__group + .facts-rail__group) {
+      margin-top: 0;
+    }
+  }
+  @media (max-width: 50rem) {
+    .datasheet__grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.25rem;
+    }
+    .datasheet__rail {
+      position: static;
+      max-height: none;
+      overflow: visible;
+    }
+    .datasheet__rail :global(.facts-rail) {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+      gap: 0.75rem 1.5rem;
+    }
+    .datasheet__rail :global(.facts-rail__group + .facts-rail__group) {
+      margin-top: 0;
+    }
+  }
+</style>

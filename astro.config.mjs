@@ -24,7 +24,24 @@ export default defineConfig({
         baseUrl: 'https://github.com/AlamoEngine-Tools/eaw-doc-pages/edit/main/',
       },
       lastUpdated: true,
-      sidebar: [],
+      // Sidebar labels: `label` is the English (root locale) text; a further locale adds its
+      // label under `translations` keyed by its language tag (Starlight's own mechanism).
+      sidebar: [
+        {
+          label: 'XML',
+          translations: {},
+          items: [
+            { label: 'Overview', translations: {}, link: '/xml/' },
+            { label: 'Types', translations: {}, link: '/xml/types/' },
+            { label: 'Tags', translations: {}, link: '/xml/tags/' },
+            { label: 'Enums', translations: {}, link: '/xml/enums/' },
+            { label: 'Sets', translations: {}, link: '/xml/sets/' },
+            { label: 'Kinds', translations: {}, link: '/xml/kinds/' },
+            { label: 'Files', translations: {}, link: '/xml/files/' },
+            { label: 'Unresolved references', translations: {}, link: '/xml/unresolved-references/' },
+          ],
+        },
+      ],
     }),
     sitemap(),
   ],

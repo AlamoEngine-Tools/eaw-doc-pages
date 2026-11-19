@@ -9,7 +9,8 @@ import type { TagGroup } from '../loaders/xml';
 import { pageLang, t } from '../lib/i18n';
 import { textLines } from '../lib/inline';
 import { resolveText } from '../lib/text';
-import { resolveRef, resolveSchemaRef, type RefIndex, type RefKind } from '../model/refs';
+import { tagDiagnostics, tagTarget } from '../lib/xml-pages';
+import type { RefIndex } from '../model/refs';
 import { schemaSourceUrl, type SiteModel } from '../model/site-model';
 import EditorFact from './EditorFact.astro';
 import EnumValues from './EnumValues.astro';
@@ -41,23 +42,18 @@ const describeHref = schemaSourceUrl(model.schemaTag, owner.file, owner.line);
 
 const enumFile = entry.enumName ? model.xml.enums.find((e) => e.name === entry.enumName) : undefined;
 const validationId = entry.validationOverride?.validationId;
-const validating = validationId ? model.diagnostics.filter((d) => d.validationId === validationId) : [];
-const tagKey = group.key;
-const crossTag = model.diagnostics.filter((d) => !validating.includes(d) && d.tags.some((tag) => tag.toLowerCase() === tagKey));
+const { validating, crossTag } = tagDiagnostics(model, entry, group.key);
 const diagnosticIds = [...validating, ...crossTag].map((d) => d.id);
 const levels = Object.fromEntries([...validating, ...crossTag].map((d) => [d.id, d.level]));
 
-const COMPLETES: RefKind[] = ['xmlEnum', 'xmlSet', 'xmlType', 'xmlKind'];
-const targetInput = entry.referenceKind ? entry : entry.enumName ? { referenceKind: 'enum', enumName: entry.enumName } : undefined;
-const target = targetInput ? resolveSchemaRef(index, targetInput) : undefined;
-const completes = !!target && 'kind' in target && COMPLETES.includes(target.kind) && !!resolveRef(index, target.kind, target.name);
+const { input: targetInput, target, completes } = tagTarget(index, entry);
 const facts = completes ? [t('site.editor.completion', undefined, locals)] : [];
 
 const since = entry.notes?.find((n) => n.kind === 'Since')?.value;
 const otherNotes = entry.notes?.filter((n) => n.kind !== 'Since');
 ---
 <section class="xml-tag-entry" data-owner={owner.typeName}>
-  {showHeading && <SectionHeading level={2} icon="puzzle" label={owner.typeName} id={owner.typeName} />}
+  {showHeading && <SectionHeading level={2} icon="puzzle" label={owner.typeName} id={owner.typeName} identifier />}
   <HoverCard>
     <code slot="header">{owner.typeName}::{owner.spelling}</code>
     <span slot="status" class="status">

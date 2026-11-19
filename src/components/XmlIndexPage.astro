@@ -1,0 +1,40 @@
+---
+/** The whole page for one XML index list (`/xml/types/`, `/xml/enums/`, ...): a datasheet of chips. */
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { pageLang, t } from '../lib/i18n';
+import { toAscii, truncate } from '../lib/page-meta';
+import { formatCount, sourceGroup } from '../lib/rail';
+import { schemaTreeUrl } from '../lib/xml-pages';
+import { getSiteModel } from '../model/build-context';
+import Datasheet from './Datasheet.astro';
+import SourceNote from './SourceNote.astro';
+import XmlIndexLists, { type IndexList } from './XmlIndexLists.astro';
+
+interface Props {
+  list: IndexList;
+}
+
+const { list } = Astro.props;
+const model = await getSiteModel();
+const locals = Astro.locals;
+const lang = pageLang(Astro.currentLocale);
+const counts: Record<IndexList, number> = {
+  types: model.xml.types.length,
+  enums: model.xml.enums.length,
+  sets: model.xml.sets.length,
+  kinds: model.xml.kinds.length,
+};
+const count = formatCount(counts[list], lang);
+const title = t(`site.title.${list}`, undefined, locals);
+const description = truncate(toAscii(t(`site.describe.${list}`, { count }, locals)));
+const rail = [
+  { title: t('site.rail.counts', undefined, locals), icon: 'list-format' as const, rows: [{ key: t('site.rail.count', undefined, locals), value: count }] },
+  sourceGroup(model.schemaTag, locals),
+];
+---
+<StarlightPage frontmatter={{ title, description, tableOfContents: false }}>
+  <Datasheet rail={rail} title={title} identifier={false}>
+    <XmlIndexLists lists={[list]} headings={false} />
+    <SourceNote kind="schema" version={model.schemaTag} href={schemaTreeUrl(model.schemaTag)} />
+  </Datasheet>
+</StarlightPage>

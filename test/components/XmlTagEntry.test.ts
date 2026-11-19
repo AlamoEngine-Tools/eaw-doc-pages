@@ -60,3 +60,12 @@ test('XmlTagEntry heading only when asked', async () => {
   expect(await renderEntry(g)).not.toMatch(/<h[2-4]/);
   expect(await renderEntry(g, true)).toMatch(/<h[2-4][^>]*>[\s\S]*GameObjectType/);
 });
+
+test('XmlTagEntry owner heading keeps the identifier case, no uppercase transform', async () => {
+  const html = await renderEntry(group({ tag: 'Bare_Tag', type: 'Float' }), true);
+  const heading = html.match(/<h2[^>]*>[\s\S]*?<\/h2>/)?.[0] ?? '';
+  expect(heading).toContain('GameObjectType');
+  expect(heading).not.toContain('GAMEOBJECTTYPE');
+  expect(heading).toContain('section-heading--identifier');
+  expect(heading).not.toContain('section-heading--caps');
+});

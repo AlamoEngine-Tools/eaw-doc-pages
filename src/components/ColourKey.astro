@@ -1,0 +1,85 @@
+---
+/**
+ * The chip colour key: one swatch, glyph and word per kind of target (type, enum, set, kind,
+ * tag, Lua, warning, error). The same component on every generated page, under its first chips.
+ */
+import { t } from '../lib/i18n';
+import KindIcon, { type IconKind } from './KindIcon.astro';
+
+const locals = Astro.locals;
+const entries: { kind: IconKind; colour: string; label: string }[] = [
+  { kind: 'xmlType', colour: 'type', label: t('site.kind.xmlType', undefined, locals) },
+  { kind: 'xmlEnum', colour: 'enum', label: t('site.kind.xmlEnum', undefined, locals) },
+  { kind: 'xmlSet', colour: 'set', label: t('site.kind.xmlSet', undefined, locals) },
+  { kind: 'xmlKind', colour: 'kind', label: t('site.kind.xmlKind', undefined, locals) },
+  { kind: 'xmlTag', colour: 'tag', label: t('site.kind.xmlTag', undefined, locals) },
+  { kind: 'luaFunction', colour: 'lua', label: t('site.key.lua', undefined, locals) },
+  { kind: 'warning', colour: 'warning', label: t('site.severity.warning', undefined, locals) },
+  { kind: 'error', colour: 'error', label: t('site.severity.error', undefined, locals) },
+];
+const title = t('site.key.title', undefined, locals);
+---
+<div class="colour-key" role="group" aria-label={title}>
+  <span class="colour-key__title">{title}</span>
+  <ul>
+    {
+      entries.map((e) => (
+        <li data-colour={e.colour}>
+          <span class="colour-key__swatch" aria-hidden="true" />
+          <KindIcon kind={e.kind} decorative />
+          {e.label}
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .colour-key {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.75rem;
+    margin-block: 0.75rem;
+    color: var(--muted);
+    font-size: var(--text-chip);
+  }
+  .colour-key__title {
+    font-size: var(--text-group);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    --chip: var(--kind-tag);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+    margin: 0;
+  }
+  li :global(.kind-icon) {
+    color: var(--chip);
+  }
+  .colour-key__swatch {
+    width: var(--swatch);
+    height: var(--swatch);
+    border-radius: 1px;
+    background: var(--chip);
+  }
+  [data-colour='type'] { --chip: var(--kind-type); }
+  [data-colour='enum'] { --chip: var(--kind-enum); }
+  [data-colour='set'] { --chip: var(--kind-set); }
+  [data-colour='kind'] { --chip: var(--kind-kind); }
+  [data-colour='tag'] { --chip: var(--kind-tag); }
+  [data-colour='lua'] { --chip: var(--kind-lua); }
+  [data-colour='warning'] { --chip: var(--kind-warning); }
+  [data-colour='error'] { --chip: var(--kind-error); }
+</style>

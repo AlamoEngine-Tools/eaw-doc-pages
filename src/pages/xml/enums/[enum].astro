@@ -1,0 +1,78 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { getCollection } from 'astro:content';
+import Datasheet from '../../../components/Datasheet.astro';
+import EnumValues from '../../../components/EnumValues.astro';
+import type { FactGroup } from '../../../components/FactsRail.astro';
+import Notes from '../../../components/Notes.astro';
+import Prose from '../../../components/Prose.astro';
+import ReferencedBy from '../../../components/ReferencedBy.astro';
+import SectionHeading from '../../../components/SectionHeading.astro';
+import SourceNote from '../../../components/SourceNote.astro';
+import { pageLang, t } from '../../../lib/i18n';
+import { textLines } from '../../../lib/inline';
+import { pageDescription } from '../../../lib/page-meta';
+import { formatCount, sourceGroup } from '../../../lib/rail';
+import { resolveText } from '../../../lib/text';
+import { luaFunctionsTargeting } from '../../../lib/xml-pages';
+import { tagsUsingEnum } from '../../../loaders/xml';
+import type { EnumFile } from '../../../loaders/xml-types';
+import { getRefIndex, getSiteModel } from '../../../model/build-context';
+import { schemaSourceUrl } from '../../../model/site-model';
+
+export async function getStaticPaths() {
+  return (await getCollection('xmlEnums')).map((e) => ({ params: { enum: e.id }, props: { entry: e.data as EnumFile } }));
+}
+
+const { entry } = Astro.props as { entry: EnumFile };
+const model = await getSiteModel();
+const index = await getRefIndex();
+const locals = Astro.locals;
+const lang = pageLang(Astro.currentLocale);
+const name = entry.name;
+const file = `enums/${name}.yaml`;
+const values = entry.values ?? [];
+const tags = tagsUsingEnum(model.xml, name);
+const lua = luaFunctionsTargeting(model, 'Enum', name);
+const text = resolveText(entry.description, lang);
+const yes = t('site.value.yes', undefined, locals);
+
+const rail: FactGroup[] = [
+  {
+    title: t('site.rail.value', undefined, locals),
+    icon: 'list-format',
+    rows: [
+      { key: t('site.rail.values', undefined, locals), value: formatCount(values.length, lang) },
+      ...(entry.isBitfield ? [{ key: t('site.rail.bitfield', undefined, locals), value: yes }] : []),
+      ...(entry.kind ? [{ key: t('site.rail.enumKind', undefined, locals), value: entry.kind }] : []),
+      ...(entry.sourceFile ? [{ key: t('site.rail.gameFile', undefined, locals), value: entry.sourceFile }] : []),
+      { key: t('site.rail.references', undefined, locals), value: formatCount(tags.length + lua.length, lang) },
+    ],
+  },
+  sourceGroup(model.schemaTag, locals, [{ file }]),
+];
+
+const headings = [
+  values.length && { depth: 2, slug: 'values', text: t('site.heading.values', undefined, locals) },
+  tags.length && { depth: 2, slug: 'referenced-by', text: t('site.heading.referencedBy', undefined, locals) },
+  lua.length && { depth: 2, slug: 'lua-references', text: t('site.heading.luaReferences', undefined, locals) },
+].filter((h) => !!h);
+const description = pageDescription('enum', { name, count: values.length, description: entry.description }, locals, lang);
+const subtitle = t(entry.isBitfield ? 'site.subtitle.bitfield' : 'site.subtitle.enum', undefined, locals);
+---
+<StarlightPage frontmatter={{ title: name, description, tableOfContents: false }} headings={headings}>
+  <Datasheet rail={rail} title={name} subtitle={subtitle} outline={headings}>
+    {text && <div class="lead"><Prose lines={textLines(text)} /></div>}
+    <Notes notes={entry.notes} />
+    {
+      values.length > 0 && (
+        <section>
+          <SectionHeading level={2} icon="list-format" label={t('site.heading.values', undefined, locals)} id="values" />
+          <EnumValues enum={entry} collapsedAfter={Infinity} />
+        </section>
+      )
+    }
+    <ReferencedBy tags={tags} lua={lua} index={index} />
+    <SourceNote kind="schema" version={model.schemaTag} href={schemaSourceUrl(model.schemaTag, file)} file={file} />
+  </Datasheet>
+</StarlightPage>

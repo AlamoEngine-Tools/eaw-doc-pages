@@ -1,0 +1,135 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import ChipList from '../../components/ChipList.astro';
+import Datasheet from '../../components/Datasheet.astro';
+import type { FactGroup } from '../../components/FactsRail.astro';
+import Notes from '../../components/Notes.astro';
+import Prose from '../../components/Prose.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import SourceNote from '../../components/SourceNote.astro';
+import { pageLang, t } from '../../lib/i18n';
+import { textLines } from '../../lib/inline';
+import { toAscii, truncate } from '../../lib/page-meta';
+import { formatCount, sourceGroup } from '../../lib/rail';
+import { resolveText } from '../../lib/text';
+import { KNOWN_METAFILE_TYPES, type MetafileEntry } from '../../loaders/xml-types';
+import { getRefIndex, getSiteModel } from '../../model/build-context';
+import { schemaSourceUrl, slugify } from '../../model/site-model';
+
+const model = await getSiteModel();
+const index = await getRefIndex();
+const locals = Astro.locals;
+const lang = pageLang(Astro.currentLocale);
+const { metafiles, scannedDirectories } = model.xml;
+const file = 'meta/metafiles.yaml';
+
+const byType = new Map<string, MetafileEntry[]>();
+for (const m of metafiles) byType.set(m.metaFileType, [...(byType.get(m.metaFileType) ?? []), m]);
+const known = KNOWN_METAFILE_TYPES as readonly string[];
+const groups = [...byType.entries()]
+  .sort(([a], [b]) => (known.indexOf(a) + 1 || 99) - (known.indexOf(b) + 1 || 99) || a.localeCompare(b, 'en'))
+  .map(([type, entries]) => ({
+    type,
+    label: known.includes(type) ? t(`site.metaFileType.${type}`, undefined, locals) : type,
+    entries,
+  }));
+
+const rail: FactGroup[] = [
+  {
+    title: t('site.rail.counts', undefined, locals),
+    icon: 'document',
+    rows: [
+      { key: t('site.rail.entries', undefined, locals), value: formatCount(metafiles.length, lang) },
+      { key: t('site.rail.directories', undefined, locals), value: formatCount(scannedDirectories.length, lang) },
+    ],
+  },
+  sourceGroup(model.schemaTag, locals, [{ file }]),
+];
+
+const headings = [
+  ...groups.map((g) => ({ depth: 2, slug: slugify(g.type), text: g.label })),
+  ...(scannedDirectories.length
+    ? [{ depth: 2, slug: 'scanned-directories', text: t('site.heading.scannedDirectories', undefined, locals) }]
+    : []),
+];
+const title = t('site.title.files', undefined, locals);
+const description = truncate(
+  toAscii(t('site.describe.files', { count: formatCount(metafiles.length, lang), dirs: formatCount(scannedDirectories.length, lang) }, locals)),
+);
+const pair = t('site.sep.pair', undefined, locals);
+---
+<StarlightPage frontmatter={{ title, description, tableOfContents: false }} headings={headings}>
+  <Datasheet rail={rail} title={title} outline={headings} identifier={false}>
+    {
+      groups.map((g) => (
+        <section>
+          <SectionHeading level={2} icon="document" label={g.label} id={slugify(g.type)} />
+          {g.entries.map((m) => (
+            <article class="file-entry">
+              <SectionHeading level={3} label={m.path} id={slugify(m.path)} identifier />
+              {m.types && m.types.length > 0 && (
+                <div class="file-entry__types">
+                  <span class="file-entry__key">{t('site.files.types', undefined, locals)}{pair}</span>
+                  <ChipList kind="xmlType" names={m.types} index={index} />
+                </div>
+              )}
+              {m.duplicateNames && <p class="file-entry__fact">{t('site.files.duplicates', { mode: m.duplicateNames }, locals)}</p>}
+              {resolveText(m.description, lang) && <Prose lines={textLines(resolveText(m.description, lang))} />}
+              <Notes notes={m.notes} />
+            </article>
+          ))}
+        </section>
+      ))
+    }
+    {
+      scannedDirectories.length > 0 && (
+        <section>
+          <SectionHeading level={2} icon="open-book" label={t('site.heading.scannedDirectories', undefined, locals)} id="scanned-directories" />
+          {scannedDirectories.map((d) => (
+            <article class="file-entry">
+              <SectionHeading level={3} label={d.path} id={slugify(d.path)} identifier />
+              {d.types && d.types.length > 0 && (
+                <div class="file-entry__types">
+                  <span class="file-entry__key">{t('site.files.types', undefined, locals)}{pair}</span>
+                  <ChipList kind="xmlType" names={d.types} index={index} />
+                </div>
+              )}
+              {resolveText(d.description, lang) && <Prose lines={textLines(resolveText(d.description, lang))} />}
+              <Notes notes={d.notes} />
+            </article>
+          ))}
+        </section>
+      )
+    }
+    <SourceNote kind="schema" version={model.schemaTag} href={schemaSourceUrl(model.schemaTag, file)} file={file} />
+  </Datasheet>
+</StarlightPage>
+
+<style>
+  .file-entry {
+    padding-block: 0.25rem 0.75rem;
+    border-bottom: 1px dotted var(--line);
+  }
+  .file-entry :global(.section-heading) {
+    margin-block: 0.75rem 0.25rem;
+    font-size: var(--sl-text-base);
+  }
+  .file-entry__types {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem;
+    font-size: var(--sl-text-sm);
+  }
+  .file-entry__types :global(.chip-list) {
+    margin: 0;
+  }
+  .file-entry__key,
+  .file-entry__fact {
+    color: var(--muted);
+    font-size: var(--sl-text-sm);
+  }
+  .file-entry :global(p) {
+    margin-block: 0.35rem;
+  }
+</style>

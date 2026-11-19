@@ -35,7 +35,7 @@ const rows = tags.map((tag) => ({
     {
       rows.map(({ tag, notes, source }) => (
         <tr>
-          <td class="mono"><Ref kind="xmlTag" name={tag.tag} strict={false} index={index} /></td>
+          <td class="mono"><Ref kind="xmlTag" name={tag.tag} strict={false} chip source={source} index={index} /></td>
           <td class="mono">{tag.type}</td>
           <td>{tag.referenceKind && <SchemaTarget of={tag} index={index} source={source} />}</td>
           <td>{tag.multipleAllowed && yes}</td>
@@ -75,6 +75,21 @@ const rows = tags.map((tag) => ({
   }
   .mono {
     font-family: var(--font-mono);
+    overflow-wrap: break-word;
+  }
+  /* Most tag names fit the first column whole; the very long ones wrap inside their chip. */
+  th:first-child {
+    min-width: 17rem;
+  }
+  th:nth-child(2) {
+    min-width: 12rem;
+  }
+  td:nth-child(2) {
+    overflow-wrap: anywhere;
+  }
+  td :global(.ref-chip) {
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
   .note-badge {
     display: inline-block;

@@ -1,0 +1,54 @@
+---
+/** A wrapping list of reference chips (lenient: an unknown name renders as a dashed chip). */
+import type { DiagnosticLevel } from '../loaders/sarif';
+import type { RefIndex, RefKind, RefSource } from '../model/refs';
+import Ref from './Ref.astro';
+
+interface Props {
+  kind: RefKind;
+  names: string[];
+  source?: RefSource;
+  /** Level per diagnostic name; colours diagnostic chips. */
+  levels?: Record<string, DiagnosticLevel | undefined>;
+  /** Overrides the build-wide index; for tests. */
+  index?: RefIndex;
+}
+
+const { kind, names, source, levels = {}, index } = Astro.props;
+---
+{
+  names.length > 0 && (
+    <ul class="chip-list">
+      {names.map((name) => (
+        <li>
+          <Ref kind={kind} name={name} level={levels[name]} strict={false} chip source={source} index={index} />
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+<style>
+  .chip-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .chip-list li {
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+  }
+  /* A name longer than the column wraps inside its chip instead of widening the page. */
+  .chip-list :global(.ref-chip) {
+    max-width: 100%;
+  }
+  .chip-list :global(.ref-chip__label) {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+</style>

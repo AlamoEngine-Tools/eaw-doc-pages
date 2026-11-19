@@ -1,0 +1,71 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { getCollection } from 'astro:content';
+import Datasheet from '../../../components/Datasheet.astro';
+import type { FactGroup } from '../../../components/FactsRail.astro';
+import KindPredicate from '../../../components/KindPredicate.astro';
+import Notes from '../../../components/Notes.astro';
+import Prose from '../../../components/Prose.astro';
+import ReferencedBy from '../../../components/ReferencedBy.astro';
+import SectionHeading from '../../../components/SectionHeading.astro';
+import SourceNote from '../../../components/SourceNote.astro';
+import { pageLang, t } from '../../../lib/i18n';
+import { textLines } from '../../../lib/inline';
+import { pageDescription } from '../../../lib/page-meta';
+import { formatCount, sourceGroup } from '../../../lib/rail';
+import { resolveText } from '../../../lib/text';
+import { luaFunctionsTargeting } from '../../../lib/xml-pages';
+import { referencedBy } from '../../../loaders/xml';
+import type { KindEntry } from '../../../loaders/xml-types';
+import { getRefIndex, getSiteModel } from '../../../model/build-context';
+import { schemaSourceUrl } from '../../../model/site-model';
+
+export async function getStaticPaths() {
+  return (await getCollection('xmlKinds')).map((e) => ({ params: { kind: e.id }, props: { entry: e.data as KindEntry } }));
+}
+
+const { entry } = Astro.props as { entry: KindEntry };
+const model = await getSiteModel();
+const index = await getRefIndex();
+const locals = Astro.locals;
+const lang = pageLang(Astro.currentLocale);
+const name = entry.kind;
+const file = 'kinds.yaml';
+const tags = referencedBy(model.xml, name);
+const lua = luaFunctionsTargeting(model, 'XmlObject', name);
+const text = resolveText(entry.description, lang);
+const hasPredicate = [entry.behaviors, entry.flags, entry.memberOf].some((l) => (l?.length ?? 0) > 0);
+
+const rail: FactGroup[] = [
+  {
+    title: t('site.rail.object', undefined, locals),
+    icon: 'analytics',
+    rows: [{ key: t('site.rail.references', undefined, locals), value: formatCount(tags.length + lua.length, lang) }],
+  },
+  sourceGroup(model.schemaTag, locals, [{ file }]),
+];
+
+const headings = [
+  hasPredicate && { depth: 2, slug: 'predicate', text: t('site.heading.predicate', undefined, locals) },
+  tags.length && { depth: 2, slug: 'referenced-by', text: t('site.heading.referencedBy', undefined, locals) },
+  lua.length && { depth: 2, slug: 'lua-references', text: t('site.heading.luaReferences', undefined, locals) },
+].filter((h) => !!h);
+const title = t('site.title.kind', { name }, locals);
+const description = pageDescription('kind', { name, description: entry.description }, locals, lang);
+---
+<StarlightPage frontmatter={{ title, description, tableOfContents: false }} headings={headings}>
+  <Datasheet rail={rail} title={title} subtitle={t('site.subtitle.kind', undefined, locals)} outline={headings}>
+    {text && <div class="lead"><Prose lines={textLines(text)} /></div>}
+    <Notes notes={entry.notes} />
+    {
+      hasPredicate && (
+        <section>
+          <SectionHeading level={2} icon="analytics" label={t('site.heading.predicate', undefined, locals)} id="predicate" />
+          <KindPredicate kind={entry} index={index} />
+        </section>
+      )
+    }
+    <ReferencedBy tags={tags} lua={lua} index={index} />
+    <SourceNote kind="schema" version={model.schemaTag} href={schemaSourceUrl(model.schemaTag, file)} file={file} />
+  </Datasheet>
+</StarlightPage>

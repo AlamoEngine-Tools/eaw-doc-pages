@@ -1,0 +1,51 @@
+---
+/**
+ * The generated index lists of the XML reference: types, enums, sets and kinds as chips, each
+ * under its section heading. Used inside `src/content/docs/xml/index.mdx` and by the index pages.
+ */
+import { t } from '../lib/i18n';
+import { getRefIndex, getSiteModel } from '../model/build-context';
+import type { RefIndex, RefKind } from '../model/refs';
+import type { SiteModel } from '../model/site-model';
+import ChipList from './ChipList.astro';
+import ColourKey from './ColourKey.astro';
+import SectionHeading from './SectionHeading.astro';
+
+export type IndexList = 'types' | 'enums' | 'sets' | 'kinds';
+
+interface Props {
+  lists?: IndexList[];
+  /** Section headings above each list (off when the page title already names the one list). */
+  headings?: boolean;
+  /** The colour key under the first list (for pages without a datasheet, which carries its own). */
+  colourKey?: boolean;
+  /** Override the build's model and index; for tests. */
+  model?: SiteModel;
+  index?: RefIndex;
+}
+
+const { lists = ['types', 'enums', 'sets', 'kinds'], headings = true, colourKey = false } = Astro.props;
+const model = Astro.props.model ?? (await getSiteModel());
+const index = Astro.props.index ?? (await getRefIndex());
+const locals = Astro.locals;
+const byEn = (a: string, b: string) => a.localeCompare(b, 'en');
+
+const SOURCES: Record<IndexList, { kind: RefKind; names: () => string[]; icon: 'puzzle' | 'list-format' | 'database' | 'analytics' }> = {
+  types: { kind: 'xmlType', names: () => model.xml.types.map((x) => x.typeName), icon: 'puzzle' },
+  enums: { kind: 'xmlEnum', names: () => model.xml.enums.map((x) => x.name), icon: 'list-format' },
+  sets: { kind: 'xmlSet', names: () => model.xml.sets.map((x) => x.name), icon: 'database' },
+  kinds: { kind: 'xmlKind', names: () => model.xml.kinds.map((x) => x.kind), icon: 'analytics' },
+};
+const sections = lists
+  .map((list) => ({ list, ...SOURCES[list], items: SOURCES[list].names().sort(byEn) }))
+  .filter((s) => s.items.length > 0);
+---
+{
+  sections.map((s, i) => (
+    <section class="xml-index-list" data-list={s.list}>
+      {headings && <SectionHeading level={2} icon={s.icon} label={t(`site.heading.${s.list}`, undefined, locals)} id={s.list} />}
+      <ChipList kind={s.kind} names={s.items} index={index} />
+      {colourKey && i === 0 && <ColourKey />}
+    </section>
+  ))
+}
