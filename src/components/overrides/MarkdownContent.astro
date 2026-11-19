@@ -1,0 +1,12 @@
+---
+/**
+ * Starlight's MarkdownContent, followed by the Giscus thread when the page's entry sets
+ * `comments: true`. Generated pages never set it, so they never carry comments.
+ */
+import Default from '@astrojs/starlight/components/MarkdownContent.astro';
+import Giscus from '../Giscus.astro';
+
+const comments = (Astro.locals.starlightRoute?.entry?.data as { comments?: boolean } | undefined)?.comments === true;
+---
+<Default><slot /></Default>
+{comments && <Giscus />}

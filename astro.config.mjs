@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import sitemap from '@astrojs/sitemap';
+import { redirects } from './src/redirects.ts';
 
 export default defineConfig({
   site: 'https://aet-sweaw-modding.readthedocs.io',
@@ -24,9 +25,45 @@ export default defineConfig({
         baseUrl: 'https://github.com/AlamoEngine-Tools/eaw-doc-pages/edit/main/',
       },
       lastUpdated: true,
+      // The 404 page is src/content/docs/404.md, rendered by the docs route; Starlight's own 404
+      // route would render the same entry a second time and conflict with it.
+      disable404Route: true,
+      components: {
+        // Appends the Giscus thread to hand-written pages that set `comments: true`.
+        MarkdownContent: './src/components/overrides/MarkdownContent.astro',
+      },
       // Sidebar labels: `label` is the English (root locale) text; a further locale adds its
       // label under `translations` keyed by its language tag (Starlight's own mechanism).
       sidebar: [
+        { label: 'Home', translations: {}, link: '/' },
+        {
+          label: 'Tools',
+          translations: {},
+          items: [
+            { slug: 'tools', label: 'Overview', translations: {} },
+            {
+              label: 'Empire at War tools',
+              translations: {},
+              items: [
+                { slug: 'tools/eaw', label: 'Overview', translations: {} },
+                { slug: 'tools/eaw/map_editor' },
+                { slug: 'tools/eaw/particle_editor' },
+                { slug: 'tools/eaw/alo_viewer' },
+              ],
+            },
+            {
+              label: 'Modelling and texturing',
+              translations: {},
+              items: [
+                { slug: 'tools/modelling', label: 'Overview', translations: {} },
+                { slug: 'tools/modelling/blender' },
+                { slug: 'tools/modelling/autodesk' },
+                { slug: 'tools/texturing/substance_suite' },
+              ],
+            },
+            { slug: 'tools/code/vscode' },
+          ],
+        },
         {
           label: 'XML',
           translations: {},
@@ -38,6 +75,7 @@ export default defineConfig({
             { label: 'Sets', translations: {}, link: '/xml/sets/' },
             { label: 'Kinds', translations: {}, link: '/xml/kinds/' },
             { label: 'Files', translations: {}, link: '/xml/files/' },
+            { slug: 'xml/story-events-and-rewards' },
             { label: 'Unresolved references', translations: {}, link: '/xml/unresolved-references/' },
           ],
         },
@@ -50,16 +88,23 @@ export default defineConfig({
             { label: 'Classes', translations: {}, link: '/lua/classes/' },
             { label: 'Libraries', translations: {}, link: '/lua/libraries/' },
             { label: 'Entry points', translations: {}, link: '/lua/entry-points/' },
+            { slug: 'lua/script-lifecycle' },
+            { slug: 'lua/script-categories' },
+            { slug: 'lua/tips' },
+            { slug: 'lua/known-issues' },
           ],
         },
         {
           label: 'Editor',
           translations: {},
-          items: [{ label: 'Diagnostics', translations: {}, link: '/editor/diagnostics/' }],
+          items: [
+            { label: 'Set-up', translations: {}, link: '/editor/' },
+            { label: 'Diagnostics', translations: {}, link: '/editor/diagnostics/' },
+          ],
         },
       ],
     }),
     sitemap(),
   ],
-  redirects: {},
+  redirects,
 });

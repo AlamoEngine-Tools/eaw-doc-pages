@@ -36,7 +36,11 @@ const loose = z.looseObject({});
 const siteStrings = z.object(Object.fromEntries(Object.keys(catalogue).map((key) => [key, z.string().optional()])));
 
 export const collections = {
-  docs: defineCollection({ loader: docsLoader(), schema: docsSchema() }),
+  docs: defineCollection({
+    loader: docsLoader(),
+    // `comments: true` on a hand-written page appends the Giscus thread (MarkdownContent override).
+    schema: docsSchema({ extend: z.object({ comments: z.boolean().optional() }) }),
+  }),
   i18n: defineCollection({ loader: i18nLoader(), schema: i18nSchema({ extend: siteStrings }) }),
 
   xmlTypes: defineCollection({

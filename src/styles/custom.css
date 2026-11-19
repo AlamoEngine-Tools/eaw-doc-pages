@@ -10,3 +10,36 @@ header.header {
   box-shadow: none;
   border-bottom: 1px solid var(--sl-color-hairline);
 }
+
+/* Inline SVG diagrams on hand-written pages: colours from currentColor and the tokens only. */
+.diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--ink);
+  font-family: var(--sl-font);
+  font-size: 14px;
+}
+.diagram .node {
+  fill: var(--panel);
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+}
+.diagram .edge {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.25;
+}
+.diagram .arrow {
+  fill: var(--muted);
+}
+.diagram text {
+  fill: currentColor;
+}
+.diagram text.label {
+  fill: var(--muted);
+}
+.diagram text.step {
+  fill: var(--accent);
+  font-weight: 600;
+}
