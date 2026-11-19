@@ -17,3 +17,8 @@ test('EditorFact joins ids and facts in the nominal form', async () => {
   expect(html).toMatch(/aetswg-003-0069[\s\S]*; [\s\S]*completion/);
   expect(html).not.toContain('Checked by the editor');
 });
+
+test('EditorFact colours chips by rule level', async () => {
+  const html = await render(EditorFact, { facts: [], diagnosticIds: ['aetswg-003-0069'], levels: { 'aetswg-003-0069': 'error' }, index: fx.index });
+  expect(html).toContain('data-level="error"');
+});

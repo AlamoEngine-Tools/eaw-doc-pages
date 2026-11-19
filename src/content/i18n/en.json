@@ -78,6 +78,15 @@
   "site.diagnostic.validation": "Validation",
   "site.diagnostic.retired": "Retired",
 
+  "site.refText.textureFile": "texture file",
+  "site.refText.modelFile": "model file",
+  "site.refText.audioFile": "audio file",
+  "site.refText.mapFile": "map file",
+  "site.refText.boneName": "bone",
+  "site.refText.localisationKey": "localisation key",
+  "site.refText.workspaceFile": "workspace file",
+  "site.refText.unknown": "unknown",
+
   "site.editor.label": "Editor",
   "site.editor.completion": "completion",
 

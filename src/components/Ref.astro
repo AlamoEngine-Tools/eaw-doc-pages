@@ -3,6 +3,7 @@
  * The one way a generated page links to another. `chip` renders the kind-coloured pill used on
  * generated pages (swatch, kind icon, monospace name); without it, a plain link.
  */
+import type { DiagnosticLevel } from '../loaders/sarif';
 import { getRefIndex } from '../model/build-context';
 import { resolveRef, type RefIndex, type RefKind, type RefSource } from '../model/refs';
 import KindIcon from './KindIcon.astro';
@@ -14,11 +15,14 @@ interface Props {
   source?: RefSource;
   label?: string;
   chip?: boolean;
+  /** A diagnostic's level: colours the chip and picks the severity glyph (default: warning colour). */
+  level?: DiagnosticLevel;
   /** Overrides the build-wide index; for tests. */
   index?: RefIndex;
 }
 
-const { kind, name, strict = true, source, label, chip = false, index } = Astro.props;
+const { kind, name, strict = true, source, label, chip = false, level, index } = Astro.props;
+const severity = kind === 'diagnostic' && level && level !== 'none' ? level : undefined;
 const url = resolveRef(index ?? (await getRefIndex()), kind, name);
 if (!url && strict) throw new Error(`Unresolved reference ${kind}:${name} in ${source?.file ?? 'page'}`);
 const text = label ?? name;
@@ -26,12 +30,12 @@ const text = label ?? name;
 {
   chip ? (
     url ? (
-      <a class="ref-chip" href={url} data-kind={kind}>
-        <span class="ref-chip__swatch" aria-hidden="true" /><KindIcon kind={kind} /><span class="ref-chip__label">{text}</span>
+      <a class="ref-chip" href={url} data-kind={kind} data-level={severity}>
+        <span class="ref-chip__swatch" aria-hidden="true" /><KindIcon kind={severity ?? kind} /><span class="ref-chip__label">{text}</span>
       </a>
     ) : (
-      <span class="ref-chip ref-chip--unresolved" data-kind={kind}>
-        <span class="ref-chip__swatch" aria-hidden="true" /><KindIcon kind={kind} /><span class="ref-chip__label">{text}</span>
+      <span class="ref-chip ref-chip--unresolved" data-kind={kind} data-level={severity}>
+        <span class="ref-chip__swatch" aria-hidden="true" /><KindIcon kind={severity ?? kind} /><span class="ref-chip__label">{text}</span>
       </span>
     )
   ) : url ? (
@@ -96,6 +100,12 @@ const text = label ?? name;
   }
   [data-kind='diagnostic'] {
     --chip: var(--kind-warning);
+  }
+  [data-kind='diagnostic'][data-level='error'] {
+    --chip: var(--kind-error);
+  }
+  [data-kind='diagnostic'][data-level='note'] {
+    --chip: var(--kind-note);
   }
   [data-kind='xmlTag'],
   [data-kind='xmlFile'] {

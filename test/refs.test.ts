@@ -60,7 +60,7 @@ test('xml tag lookup is case-insensitive', () =>
 test('refKindUnknownRendersText', () => {
   const w: string[] = [];
   const local = buildRefIndex(model, (m) => w.push(m));
-  expect(resolveSchemaRef(local, { referenceKind: 'SomethingNew', referenceType: 'X' })).toEqual({ text: 'SomethingNew' });
+  expect(resolveSchemaRef(local, { referenceKind: 'SomethingNew', referenceType: 'X' })).toEqual({ raw: 'SomethingNew' });
   expect(w.some((m) => m.includes('SomethingNew'))).toBe(true);
 });
 
@@ -68,11 +68,20 @@ test('resolveSchemaRef maps the known kinds', () => {
   expect(resolveSchemaRef(idx, { referenceKind: 'enum', enumName: 'AbilityFlagType' })).toEqual({ kind: 'xmlEnum', name: 'AbilityFlagType' });
   expect(resolveSchemaRef(idx, { referenceKind: 'hardcodedSet', referenceType: 'AbilityType' })).toEqual({ kind: 'xmlSet', name: 'AbilityType' });
   expect(resolveSchemaRef(idx, { referenceKind: 'xmlObject', referenceType: 'Faction' })).toEqual({ kind: 'xmlType', name: 'Faction' });
-  expect(resolveSchemaRef(idx, { referenceKind: 'textureFile' })).toEqual({ text: 'texture file' });
-  expect(resolveSchemaRef(idx, { referenceKind: 'boneName' })).toEqual({ text: 'bone' });
-  expect(resolveSchemaRef(idx, { referenceKind: 'localisationKey' })).toEqual({ text: 'localisation key' });
-  expect(resolveSchemaRef(idx, { referenceKind: 'workspaceFile', referenceType: 'StoryPlotManifest' })).toEqual({ text: 'workspace file' });
-  expect(resolveSchemaRef(idx, { referenceKind: 'unknown' })).toEqual({ text: 'unknown' });
+  expect(resolveSchemaRef(idx, { referenceKind: 'textureFile' })).toEqual({ textKey: 'site.refText.textureFile' });
+  expect(resolveSchemaRef(idx, { referenceKind: 'boneName' })).toEqual({ textKey: 'site.refText.boneName' });
+  expect(resolveSchemaRef(idx, { referenceKind: 'localisationKey' })).toEqual({ textKey: 'site.refText.localisationKey' });
+  expect(resolveSchemaRef(idx, { referenceKind: 'workspaceFile', referenceType: 'StoryPlotManifest' })).toEqual({ textKey: 'site.refText.workspaceFile' });
+  expect(resolveSchemaRef(idx, { referenceKind: 'unknown' })).toEqual({ textKey: 'site.refText.unknown' });
+  expect(resolveSchemaRef(idx, {})).toEqual({ textKey: 'site.refText.unknown' });
+});
+
+test('every refText key is in the catalogue', async () => {
+  const en = (await import('../src/content/i18n/en.json')).default as Record<string, string>;
+  for (const k of ['textureFile', 'modelFile', 'audioFile', 'mapFile', 'boneName', 'localisationKey', 'workspaceFile', 'unknown']) {
+    const r = resolveSchemaRef(idx, { referenceKind: k });
+    expect('textKey' in r && en[r.textKey]).toBeTruthy();
+  }
 });
 
 test('xmlObject resolves a kind name too', () => {

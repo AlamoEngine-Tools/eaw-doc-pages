@@ -3,6 +3,7 @@
  * The one-line editor fact: `Editor: <ids>; <facts>`, ids as diagnostic chips. Renders nothing
  * when there are neither facts nor ids. Fact strings are built (and localised) by the caller.
  */
+import type { DiagnosticLevel } from '../loaders/sarif';
 import { t } from '../lib/i18n';
 import type { RefIndex } from '../model/refs';
 import Ref from './Ref.astro';
@@ -10,11 +11,13 @@ import Ref from './Ref.astro';
 interface Props {
   facts: string[];
   diagnosticIds?: string[];
+  /** Level per diagnostic id, when known; colours the chips. */
+  levels?: Record<string, DiagnosticLevel | undefined>;
   /** Overrides the build-wide index; for tests. */
   index?: RefIndex;
 }
 
-const { facts, diagnosticIds = [], index } = Astro.props;
+const { facts, diagnosticIds = [], levels = {}, index } = Astro.props;
 const locals = Astro.locals;
 const label = t('site.editor.label', undefined, locals);
 const pair = t('site.sep.pair', undefined, locals);
@@ -28,7 +31,7 @@ const sep = t('site.sep.facts', undefined, locals);
       {diagnosticIds.map((id, i) => (
         <>
           {i > 0 && list}
-          <Ref kind="diagnostic" name={id} strict={false} chip index={index} />
+          <Ref kind="diagnostic" name={id} level={levels[id]} strict={false} chip index={index} />
         </>
       ))}
       {diagnosticIds.length > 0 && facts.length > 0 && sep}

@@ -40,23 +40,27 @@ export type RefIndex = {
 };
 
 export type SchemaRefInput = { referenceKind?: string; referenceType?: string; enumName?: string };
-export type SchemaRefResult = { kind: RefKind; name: string } | { text: string };
+/**
+ * A page reference, a catalogue key for a reference kind with no page (`site.refText.*`), or the
+ * raw `referenceKind` as written in the schema when the site does not know it.
+ */
+export type SchemaRefResult = { kind: RefKind; name: string } | { textKey: string } | { raw: string };
 
 const KINDS: RefKind[] = [
   'xmlType', 'xmlTag', 'xmlEnum', 'xmlSet', 'xmlKind', 'xmlFile',
   'luaFunction', 'luaClass', 'luaAlias', 'luaLibrary', 'diagnostic',
 ];
 
-/** Descriptions of reference kinds that have no page of their own, keyed lower-case. */
+/** Catalogue keys describing reference kinds that have no page of their own, keyed lower-case. */
 const KIND_TEXT: Record<string, string> = {
-  texturefile: 'texture file',
-  modelfile: 'model file',
-  audiofile: 'audio file',
-  mapfile: 'map file',
-  bonename: 'bone',
-  localisationkey: 'localisation key',
-  workspacefile: 'workspace file',
-  unknown: 'unknown',
+  texturefile: 'site.refText.textureFile',
+  modelfile: 'site.refText.modelFile',
+  audiofile: 'site.refText.audioFile',
+  mapfile: 'site.refText.mapFile',
+  bonename: 'site.refText.boneName',
+  localisationkey: 'site.refText.localisationKey',
+  workspacefile: 'site.refText.workspaceFile',
+  unknown: 'site.refText.unknown',
 };
 
 const keyOf = (kind: RefKind, name: string) => (kind === 'xmlTag' ? name.toLowerCase() : name);
@@ -103,9 +107,12 @@ function classify(index: RefIndex, ref: SchemaRefInput, warn?: (m: string) => vo
   }
   if (lower === 'enum') return { kind: 'xmlEnum', name: ref.enumName ?? '' };
   if (lower === 'hardcodedset') return { kind: 'xmlSet', name: ref.referenceType ?? '' };
-  if (lower && lower in KIND_TEXT) return { text: KIND_TEXT[lower] };
-  if (kind) warn?.(`unknown referenceKind '${kind}'`);
-  return { text: kind ?? KIND_TEXT.unknown };
+  if (lower && Object.hasOwn(KIND_TEXT, lower)) return { textKey: KIND_TEXT[lower] };
+  if (kind) {
+    warn?.(`unknown referenceKind '${kind}'`);
+    return { raw: kind };
+  }
+  return { textKey: KIND_TEXT.unknown };
 }
 
 export function resolveSchemaRef(index: RefIndex, ref: SchemaRefInput): SchemaRefResult {

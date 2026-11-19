@@ -45,6 +45,7 @@ const validating = validationId ? model.diagnostics.filter((d) => d.validationId
 const tagKey = group.key;
 const crossTag = model.diagnostics.filter((d) => !validating.includes(d) && d.tags.some((tag) => tag.toLowerCase() === tagKey));
 const diagnosticIds = [...validating, ...crossTag].map((d) => d.id);
+const levels = Object.fromEntries([...validating, ...crossTag].map((d) => [d.id, d.level]));
 
 const COMPLETES: RefKind[] = ['xmlEnum', 'xmlSet', 'xmlType', 'xmlKind'];
 const targetInput = entry.referenceKind ? entry : entry.enumName ? { referenceKind: 'enum', enumName: entry.enumName } : undefined;
@@ -114,7 +115,7 @@ const otherNotes = entry.notes?.filter((n) => n.kind !== 'Since');
             {validating.map((d) => (
               <>
                 {sep}
-                <Ref kind="diagnostic" name={d.id} strict={false} chip source={source} index={index} />
+                <Ref kind="diagnostic" name={d.id} level={d.level} strict={false} chip source={source} index={index} />
               </>
             ))}
           </li>
@@ -124,7 +125,7 @@ const otherNotes = entry.notes?.filter((n) => n.kind !== 'Since');
     {enumFile && <EnumValues enum={enumFile} />}
     <Notes notes={otherNotes} />
   </HoverCard>
-  <EditorFact facts={facts} diagnosticIds={diagnosticIds} index={index} />
+  <EditorFact facts={facts} diagnosticIds={diagnosticIds} levels={levels} index={index} />
 </section>
 
 <style>

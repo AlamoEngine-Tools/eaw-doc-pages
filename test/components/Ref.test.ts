@@ -61,6 +61,20 @@ test('Ref chip form carries data-kind, icon and label', async () => {
   expect(html).toContain('>AbilityFlagType<');
 });
 
+test('Ref chip for an error-level diagnostic carries data-level="error"', async () => {
+  const html = await render({ kind: 'diagnostic', name: 'aetswg-003-0069', chip: true, level: 'error' });
+  expect(html).toContain('data-kind="diagnostic"');
+  expect(html).toContain('data-level="error"');
+  expect(html).toContain('data-icon-kind="error"');
+  expect(html).toContain('aria-label="Error"');
+});
+
+test('a diagnostic chip without level keeps the warning default', async () => {
+  const html = await render({ kind: 'diagnostic', name: 'aetswg-003-0069', chip: true });
+  expect(html).not.toContain('data-level');
+  expect(html).toContain('data-icon-kind="diagnostic"');
+});
+
 test('unresolved lenient chip renders text, no link', async () => {
   const html = await render({ kind: 'xmlType', name: 'Nope', strict: false, chip: true });
   expect(html).toContain('ref-chip');
