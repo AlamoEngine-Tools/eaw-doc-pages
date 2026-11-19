@@ -1,6 +1,11 @@
 ---
+/**
+ * The one way a generated page links to another. `chip` renders the kind-coloured pill used on
+ * generated pages (swatch, kind icon, monospace name); without it, a plain link.
+ */
 import { getRefIndex } from '../model/build-context';
 import { resolveRef, type RefIndex, type RefKind, type RefSource } from '../model/refs';
+import KindIcon from './KindIcon.astro';
 
 interface Props {
   kind: RefKind;
@@ -8,12 +13,92 @@ interface Props {
   strict?: boolean;
   source?: RefSource;
   label?: string;
+  chip?: boolean;
   /** Overrides the build-wide index; for tests. */
   index?: RefIndex;
 }
 
-const { kind, name, strict = true, source, label, index } = Astro.props;
+const { kind, name, strict = true, source, label, chip = false, index } = Astro.props;
 const url = resolveRef(index ?? (await getRefIndex()), kind, name);
 if (!url && strict) throw new Error(`Unresolved reference ${kind}:${name} in ${source?.file ?? 'page'}`);
+const text = label ?? name;
 ---
-{url ? <a href={url} data-kind={kind}>{label ?? name}</a> : <code data-kind={kind}>{label ?? name}</code>}
+{
+  chip ? (
+    url ? (
+      <a class="ref-chip" href={url} data-kind={kind}>
+        <span class="ref-chip__swatch" aria-hidden="true" /><KindIcon kind={kind} /><span class="ref-chip__label">{text}</span>
+      </a>
+    ) : (
+      <span class="ref-chip ref-chip--unresolved" data-kind={kind}>
+        <span class="ref-chip__swatch" aria-hidden="true" /><KindIcon kind={kind} /><span class="ref-chip__label">{text}</span>
+      </span>
+    )
+  ) : url ? (
+    <a href={url} data-kind={kind}>{text}</a>
+  ) : (
+    <code data-kind={kind}>{text}</code>
+  )
+}
+
+<style>
+  .ref-chip {
+    --chip: var(--kind-tag);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    padding: 0.05em 0.6em 0.05em 0.5em;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-chip);
+    background: var(--panel);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: var(--text-chip);
+    line-height: 1.6;
+    text-decoration: none;
+    white-space: nowrap;
+    vertical-align: baseline;
+  }
+  a.ref-chip:hover {
+    border-color: var(--chip);
+  }
+  .ref-chip--unresolved {
+    border-style: dashed;
+    color: var(--muted);
+  }
+  .ref-chip__swatch {
+    width: var(--swatch);
+    height: var(--swatch);
+    border-radius: 1px;
+    background: var(--chip);
+    flex: none;
+  }
+  .ref-chip :global(.kind-icon) {
+    color: var(--chip);
+  }
+  [data-kind='xmlType'] {
+    --chip: var(--kind-type);
+  }
+  [data-kind='xmlKind'] {
+    --chip: var(--kind-kind);
+  }
+  [data-kind='xmlEnum'] {
+    --chip: var(--kind-enum);
+  }
+  [data-kind='xmlSet'] {
+    --chip: var(--kind-set);
+  }
+  [data-kind='luaFunction'],
+  [data-kind='luaClass'],
+  [data-kind='luaAlias'],
+  [data-kind='luaLibrary'] {
+    --chip: var(--kind-lua);
+  }
+  [data-kind='diagnostic'] {
+    --chip: var(--kind-warning);
+  }
+  [data-kind='xmlTag'],
+  [data-kind='xmlFile'] {
+    --chip: var(--kind-tag);
+  }
+</style>

@@ -79,3 +79,8 @@ export const luaFunctionUrl = (name: string) => {
 export const luaLibraryUrl = (name: string) => `/lua/libraries/${name}/`;
 export const diagnosticUrl = (id: string) => `/editor/diagnostics/${id}/`;
 export const diagnosticGroupUrl = (group: string) => `/editor/diagnostics/${slugify(group)}/`;
+
+export const SCHEMA_REPOSITORY = 'AlamoEngine-Tools/eaw-schema';
+/** The schema YAML on GitHub at the pinned tag; `file` is relative to `eaw/`, `line` 1-based (0: no anchor). */
+export const schemaSourceUrl = (tag: string, file: string, line?: number) =>
+  `https://github.com/${SCHEMA_REPOSITORY}/blob/${tag}/eaw/${file}${line ? `#L${line}` : ''}`;

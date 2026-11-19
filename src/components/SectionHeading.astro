@@ -1,0 +1,37 @@
+---
+/** A content section heading on a generated page: an icon before the noun, uppercase group style. */
+import { Icon } from '@astrojs/starlight/components';
+import type { StarlightIcon } from '@astrojs/starlight/types';
+
+interface Props {
+  level: 2 | 3 | 4 | 5;
+  label: string;
+  icon?: StarlightIcon;
+  id?: string;
+}
+
+const { level, label, icon, id } = Astro.props;
+const Tag = `h${level}` as const;
+---
+<Tag class="section-heading" id={id}>{icon && <Icon name={icon} />}{label}</Tag>
+
+<style>
+  .section-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    margin-block: 1.5rem 0.5rem;
+    color: var(--muted);
+    font-family: var(--__sl-font);
+    font-size: var(--text-group);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+  .section-heading :global(svg) {
+    flex: none;
+    width: 1.1em;
+    height: 1.1em;
+  }
+</style>

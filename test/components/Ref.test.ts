@@ -51,6 +51,23 @@ test('strict Ref throws with the source file', async () => {
   await expect(render({ kind: 'xmlType', name: 'Nope', source: { file: 'x.mdx', context: '' } })).rejects.toThrow('x.mdx');
 });
 
+test('Ref chip form carries data-kind, icon and label', async () => {
+  const html = await render({ kind: 'xmlEnum', name: 'AbilityFlagType', chip: true });
+  expect(html).toContain('href="/xml/enums/AbilityFlagType/"');
+  expect(html).toContain('data-kind="xmlEnum"');
+  expect(html).toContain('ref-chip');
+  expect(html).toContain('<svg');
+  expect(html).toContain('aria-label="Enum"');
+  expect(html).toContain('>AbilityFlagType<');
+});
+
+test('unresolved lenient chip renders text, no link', async () => {
+  const html = await render({ kind: 'xmlType', name: 'Nope', strict: false, chip: true });
+  expect(html).toContain('ref-chip');
+  expect(html).toContain('>Nope<');
+  expect(html).not.toContain('href');
+});
+
 test('lenient Ref renders the name as text', async () => {
   const html = await render({ kind: 'xmlType', name: 'Nope', strict: false });
   expect(html).toContain('<code');

@@ -1,0 +1,71 @@
+---
+/**
+ * The editor's hover as a card: a monospace header, an optional status at the right, a
+ * hairline, then the body. The entry components build on it; it is also the chip preview.
+ */
+interface Props {
+  /** Optional id for the card element (anchors, previews). */
+  id?: string;
+}
+
+const { id } = Astro.props;
+const hasStatus = Astro.slots.has('status');
+const hasBody = Astro.slots.has('default');
+---
+<article class="hover-card" id={id}>
+  <header class="hover-card__head">
+    <div class="hover-card__title"><slot name="header" /></div>
+    {hasStatus && <div class="hover-card__status"><slot name="status" /></div>}
+  </header>
+  {hasBody && <div class="hover-card__body"><slot /></div>}
+</article>
+
+<style>
+  .hover-card {
+    margin-block: 1rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-card);
+    background: var(--panel);
+    box-shadow: var(--shadow-card);
+    color: var(--ink);
+  }
+  .hover-card__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    padding: 0.5rem 0.75rem;
+    font-family: var(--font-mono);
+    font-size: var(--sl-text-sm);
+  }
+  .hover-card__head:not(:last-child) {
+    border-bottom: 1px solid var(--line);
+  }
+  .hover-card__head :global(code) {
+    padding: 0;
+    background: none;
+    font-size: inherit;
+  }
+  .hover-card__title {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    color: var(--ink);
+  }
+  .hover-card__status {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    color: var(--muted);
+    font-size: var(--sl-text-xs);
+  }
+  .hover-card__body {
+    padding: 0.75rem;
+  }
+  .hover-card__body > :global(:first-child) {
+    margin-top: 0;
+  }
+  .hover-card__body > :global(:last-child) {
+    margin-bottom: 0;
+  }
+</style>

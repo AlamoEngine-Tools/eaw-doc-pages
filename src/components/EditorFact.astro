@@ -1,0 +1,48 @@
+---
+/**
+ * The one-line editor fact: `Editor: <ids>; <facts>`, ids as diagnostic chips. Renders nothing
+ * when there are neither facts nor ids. Fact strings are built (and localised) by the caller.
+ */
+import { t } from '../lib/i18n';
+import type { RefIndex } from '../model/refs';
+import Ref from './Ref.astro';
+
+interface Props {
+  facts: string[];
+  diagnosticIds?: string[];
+  /** Overrides the build-wide index; for tests. */
+  index?: RefIndex;
+}
+
+const { facts, diagnosticIds = [], index } = Astro.props;
+const locals = Astro.locals;
+const label = t('site.editor.label', undefined, locals);
+const pair = t('site.sep.pair', undefined, locals);
+const list = t('site.sep.list', undefined, locals);
+const sep = t('site.sep.facts', undefined, locals);
+---
+{
+  (facts.length > 0 || diagnosticIds.length > 0) && (
+    <p class="editor-fact">
+      <span class="editor-fact__key">{label}{pair}</span>
+      {diagnosticIds.map((id, i) => (
+        <>
+          {i > 0 && list}
+          <Ref kind="diagnostic" name={id} strict={false} chip index={index} />
+        </>
+      ))}
+      {diagnosticIds.length > 0 && facts.length > 0 && sep}
+      {facts.join(sep)}
+    </p>
+  )
+}
+
+<style>
+  .editor-fact {
+    color: var(--muted);
+    font-size: var(--sl-text-sm);
+  }
+  .editor-fact__key {
+    color: var(--muted);
+  }
+</style>

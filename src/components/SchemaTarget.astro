@@ -1,0 +1,18 @@
+---
+/**
+ * What a schema value names (`referenceKind`/`referenceType`/`enumName`): a lenient chip when it
+ * is a page kind, else the descriptive text.
+ */
+import { resolveSchemaRef, type RefIndex, type RefSource, type SchemaRefInput } from '../model/refs';
+import Ref from './Ref.astro';
+
+interface Props {
+  of: SchemaRefInput;
+  index: RefIndex;
+  source?: RefSource;
+}
+
+const { of, index, source } = Astro.props;
+const target = resolveSchemaRef(index, of);
+---
+{'kind' in target ? <Ref kind={target.kind} name={target.name} strict={false} chip source={source} index={index} /> : <span class="schema-target-text">{target.text}</span>}

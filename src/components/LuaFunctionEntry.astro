@@ -1,0 +1,38 @@
+---
+/**
+ * One Lua function as an anchored entry: heading (id = the function name, or the member name of
+ * a `Class.Member`), then its hover card with the signature, the doc text and the parameters.
+ */
+import AnchorHeading from '@astrojs/starlight/components/AnchorHeading.astro';
+import type { LuaFunction } from '../loaders/lua-types';
+import type { RefIndex } from '../model/refs';
+import HoverCard from './HoverCard.astro';
+import LuaSignature from './LuaSignature.astro';
+import ParamTable from './ParamTable.astro';
+import Prose from './Prose.astro';
+
+interface Props {
+  fn: LuaFunction;
+  index: RefIndex;
+  headingLevel: 2 | 3 | 4;
+}
+
+const { fn, index, headingLevel } = Astro.props;
+const dot = fn.name.indexOf('.');
+const id = dot > 0 ? fn.name.slice(dot + 1) : fn.name;
+const subLevel = (headingLevel + 1) as 3 | 4 | 5;
+---
+<section class="lua-function-entry">
+  <AnchorHeading level={headingLevel} id={id}>{fn.name}</AnchorHeading>
+  <HoverCard>
+    <LuaSignature slot="header" fn={fn} index={index} />
+    <Prose lines={fn.doc} />
+    <ParamTable fn={fn} index={index} headingLevel={subLevel} />
+  </HoverCard>
+</section>
+
+<style>
+  .lua-function-entry :global(.sl-heading-wrapper) {
+    font-family: var(--font-mono);
+  }
+</style>

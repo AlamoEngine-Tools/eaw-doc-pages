@@ -1,0 +1,155 @@
+---
+/**
+ * One owner's section of a tag page, as the tag's hover card: `<Type>::<Tag>` with the value
+ * shape as status; then the description (or a `Describe this tag` link), the facts (value,
+ * slots, target, repeats, repeat and variant mode, validation), the enum inline, the notes;
+ * then the editor fact.
+ */
+import type { TagGroup } from '../loaders/xml';
+import { pageLang, t } from '../lib/i18n';
+import { textLines } from '../lib/inline';
+import { resolveText } from '../lib/text';
+import { resolveRef, resolveSchemaRef, type RefIndex, type RefKind } from '../model/refs';
+import { schemaSourceUrl, type SiteModel } from '../model/site-model';
+import EditorFact from './EditorFact.astro';
+import EnumValues from './EnumValues.astro';
+import HoverCard from './HoverCard.astro';
+import Notes from './Notes.astro';
+import Prose from './Prose.astro';
+import Ref from './Ref.astro';
+import SchemaTarget from './SchemaTarget.astro';
+import SectionHeading from './SectionHeading.astro';
+
+interface Props {
+  owner: TagGroup['owners'][number];
+  group: TagGroup;
+  model: SiteModel;
+  index: RefIndex;
+  showHeading: boolean;
+}
+
+const { owner, group, model, index, showHeading } = Astro.props;
+const { entry } = owner;
+const locals = Astro.locals;
+const lang = pageLang(Astro.currentLocale);
+const pair = t('site.sep.pair', undefined, locals);
+const sep = t('site.sep.facts', undefined, locals);
+const source = { file: owner.file, line: owner.line || undefined, context: `${owner.typeName}.${owner.spelling}` };
+
+const description = resolveText(entry.description, lang);
+const describeHref = schemaSourceUrl(model.schemaTag, owner.file, owner.line);
+
+const enumFile = entry.enumName ? model.xml.enums.find((e) => e.name === entry.enumName) : undefined;
+const validationId = entry.validationOverride?.validationId;
+const validating = validationId ? model.diagnostics.filter((d) => d.validationId === validationId) : [];
+const tagKey = group.key;
+const crossTag = model.diagnostics.filter((d) => !validating.includes(d) && d.tags.some((tag) => tag.toLowerCase() === tagKey));
+const diagnosticIds = [...validating, ...crossTag].map((d) => d.id);
+
+const COMPLETES: RefKind[] = ['xmlEnum', 'xmlSet', 'xmlType', 'xmlKind'];
+const targetInput = entry.referenceKind ? entry : entry.enumName ? { referenceKind: 'enum', enumName: entry.enumName } : undefined;
+const target = targetInput ? resolveSchemaRef(index, targetInput) : undefined;
+const completes = !!target && 'kind' in target && COMPLETES.includes(target.kind) && !!resolveRef(index, target.kind, target.name);
+const facts = completes ? [t('site.editor.completion', undefined, locals)] : [];
+
+const since = entry.notes?.find((n) => n.kind === 'Since')?.value;
+const otherNotes = entry.notes?.filter((n) => n.kind !== 'Since');
+---
+<section class="xml-tag-entry" data-owner={owner.typeName}>
+  {showHeading && <SectionHeading level={2} icon="puzzle" label={owner.typeName} id={owner.typeName} />}
+  <HoverCard>
+    <code slot="header">{owner.typeName}::{owner.spelling}</code>
+    <span slot="status" class="status">
+      <code>{entry.type}</code>
+      {since && <span>{t('site.note.since', { value: since }, locals)}</span>}
+    </span>
+    {
+      description ? (
+        <Prose lines={textLines(description)} />
+      ) : (
+        <p class="describe"><a href={describeHref}>{t('site.tag.describe', undefined, locals)}</a></p>
+      )
+    }
+    <ul class="fact-grid">
+      <li>{t('site.tag.value', undefined, locals)}{pair}<code>{entry.type}</code></li>
+      {
+        entry.slots && entry.slots.length > 0 && (
+          <li>
+            {t('site.tag.slots', undefined, locals)}
+            {pair}(
+            {entry.slots.map((slot, i) => (
+              <>
+                {i > 0 && t('site.sep.list', undefined, locals)}
+                <code>{slot.label}</code>
+                {slot.referenceKind && (
+                  <>
+                    {pair}
+                    <SchemaTarget of={slot} index={index} source={{ ...source, context: `${source.context} slot ${slot.label}` }} />
+                  </>
+                )}
+              </>
+            ))}
+            )
+          </li>
+        )
+      }
+      {
+        target && (
+          <li>
+            {t('site.tag.target', undefined, locals)}
+            {pair}
+            <SchemaTarget of={targetInput!} index={index} source={source} />
+          </li>
+        )
+      }
+      {entry.multipleAllowed && <li>{t('site.tag.repeats', { value: t('site.value.yes', undefined, locals) }, locals)}</li>}
+      {entry.repeatMode && <li>{t('site.tag.repeatMode', { value: entry.repeatMode }, locals)}</li>}
+      {entry.variantMode && <li>{t('site.tag.variantMode', { value: entry.variantMode }, locals)}</li>}
+      {
+        validationId && (
+          <li>
+            {t('site.tag.validation', undefined, locals)}
+            {pair}
+            <code>{validationId}</code>
+            {validating.map((d) => (
+              <>
+                {sep}
+                <Ref kind="diagnostic" name={d.id} strict={false} chip source={source} index={index} />
+              </>
+            ))}
+          </li>
+        )
+      }
+    </ul>
+    {enumFile && <EnumValues enum={enumFile} />}
+    <Notes notes={otherNotes} />
+  </HoverCard>
+  <EditorFact facts={facts} diagnosticIds={diagnosticIds} index={index} />
+</section>
+
+<style>
+  .status {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .fact-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.75rem;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--sl-text-sm);
+  }
+  .fact-grid li {
+    margin: 0;
+    min-width: 0;
+  }
+  .fact-grid code {
+    font-family: var(--font-mono);
+  }
+  .describe a {
+    font-size: var(--sl-text-sm);
+  }
+</style>

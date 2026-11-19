@@ -1,0 +1,90 @@
+---
+/**
+ * The datasheet's facts rail: groups of key/value rows (muted key, right-aligned value, dotted
+ * hairline between rows). A value is text or a reference, rendered as a lenient chip.
+ */
+import { Icon } from '@astrojs/starlight/components';
+import type { StarlightIcon } from '@astrojs/starlight/types';
+import type { RefIndex, RefKind } from '../model/refs';
+import Ref from './Ref.astro';
+
+export type FactValue = string | { kind: RefKind; name: string };
+export type FactGroup = { title: string; icon?: StarlightIcon; rows: { key: string; value: FactValue }[] };
+
+interface Props {
+  groups: FactGroup[];
+  /** Overrides the build-wide index; for tests. */
+  index?: RefIndex;
+}
+
+const { groups, index } = Astro.props;
+const shown = groups.filter((g) => g.rows.length > 0);
+---
+{
+  shown.length > 0 && (
+    <aside class="facts-rail">
+      {shown.map((g) => (
+        <section class="facts-rail__group">
+          <h2 class="facts-rail__title">{g.icon && <Icon name={g.icon} />}{g.title}</h2>
+          <dl>
+            {g.rows.map((r) => (
+              <div class="facts-rail__row">
+                <dt>{r.key}</dt>
+                <dd>{typeof r.value === 'string' ? r.value : <Ref kind={r.value.kind} name={r.value.name} strict={false} chip index={index} />}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ))}
+    </aside>
+  )
+}
+
+<style>
+  .facts-rail {
+    font-size: var(--sl-text-sm);
+    color: var(--ink);
+  }
+  .facts-rail__group + .facts-rail__group {
+    margin-top: 1.25rem;
+  }
+  .facts-rail__title {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    margin: 0 0 0.25rem;
+    color: var(--muted);
+    font-size: var(--text-group);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+  .facts-rail__title :global(svg) {
+    flex: none;
+  }
+  dl {
+    margin: 0;
+  }
+  .facts-rail__row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin: 0;
+    padding-block: 0.3rem;
+  }
+  .facts-rail__row + .facts-rail__row {
+    border-top: 1px dotted var(--line-strong);
+  }
+  dt {
+    color: var(--muted);
+    font-weight: 400;
+  }
+  dd {
+    margin: 0;
+    min-width: 0;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+</style>

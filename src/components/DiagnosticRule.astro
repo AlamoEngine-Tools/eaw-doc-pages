@@ -1,0 +1,152 @@
+---
+/**
+ * A diagnostic rule as its hover card: Id, Name, Group, Level, Description, Tags, Elements and
+ * Validation (each only when present), a Retired callout, then the suppression snippet.
+ */
+import { Aside } from '@astrojs/starlight/components';
+import suppression from '../content/snippets/suppression.md?raw';
+import type { DiagnosticRule } from '../loaders/sarif';
+import { matchElementToType } from '../loaders/sarif';
+import type { TagRef } from '../loaders/xml';
+import { t } from '../lib/i18n';
+import { inlineHtml, textLines } from '../lib/inline';
+import { diagnosticGroupUrl } from '../model/site-model';
+import type { RefIndex } from '../model/refs';
+import HoverCard from './HoverCard.astro';
+import KindIcon from './KindIcon.astro';
+import Prose from './Prose.astro';
+import Ref from './Ref.astro';
+import SectionHeading from './SectionHeading.astro';
+
+interface Props {
+  rule: DiagnosticRule;
+  index: RefIndex;
+  typeNames: string[];
+  /** Tags whose `validationOverride.validationId` is the rule's (from `tagsWithValidationId`). */
+  validationTags?: TagRef[];
+}
+
+const { rule, index, typeNames, validationTags = [] } = Astro.props;
+const locals = Astro.locals;
+const label = (key: string) => t(`site.diagnostic.${key}`, undefined, locals);
+const source = { file: 'diagnostics', context: `rule ${rule.id}` };
+const level = rule.level && rule.level !== 'none' ? rule.level : undefined;
+const elements = rule.elements.map((e) => ({ element: e, type: matchElementToType(e, typeNames) }));
+const snippet = textLines(suppression)
+  .filter((l) => l.startsWith('- '))
+  .map((l) => inlineHtml(l.slice(2).replaceAll('<id>', rule.id)));
+---
+<HoverCard id={rule.id}>
+  <code slot="header">{rule.id}</code>
+  {
+    level && (
+      <span slot="status" class="severity" data-level={level}>
+        <KindIcon kind={level} decorative />
+        {t(`site.severity.${level}`, undefined, locals)}
+      </span>
+    )
+  }
+  <dl class="rule-facts">
+    <dt>{label('id')}</dt>
+    <dd><code>{rule.id}</code></dd>
+    <dt>{label('name')}</dt>
+    <dd><code>{rule.name}</code></dd>
+    <dt>{label('group')}</dt>
+    <dd><a href={diagnosticGroupUrl(rule.group)}>{rule.group}</a></dd>
+    {
+      level && (
+        <>
+          <dt>{label('level')}</dt>
+          <dd>{t(`site.severity.${level}`, undefined, locals)}</dd>
+        </>
+      )
+    }
+    {
+      rule.fullDescription && (
+        <>
+          <dt>{label('description')}</dt>
+          <dd><Prose lines={textLines(rule.fullDescription)} /></dd>
+        </>
+      )
+    }
+    {
+      rule.tags.length > 0 && (
+        <>
+          <dt>{label('tags')}</dt>
+          <dd class="chips">{rule.tags.map((tag) => <Ref kind="xmlTag" name={tag} strict={false} chip source={source} index={index} />)}</dd>
+        </>
+      )
+    }
+    {
+      elements.length > 0 && (
+        <>
+          <dt>{label('elements')}</dt>
+          <dd class="chips">
+            {elements.map((e) => (e.type ? <Ref kind="xmlType" name={e.type} label={e.element} strict={false} chip source={source} index={index} /> : <code>{e.element}</code>))}
+          </dd>
+        </>
+      )
+    }
+    {
+      rule.validationId && (
+        <>
+          <dt>{label('validation')}</dt>
+          <dd class="chips">
+            <code>{rule.validationId}</code>
+            {validationTags.map((tag) => <Ref kind="xmlTag" name={tag.tag} strict={false} chip source={source} index={index} />)}
+          </dd>
+        </>
+      )
+    }
+  </dl>
+  {rule.retired && <Aside type="caution" title={label('retired')} />}
+  <SectionHeading level={3} icon="comment-alt" label={t('site.heading.suppression', undefined, locals)} />
+  <ul class="suppression">
+    {snippet.map((line) => <li set:html={line} />)}
+  </ul>
+</HoverCard>
+
+<style>
+  .rule-facts {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.35rem 1rem;
+    margin: 0;
+    font-size: var(--sl-text-sm);
+  }
+  .rule-facts dt {
+    margin: 0;
+    color: var(--muted);
+  }
+  .rule-facts dd {
+    margin: 0;
+    min-width: 0;
+  }
+  .rule-facts dd :global(p) {
+    margin: 0;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .severity {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+  }
+  .severity[data-level='error'] {
+    color: var(--kind-error);
+  }
+  .severity[data-level='warning'] {
+    color: var(--kind-warning);
+  }
+  .suppression {
+    margin: 0;
+    padding-inline-start: 1.1rem;
+    font-size: var(--sl-text-sm);
+  }
+  .suppression :global(code) {
+    font-family: var(--font-mono);
+  }
+</style>

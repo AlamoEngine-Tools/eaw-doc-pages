@@ -1,0 +1,14 @@
+---
+/**
+ * Source prose (schema descriptions, stub doc text, diagnostic doc comments) as written:
+ * paragraphs split on blank lines, every character escaped, backtick spans as `<code>`.
+ */
+import { inlineHtml, paragraphs } from '../lib/inline';
+
+interface Props {
+  lines: string[];
+}
+
+const paras = paragraphs(Astro.props.lines);
+---
+{paras.map((p) => <p set:html={inlineHtml(p)} />)}

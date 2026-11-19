@@ -1,0 +1,89 @@
+---
+/** A type's tag table: Tag (link), Value, Target, Repeats, Notes (count as a badge). */
+import type { TagEntry } from '../loaders/xml-types';
+import { t } from '../lib/i18n';
+import type { RefIndex } from '../model/refs';
+import Ref from './Ref.astro';
+import SchemaTarget from './SchemaTarget.astro';
+
+interface Props {
+  typeName: string;
+  tags: TagEntry[];
+  index: RefIndex;
+}
+
+const { typeName, tags, index } = Astro.props;
+const locals = Astro.locals;
+const yes = t('site.value.yes', undefined, locals);
+const rows = tags.map((tag) => ({
+  tag,
+  notes: tag.notes?.length ?? 0,
+  source: { file: `tags/${typeName}.yaml`, context: `${typeName}.${tag.tag}` },
+}));
+---
+<table class="xml-type-table" data-type={typeName}>
+  <thead>
+    <tr>
+      <th scope="col">{t('site.table.tag', undefined, locals)}</th>
+      <th scope="col">{t('site.table.value', undefined, locals)}</th>
+      <th scope="col">{t('site.table.target', undefined, locals)}</th>
+      <th scope="col">{t('site.table.repeats', undefined, locals)}</th>
+      <th scope="col">{t('site.table.notes', undefined, locals)}</th>
+    </tr>
+  </thead>
+  <tbody>
+    {
+      rows.map(({ tag, notes, source }) => (
+        <tr>
+          <td class="mono"><Ref kind="xmlTag" name={tag.tag} strict={false} index={index} /></td>
+          <td class="mono">{tag.type}</td>
+          <td>{tag.referenceKind && <SchemaTarget of={tag} index={index} source={source} />}</td>
+          <td>{tag.multipleAllowed && yes}</td>
+          <td>
+            {notes > 0 && (
+              <span class="note-badge" aria-label={t('site.table.noteCount', { count: notes }, locals)} title={t('site.table.noteCount', { count: notes }, locals)}>
+                {notes}
+              </span>
+            )}
+          </td>
+        </tr>
+      ))
+    }
+  </tbody>
+</table>
+
+<style>
+  .xml-type-table {
+    display: table;
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--sl-text-sm);
+  }
+  th {
+    color: var(--muted);
+    font-size: var(--text-group);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-align: start;
+    text-transform: uppercase;
+  }
+  th,
+  td {
+    padding: 0.35rem 0.5rem;
+    border-bottom: 1px solid var(--line);
+    vertical-align: baseline;
+  }
+  .mono {
+    font-family: var(--font-mono);
+  }
+  .note-badge {
+    display: inline-block;
+    min-width: 1.5em;
+    padding: 0 0.4em;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-chip);
+    color: var(--muted);
+    font-size: var(--text-chip);
+    text-align: center;
+  }
+</style>
