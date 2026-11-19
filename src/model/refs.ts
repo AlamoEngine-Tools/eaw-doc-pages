@@ -6,6 +6,7 @@ import {
   enumUrl,
   fileAnchor,
   kindUrl,
+  luaClassUrl,
   luaFunctionUrl,
   luaLibraryUrl,
   setUrl,
@@ -74,8 +75,12 @@ export function buildRefIndex(model: SiteModel, warn: (message: string) => void 
   for (const lib of model.lua.libraries) maps.luaLibrary.set(lib.name, luaLibraryUrl(lib.name));
   for (const stub of [...model.lua.engine, ...model.lua.libraries.map((l) => l.stub)]) {
     for (const item of stub.items) {
-      if (item.kind === 'class') maps.luaClass.set(item.c.name, `/lua/classes/${item.c.name}/`);
-      else if (item.kind === 'alias') maps.luaAlias.set(item.a.name, `/lua/aliases/${item.a.name}/`);
+      if (item.kind === 'class') maps.luaClass.set(item.c.name, luaClassUrl(item.c.name));
+      else if (item.kind === 'alias') {
+        // An alias has no page of its own; it links to the XML set or enum it derives from.
+        const url = maps.xmlSet.get(item.a.name) ?? maps.xmlEnum.get(item.a.name);
+        if (url) maps.luaAlias.set(item.a.name, url);
+      }
     }
   }
   for (const r of model.diagnostics) maps.diagnostic.set(r.id, diagnosticUrl(r.id));

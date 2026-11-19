@@ -2,6 +2,8 @@
 
 ---@alias Faction "EMPIRE"|"REBEL"
 
+---@alias AbilityType "AFTERBURNER"|"AREA_EFFECT_HEAL"
+
 ---@class Player
 ---@field name string The player's name.
 Player = {}

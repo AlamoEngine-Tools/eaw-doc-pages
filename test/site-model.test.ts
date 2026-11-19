@@ -9,6 +9,8 @@ import {
   diagnosticGroupUrl,
   fileAnchor,
   loadSiteModel,
+  luaClassUrl,
+  luaFunctionUrl,
   slugify,
   tagUrl,
   type SiteModel,
@@ -73,6 +75,9 @@ test('url helpers follow the fixed scheme', () => {
   expect(diagnosticGroupUrl('CrossTag')).toBe('/editor/diagnostics/crosstag/');
   expect(fileAnchor('data/xml/gameobjectfiles.xml')).toBe('/xml/files/#data-xml-gameobjectfiles-xml');
   expect(slugify('A  b_C.d')).toBe('a-b-c-d');
+  expect(luaFunctionUrl('GameObject.Get_Health')).toBe('/lua/classes/GameObject/#Get_Health');
+  expect(luaFunctionUrl('ScriptMessage')).toBe('/lua/functions/ScriptMessage/');
+  expect(luaClassUrl('GameObject')).toBe('/lua/classes/GameObject/');
 });
 
 test('getSiteModel loads once per process', async () => {

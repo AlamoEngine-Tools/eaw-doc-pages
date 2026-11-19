@@ -41,8 +41,8 @@ test('resolves every kind on the fixture model', () => {
     ['xmlKind', 'Planet', '/xml/kinds/Planet/'],
     ['xmlFile', 'data/xml/factionfiles.xml', '/xml/files/#data-xml-factionfiles-xml'],
     ['luaFunction', 'ScriptMessage', '/lua/functions/ScriptMessage/'],
-    ['luaClass', 'Player', undefined],
-    ['luaAlias', 'Faction', undefined],
+    ['luaClass', 'Player', '/lua/classes/Player/'],
+    ['luaAlias', 'AbilityType', '/xml/sets/AbilityType/'],
     ['luaLibrary', 'PGBase', '/lua/libraries/PGBase/'],
     ['diagnostic', 'aetswg-003-0069', '/editor/diagnostics/aetswg-003-0069/'],
   ];
@@ -84,9 +84,9 @@ test('resolveLuaType links class members and leaves nil as text', () => {
     { member: 'Player', url: resolveRef(idx, 'luaClass', 'Player') },
     { member: 'nil' },
   ]);
-  const alias = resolveLuaType(idx, luaType('Faction'));
-  expect(alias).toEqual([{ member: 'Faction', url: resolveRef(idx, 'luaAlias', 'Faction') }]);
-  expect(alias[0].url).toBeDefined();
+  expect(resolveLuaType(idx, luaType('AbilityType'))).toEqual([{ member: 'AbilityType', url: '/xml/sets/AbilityType/' }]);
+  // Faction is an alias of string literals with no matching set or enum: text only
+  expect(resolveLuaType(idx, luaType('Faction'))).toEqual([{ member: 'Faction' }]);
 });
 
 test('buildRefIndex lists the fixture unresolved aetref with file and line', () => {

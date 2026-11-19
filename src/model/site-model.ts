@@ -70,7 +70,12 @@ export const setUrl = (name: string) => `/xml/sets/${name}/`;
 export const kindUrl = (name: string) => `/xml/kinds/${name}/`;
 export const filesUrl = '/xml/files/';
 export const fileAnchor = (path: string) => `${filesUrl}#${slugify(path)}`;
-export const luaFunctionUrl = (name: string) => `/lua/functions/${name}/`;
+export const luaClassUrl = (name: string) => `/lua/classes/${name}/`;
+/** A dotted `Class.Member` (a class member function) anchors on the class page. */
+export const luaFunctionUrl = (name: string) => {
+  const dot = name.indexOf('.');
+  return dot > 0 ? `${luaClassUrl(name.slice(0, dot))}#${name.slice(dot + 1)}` : `/lua/functions/${name}/`;
+};
 export const luaLibraryUrl = (name: string) => `/lua/libraries/${name}/`;
 export const diagnosticUrl = (id: string) => `/editor/diagnostics/${id}/`;
 export const diagnosticGroupUrl = (group: string) => `/editor/diagnostics/${slugify(group)}/`;
