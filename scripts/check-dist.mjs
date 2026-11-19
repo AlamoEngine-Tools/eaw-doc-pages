@@ -23,6 +23,7 @@ export const REQUIRED = [
   '/lua/entry-points/',
   '/editor/',
   '/editor/diagnostics/',
+  '/editor/diagnostics/aetswg-003-0069/',
   '/xml/story-events-and-rewards/',
   '/lua/script-lifecycle/',
   '/techdoc/reference/lua/libraries/pgbase/',

@@ -1,2 +1,4 @@
 test/fixtures/schema-mini/** -text
 test/fixtures/diagnostics-mini.sarif.json -text
+test/fixtures/lsp-mini/** -text
+data/diagnostics.sarif.json -text

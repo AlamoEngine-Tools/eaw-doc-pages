@@ -56,6 +56,14 @@ test('loadSiteModel joins xml, lua and diagnostics', async () => {
   expect(model.diagnosticsVersion).toBe('1.4.2');
 });
 
+test('diagnosticsSourceUrl needs repository and generatedFrom', async () => {
+  const load = (diagnostics: Record<string, string>) =>
+    loadSiteModel({ sources: { schema: { repository, tag }, diagnostics: { file: sarif, ...diagnostics } }, cacheDir, warn: () => {}, fetch: fakeFetch });
+  expect((await load({ repository: 'o/r', generatedFrom: 'abc1234' })).diagnosticsSourceUrl).toBe('https://github.com/o/r/tree/abc1234');
+  expect((await load({ repository: 'o/r' })).diagnosticsSourceUrl).toBeUndefined();
+  expect((await load({})).diagnosticsSourceUrl).toBeUndefined();
+});
+
 test('a missing diagnostics file warns and yields no rules', async () => {
   const warnings: string[] = [];
   const model = await loadSiteModel({

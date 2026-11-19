@@ -1,0 +1,3410 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "aetswg",
+          "version": "f2e28ec",
+          "informationUri": "https://github.com/AlamoEngine-Tools/pg-starwarsgame-lsp",
+          "rules": [
+            {
+              "id": "aetswg-001-0001",
+              "name": "AbilityDefinitionSubObjectList",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-001-0001/",
+              "properties": {
+                "group": "References"
+              }
+            },
+            {
+              "id": "aetswg-001-0002",
+              "name": "AbilitySfxMap",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-001-0002/",
+              "properties": {
+                "group": "References"
+              }
+            },
+            {
+              "id": "aetswg-001-0003",
+              "name": "ConditionalSfxEvent",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-001-0003/",
+              "properties": {
+                "group": "References"
+              }
+            },
+            {
+              "id": "aetswg-001-0004",
+              "name": "ConditionalSpeechEvent",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-001-0004/",
+              "properties": {
+                "group": "References"
+              }
+            },
+            {
+              "id": "aetswg-001-0005",
+              "name": "ContextNameList",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-001-0005/",
+              "properties": {
+                "group": "References",
+                "validationId": "context-name-list"
+              }
+            },
+            {
+              "id": "aetswg-001-0006",
+              "name": "ContextNamePair",
+              "shortDescription": {
+                "text": "No longer raised: it was the \"exactly one pair\" rule of the faction music lists, and the engine reads any number of pairs from one tag."
+              },
+              "fullDescription": {
+                "text": "No longer raised: it was the \"exactly one pair\" rule of the faction music lists, and the engine reads any number of pairs from one tag. Kept so a suppression naming it stays inert."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-001-0006/",
+              "properties": {
+                "group": "References",
+                "retired": true
+              }
+            },
+            {
+              "id": "aetswg-001-0007",
+              "name": "FactionReference",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-001-0007/",
+              "properties": {
+                "group": "References"
+              }
+            },
+            {
+              "id": "aetswg-001-0008",
+              "name": "GuiActivatedAbilityDefinitionSubObjectList",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-001-0008/",
+              "properties": {
+                "group": "References"
+              }
+            },
+            {
+              "id": "aetswg-001-0009",
+              "name": "HardPointSfxMap",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-001-0009/",
+              "properties": {
+                "group": "References"
+              }
+            },
+            {
+              "id": "aetswg-001-0010",
+              "name": "MusicEventReference",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-001-0010/",
+              "properties": {
+                "group": "References"
+              }
+            },
+            {
+              "id": "aetswg-001-0011",
+              "name": "NameReference",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-001-0011/",
+              "properties": {
+                "group": "References"
+              }
+            },
+            {
+              "id": "aetswg-001-0012",
+              "name": "NameReferenceList",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-001-0012/",
+              "properties": {
+                "group": "References"
+              }
+            },
+            {
+              "id": "aetswg-001-0013",
+              "name": "ListMap",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-001-0013/",
+              "properties": {
+                "group": "References"
+              }
+            },
+            {
+              "id": "aetswg-001-0014",
+              "name": "PerFactionPlanet",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-001-0014/",
+              "properties": {
+                "group": "References"
+              }
+            },
+            {
+              "id": "aetswg-001-0015",
+              "name": "PresenceInducedAnimations",
+              "shortDescription": {
+                "text": "No longer raised: `Presence_Induced_Animations` is a `ListMap` and is checked by its slots."
+              },
+              "fullDescription": {
+                "text": "No longer raised: `Presence_Induced_Animations` is a `ListMap` and is checked by its slots. Kept, as every id is, so a suppression naming it stays inert rather than wrong."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-001-0015/",
+              "properties": {
+                "group": "References",
+                "retired": true
+              }
+            },
+            {
+              "id": "aetswg-001-0016",
+              "name": "SfxEventHudReference",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-001-0016/",
+              "properties": {
+                "group": "References"
+              }
+            },
+            {
+              "id": "aetswg-001-0017",
+              "name": "SfxEventReference",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-001-0017/",
+              "properties": {
+                "group": "References"
+              }
+            },
+            {
+              "id": "aetswg-001-0018",
+              "name": "SpeechEventReference",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-001-0018/",
+              "properties": {
+                "group": "References"
+              }
+            },
+            {
+              "id": "aetswg-001-0019",
+              "name": "TypeReference",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-001-0019/",
+              "properties": {
+                "group": "References"
+              }
+            },
+            {
+              "id": "aetswg-001-0020",
+              "name": "TypeReferenceList",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-001-0020/",
+              "properties": {
+                "group": "References"
+              }
+            },
+            {
+              "id": "aetswg-001-0021",
+              "name": "UnresolvedReference",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-001-0021/",
+              "properties": {
+                "group": "References"
+              }
+            },
+            {
+              "id": "aetswg-001-0022",
+              "name": "StoryDialogReference",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-001-0022/",
+              "properties": {
+                "group": "References"
+              }
+            },
+            {
+              "id": "aetswg-001-0023",
+              "name": "ContextNamePairUnresolvedMusicEvent",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-001-0023/",
+              "properties": {
+                "group": "References"
+              }
+            },
+            {
+              "id": "aetswg-001-0024",
+              "name": "NameReferenceEmpty",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-001-0024/",
+              "properties": {
+                "group": "References"
+              }
+            },
+            {
+              "id": "aetswg-001-0025",
+              "name": "ListMapFirstItemNotAKey",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-001-0025/",
+              "properties": {
+                "group": "References"
+              }
+            },
+            {
+              "id": "aetswg-001-0026",
+              "name": "ListMapEmptyValue",
+              "shortDescription": {
+                "text": "No longer raised: the engine never parses an empty value - it keeps the list it had - so there is nothing wrong to report."
+              },
+              "fullDescription": {
+                "text": "No longer raised: the engine never parses an empty value - it keeps the list it had - so there is nothing wrong to report."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-001-0026/",
+              "properties": {
+                "group": "References",
+                "retired": true
+              }
+            },
+            {
+              "id": "aetswg-001-0027",
+              "name": "StoryDialogChapterNotDefined",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-001-0027/",
+              "properties": {
+                "group": "References"
+              }
+            },
+            {
+              "id": "aetswg-001-0028",
+              "name": "LuaUnresolvedModule",
+              "shortDescription": {
+                "text": "A `require()` naming a module with no matching `.lua` file."
+              },
+              "fullDescription": {
+                "text": "A `require()` naming a module with no matching `.lua` file."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-001-0028/",
+              "properties": {
+                "group": "References"
+              }
+            },
+            {
+              "id": "aetswg-001-0029",
+              "name": "DialogArgReference",
+              "shortDescription": {
+                "text": "A dialog command argument naming something that does not resolve."
+              },
+              "fullDescription": {
+                "text": "A dialog command argument naming something that does not resolve."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-001-0029/",
+              "properties": {
+                "group": "References"
+              }
+            },
+            {
+              "id": "aetswg-001-0030",
+              "name": "ReferenceTypeNotIndexed",
+              "shortDescription": {
+                "text": "A reference whose expected type has NO indexed instances anywhere in the workspace - so the tool cannot tell whether the name is wrong, and says so instead of guessing."
+              },
+              "fullDescription": {
+                "text": "A reference whose expected type has NO indexed instances anywhere in the workspace - so the tool cannot tell whether the name is wrong, and says so instead of guessing.\n\nDeliberately NOT UnresolvedReference, and deliberately Information rather than Error. Two scopes reach this today and neither is the author's mistake: the AI tree is skipped by `EaWXmlContext` until a parser for its format exists, and GRAPHICDETAILS.XML emits no type symbols yet. Reporting those as \"No object with this name exists in the workspace\" states something false about the author's data. It carries its own id because the two are suppressed separately: silencing \"we cannot check this yet\" must never silence a genuine missing reference. It is Information rather than a Hint because the author should see the limitation, and rather than a Warning because nothing is wrong with what they wrote. The rule is a zero-instance count, not a list of known-unsupported scopes: it needs no maintenance and it stops firing by itself the moment a type starts indexing."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-001-0030/",
+              "properties": {
+                "group": "References"
+              }
+            },
+            {
+              "id": "aetswg-001-0031",
+              "name": "ListMapContinuesPreviousKey",
+              "shortDescription": {
+                "text": "A repeated `ListMap` tag starts with an item that is no key, so its items join the last key of the previous occurrence - the engine appends repeats outside a variant."
+              },
+              "fullDescription": {
+                "text": "A repeated `ListMap` tag starts with an item that is no key, so its items join the last key of the previous occurrence - the engine appends repeats outside a variant."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-001-0031/",
+              "properties": {
+                "group": "References"
+              }
+            },
+            {
+              "id": "aetswg-001-0032",
+              "name": "ListMapItemNamesAKey",
+              "shortDescription": {
+                "text": "An item of a `ListMap` names a key as well as an object, so the engine reads it as a new key - it tries every item as a key first."
+              },
+              "fullDescription": {
+                "text": "An item of a `ListMap` names a key as well as an object, so the engine reads it as a new key - it tries every item as a key first."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-001-0032/",
+              "properties": {
+                "group": "References"
+              }
+            },
+            {
+              "id": "aetswg-001-0033",
+              "name": "ListMapRepeatedKey",
+              "shortDescription": {
+                "text": "A key appears twice in one object's `ListMap`."
+              },
+              "fullDescription": {
+                "text": "A key appears twice in one object's `ListMap`. The engine keeps the two groups apart, and what reads the tag does not merge them."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-001-0033/",
+              "properties": {
+                "group": "References"
+              }
+            },
+            {
+              "id": "aetswg-001-0034",
+              "name": "ListMapValueKind",
+              "shortDescription": {
+                "text": "An item of a `ListMap` is not of the kind its value slot names."
+              },
+              "fullDescription": {
+                "text": "An item of a `ListMap` is not of the kind its value slot names. The engine accepts any object there, so it is a warning about intent, not a load failure."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-001-0034/",
+              "properties": {
+                "group": "References"
+              }
+            },
+            {
+              "id": "aetswg-001-0035",
+              "name": "ListMapReplacedInVariant",
+              "shortDescription": {
+                "text": "A variant repeats a `ListMap` tag."
+              },
+              "fullDescription": {
+                "text": "A variant repeats a `ListMap` tag. Each occurrence in a variant clears the list first, so only the last one survives."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-001-0035/",
+              "properties": {
+                "group": "References"
+              }
+            },
+            {
+              "id": "aetswg-001-0036",
+              "name": "CaseOnlyMatch",
+              "shortDescription": {
+                "text": "A name the game matches as written resolves to a definition that differs from it only by case, so it never matches in the game."
+              },
+              "fullDescription": {
+                "text": "A name the game matches as written resolves to a definition that differs from it only by case, so it never matches in the game. A Lua `StoryModeEvents` key against its XML event: the shipped story-mode library indexes the table with the event's name."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-001-0036/",
+              "properties": {
+                "group": "References"
+              }
+            },
+            {
+              "id": "aetswg-002-0001",
+              "name": "AbilityModFlag",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-002-0001/",
+              "properties": {
+                "group": "Enums"
+              }
+            },
+            {
+              "id": "aetswg-002-0002",
+              "name": "Audio3DProviderName",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-002-0002/",
+              "properties": {
+                "group": "Enums"
+              }
+            },
+            {
+              "id": "aetswg-002-0003",
+              "name": "CableRenderMode",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-002-0003/",
+              "properties": {
+                "group": "Enums"
+              }
+            },
+            {
+              "id": "aetswg-002-0004",
+              "name": "CommandBarProperty",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-002-0004/",
+              "properties": {
+                "group": "Enums"
+              }
+            },
+            {
+              "id": "aetswg-002-0005",
+              "name": "ProjectileCategory",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-002-0005/",
+              "properties": {
+                "group": "Enums"
+              }
+            },
+            {
+              "id": "aetswg-002-0006",
+              "name": "ShipClassType",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-002-0006/",
+              "properties": {
+                "group": "Enums"
+              }
+            },
+            {
+              "id": "aetswg-002-0007",
+              "name": "StoryParamEnum",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-002-0007/",
+              "properties": {
+                "group": "Enums"
+              }
+            },
+            {
+              "id": "aetswg-002-0008",
+              "name": "VictoryConditionList",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-002-0008/",
+              "properties": {
+                "group": "Enums"
+              }
+            },
+            {
+              "id": "aetswg-002-0009",
+              "name": "DynamicEnumValue",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-002-0009/",
+              "properties": {
+                "group": "Enums"
+              }
+            },
+            {
+              "id": "aetswg-002-0010",
+              "name": "AbilitySfxMapUnknownAbilityType",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-002-0010/",
+              "properties": {
+                "group": "Enums"
+              }
+            },
+            {
+              "id": "aetswg-002-0011",
+              "name": "DamageToArmorModUnknownArmorType",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-002-0011/",
+              "properties": {
+                "group": "Enums"
+              }
+            },
+            {
+              "id": "aetswg-002-0012",
+              "name": "DamageToArmorModUnknownDamageType",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-002-0012/",
+              "properties": {
+                "group": "Enums"
+              }
+            },
+            {
+              "id": "aetswg-002-0013",
+              "name": "HardPointSfxMapUnknownType",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-002-0013/",
+              "properties": {
+                "group": "Enums"
+              }
+            },
+            {
+              "id": "aetswg-002-0014",
+              "name": "InaccuracyMapUnknownCategory",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-002-0014/",
+              "properties": {
+                "group": "Enums"
+              }
+            },
+            {
+              "id": "aetswg-002-0015",
+              "name": "PlanetModeUnknownMode",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-002-0015/",
+              "properties": {
+                "group": "Enums"
+              }
+            },
+            {
+              "id": "aetswg-002-0016",
+              "name": "DialogUnknownCommand",
+              "shortDescription": {
+                "text": "A dialog command the schema's command set does not contain."
+              },
+              "fullDescription": {
+                "text": "A dialog command the schema's command set does not contain."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-002-0016/",
+              "properties": {
+                "group": "Enums"
+              }
+            },
+            {
+              "id": "aetswg-002-0017",
+              "name": "EnumValueNotAllowedHere",
+              "shortDescription": {
+                "text": "A value that the enum allows but this OWNER does not - the engine names the one style it supports and overwrites anything else."
+              },
+              "fullDescription": {
+                "text": "A value that the enum allows but this OWNER does not - the engine names the one style it supports and overwrites anything else.\n\nSeparate from DynamicEnumValue, which reports a value no owner accepts. Suppressing \"this ability is fussier than the enum\" must not silence \"that value does not exist\"."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-002-0017/",
+              "properties": {
+                "group": "Enums"
+              }
+            },
+            {
+              "id": "aetswg-002-0018",
+              "name": "ProjectileCategoryList",
+              "shortDescription": {
+                "text": "An unknown projectile category in `Projectile_Types_Targeted`, which makes a point defence silently ignore that projectile."
+              },
+              "fullDescription": {
+                "text": "An unknown projectile category in `Projectile_Types_Targeted`, which makes a point defence silently ignore that projectile."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-002-0018/",
+              "properties": {
+                "group": "Enums"
+              }
+            },
+            {
+              "id": "aetswg-002-0019",
+              "name": "TupleSlotEnumValue",
+              "shortDescription": {
+                "text": "An enum-typed item of a slotted tuple value names no value of its enum - the terrain of a `Land_Terrain_Model_Mapping` pair."
+              },
+              "fullDescription": {
+                "text": "An enum-typed item of a slotted tuple value names no value of its enum - the terrain of a `Land_Terrain_Model_Mapping` pair. Its own id rather than the whole-tag enum check's, so the two can be suppressed apart."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-002-0019/",
+              "properties": {
+                "group": "Enums"
+              }
+            },
+            {
+              "id": "aetswg-003-0001",
+              "name": "AbilityModMultiplier",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0001/",
+              "properties": {
+                "group": "Values"
+              }
+            },
+            {
+              "id": "aetswg-003-0002",
+              "name": "AudioParamInt",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0002/",
+              "properties": {
+                "group": "Values"
+              }
+            },
+            {
+              "id": "aetswg-003-0003",
+              "name": "BooleanValue",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0003/",
+              "properties": {
+                "group": "Values"
+              }
+            },
+            {
+              "id": "aetswg-003-0004",
+              "name": "DamageToArmorMod",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0004/",
+              "properties": {
+                "group": "Values"
+              }
+            },
+            {
+              "id": "aetswg-003-0005",
+              "name": "DeathCloneSpec",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0005/",
+              "properties": {
+                "group": "Values"
+              }
+            },
+            {
+              "id": "aetswg-003-0006",
+              "name": "FloatValue",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0006/",
+              "properties": {
+                "group": "Values"
+              }
+            },
+            {
+              "id": "aetswg-003-0007",
+              "name": "ForceDeploymentList",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0007/",
+              "properties": {
+                "group": "Values"
+              }
+            },
+            {
+              "id": "aetswg-003-0008",
+              "name": "InaccuracyMap",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0008/",
+              "properties": {
+                "group": "Values"
+              }
+            },
+            {
+              "id": "aetswg-003-0009",
+              "name": "IntFloatTupleList",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0009/",
+              "properties": {
+                "group": "Values"
+              }
+            },
+            {
+              "id": "aetswg-003-0010",
+              "name": "IntValue",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0010/",
+              "properties": {
+                "group": "Values"
+              }
+            },
+            {
+              "id": "aetswg-003-0011",
+              "name": "MovieFrameTrigger",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0011/",
+              "properties": {
+                "group": "Values"
+              }
+            },
+            {
+              "id": "aetswg-003-0012",
+              "name": "NormalizedFloat",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0012/",
+              "properties": {
+                "group": "Values"
+              }
+            },
+            {
+              "id": "aetswg-003-0013",
+              "name": "PerFactionIntMap",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0013/",
+              "properties": {
+                "group": "Values"
+              }
+            },
+            {
+              "id": "aetswg-003-0014",
+              "name": "PerFactionValue",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0014/",
+              "properties": {
+                "group": "Values"
+              }
+            },
+            {
+              "id": "aetswg-003-0015",
+              "name": "PositionLabel",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0015/",
+              "properties": {
+                "group": "Values"
+              }
+            },
+            {
+              "id": "aetswg-003-0016",
+              "name": "SfxCount",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0016/",
+              "properties": {
+                "group": "Values"
+              }
+            },
+            {
+              "id": "aetswg-003-0017",
+              "name": "SfxPercentage",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0017/",
+              "properties": {
+                "group": "Values"
+              }
+            },
+            {
+              "id": "aetswg-003-0018",
+              "name": "ShaderVersionHex",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0018/",
+              "properties": {
+                "group": "Values"
+              }
+            },
+            {
+              "id": "aetswg-003-0019",
+              "name": "TupleList",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0019/",
+              "properties": {
+                "group": "Values"
+              }
+            },
+            {
+              "id": "aetswg-003-0020",
+              "name": "Type35",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0020/",
+              "properties": {
+                "group": "Values"
+              }
+            },
+            {
+              "id": "aetswg-003-0021",
+              "name": "Type36",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0021/",
+              "properties": {
+                "group": "Values"
+              }
+            },
+            {
+              "id": "aetswg-003-0022",
+              "name": "Type37",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0022/",
+              "properties": {
+                "group": "Values"
+              }
+            },
+            {
+              "id": "aetswg-003-0023",
+              "name": "Type38",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0023/",
+              "properties": {
+                "group": "Values"
+              }
+            },
+            {
+              "id": "aetswg-003-0024",
+              "name": "Uint",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0024/",
+              "properties": {
+                "group": "Values"
+              }
+            },
+            {
+              "id": "aetswg-003-0025",
+              "name": "UnitSpawnProbabilityTable",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0025/",
+              "properties": {
+                "group": "Values"
+              }
+            },
+            {
+              "id": "aetswg-003-0026",
+              "name": "UnitSpawnTable",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0026/",
+              "properties": {
+                "group": "Values"
+              }
+            },
+            {
+              "id": "aetswg-003-0027",
+              "name": "UvSlotIndex",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0027/",
+              "properties": {
+                "group": "Values"
+              }
+            },
+            {
+              "id": "aetswg-003-0028",
+              "name": "VendorIdHex",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0028/",
+              "properties": {
+                "group": "Values"
+              }
+            },
+            {
+              "id": "aetswg-003-0029",
+              "name": "FloatList",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0029/",
+              "properties": {
+                "group": "Values"
+              }
+            },
+            {
+              "id": "aetswg-003-0030",
+              "name": "FloatTupleList",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0030/",
+              "properties": {
+                "group": "Values"
+              }
+            },
+            {
+              "id": "aetswg-003-0031",
+              "name": "FloatVector2",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0031/",
+              "properties": {
+                "group": "Values"
+              }
+            },
+            {
+              "id": "aetswg-003-0032",
+              "name": "FloatVector3",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0032/",
+              "properties": {
+                "group": "Values"
+              }
+            },
+            {
+              "id": "aetswg-003-0033",
+              "name": "FloatVector3List",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0033/",
+              "properties": {
+                "group": "Values"
+              }
+            },
+            {
+              "id": "aetswg-003-0034",
+              "name": "FloatVector4",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0034/",
+              "properties": {
+                "group": "Values"
+              }
+            },
+            {
+              "id": "aetswg-003-0035",
+              "name": "IntList",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0035/",
+              "properties": {
+                "group": "Values"
+              }
+            },
+            {
+              "id": "aetswg-003-0036",
+              "name": "PrerequisiteExpression",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0036/",
+              "properties": {
+                "group": "Values"
+              }
+            },
+            {
+              "id": "aetswg-003-0037",
+              "name": "RgbaValue",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0037/",
+              "properties": {
+                "group": "Values"
+              }
+            },
+            {
+              "id": "aetswg-003-0038",
+              "name": "DynamicEnumInvalidIdentifier",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0038/",
+              "properties": {
+                "group": "Values"
+              }
+            },
+            {
+              "id": "aetswg-003-0039",
+              "name": "DynamicEnumOrNotAllowed",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0039/",
+              "properties": {
+                "group": "Values"
+              }
+            },
+            {
+              "id": "aetswg-003-0040",
+              "name": "DynamicEnumEmptyValue",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0040/",
+              "properties": {
+                "group": "Values"
+              }
+            },
+            {
+              "id": "aetswg-003-0041",
+              "name": "FloatListEmpty",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0041/",
+              "properties": {
+                "group": "Values"
+              }
+            },
+            {
+              "id": "aetswg-003-0042",
+              "name": "FloatTupleListEmpty",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0042/",
+              "properties": {
+                "group": "Values"
+              }
+            },
+            {
+              "id": "aetswg-003-0043",
+              "name": "FloatVector3ListEmpty",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0043/",
+              "properties": {
+                "group": "Values"
+              }
+            },
+            {
+              "id": "aetswg-003-0044",
+              "name": "IntFloatTupleListFloatWhereIntExpected",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0044/",
+              "properties": {
+                "group": "Values"
+              }
+            },
+            {
+              "id": "aetswg-003-0045",
+              "name": "IntListFloatWhereIntExpected",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0045/",
+              "properties": {
+                "group": "Values"
+              }
+            },
+            {
+              "id": "aetswg-003-0046",
+              "name": "IntListEmpty",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0046/",
+              "properties": {
+                "group": "Values"
+              }
+            },
+            {
+              "id": "aetswg-003-0047",
+              "name": "IntValueOutOfRange",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0047/",
+              "properties": {
+                "group": "Values"
+              }
+            },
+            {
+              "id": "aetswg-003-0048",
+              "name": "IntValueFloatWhereIntExpected",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0048/",
+              "properties": {
+                "group": "Values"
+              }
+            },
+            {
+              "id": "aetswg-003-0049",
+              "name": "MovieFrameTriggerFloatWhereIntExpected",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0049/",
+              "properties": {
+                "group": "Values"
+              }
+            },
+            {
+              "id": "aetswg-003-0050",
+              "name": "NormalizedFloatOutOfRange",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0050/",
+              "properties": {
+                "group": "Values"
+              }
+            },
+            {
+              "id": "aetswg-003-0051",
+              "name": "PerFactionIntMapFloatWhereIntExpected",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0051/",
+              "properties": {
+                "group": "Values"
+              }
+            },
+            {
+              "id": "aetswg-003-0052",
+              "name": "PrerequisiteExpressionEmpty",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0052/",
+              "properties": {
+                "group": "Values"
+              }
+            },
+            {
+              "id": "aetswg-003-0053",
+              "name": "RgbaValueFloatWhereIntExpected",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0053/",
+              "properties": {
+                "group": "Values"
+              }
+            },
+            {
+              "id": "aetswg-003-0054",
+              "name": "UintNegativeOrFractional",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0054/",
+              "properties": {
+                "group": "Values"
+              }
+            },
+            {
+              "id": "aetswg-003-0055",
+              "name": "UnitSpawnProbabilityInvalid",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0055/",
+              "properties": {
+                "group": "Values"
+              }
+            },
+            {
+              "id": "aetswg-003-0056",
+              "name": "UnitSpawnTableFloatWhereIntExpected",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0056/",
+              "properties": {
+                "group": "Values"
+              }
+            },
+            {
+              "id": "aetswg-003-0057",
+              "name": "DialogCommandArity",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0057/",
+              "properties": {
+                "group": "Values"
+              }
+            },
+            {
+              "id": "aetswg-003-0058",
+              "name": "DialogArgValue",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0058/",
+              "properties": {
+                "group": "Values"
+              }
+            },
+            {
+              "id": "aetswg-003-0059",
+              "name": "ValueMustBeNonNegative",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0059/",
+              "properties": {
+                "group": "Values",
+                "validationId": "non-negative-value"
+              }
+            },
+            {
+              "id": "aetswg-003-0060",
+              "name": "ValueMustBePositive",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0060/",
+              "properties": {
+                "group": "Values",
+                "validationId": "positive-value"
+              }
+            },
+            {
+              "id": "aetswg-003-0061",
+              "name": "BonusPercentageTooLow",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0061/",
+              "properties": {
+                "group": "Values",
+                "validationId": "bonus-percentage"
+              }
+            },
+            {
+              "id": "aetswg-003-0062",
+              "name": "AngleOutsideHalfTurn",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0062/",
+              "properties": {
+                "group": "Values",
+                "validationId": "angle-degrees-half-turn"
+              }
+            },
+            {
+              "id": "aetswg-003-0063",
+              "name": "AngleOutsideFullTurn",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0063/",
+              "properties": {
+                "group": "Values",
+                "validationId": "angle-degrees-full-turn"
+              }
+            },
+            {
+              "id": "aetswg-003-0064",
+              "name": "NegativeFractionOutOfRange",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0064/",
+              "properties": {
+                "group": "Values",
+                "validationId": "negative-fraction"
+              }
+            },
+            {
+              "id": "aetswg-003-0065",
+              "name": "FractionNotBelowOne",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0065/",
+              "properties": {
+                "group": "Values",
+                "validationId": "fraction-below-one"
+              }
+            },
+            {
+              "id": "aetswg-003-0066",
+              "name": "ValueNotBelowOne",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0066/",
+              "properties": {
+                "group": "Values",
+                "validationId": "below-one"
+              }
+            },
+            {
+              "id": "aetswg-003-0067",
+              "name": "CurveNeedsTwoControlPoints",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0067/",
+              "properties": {
+                "group": "Values",
+                "validationId": "control-point-curve"
+              }
+            },
+            {
+              "id": "aetswg-003-0068",
+              "name": "ValueBelowNegativeOne",
+              "shortDescription": {
+                "text": "A value below -1.0 where the engine floors at -1.0 inclusive."
+              },
+              "fullDescription": {
+                "text": "A value below -1.0 where the engine floors at -1.0 inclusive. Its own id rather than sharing BonusPercentageTooLow: that rule excludes -1.0 and this one allows it, so a suppression aimed at one must not silence the other."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0068/",
+              "properties": {
+                "group": "Values",
+                "validationId": "at-least-negative-one"
+              }
+            },
+            {
+              "id": "aetswg-003-0069",
+              "name": "DurationBelowOneSecond",
+              "shortDescription": {
+                "text": "A duration below the one second the engine insists on, which it then substitutes."
+              },
+              "fullDescription": {
+                "text": "A duration below the one second the engine insists on, which it then substitutes. Its own id rather than a shared minimum: the bound is a unit of time rather than a fraction, and it applies to one owner of a tag name three types share."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0069/",
+              "properties": {
+                "group": "Values",
+                "validationId": "at-least-one-second"
+              }
+            },
+            {
+              "id": "aetswg-003-0070",
+              "name": "OwnerIncomeShareOutOfRange",
+              "shortDescription": {
+                "text": "The owner's share of a split income outside `[0, 1)`."
+              },
+              "fullDescription": {
+                "text": "The owner's share of a split income outside `[0, 1)`. Its own id rather than a range rule's, because the engine only checks it while both split flags are on - a value the engine never reads is not a defect."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0070/",
+              "properties": {
+                "group": "Values",
+                "tags": [
+                  "Split_Favors_Owner",
+                  "Split_Income_With_Allies",
+                  "Full_Amount_To_Everyone",
+                  "Owner_Income_Percentage"
+                ],
+                "elements": [
+                  "income_stream_ability"
+                ]
+              }
+            },
+            {
+              "id": "aetswg-003-0071",
+              "name": "RespawnTimeList",
+              "shortDescription": {
+                "text": "A per-tech-level respawn table the engine refuses - wrong length, a negative entry, or a zero among non-zeros."
+              },
+              "fullDescription": {
+                "text": "A per-tech-level respawn table the engine refuses - wrong length, a negative entry, or a zero among non-zeros. One id for all three, because the engine discards the same thing whichever check fails."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0071/",
+              "properties": {
+                "group": "Values",
+                "validationId": "respawn-time-list"
+              }
+            },
+            {
+              "id": "aetswg-003-0072",
+              "name": "EngineTextLimit",
+              "shortDescription": {
+                "text": "Text longer than the fixed buffer the engine copies it into."
+              },
+              "fullDescription": {
+                "text": "Text longer than the fixed buffer the engine copies it into. Not a validity rule but a crash: the copy is an unchecked `strcpy`, and the game does not start.\n\nIts own id, and one nobody should suppress lightly - unlike every other rule here, the consequence is not a silent behaviour change but a game that will not load."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0072/",
+              "properties": {
+                "group": "Values"
+              }
+            },
+            {
+              "id": "aetswg-003-0073",
+              "name": "EngineTextLimitApproaching",
+              "shortDescription": {
+                "text": "Text approaching that buffer but still inside it."
+              },
+              "fullDescription": {
+                "text": "Text approaching that buffer but still inside it. Warned about because these limits are reached by accumulation, so the useful moment to say something is while there is still room to act.\n\nIts own id so it can be silenced on its own. Someone who knows their file is large and deliberate should be able to stop the nagging without also silencing EngineTextLimit, which reports a game that will not load."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0073/",
+              "properties": {
+                "group": "Values"
+              }
+            },
+            {
+              "id": "aetswg-003-0074",
+              "name": "RequiredFirstListEntry",
+              "shortDescription": {
+                "text": "A list whose first entry the engine requires to be a particular name, because index 0 is the fallback it hands out when a lookup misses - `Damage_Types` and `Armor_Types`."
+              },
+              "fullDescription": {
+                "text": "A list whose first entry the engine requires to be a particular name, because index 0 is the fallback it hands out when a lookup misses - `Damage_Types` and `Armor_Types`.\n\nOne id for the family rather than one per list: it is a single concern from the author's side - the default entry has to stay at the front - and someone silencing it for damage types would mean it for armour types too."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0074/",
+              "properties": {
+                "group": "Values",
+                "validationId": "required-first-entry"
+              }
+            },
+            {
+              "id": "aetswg-003-0075",
+              "name": "FireConeOutsideFullTurn",
+              "shortDescription": {
+                "text": "A weapon hardpoint's fire cone outside the span the engine can act on."
+              },
+              "fullDescription": {
+                "text": "A weapon hardpoint's fire cone outside the span the engine can act on. Its own id rather than sharing AngleOutsideFullTurn: that rule admits zero and this one cannot, because the engine asserts the cone is strictly greater than it."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-003-0075/",
+              "properties": {
+                "group": "Values",
+                "validationId": "fire-cone-degrees"
+              }
+            },
+            {
+              "id": "aetswg-004-0001",
+              "name": "AudioFileExistence",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-004-0001/",
+              "properties": {
+                "group": "Assets"
+              }
+            },
+            {
+              "id": "aetswg-004-0002",
+              "name": "AudioFileFormat",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-004-0002/",
+              "properties": {
+                "group": "Assets"
+              }
+            },
+            {
+              "id": "aetswg-004-0003",
+              "name": "HardPointTypeToTextureMap",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-004-0003/",
+              "properties": {
+                "group": "Assets"
+              }
+            },
+            {
+              "id": "aetswg-004-0004",
+              "name": "LocalisationToTextureMap",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-004-0004/",
+              "properties": {
+                "group": "Assets"
+              }
+            },
+            {
+              "id": "aetswg-004-0005",
+              "name": "MapFileExistence",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-004-0005/",
+              "properties": {
+                "group": "Assets"
+              }
+            },
+            {
+              "id": "aetswg-004-0006",
+              "name": "MapFileFormat",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-004-0006/",
+              "properties": {
+                "group": "Assets"
+              }
+            },
+            {
+              "id": "aetswg-004-0007",
+              "name": "ModelFileExistence",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-004-0007/",
+              "properties": {
+                "group": "Assets"
+              }
+            },
+            {
+              "id": "aetswg-004-0008",
+              "name": "ModelFileFormat",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-004-0008/",
+              "properties": {
+                "group": "Assets"
+              }
+            },
+            {
+              "id": "aetswg-004-0009",
+              "name": "TextureFileExistence",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-004-0009/",
+              "properties": {
+                "group": "Assets"
+              }
+            },
+            {
+              "id": "aetswg-004-0010",
+              "name": "TextureFileFormat",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-004-0010/",
+              "properties": {
+                "group": "Assets"
+              }
+            },
+            {
+              "id": "aetswg-004-0011",
+              "name": "IconAwaitingRepack",
+              "shortDescription": {
+                "text": "An icon exists as a raw source image but is missing from the workspace's mega texture: drawn, but never repacked."
+              },
+              "fullDescription": {
+                "text": "An icon exists as a raw source image but is missing from the workspace's mega texture: drawn, but never repacked. Deliberately distinct from TextureFileExistence - the art is there and the fix is a rebuild, which is a different instruction from \"this icon does not exist\"."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-004-0011/",
+              "properties": {
+                "group": "Assets"
+              }
+            },
+            {
+              "id": "aetswg-004-0012",
+              "name": "ModelTextureExistence",
+              "shortDescription": {
+                "text": "A model resolves, but a texture it names inside itself does not."
+              },
+              "fullDescription": {
+                "text": "A model resolves, but a texture it names inside itself does not.\n\nSeparate from TextureFileExistence, which is about a texture the XML itself names: this one is reported against the tag that pulls the MODEL in, because that is the only place in the document the problem can be anchored to. The fix is also different - the reference lives in the .alo, so it is the art that has to change, not the line the warning appears on."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-004-0012/",
+              "properties": {
+                "group": "Assets"
+              }
+            },
+            {
+              "id": "aetswg-004-0013",
+              "name": "TupleSlotModelFileExistence",
+              "shortDescription": {
+                "text": "A model-typed item of a slotted tuple value names a file the game data and the workspace do not have - the model of a `Land_Terrain_Model_Mapping` pair."
+              },
+              "fullDescription": {
+                "text": "A model-typed item of a slotted tuple value names a file the game data and the workspace do not have - the model of a `Land_Terrain_Model_Mapping` pair."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-004-0013/",
+              "properties": {
+                "group": "Assets"
+              }
+            },
+            {
+              "id": "aetswg-004-0014",
+              "name": "TupleSlotModelFileFormat",
+              "shortDescription": {
+                "text": "A model-typed item of a slotted tuple value is not an `.alo`."
+              },
+              "fullDescription": {
+                "text": "A model-typed item of a slotted tuple value is not an `.alo`."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-004-0014/",
+              "properties": {
+                "group": "Assets"
+              }
+            },
+            {
+              "id": "aetswg-004-0015",
+              "name": "TupleSlotAssetFileExistence",
+              "shortDescription": {
+                "text": "A texture, audio or map item of a tuple value names a file the game data and the workspace do not have."
+              },
+              "fullDescription": {
+                "text": "A texture, audio or map item of a tuple value names a file the game data and the workspace do not have. Models keep TupleSlotModelFileExistence, which predates it."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-004-0015/",
+              "properties": {
+                "group": "Assets"
+              }
+            },
+            {
+              "id": "aetswg-004-0016",
+              "name": "LuaScriptExistence",
+              "shortDescription": {
+                "text": "A game object's `Lua_Script` names a script no script directory has, as `.lua` or `.lc`."
+              },
+              "fullDescription": {
+                "text": "A game object's `Lua_Script` names a script no script directory has, as `.lua` or `.lc`. The object runs without a script."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-004-0016/",
+              "properties": {
+                "group": "Assets"
+              }
+            },
+            {
+              "id": "aetswg-004-0017",
+              "name": "LuaScriptBackslash",
+              "shortDescription": {
+                "text": "A `Lua_Script` name with a backslash."
+              },
+              "fullDescription": {
+                "text": "A `Lua_Script` name with a backslash. The name is loaded from inside a Lua string literal, where a backslash is an escape, so the path never reaches the file system as written."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-004-0017/",
+              "properties": {
+                "group": "Assets"
+              }
+            },
+            {
+              "id": "aetswg-004-0018",
+              "name": "LuaScriptParentPath",
+              "shortDescription": {
+                "text": "A `Lua_Script` name with a `..` segment."
+              },
+              "fullDescription": {
+                "text": "A `Lua_Script` name with a `..` segment. It resolves for a loose file on Windows only; an archive lookup keeps the segment and never finds the file."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-004-0018/",
+              "properties": {
+                "group": "Assets"
+              }
+            },
+            {
+              "id": "aetswg-004-0019",
+              "name": "LuaScriptExtension",
+              "shortDescription": {
+                "text": "A `Lua_Script` name ending in `.lua` or `.lc`."
+              },
+              "fullDescription": {
+                "text": "A `Lua_Script` name ending in `.lua` or `.lc`. The game appends the extension itself."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-004-0019/",
+              "properties": {
+                "group": "Assets"
+              }
+            },
+            {
+              "id": "aetswg-004-0020",
+              "name": "LuaScriptOutsideGameObject",
+              "shortDescription": {
+                "text": "A game object's `Lua_Script` loads from a script directory other than `Data/Scripts/GameObject` - works, but it is not where an object script is looked for by anyone reading the mod, and a Library script of the same name shadows the GameObject one."
+              },
+              "fullDescription": {
+                "text": "A game object's `Lua_Script` loads from a script directory other than `Data/Scripts/GameObject` - works, but it is not where an object script is looked for by anyone reading the mod, and a Library script of the same name shadows the GameObject one."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-004-0020/",
+              "properties": {
+                "group": "Assets"
+              }
+            },
+            {
+              "id": "aetswg-004-0021",
+              "name": "ModelTextureNamedByPath",
+              "shortDescription": {
+                "text": "A model or particle system names one of its textures by a path, such as the art machine's `C:\\Projects\\Starwars\\Art\\Textures\\Game\\p_particle_master.tga` the shipped particle systems carry."
+              },
+              "fullDescription": {
+                "text": "A model or particle system names one of its textures by a path, such as the art machine's `C:\\Projects\\Starwars\\Art\\Textures\\Game\\p_particle_master.tga` the shipped particle systems carry. The game keeps the part after the last backslash and looks that up in its texture directories, so the texture resolves; the path is still nobody's intention and belongs to another machine. Information, reported against the tag that pulls the model in, like ModelTextureExistence (#292)."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-004-0021/",
+              "properties": {
+                "group": "Assets"
+              }
+            },
+            {
+              "id": "aetswg-005-0001",
+              "name": "LocalisationKeyExistence",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-005-0001/",
+              "properties": {
+                "group": "Localisation"
+              }
+            },
+            {
+              "id": "aetswg-005-0002",
+              "name": "LocalisationKeyListExistence",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-005-0002/",
+              "properties": {
+                "group": "Localisation"
+              }
+            },
+            {
+              "id": "aetswg-006-0001",
+              "name": "DeprecatedEventType",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-006-0001/",
+              "properties": {
+                "group": "Structure"
+              }
+            },
+            {
+              "id": "aetswg-006-0002",
+              "name": "DeprecatedTag",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-006-0002/",
+              "properties": {
+                "group": "Structure"
+              }
+            },
+            {
+              "id": "aetswg-006-0003",
+              "name": "EventTypeNotes",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-006-0003/",
+              "properties": {
+                "group": "Structure"
+              }
+            },
+            {
+              "id": "aetswg-006-0004",
+              "name": "StoryParamNotes",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-006-0004/",
+              "properties": {
+                "group": "Structure"
+              }
+            },
+            {
+              "id": "aetswg-006-0005",
+              "name": "TypeMismatch",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-006-0005/",
+              "properties": {
+                "group": "Structure"
+              }
+            },
+            {
+              "id": "aetswg-006-0006",
+              "name": "XmlDuplicateTag",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-006-0006/",
+              "properties": {
+                "group": "Structure"
+              }
+            },
+            {
+              "id": "aetswg-006-0007",
+              "name": "XmlNotes",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-006-0007/",
+              "properties": {
+                "group": "Structure"
+              }
+            },
+            {
+              "id": "aetswg-006-0008",
+              "name": "XmlStructure",
+              "shortDescription": {
+                "text": "RETIRED in 0.5.0 - never reuse the number."
+              },
+              "fullDescription": {
+                "text": "RETIRED in 0.5.0 - never reuse the number. It was the single always-Error diagnostic of the strict XML pass; the game's own reader now decides, and the findings carry one id per category: file-level read errors in the Syntax group from XmlMissingDeclaration, the rest in DiagnosticGroup.XmlStrictness. A suppression naming this id now silences nothing, which is harmless; reusing it would silence the wrong thing."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-006-0008/",
+              "properties": {
+                "group": "Structure",
+                "retired": true
+              }
+            },
+            {
+              "id": "aetswg-006-0009",
+              "name": "LuaRedundantRequire",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-006-0009/",
+              "properties": {
+                "group": "Structure"
+              }
+            },
+            {
+              "id": "aetswg-006-0010",
+              "name": "LuaDuplicateRequire",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-006-0010/",
+              "properties": {
+                "group": "Structure"
+              }
+            },
+            {
+              "id": "aetswg-006-0011",
+              "name": "DialogUntestedCommand",
+              "shortDescription": {
+                "text": "A dialog command that works but has not been verified against the engine."
+              },
+              "fullDescription": {
+                "text": "A dialog command that works but has not been verified against the engine."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-006-0011/",
+              "properties": {
+                "group": "Structure"
+              }
+            },
+            {
+              "id": "aetswg-006-0012",
+              "name": "UnknownTag",
+              "shortDescription": {
+                "text": "An element written where a tag belongs that the schema has no tag by that name for, so the engine reads and discards it."
+              },
+              "fullDescription": {
+                "text": "An element written where a tag belongs that the schema has no tag by that name for, so the engine reads and discards it.\n\nIts own id rather than a variant of TypeMismatch: this one has to be silenceable on its own. A mod may carry tags meant for an external tool, and the shipped data itself is full of them - 458 distinct dead names over 3800 occurrences across foc/ and eaw/."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-006-0012/",
+              "properties": {
+                "group": "Structure"
+              }
+            },
+            {
+              "id": "aetswg-006-0013",
+              "name": "CaseSensitiveTag",
+              "shortDescription": {
+                "text": "A tag spelled in a casing its own parser will not accept."
+              },
+              "fullDescription": {
+                "text": "A tag spelled in a casing its own parser will not accept. Rare by design: nearly every tag is case-insensitive, and the exceptions are the ones with a hand-rolled parser."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-006-0013/",
+              "properties": {
+                "group": "Structure"
+              }
+            },
+            {
+              "id": "aetswg-006-0014",
+              "name": "EnumValueDeprecated",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-006-0014/",
+              "properties": {
+                "group": "Structure"
+              }
+            },
+            {
+              "id": "aetswg-006-0015",
+              "name": "EnumValueUntested",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-006-0015/",
+              "properties": {
+                "group": "Structure"
+              }
+            },
+            {
+              "id": "aetswg-006-0016",
+              "name": "EnumValueNotes",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-006-0016/",
+              "properties": {
+                "group": "Structure"
+              }
+            },
+            {
+              "id": "aetswg-006-0017",
+              "name": "UnregisteredXmlFile",
+              "shortDescription": {
+                "text": "An XML file in the workspace that no registry names, so the engine never opens it."
+              },
+              "fullDescription": {
+                "text": "An XML file in the workspace that no registry names, so the engine never opens it.\n\nAppended after 16, the highest this group had used - the members are written in feature-area blocks rather than in numeric order, so the next free number is not the one below the next declaration."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-006-0017/",
+              "properties": {
+                "group": "Structure"
+              }
+            },
+            {
+              "id": "aetswg-006-0018",
+              "name": "XmlEmptyRepeatedTag",
+              "shortDescription": {
+                "text": "A tag occurrence the game maps no value from - empty, or exactly `TBD` - where an earlier occurrence or the variant base already supplies one."
+              },
+              "fullDescription": {
+                "text": "A tag occurrence the game maps no value from - empty, or exactly `TBD` - where an earlier occurrence or the variant base already supplies one. That value stays; an author who meant to clear it has not."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-006-0018/",
+              "properties": {
+                "group": "Structure"
+              }
+            },
+            {
+              "id": "aetswg-006-0019",
+              "name": "LuaGlobalNotRequired",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-006-0019/",
+              "properties": {
+                "group": "Structure"
+              }
+            },
+            {
+              "id": "aetswg-006-0020",
+              "name": "LuaCyclicRequire",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-006-0020/",
+              "properties": {
+                "group": "Structure"
+              }
+            },
+            {
+              "id": "aetswg-007-0001",
+              "name": "DamageNonzero",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-007-0001/",
+              "properties": {
+                "group": "CrossTag",
+                "validationId": "damage-nonzero"
+              }
+            },
+            {
+              "id": "aetswg-007-0002",
+              "name": "DisallowedOrOperator",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-007-0002/",
+              "properties": {
+                "group": "CrossTag"
+              }
+            },
+            {
+              "id": "aetswg-007-0003",
+              "name": "HardpointAbilityNotOnOwner",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-007-0003/",
+              "properties": {
+                "group": "CrossTag"
+              }
+            },
+            {
+              "id": "aetswg-007-0004",
+              "name": "HardpointBoneNotOnModel",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-007-0004/",
+              "properties": {
+                "group": "CrossTag"
+              }
+            },
+            {
+              "id": "aetswg-007-0005",
+              "name": "HardpointMissingAttachmentBone",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-007-0005/",
+              "properties": {
+                "group": "CrossTag",
+                "tags": [
+                  "Attachment_Bone",
+                  "Fire_Bone_A",
+                  "Is_Destroyable"
+                ]
+              }
+            },
+            {
+              "id": "aetswg-007-0006",
+              "name": "HardpointModelBonesUnavailable",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-007-0006/",
+              "properties": {
+                "group": "CrossTag"
+              }
+            },
+            {
+              "id": "aetswg-007-0007",
+              "name": "PlanetModeExclusionList",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-007-0007/",
+              "properties": {
+                "group": "CrossTag"
+              }
+            },
+            {
+              "id": "aetswg-007-0008",
+              "name": "SquadronOffsetsMismatch",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-007-0008/",
+              "properties": {
+                "group": "CrossTag"
+              }
+            },
+            {
+              "id": "aetswg-007-0009",
+              "name": "PlanetModeMissingMode",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-007-0009/",
+              "properties": {
+                "group": "CrossTag"
+              }
+            },
+            {
+              "id": "aetswg-007-0010",
+              "name": "DamageStageNotOnModel",
+              "shortDescription": {
+                "text": "`Land_Damage_Alternates` names a stage the object's model tags nothing for."
+              },
+              "fullDescription": {
+                "text": "`Land_Damage_Alternates` names a stage the object's model tags nothing for. Never the reverse - see PreviewDamageStageNotInModel, which is the same finding reported inside the preview."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-007-0010/",
+              "properties": {
+                "group": "CrossTag"
+              }
+            },
+            {
+              "id": "aetswg-007-0011",
+              "name": "DamageAbsorbsNothing",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-007-0011/",
+              "properties": {
+                "group": "CrossTag",
+                "tags": [
+                  "Damage_Absorb_Percentage",
+                  "Damage_Absorb_Amount"
+                ]
+              }
+            },
+            {
+              "id": "aetswg-007-0012",
+              "name": "SpecialWeaponBehavior",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-007-0012/",
+              "properties": {
+                "group": "CrossTag"
+              }
+            },
+            {
+              "id": "aetswg-007-0013",
+              "name": "VehicleThiefCloneAbility",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-007-0013/",
+              "properties": {
+                "group": "CrossTag"
+              }
+            },
+            {
+              "id": "aetswg-007-0014",
+              "name": "LandDamageTableMismatch",
+              "shortDescription": {
+                "text": "`Land_Damage_Thresholds` and `Land_Damage_Alternates` carry a different number of entries, so the tail of the longer column pairs with nothing."
+              },
+              "fullDescription": {
+                "text": "`Land_Damage_Thresholds` and `Land_Damage_Alternates` carry a different number of entries, so the tail of the longer column pairs with nothing.\n\nTwo columns, not the three the tag family has. `Land_Damage_SFX` disagrees with the alternates on 42 of foc's 219 objects and 37 of eaw's 161, so an id covering all three would be one the base game trips - see `LandDamageTableRule` for the measurement."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-007-0014/",
+              "properties": {
+                "group": "CrossTag",
+                "tags": [
+                  "Land_Damage_Thresholds",
+                  "Land_Damage_Alternates"
+                ]
+              }
+            },
+            {
+              "id": "aetswg-007-0015",
+              "name": "MissingRequiredTag",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-007-0015/",
+              "properties": {
+                "group": "CrossTag",
+                "elements": [
+                  "leech_shields_ability",
+                  "demolition_ability",
+                  "arc_sweep_attack_ability",
+                  "generic_attack_ability",
+                  "eat_attack_ability",
+                  "bounty_on_faction_ability",
+                  "garrison_upgrade_ability",
+                  "grenade_attack_ability",
+                  "remote_bomb_ability",
+                  "hardpoint"
+                ]
+              }
+            },
+            {
+              "id": "aetswg-007-0016",
+              "name": "TagComparison",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-007-0016/",
+              "properties": {
+                "group": "CrossTag",
+                "tags": [
+                  "Damage_Radius",
+                  "Chase_Radius",
+                  "Min_Respawn_Time",
+                  "Max_Respawn_Time"
+                ]
+              }
+            },
+            {
+              "id": "aetswg-007-0017",
+              "name": "BooleanGatedRequirement",
+              "shortDescription": {
+                "text": "A flag switched on without the tag the engine requires beside it - \"If you set See_Fleet_Contents to true you must also set See_Num_Fleets to true\", and five more."
+              },
+              "fullDescription": {
+                "text": "A flag switched on without the tag the engine requires beside it - \"If you set See_Fleet_Contents to true you must also set See_Num_Fleets to true\", and five more."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-007-0017/",
+              "properties": {
+                "group": "CrossTag",
+                "tags": [
+                  "See_Fleet_Contents",
+                  "See_Num_Fleets",
+                  "See_Most_Powerful_Ship",
+                  "See_Ground_Company_Contents",
+                  "See_Num_Ground_Companies",
+                  "See_Credit_Income_Breakdown",
+                  "See_Credit_Income",
+                  "See_Political_Control_Breakdown",
+                  "See_Political_Control",
+                  "Can_Halt_Credit_Production",
+                  "Duration_Of_Credit_Halt"
+                ],
+                "elements": [
+                  "system_spy_ability",
+                  "galactic_sabotage_ability"
+                ]
+              }
+            },
+            {
+              "id": "aetswg-007-0018",
+              "name": "EitherOrRequirement",
+              "shortDescription": {
+                "text": "Both halves of an either/or flag pair are off, so the ability loads and does nothing - \"You should set either Can_Assassinate_Minor_Heroes or Can_Assassinate_Major_Heroes to 'Yes'\", and two more."
+              },
+              "fullDescription": {
+                "text": "Both halves of an either/or flag pair are off, so the ability loads and does nothing - \"You should set either Can_Assassinate_Minor_Heroes or Can_Assassinate_Major_Heroes to 'Yes'\", and two more.\n\nSeparate from BooleanGatedRequirement: that one is a flag creating a requirement the engine then REPAIRS, this one is an object the engine leaves inert. A modder silencing \"my ability deliberately covers neither case\" must not thereby silence \"the engine is about to overwrite your value\"."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-007-0018/",
+              "properties": {
+                "group": "CrossTag",
+                "tags": [
+                  "Applicable_Unit_Categories",
+                  "Applicable_Unit_Types",
+                  "Heal_Range",
+                  "Can_Assassinate_Minor_Heroes",
+                  "Can_Assassinate_Major_Heroes",
+                  "Destroy_Starbase",
+                  "Destroy_Land_Base",
+                  "Can_Neutralize_Minor_Heroes",
+                  "Can_Neutralize_Major_Heroes"
+                ],
+                "elements": [
+                  "combat_bonus_ability",
+                  "reduce_production_time_ability",
+                  "reduce_production_price_ability",
+                  "find_weakness_ability",
+                  "force_healing_ability",
+                  "absorb_blaster_ability",
+                  "redirect_blaster_ability",
+                  "arc_sweep_attack_ability",
+                  "cable_attack_ability",
+                  "concentrate_fire_attack_ability",
+                  "demolition_ability",
+                  "drain_life_ability",
+                  "earthquake_attack_ability",
+                  "eat_attack_ability",
+                  "energy_weapon_attack_ability",
+                  "force_lightning_ability",
+                  "force_telekinesis_ability",
+                  "force_whirlwind_ability",
+                  "generic_attack_ability",
+                  "grenade_attack_ability",
+                  "hack_ability",
+                  "ion_cannon_shot_attack_ability",
+                  "leech_shields_ability",
+                  "lucky_shot_attack_ability",
+                  "maximum_firepower_attack_ability",
+                  "personal_flame_thrower_ability",
+                  "repair_ability",
+                  "super_laser_ability",
+                  "tractor_beam_attack_ability",
+                  "vehicle_thief_ability",
+                  "hero_assassin_ability",
+                  "base_destruction_ability",
+                  "neutralize_hero_ability"
+                ]
+              }
+            },
+            {
+              "id": "aetswg-007-0019",
+              "name": "AutomaticAbilityDespawn",
+              "shortDescription": {
+                "text": "An ability with an automatic activation style that also causes its owner to despawn."
+              },
+              "fullDescription": {
+                "text": "An ability with an automatic activation style that also causes its owner to despawn. The engine states it once on the base class and then turns the flag off itself."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-007-0019/",
+              "properties": {
+                "group": "CrossTag"
+              }
+            },
+            {
+              "id": "aetswg-007-0020",
+              "name": "IncomeSplitConflict",
+              "shortDescription": {
+                "text": "A flag combination on an income stream the engine refuses and clears - `Split_Favors_Owner` with no allies split, or alongside `Full_Amount_To_Everyone`."
+              },
+              "fullDescription": {
+                "text": "A flag combination on an income stream the engine refuses and clears - `Split_Favors_Owner` with no allies split, or alongside `Full_Amount_To_Everyone`.\n\nOne id for both, because they are one concern from the author's side: that flag set where it cannot mean anything. Someone silencing one would mean the other."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-007-0020/",
+              "properties": {
+                "group": "CrossTag",
+                "tags": [
+                  "Split_Favors_Owner",
+                  "Split_Income_With_Allies",
+                  "Full_Amount_To_Everyone",
+                  "Owner_Income_Percentage"
+                ],
+                "elements": [
+                  "income_stream_ability"
+                ]
+              }
+            },
+            {
+              "id": "aetswg-007-0021",
+              "name": "HardpointCannotBeHit",
+              "shortDescription": {
+                "text": "A destroyable hardpoint nothing can hit - no `Collision_Mesh`, or one another destroyable hardpoint on the same object already claims."
+              },
+              "fullDescription": {
+                "text": "A destroyable hardpoint nothing can hit - no `Collision_Mesh`, or one another destroyable hardpoint on the same object already claims.\n\nDerived from the damage-routing pass rather than from an engine message, which is why it has its own id: someone who trusts their own routing and wants this quiet should not have to silence the rules the engine itself states."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-007-0021/",
+              "properties": {
+                "group": "CrossTag"
+              }
+            },
+            {
+              "id": "aetswg-007-0022",
+              "name": "SystemSpyDurationSign",
+              "shortDescription": {
+                "text": "A system spy's `Duration_In_Secs` on the wrong side of zero for the `Activation_Style` it declares - the engine overwrites it either way."
+              },
+              "fullDescription": {
+                "text": "A system spy's `Duration_In_Secs` on the wrong side of zero for the `Activation_Style` it declares - the engine overwrites it either way.\n\nOne id for both arms of the branch. They are the same concern from the author's side - a duration whose sign does not match the style - and someone silencing one would mean the other."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-007-0022/",
+              "properties": {
+                "group": "CrossTag",
+                "tags": [
+                  "Activation_Style",
+                  "Duration_In_Secs"
+                ],
+                "elements": [
+                  "system_spy_ability"
+                ]
+              }
+            },
+            {
+              "id": "aetswg-007-0023",
+              "name": "GrenadeProjectileCategory",
+              "shortDescription": {
+                "text": "A grenade or remote-bomb ability naming a projectile whose `Projectile_Category` is not `GRENADE`, which the ability refuses."
+              },
+              "fullDescription": {
+                "text": "A grenade or remote-bomb ability naming a projectile whose `Projectile_Category` is not `GRENADE`, which the ability refuses.\n\nOne id for both owners: it is one concern - the projectile is the wrong kind - and someone silencing it for grenades would mean it for remote bombs."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-007-0023/",
+              "properties": {
+                "group": "CrossTag"
+              }
+            },
+            {
+              "id": "aetswg-007-0024",
+              "name": "VehicleThiefCloneGarrison",
+              "shortDescription": {
+                "text": "A `Vehicle_Thief_Inside_Clone` that keeps `GARRISON_VEHICLE`, which the tag's description says the clone must not have."
+              },
+              "fullDescription": {
+                "text": "A `Vehicle_Thief_Inside_Clone` that keeps `GARRISON_VEHICLE`, which the tag's description says the clone must not have.\n\nIts own id rather than VehicleThiefCloneAbility: the ability half is an engine assert, this half is the documented requirement plus a shared container, and two vanilla clones trip it - someone silencing one should not lose the other."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-007-0024/",
+              "properties": {
+                "group": "CrossTag"
+              }
+            },
+            {
+              "id": "aetswg-007-0025",
+              "name": "FiresForwardWithoutWeapon",
+              "shortDescription": {
+                "text": "`Fires_Forward` on an object with no `WEAPON` behaviour, where nothing reads it."
+              },
+              "fullDescription": {
+                "text": "`Fires_Forward` on an object with no `WEAPON` behaviour, where nothing reads it."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-007-0025/",
+              "properties": {
+                "group": "CrossTag",
+                "tags": [
+                  "Fires_Forward"
+                ]
+              }
+            },
+            {
+              "id": "aetswg-007-0026",
+              "name": "FiresForwardIgnoresArc",
+              "shortDescription": {
+                "text": "`Fires_Forward` on a `WEAPON` object that also sets turret extents, which then no longer limit the shot."
+              },
+              "fullDescription": {
+                "text": "`Fires_Forward` on a `WEAPON` object that also sets turret extents, which then no longer limit the shot.\n\nSeparate from FiresForwardWithoutWeapon: one flags a flag doing nothing, the other two tags overruling each other on purpose, as vanilla's own bombing run does."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-007-0026/",
+              "properties": {
+                "group": "CrossTag"
+              }
+            },
+            {
+              "id": "aetswg-007-0027",
+              "name": "AttackDistanceBeyondHardpointRange",
+              "shortDescription": {
+                "text": "A unit without the WEAPON behaviour whose `Targeting_Max_Attack_Distance` exceeds the longest `Fire_Range_Distance` of its weapon hardpoints, so it can stop where none fires (#101)."
+              },
+              "fullDescription": {
+                "text": "A unit without the WEAPON behaviour whose `Targeting_Max_Attack_Distance` exceeds the longest `Fire_Range_Distance` of its weapon hardpoints, so it can stop where none fires (#101)."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-007-0027/",
+              "properties": {
+                "group": "CrossTag",
+                "tags": [
+                  "Targeting_Max_Attack_Distance",
+                  "HardPoints"
+                ]
+              }
+            },
+            {
+              "id": "aetswg-007-0028",
+              "name": "HullFiringArc",
+              "shortDescription": {
+                "text": "A WEAPON unit without the TURRET behaviour whose turret-extent tags restrict the shot - they are the hull's firing arc, not turret configuration (A5)."
+              },
+              "fullDescription": {
+                "text": "A WEAPON unit without the TURRET behaviour whose turret-extent tags restrict the shot - they are the hull's firing arc, not turret configuration (A5). A hint: fighters do it on purpose."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-007-0028/",
+              "properties": {
+                "group": "CrossTag"
+              }
+            },
+            {
+              "id": "aetswg-007-0029",
+              "name": "SpecialWeaponIndex",
+              "shortDescription": {
+                "text": "A faction's standalone special weapon names an object whose `Special_Weapon_Index` is unset or outside 0 to 2, so the engine asserts and never registers the weapon (#98)."
+              },
+              "fullDescription": {
+                "text": "A faction's standalone special weapon names an object whose `Special_Weapon_Index` is unset or outside 0 to 2, so the engine asserts and never registers the weapon (#98)."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-007-0029/",
+              "properties": {
+                "group": "CrossTag"
+              }
+            },
+            {
+              "id": "aetswg-007-0030",
+              "name": "DeathAnimationClip",
+              "shortDescription": {
+                "text": "`Specific_Death_Anim_Type` names a type the model has no clip for, or an index past its last take, so no death animation plays - and with `Remove_Upon_Death` the unit vanishes at once (#104)."
+              },
+              "fullDescription": {
+                "text": "`Specific_Death_Anim_Type` names a type the model has no clip for, or an index past its last take, so no death animation plays - and with `Remove_Upon_Death` the unit vanishes at once (#104)."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-007-0030/",
+              "properties": {
+                "group": "CrossTag",
+                "tags": [
+                  "Specific_Death_Anim_Type"
+                ]
+              }
+            },
+            {
+              "id": "aetswg-007-0031",
+              "name": "HardpointModeRowWithoutAbility",
+              "shortDescription": {
+                "text": "A hardpoint's unit-mode row - a `*_Mode_Weapon_Delay_Multiplier` or a `Fire_When_In_*_Mode` flag - on a hardpoint whose attaching object has no ability of the type the row needs in a slot the game consults, so the row never applies (#140)."
+              },
+              "fullDescription": {
+                "text": "A hardpoint's unit-mode row - a `*_Mode_Weapon_Delay_Multiplier` or a `Fire_When_In_*_Mode` flag - on a hardpoint whose attaching object has no ability of the type the row needs in a slot the game consults, so the row never applies (#140).\n\nMeasured on the game: the rows are read for the owner's first and second unit ability only, by that ability's type, while it is active; the rocket flag against a ROCKET_ATTACK ability in any slot. Slots are the ability list's document order; a variant's own list replaces the base's. Shipped trees: 20 hardpoints carry such rows; no shipped hardpoint file raises this."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-007-0031/",
+              "properties": {
+                "group": "CrossTag"
+              }
+            },
+            {
+              "id": "aetswg-007-0032",
+              "name": "HardpointNeverFires",
+              "shortDescription": {
+                "text": "A hardpoint whose rocket-attack flags leave it no state to fire in: both flags off, or the normal flag off on an object with no ROCKET_ATTACK ability (#140)."
+              },
+              "fullDescription": {
+                "text": "A hardpoint whose rocket-attack flags leave it no state to fire in: both flags off, or the normal flag off on an object with no ROCKET_ATTACK ability (#140).\n\nMeasured on the game: with `Fire_When_In_Normal_Attack_Mode` off the hardpoint fires only while ROCKET_ATTACK is active, and with the rocket flag off it does not fire while it is. An error, because the weapon exists and never fires. Both flags off is reported once per hardpoint, since it holds for any owner."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-007-0032/",
+              "properties": {
+                "group": "CrossTag"
+              }
+            },
+            {
+              "id": "aetswg-008-0001",
+              "name": "VariantAdditiveMerge",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-008-0001/",
+              "properties": {
+                "group": "Variants"
+              }
+            },
+            {
+              "id": "aetswg-008-0002",
+              "name": "VariantCycle",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-008-0002/",
+              "properties": {
+                "group": "Variants"
+              }
+            },
+            {
+              "id": "aetswg-008-0003",
+              "name": "VariantIgnoredOverride",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-008-0003/",
+              "properties": {
+                "group": "Variants"
+              }
+            },
+            {
+              "id": "aetswg-008-0004",
+              "name": "VariantRedundantOverride",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-008-0004/",
+              "properties": {
+                "group": "Variants"
+              }
+            },
+            {
+              "id": "aetswg-008-0005",
+              "name": "VariantBaseUnresolved",
+              "shortDescription": {
+                "text": "A `Variant_Of_Existing_Type` naming a base that does not resolve."
+              },
+              "fullDescription": {
+                "text": "A `Variant_Of_Existing_Type` naming a base that does not resolve. The engine ignores the tag without a word, so the object loads as a blank slate."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-008-0005/",
+              "properties": {
+                "group": "Variants"
+              }
+            },
+            {
+              "id": "aetswg-008-0006",
+              "name": "VariantChainTooDeep",
+              "shortDescription": {
+                "text": "A base chain longer than the ten sweeps the engine gives variant resolution, which therefore resolves or not depending on declaration order."
+              },
+              "fullDescription": {
+                "text": "A base chain longer than the ten sweeps the engine gives variant resolution, which therefore resolves or not depending on declaration order."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-008-0006/",
+              "properties": {
+                "group": "Variants"
+              }
+            },
+            {
+              "id": "aetswg-008-0007",
+              "name": "VariantTagNotSupported",
+              "shortDescription": {
+                "text": "`Variant_Of_Existing_Type` on an object type that has no variant machinery, where the engine parses the tag, fails to recognise it and logs an \"Unprocessed entry\" warning."
+              },
+              "fullDescription": {
+                "text": "`Variant_Of_Existing_Type` on an object type that has no variant machinery, where the engine parses the tag, fails to recognise it and logs an \"Unprocessed entry\" warning."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-008-0007/",
+              "properties": {
+                "group": "Variants"
+              }
+            },
+            {
+              "id": "aetswg-009-0001",
+              "name": "StoryChain",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-009-0001/",
+              "properties": {
+                "group": "Story"
+              }
+            },
+            {
+              "id": "aetswg-009-0002",
+              "name": "StoryGraph",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-009-0002/",
+              "properties": {
+                "group": "Story"
+              }
+            },
+            {
+              "id": "aetswg-009-0003",
+              "name": "CampaignStoryAttachment",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-009-0003/",
+              "properties": {
+                "group": "Story"
+              }
+            },
+            {
+              "id": "aetswg-009-0004",
+              "name": "StoryParamRequired",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-009-0004/",
+              "properties": {
+                "group": "Story"
+              }
+            },
+            {
+              "id": "aetswg-009-0005",
+              "name": "StoryParamUnknownSlot",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-009-0005/",
+              "properties": {
+                "group": "Story"
+              }
+            },
+            {
+              "id": "aetswg-009-0006",
+              "name": "StoryParamValue",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-009-0006/",
+              "properties": {
+                "group": "Story"
+              }
+            },
+            {
+              "id": "aetswg-009-0007",
+              "name": "CampaignStoryTupleInFactionTag",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-009-0007/",
+              "properties": {
+                "group": "Story"
+              }
+            },
+            {
+              "id": "aetswg-009-0008",
+              "name": "CampaignStoryMixedAuthoringForms",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-009-0008/",
+              "properties": {
+                "group": "Story"
+              }
+            },
+            {
+              "id": "aetswg-009-0009",
+              "name": "CampaignStoryConflictingAttachment",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-009-0009/",
+              "properties": {
+                "group": "Story"
+              }
+            },
+            {
+              "id": "aetswg-009-0010",
+              "name": "CampaignStoryRedundantAttachment",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-009-0010/",
+              "properties": {
+                "group": "Story"
+              }
+            },
+            {
+              "id": "aetswg-010-0001",
+              "name": "DuplicateSymbol",
+              "shortDescription": {
+                "text": "RETIRED in 0.5.0 - never reuse the number."
+              },
+              "fullDescription": {
+                "text": "RETIRED in 0.5.0 - never reuse the number. It flagged one name defined twice on one project layer as an error and said nothing across layers. The game has no layers: which definition counts follows from the load order and the registry's rule, reported by DefinitionNotUsed, DefinitionMerged and DuplicateDefinition. A suppression naming this id now silences nothing."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-010-0001/",
+              "properties": {
+                "group": "Symbols",
+                "retired": true
+              }
+            },
+            {
+              "id": "aetswg-010-0002",
+              "name": "CrossLayerShadow",
+              "shortDescription": {
+                "text": "RETIRED in 0.5.0 - never reuse the number."
+              },
+              "fullDescription": {
+                "text": "RETIRED in 0.5.0 - never reuse the number. It warned that a leaf project's definition overrode a dependency's, unless an Override comment declared it. A dependency's copy of a file the mod ships is never opened, and a definition in another file wins or loses by the registry's rule, which DefinitionNotUsed reports on the loser. A suppression or an Override comment naming this now does nothing."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-010-0002/",
+              "properties": {
+                "group": "Symbols",
+                "retired": true
+              }
+            },
+            {
+              "id": "aetswg-010-0003",
+              "name": "CrossTypeShadow",
+              "shortDescription": {
+                "text": "RETIRED in 0.5.0 - never reuse the number."
+              },
+              "fullDescription": {
+                "text": "RETIRED in 0.5.0 - never reuse the number. It warned that an id defined in two types was resolved by layer rank where no type was asked for. Every type is an id space of its own - the metafile that lists a file types it - and every lookup now names the type it means, so a faction and a unit of one name are two objects, as they are to the game, and nothing to warn about. A suppression naming this id now silences nothing."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-010-0003/",
+              "properties": {
+                "group": "Symbols",
+                "retired": true
+              }
+            },
+            {
+              "id": "aetswg-010-0004",
+              "name": "UnnamedObject",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-010-0004/",
+              "properties": {
+                "group": "Symbols"
+              }
+            },
+            {
+              "id": "aetswg-010-0005",
+              "name": "ObjectNameCrcCollision",
+              "shortDescription": {
+                "text": "Two game objects whose different names share the CRC-32 the engine files objects under."
+              },
+              "fullDescription": {
+                "text": "Two game objects whose different names share the CRC-32 the engine files objects under. The engine keeps the first one it loads and can never find the other."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-010-0005/",
+              "properties": {
+                "group": "Symbols"
+              }
+            },
+            {
+              "id": "aetswg-010-0006",
+              "name": "DefinitionNotUsed",
+              "shortDescription": {
+                "text": "A definition the game never uses: its registry keeps another definition of the name - the first loaded for game objects and SFX events, the last for trade routes, campaigns, hardpoints, command bar components and mouse pointers - or, for factions, a lookup by name finds the other."
+              },
+              "fullDescription": {
+                "text": "A definition the game never uses: its registry keeps another definition of the name - the first loaded for game objects and SFX events, the last for trade routes, campaigns, hardpoints, command bar components and mouse pointers - or, for factions, a lookup by name finds the other."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-010-0006/",
+              "properties": {
+                "group": "Symbols"
+              }
+            },
+            {
+              "id": "aetswg-010-0007",
+              "name": "DefinitionMerged",
+              "shortDescription": {
+                "text": "A second targeting set of one name, which the game parses into the first."
+              },
+              "fullDescription": {
+                "text": "A second targeting set of one name, which the game parses into the first."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-010-0007/",
+              "properties": {
+                "group": "Symbols"
+              }
+            },
+            {
+              "id": "aetswg-010-0008",
+              "name": "DuplicateDefinition",
+              "shortDescription": {
+                "text": "One name defined twice where no registry orders the definitions, as in a direct-content file: which one the game uses is not measured, so both are told of the other."
+              },
+              "fullDescription": {
+                "text": "One name defined twice where no registry orders the definitions, as in a direct-content file: which one the game uses is not measured, so both are told of the other."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-010-0008/",
+              "properties": {
+                "group": "Symbols"
+              }
+            },
+            {
+              "id": "aetswg-011-0001",
+              "name": "DamageTypesIncomplete",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-011-0001/",
+              "properties": {
+                "group": "Engine"
+              }
+            },
+            {
+              "id": "aetswg-011-0002",
+              "name": "DamageTypesOutOfOrder",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-011-0002/",
+              "properties": {
+                "group": "Engine"
+              }
+            },
+            {
+              "id": "aetswg-011-0003",
+              "name": "UnknownHardcodedSetValue",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-011-0003/",
+              "properties": {
+                "group": "Engine"
+              }
+            },
+            {
+              "id": "aetswg-011-0004",
+              "name": "DeprecatedHardcodedSetValue",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-011-0004/",
+              "properties": {
+                "group": "Engine"
+              }
+            },
+            {
+              "id": "aetswg-011-0005",
+              "name": "LuaEngineUpvalue",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-011-0005/",
+              "properties": {
+                "group": "Engine"
+              }
+            },
+            {
+              "id": "aetswg-011-0006",
+              "name": "EnumValueBuggedInEngine",
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-011-0006/",
+              "properties": {
+                "group": "Engine"
+              }
+            },
+            {
+              "id": "aetswg-011-0007",
+              "name": "LuaPlanThreadFunctionMissing",
+              "shortDescription": {
+                "text": "A plan script declares a task force in its `TaskForce` table but defines no `<Name>_Thread` function for it."
+              },
+              "fullDescription": {
+                "text": "A plan script declares a task force in its `TaskForce` table but defines no `<Name>_Thread` function for it. The engine builds that name itself and starts one thread per task force on it when the plan loads; without the function it logs that the thread function was not found and the force never runs."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-011-0007/",
+              "properties": {
+                "group": "Engine"
+              }
+            },
+            {
+              "id": "aetswg-011-0008",
+              "name": "LuaStateTransitionUnregistered",
+              "shortDescription": {
+                "text": "`Set_Next_State` names a state the script never registers."
+              },
+              "fullDescription": {
+                "text": "`Set_Next_State` names a state the script never registers. The library ignores a transition to an unregistered state without a message, so the machine stays where it is."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-011-0008/",
+              "properties": {
+                "group": "Engine"
+              }
+            },
+            {
+              "id": "aetswg-011-0009",
+              "name": "LuaStateHandlerNotFunction",
+              "shortDescription": {
+                "text": "`Define_State` registers a value that is not a function."
+              },
+              "fullDescription": {
+                "text": "`Define_State` registers a value that is not a function. The library logs `Invalid State` when the machine reaches it and stops the machine."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-011-0009/",
+              "properties": {
+                "group": "Engine"
+              }
+            },
+            {
+              "id": "aetswg-011-0010",
+              "name": "LuaStoryEventHandlerMissing",
+              "shortDescription": {
+                "text": "A `StoryModeEvents` entry names a function that is not defined, or a value that is not a function."
+              },
+              "fullDescription": {
+                "text": "A `StoryModeEvents` entry names a function that is not defined, or a value that is not a function. A nil entry is not in the table at all, so the event is never registered and does nothing; any other value is skipped with an `Invalid function object` message box."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-011-0010/",
+              "properties": {
+                "group": "Engine"
+              }
+            },
+            {
+              "id": "aetswg-011-0011",
+              "name": "LuaStateRegisteredTwice",
+              "shortDescription": {
+                "text": "A state name is registered a second time."
+              },
+              "fullDescription": {
+                "text": "A state name is registered a second time. The later function replaces the earlier one and keeps the earlier one's place in the order `Advance_State` follows."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-011-0011/",
+              "properties": {
+                "group": "Engine"
+              }
+            },
+            {
+              "id": "aetswg-011-0012",
+              "name": "LuaStateHandlerParameters",
+              "shortDescription": {
+                "text": "A state handler does not take exactly one parameter."
+              },
+              "fullDescription": {
+                "text": "A state handler does not take exactly one parameter. The library calls it with one: the message, `OnEnter` once, `OnUpdate` every service tick, `OnExit` once."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-011-0012/",
+              "properties": {
+                "group": "Engine"
+              }
+            },
+            {
+              "id": "aetswg-011-0013",
+              "name": "LuaStateMessageComparison",
+              "shortDescription": {
+                "text": "A state handler compares its message with something other than `OnEnter`, `OnUpdate` or `OnExit`, the only values the library passes."
+              },
+              "fullDescription": {
+                "text": "A state handler compares its message with something other than `OnEnter`, `OnUpdate` or `OnExit`, the only values the library passes."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-011-0013/",
+              "properties": {
+                "group": "Engine"
+              }
+            },
+            {
+              "id": "aetswg-011-0014",
+              "name": "LuaHostGlobalInDefinitions",
+              "shortDescription": {
+                "text": "A host global (`Object`, `PlayerObject`, `Target`, `AITarget`, `Budget`, `FreeStore`) is read while `Definitions` or `Base_Definitions` runs."
+              },
+              "fullDescription": {
+                "text": "A host global (`Object`, `PlayerObject`, `Target`, `AITarget`, `Budget`, `FreeStore`) is read while `Definitions` or `Base_Definitions` runs. The game sets those only after Base_Definitions returns, so the value read is nil."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-011-0014/",
+              "properties": {
+                "group": "Engine"
+              }
+            },
+            {
+              "id": "aetswg-011-0015",
+              "name": "LuaGlobalBleedsBetweenInstances",
+              "shortDescription": {
+                "text": "A pooled script sets a number, string, boolean or function global at run time that `Definitions` does not set again."
+              },
+              "fullDescription": {
+                "text": "A pooled script sets a number, string, boolean or function global at run time that `Definitions` does not set again. The next instance of the script starts with the value the previous one left."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-011-0015/",
+              "properties": {
+                "group": "Engine"
+              }
+            },
+            {
+              "id": "aetswg-011-0016",
+              "name": "LuaPooledScriptWithoutFlushG",
+              "shortDescription": {
+                "text": "A pooled script's state holds no `Flush_G`: the game calls it by name on release and skips it silently when it is missing, so every global, tables included, carries over."
+              },
+              "fullDescription": {
+                "text": "A pooled script's state holds no `Flush_G`: the game calls it by name on release and skips it silently when it is missing, so every global, tables included, carries over."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-011-0016/",
+              "properties": {
+                "group": "Engine"
+              }
+            },
+            {
+              "id": "aetswg-011-0017",
+              "name": "LuaPooledScriptEventsNotReset",
+              "shortDescription": {
+                "text": "A pooled script's state never calls `GetEvent.Reset()` on release."
+              },
+              "fullDescription": {
+                "text": "A pooled script's state never calls `GetEvent.Reset()` on release. The game keeps a reused script's event queue - task force events not yet handled - and only the script can empty it; the game's library does so in `Common_Base_Definitions`, which its `Base_Definitions` calls."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-011-0017/",
+              "properties": {
+                "group": "Engine"
+              }
+            },
+            {
+              "id": "aetswg-011-0018",
+              "name": "LuaNoCallFormFits",
+              "shortDescription": {
+                "text": "A call to an engine function that tells its call forms apart - by the argument count and by the type it finds at a position - fits none of them."
+              },
+              "fullDescription": {
+                "text": "A call to an engine function that tells its call forms apart - by the argument count and by the type it finds at a position - fits none of them. The engine then reads the arguments as another form or rejects the call: `Find_Nearest(obj, player)` searches without the player."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-011-0018/",
+              "properties": {
+                "group": "Engine"
+              }
+            },
+            {
+              "id": "aetswg-012-3000",
+              "name": "DialogParseError",
+              "shortDescription": {
+                "text": "A line of a dialog script that does not parse."
+              },
+              "fullDescription": {
+                "text": "A line of a dialog script that does not parse."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-012-3000/",
+              "properties": {
+                "group": "Syntax"
+              }
+            },
+            {
+              "id": "aetswg-012-3001",
+              "name": "XmlMissingDeclaration",
+              "shortDescription": {
+                "text": "No `<?xml ...?>` before the root element."
+              },
+              "fullDescription": {
+                "text": "No `<?xml ...?>` before the root element."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-012-3001/",
+              "properties": {
+                "group": "Syntax"
+              }
+            },
+            {
+              "id": "aetswg-012-3002",
+              "name": "XmlEndTagMismatch",
+              "shortDescription": {
+                "text": "An end tag naming a different element than its start tag."
+              },
+              "fullDescription": {
+                "text": "An end tag naming a different element than its start tag."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-012-3002/",
+              "properties": {
+                "group": "Syntax"
+              }
+            },
+            {
+              "id": "aetswg-012-3003",
+              "name": "XmlEndTagCaseMismatch",
+              "shortDescription": {
+                "text": "An end tag differing from its start tag in case only; the game compares byte for byte."
+              },
+              "fullDescription": {
+                "text": "An end tag differing from its start tag in case only; the game compares byte for byte."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-012-3003/",
+              "properties": {
+                "group": "Syntax"
+              }
+            },
+            {
+              "id": "aetswg-012-3004",
+              "name": "XmlStrayEndTag",
+              "shortDescription": {
+                "text": "An end tag where the root's start tag is expected."
+              },
+              "fullDescription": {
+                "text": "An end tag where the root's start tag is expected."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-012-3004/",
+              "properties": {
+                "group": "Syntax"
+              }
+            },
+            {
+              "id": "aetswg-012-3005",
+              "name": "XmlEmptyRoot",
+              "shortDescription": {
+                "text": "No root element, or a root element without child elements."
+              },
+              "fullDescription": {
+                "text": "No root element, or a root element without child elements."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-012-3005/",
+              "properties": {
+                "group": "Syntax"
+              }
+            },
+            {
+              "id": "aetswg-012-3006",
+              "name": "XmlMultipleRoots",
+              "shortDescription": {
+                "text": "A second root element."
+              },
+              "fullDescription": {
+                "text": "A second root element."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-012-3006/",
+              "properties": {
+                "group": "Syntax"
+              }
+            },
+            {
+              "id": "aetswg-012-3007",
+              "name": "XmlAttributeSyntax",
+              "shortDescription": {
+                "text": "An attribute without `=` or without a double-quoted value."
+              },
+              "fullDescription": {
+                "text": "An attribute without `=` or without a double-quoted value."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-012-3007/",
+              "properties": {
+                "group": "Syntax"
+              }
+            },
+            {
+              "id": "aetswg-012-3008",
+              "name": "XmlCommentSyntax",
+              "shortDescription": {
+                "text": "`--` inside a comment, or a comment never closed."
+              },
+              "fullDescription": {
+                "text": "`--` inside a comment, or a comment never closed."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-012-3008/",
+              "properties": {
+                "group": "Syntax"
+              }
+            },
+            {
+              "id": "aetswg-012-3009",
+              "name": "XmlUnexpectedEndOfFile",
+              "shortDescription": {
+                "text": "The file ends inside markup or before an element is closed."
+              },
+              "fullDescription": {
+                "text": "The file ends inside markup or before an element is closed."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-012-3009/",
+              "properties": {
+                "group": "Syntax"
+              }
+            },
+            {
+              "id": "aetswg-012-3010",
+              "name": "LuaSyntaxError",
+              "shortDescription": {
+                "text": "A Lua script that does not parse, as the Lua analyzer reads it."
+              },
+              "fullDescription": {
+                "text": "A Lua script that does not parse, as the Lua analyzer reads it. While the analyzer runs it is the one voice on Lua syntax; without it, this server's own parser reports (1-2999)."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-012-3010/",
+              "properties": {
+                "group": "Syntax"
+              }
+            },
+            {
+              "id": "aetswg-012-3011",
+              "name": "LuaSyntaxNotInLua50",
+              "shortDescription": {
+                "text": "Syntax Lua 5.1 added that the game's Lua 5.0 does not parse: the length operator `#`, the modulo operator `%`, `...` as an expression, long strings with `=` levels - the game does not load the script - and long comments with `=` levels over several lines, which Lua 5.0 reads as a line comment followed by code."
+              },
+              "fullDescription": {
+                "text": "Syntax Lua 5.1 added that the game's Lua 5.0 does not parse: the length operator `#`, the modulo operator `%`, `...` as an expression, long strings with `=` levels - the game does not load the script - and long comments with `=` levels over several lines, which Lua 5.0 reads as a line comment followed by code. This server's parser and the analyzer read 5.1 and accept all of it."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-012-3011/",
+              "properties": {
+                "group": "Syntax"
+              }
+            },
+            {
+              "id": "aetswg-013-0001",
+              "name": "SuppressionUnknownRule",
+              "shortDescription": {
+                "text": "An entry in a directive's rule list that is not an id or a group wildcard."
+              },
+              "fullDescription": {
+                "text": "An entry in a directive's rule list that is not an id or a group wildcard."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-013-0001/",
+              "properties": {
+                "group": "Suppression"
+              }
+            },
+            {
+              "id": "aetswg-013-0002",
+              "name": "SuppressionNoRules",
+              "shortDescription": {
+                "text": "A suppression directive that names no diagnostic at all."
+              },
+              "fullDescription": {
+                "text": "A suppression directive that names no diagnostic at all."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-013-0002/",
+              "properties": {
+                "group": "Suppression"
+              }
+            },
+            {
+              "id": "aetswg-014-0001",
+              "name": "PreviewSubjectNotFound",
+              "shortDescription": {
+                "text": "The subject asked for does not resolve to anything at all."
+              },
+              "fullDescription": {
+                "text": "The subject asked for does not resolve to anything at all."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-014-0001/",
+              "properties": {
+                "group": "Preview"
+              }
+            },
+            {
+              "id": "aetswg-014-0002",
+              "name": "PreviewModelNotFound",
+              "shortDescription": {
+                "text": "A model file the subject names is not in the project or the game data."
+              },
+              "fullDescription": {
+                "text": "A model file the subject names is not in the project or the game data."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-014-0002/",
+              "properties": {
+                "group": "Preview"
+              }
+            },
+            {
+              "id": "aetswg-014-0003",
+              "name": "PreviewNotAModel",
+              "shortDescription": {
+                "text": "A file that is neither an Alamo model nor a particle system."
+              },
+              "fullDescription": {
+                "text": "A file that is neither an Alamo model nor a particle system. A renamed or truncated file looks exactly like this."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-014-0003/",
+              "properties": {
+                "group": "Preview"
+              }
+            },
+            {
+              "id": "aetswg-014-0004",
+              "name": "PreviewModelUnreadable",
+              "shortDescription": {
+                "text": "A model that is there but could not be read."
+              },
+              "fullDescription": {
+                "text": "A model that is there but could not be read."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-014-0004/",
+              "properties": {
+                "group": "Preview"
+              }
+            },
+            {
+              "id": "aetswg-014-0005",
+              "name": "PreviewInheritanceCycle",
+              "shortDescription": {
+                "text": "The subject inherits in a cycle, so the assembled scene may be incomplete."
+              },
+              "fullDescription": {
+                "text": "The subject inherits in a cycle, so the assembled scene may be incomplete."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-014-0005/",
+              "properties": {
+                "group": "Preview"
+              }
+            },
+            {
+              "id": "aetswg-014-0006",
+              "name": "PreviewNoTacticalModel",
+              "shortDescription": {
+                "text": "The object declares no tactical model, so there is nothing to draw."
+              },
+              "fullDescription": {
+                "text": "The object declares no tactical model, so there is nothing to draw."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-014-0006/",
+              "properties": {
+                "group": "Preview"
+              }
+            },
+            {
+              "id": "aetswg-014-0007",
+              "name": "PreviewHardpointNotDefined",
+              "shortDescription": {
+                "text": "A hardpoint is attached but defined nowhere."
+              },
+              "fullDescription": {
+                "text": "A hardpoint is attached but defined nowhere."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-014-0007/",
+              "properties": {
+                "group": "Preview"
+              }
+            },
+            {
+              "id": "aetswg-014-0008",
+              "name": "PreviewHardpointModelNotFound",
+              "shortDescription": {
+                "text": "A hardpoint's attached model is not there."
+              },
+              "fullDescription": {
+                "text": "A hardpoint's attached model is not there."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-014-0008/",
+              "properties": {
+                "group": "Preview"
+              }
+            },
+            {
+              "id": "aetswg-014-0009",
+              "name": "PreviewHardpointNoBone",
+              "shortDescription": {
+                "text": "A hardpoint names no `Attachment_Bone`."
+              },
+              "fullDescription": {
+                "text": "A hardpoint names no `Attachment_Bone`. Measured: the game attaches it to nothing - it is placed at `Fire_Bone_A`, or at the map origin with that unset too, and its `Model_To_Attach` is never attached."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-014-0009/",
+              "properties": {
+                "group": "Preview"
+              }
+            },
+            {
+              "id": "aetswg-014-0010",
+              "name": "PreviewHardpointBoneMissing",
+              "shortDescription": {
+                "text": "A hardpoint attaches to a bone the hull does not have."
+              },
+              "fullDescription": {
+                "text": "A hardpoint attaches to a bone the hull does not have."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-014-0010/",
+              "properties": {
+                "group": "Preview"
+              }
+            },
+            {
+              "id": "aetswg-014-0011",
+              "name": "PreviewDeathCloneNotDefined",
+              "shortDescription": {
+                "text": "A death clone is named by the object but defined nowhere."
+              },
+              "fullDescription": {
+                "text": "A death clone is named by the object but defined nowhere."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-014-0011/",
+              "properties": {
+                "group": "Preview"
+              }
+            },
+            {
+              "id": "aetswg-014-0012",
+              "name": "PreviewBreakoffPropNotDefined",
+              "shortDescription": {
+                "text": "A breakoff prop is named but defined nowhere, so the hardpoint vanishes."
+              },
+              "fullDescription": {
+                "text": "A breakoff prop is named but defined nowhere, so the hardpoint vanishes."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-014-0012/",
+              "properties": {
+                "group": "Preview"
+              }
+            },
+            {
+              "id": "aetswg-014-0013",
+              "name": "PreviewProjectileNotDefined",
+              "shortDescription": {
+                "text": "A projectile is fired by the object but defined nowhere."
+              },
+              "fullDescription": {
+                "text": "A projectile is fired by the object but defined nowhere."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-014-0013/",
+              "properties": {
+                "group": "Preview"
+              }
+            },
+            {
+              "id": "aetswg-014-0014",
+              "name": "PreviewUnboundAbilityEffect",
+              "shortDescription": {
+                "text": "An effect names an ability by its prefix that the object does not declare."
+              },
+              "fullDescription": {
+                "text": "An effect names an ability by its prefix that the object does not declare."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-014-0014/",
+              "properties": {
+                "group": "Preview"
+              }
+            },
+            {
+              "id": "aetswg-014-0015",
+              "name": "PreviewNoReticleForType",
+              "shortDescription": {
+                "text": "GameConstants maps no targeting reticle for a hardpoint type the object attaches."
+              },
+              "fullDescription": {
+                "text": "GameConstants maps no targeting reticle for a hardpoint type the object attaches."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-014-0015/",
+              "properties": {
+                "group": "Preview"
+              }
+            },
+            {
+              "id": "aetswg-014-0016",
+              "name": "PreviewAnimationSkeletonMismatch",
+              "shortDescription": {
+                "text": "An animation override whose skeleton differs from the hull's."
+              },
+              "fullDescription": {
+                "text": "An animation override whose skeleton differs from the hull's. Informational: the clips still play, bound by bone index."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-014-0016/",
+              "properties": {
+                "group": "Preview"
+              }
+            },
+            {
+              "id": "aetswg-014-0017",
+              "name": "PreviewNoMuzzleBones",
+              "shortDescription": {
+                "text": "A WEAPON behaviour whose model declares no MuzzleA bone to fire from."
+              },
+              "fullDescription": {
+                "text": "A WEAPON behaviour whose model declares no MuzzleA bone to fire from."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-014-0017/",
+              "properties": {
+                "group": "Preview"
+              }
+            },
+            {
+              "id": "aetswg-014-0018",
+              "name": "PreviewAbilityIconNotFound",
+              "shortDescription": {
+                "text": "An ability icon that is in neither the mega texture nor the loose icon sources."
+              },
+              "fullDescription": {
+                "text": "An ability icon that is in neither the mega texture nor the loose icon sources."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-014-0018/",
+              "properties": {
+                "group": "Preview"
+              }
+            },
+            {
+              "id": "aetswg-014-0019",
+              "name": "PreviewTargetableHardpointNoBone",
+              "shortDescription": {
+                "text": "A TARGETABLE hardpoint naming no `Attachment_Bone`."
+              },
+              "fullDescription": {
+                "text": "A TARGETABLE hardpoint naming no `Attachment_Bone`. Measured: the targeting reticle is drawn in the screen corner, and the hardpoint is hit only where the game places it - at the map origin with no `Fire_Bone_A` either, so it is never hit and the unit is never destroyed.\n\nIts own id rather than a severity bump on PreviewHardpointNoBone: an author suppressing \"this hardpoint is placed sloppily\" must not thereby silence \"this unit cannot be killed\"."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-014-0019/",
+              "properties": {
+                "group": "Preview"
+              }
+            },
+            {
+              "id": "aetswg-014-0020",
+              "name": "PreviewDamageStageNotInModel",
+              "shortDescription": {
+                "text": "The object declares a damage stage in `Land_Damage_Alternates` that nothing in its model is tagged for, so the stage exists but the unit does not change when it is reached."
+              },
+              "fullDescription": {
+                "text": "The object declares a damage stage in `Land_Damage_Alternates` that nothing in its model is tagged for, so the stage exists but the unit does not change when it is reached.\n\nOne direction only. A model MAY tag more stages than the XML uses - that is an asset carrying more than this object asks of it, exactly like a `PTE_` effect on a unit with no TURBO or a stealth shell on a unit with no cloak - and it is never reported."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-014-0020/",
+              "properties": {
+                "group": "Preview"
+              }
+            },
+            {
+              "id": "aetswg-014-0021",
+              "name": "PreviewHardpointUnreachable",
+              "shortDescription": {
+                "text": "A destroyable hardpoint with NO `Collision_Mesh`, so no shot can ever reach it and the unit can never be finished through its hardpoints."
+              },
+              "fullDescription": {
+                "text": "A destroyable hardpoint with NO `Collision_Mesh`, so no shot can ever reach it and the unit can never be finished through its hardpoints.\n\nThe engine's damage path finds a hardpoint by name, an exact `_stricmp` against each `Collision_Mesh`. An empty name fails the size check before that lookup whether or not the hit was aimed, so the hardpoint never dies and the all-destroyed branch - which counts by `Is_Destroyable` and never asks whether a hardpoint was reachable - can never complete.\n\nA value the MODEL lacks is NOT this. The engine's damage path replaces the name with the hardpoint's own value when the hit is aimed at it, so aimed fire still lands. That case once shared this id, as an error; it is reported by HardpointBoneNotOnModel instead, as a warning. Not reported where the object does not die with its hardpoints - the palace keeps its generators as scenery on purpose."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-014-0021/",
+              "properties": {
+                "group": "Preview"
+              }
+            },
+            {
+              "id": "aetswg-014-0022",
+              "name": "PreviewParticleUnreadByGame",
+              "shortDescription": {
+                "text": "A particle file carries a chunk or property the game's reader has no case for: opened, left unread and closed by the game, skipped the same way here."
+              },
+              "fullDescription": {
+                "text": "A particle file carries a chunk or property the game's reader has no case for: opened, left unread and closed by the game, skipped the same way here. Nothing knows what it is.\n\nMeasured in the game's reader (#163): the system level, the emitter level and the property block all skip an unknown id rather than fail. A warning, because the file holds a setting that nothing applies. Two shipped files carry one such property."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-014-0022/",
+              "properties": {
+                "group": "Preview"
+              }
+            },
+            {
+              "id": "aetswg-014-0023",
+              "name": "PreviewParticleIgnoredByGame",
+              "shortDescription": {
+                "text": "A particle file carries known data the game deliberately does not apply: the Particle Editor's link group, or a property the game reads past by length."
+              },
+              "fullDescription": {
+                "text": "A particle file carries known data the game deliberately does not apply: the Particle Editor's link group, or a property the game reads past by length.\n\nInformation rather than a warning - it is editor state, harmless in game - but said, so that it is clear the file carries more than the game uses."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-014-0023/",
+              "properties": {
+                "group": "Preview"
+              }
+            },
+            {
+              "id": "aetswg-015-0001",
+              "name": "XmlMalformedDeclaration",
+              "shortDescription": {
+                "text": "The declaration ends in `>` instead of `?>`; the game skips to the first `>`."
+              },
+              "fullDescription": {
+                "text": "The declaration ends in `>` instead of `?>`; the game skips to the first `>`."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-015-0001/",
+              "properties": {
+                "group": "XmlStrictness"
+              }
+            },
+            {
+              "id": "aetswg-015-0002",
+              "name": "XmlStrayAmpersand",
+              "shortDescription": {
+                "text": "An `&` that starts no entity."
+              },
+              "fullDescription": {
+                "text": "An `&` that starts no entity. The game reads values as raw text, so escaping it to `&amp;` would change the value: there is no repair."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-015-0002/",
+              "properties": {
+                "group": "XmlStrictness"
+              }
+            },
+            {
+              "id": "aetswg-015-0003",
+              "name": "XmlStrictOnly",
+              "shortDescription": {
+                "text": "Any other construct standard XML rejects and the game reads."
+              },
+              "fullDescription": {
+                "text": "Any other construct standard XML rejects and the game reads."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-015-0003/",
+              "properties": {
+                "group": "XmlStrictness"
+              }
+            },
+            {
+              "id": "aetswg-015-0004",
+              "name": "XmlCharacterDataAfterChild",
+              "shortDescription": {
+                "text": "Text after a child element; the game skips it with a message."
+              },
+              "fullDescription": {
+                "text": "Text after a child element; the game skips it with a message."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-015-0004/",
+              "properties": {
+                "group": "XmlStrictness"
+              }
+            },
+            {
+              "id": "aetswg-015-0005",
+              "name": "XmlUntrimmedValueCharacter",
+              "shortDescription": {
+                "text": "A value ending in whitespace the game does not trim (it trims space, tab, CR, LF only)."
+              },
+              "fullDescription": {
+                "text": "A value ending in whitespace the game does not trim (it trims space, tab, CR, LF only)."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-015-0005/",
+              "properties": {
+                "group": "XmlStrictness"
+              }
+            },
+            {
+              "id": "aetswg-015-0006",
+              "name": "XmlCommentInsideValue",
+              "shortDescription": {
+                "text": "A comment inside a value."
+              },
+              "fullDescription": {
+                "text": "A comment inside a value. The game cuts it out and joins the text around it; standard XML readers return two text nodes, so other tools may read a different value. Common practice in mods, so OFF by default: a project's `.aetswg/suppressions.json` carries it from the start, and removing that entry turns it on."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-015-0006/",
+              "properties": {
+                "group": "XmlStrictness"
+              }
+            },
+            {
+              "id": "aetswg-016-0001",
+              "name": "LuaAnalyzerUnused",
+              "shortDescription": {
+                "text": "A local, parameter or loop variable that is never read."
+              },
+              "fullDescription": {
+                "text": "A local, parameter or loop variable that is never read."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-016-0001/",
+              "properties": {
+                "group": "LuaAnalyzer"
+              }
+            },
+            {
+              "id": "aetswg-016-0002",
+              "name": "LuaAnalyzerRedefinedLocal",
+              "shortDescription": {
+                "text": "A local declared again in the same scope, hiding the first."
+              },
+              "fullDescription": {
+                "text": "A local declared again in the same scope, hiding the first."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-016-0002/",
+              "properties": {
+                "group": "LuaAnalyzer"
+              }
+            },
+            {
+              "id": "aetswg-016-0003",
+              "name": "LuaAnalyzerRedefinedLabel",
+              "shortDescription": {
+                "text": "A label declared twice."
+              },
+              "fullDescription": {
+                "text": "A label declared twice."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-016-0003/",
+              "properties": {
+                "group": "LuaAnalyzer"
+              }
+            },
+            {
+              "id": "aetswg-016-0004",
+              "name": "LuaAnalyzerUnreachableCode",
+              "shortDescription": {
+                "text": "Code after a return, break or error that never runs."
+              },
+              "fullDescription": {
+                "text": "Code after a return, break or error that never runs."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-016-0004/",
+              "properties": {
+                "group": "LuaAnalyzer"
+              }
+            },
+            {
+              "id": "aetswg-016-0005",
+              "name": "LuaAnalyzerUnbalancedAssignments",
+              "shortDescription": {
+                "text": "A multiple assignment with more targets than values."
+              },
+              "fullDescription": {
+                "text": "A multiple assignment with more targets than values."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-016-0005/",
+              "properties": {
+                "group": "LuaAnalyzer"
+              }
+            },
+            {
+              "id": "aetswg-016-0006",
+              "name": "LuaAnalyzerDuplicateIndex",
+              "shortDescription": {
+                "text": "A table constructor giving one key twice; the second wins."
+              },
+              "fullDescription": {
+                "text": "A table constructor giving one key twice; the second wins."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-016-0006/",
+              "properties": {
+                "group": "LuaAnalyzer"
+              }
+            },
+            {
+              "id": "aetswg-016-0007",
+              "name": "LuaAnalyzerIterVariableReassign",
+              "shortDescription": {
+                "text": "A for loop's control variable assigned inside the loop."
+              },
+              "fullDescription": {
+                "text": "A for loop's control variable assigned inside the loop."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-016-0007/",
+              "properties": {
+                "group": "LuaAnalyzer"
+              }
+            },
+            {
+              "id": "aetswg-016-0008",
+              "name": "LuaAnalyzerDocSyntaxError",
+              "shortDescription": {
+                "text": "A malformed annotation comment (`---@`)."
+              },
+              "fullDescription": {
+                "text": "A malformed annotation comment (`---@`)."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-016-0008/",
+              "properties": {
+                "group": "LuaAnalyzer"
+              }
+            },
+            {
+              "id": "aetswg-016-0009",
+              "name": "LuaAnalyzerUndefinedDocParam",
+              "shortDescription": {
+                "text": "A `---@param` naming no parameter of the function."
+              },
+              "fullDescription": {
+                "text": "A `---@param` naming no parameter of the function."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-016-0009/",
+              "properties": {
+                "group": "LuaAnalyzer"
+              }
+            },
+            {
+              "id": "aetswg-016-0010",
+              "name": "LuaAnalyzerDuplicateDocField",
+              "shortDescription": {
+                "text": "A `---@field` declared twice on one class."
+              },
+              "fullDescription": {
+                "text": "A `---@field` declared twice on one class."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-016-0010/",
+              "properties": {
+                "group": "LuaAnalyzer"
+              }
+            },
+            {
+              "id": "aetswg-016-0011",
+              "name": "LuaAnalyzerRedundantParameter",
+              "shortDescription": {
+                "text": "An argument past the parameters of the Lua function called, which Lua drops."
+              },
+              "fullDescription": {
+                "text": "An argument past the parameters of the Lua function called, which Lua drops."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-016-0011/",
+              "properties": {
+                "group": "LuaAnalyzer"
+              }
+            },
+            {
+              "id": "aetswg-016-0012",
+              "name": "LuaAnalyzerUndefinedField",
+              "shortDescription": {
+                "text": "A member an engine type does not have: the engine defines all of its members."
+              },
+              "fullDescription": {
+                "text": "A member an engine type does not have: the engine defines all of its members."
+              },
+              "helpUri": "https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/aetswg-016-0012/",
+              "properties": {
+                "group": "LuaAnalyzer"
+              }
+            }
+          ]
+        }
+      },
+      "results": []
+    }
+  ]
+}

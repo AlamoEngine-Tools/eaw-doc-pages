@@ -8,7 +8,13 @@ import { groupTagsByName, loadXmlSchema, type TagGroup, type XmlSchema } from '.
 
 export type Sources = {
   schema: { repository: string; tag: string };
-  diagnostics: { file: string };
+  diagnostics: {
+    file: string;
+    /** GitHub `owner/name` of the server the bridge read; with `generatedFrom` it names the source link. */
+    repository?: string;
+    /** Short commit of the server checkout the catalogue was generated from. */
+    generatedFrom?: string;
+  };
 };
 
 export type SiteModel = {
@@ -19,6 +25,8 @@ export type SiteModel = {
   lua: LuaApi;
   diagnostics: DiagnosticRule[];
   diagnosticsVersion?: string;
+  /** GitHub tree of the server commit the catalogue came from, when `sources.json` names both parts. */
+  diagnosticsSourceUrl?: string;
 };
 
 export type LoadSiteModelOptions = {
@@ -55,7 +63,19 @@ export async function loadSiteModel(opts: LoadSiteModelOptions): Promise<SiteMod
     warn(`diagnostics: ${sources.diagnostics.file} not found; no diagnostic pages`);
   }
 
-  return { schemaTag: paths.tag, schemaHashVerified: paths.hashVerified, xml, tagGroups, lua, diagnostics, diagnosticsVersion };
+  const { repository, generatedFrom } = sources.diagnostics;
+  const diagnosticsSourceUrl = repository && generatedFrom ? `https://github.com/${repository}/tree/${generatedFrom}` : undefined;
+
+  return {
+    schemaTag: paths.tag,
+    schemaHashVerified: paths.hashVerified,
+    xml,
+    tagGroups,
+    lua,
+    diagnostics,
+    diagnosticsVersion,
+    diagnosticsSourceUrl,
+  };
 }
 
 /** Lower-case, runs of characters outside [a-z0-9] become one dash. */

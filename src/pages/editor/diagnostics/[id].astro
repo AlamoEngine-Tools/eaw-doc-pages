@@ -65,7 +65,7 @@ if (isGroupProps(props)) {
             validationTags={props.rule.validationId ? tagsWithValidationId(model.xml, props.rule.validationId) : []}
           />
           {model.diagnosticsVersion && (
-            <SourceNote kind="diagnostics" version={model.diagnosticsVersion} href={props.rule.helpUri ?? '/editor/diagnostics/'} />
+            <SourceNote kind="diagnostics" version={model.diagnosticsVersion} href={model.diagnosticsSourceUrl ?? props.rule.helpUri ?? '/editor/diagnostics/'} />
           )}
         </>
       )
