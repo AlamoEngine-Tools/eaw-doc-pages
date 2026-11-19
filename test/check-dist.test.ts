@@ -3,7 +3,8 @@ import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 // @ts-expect-error plain ESM script without types
-import { checkDist, findCollisions, REQUIRED } from '../scripts/check-dist.mjs';
+import { checkDist, findCollisions, REQUIRED, REQUIRED_TEXT } from '../scripts/check-dist.mjs';
+import en from '../src/content/i18n/en.json';
 
 const dirs: string[] = [];
 afterEach(async () => {
@@ -21,9 +22,11 @@ const page = (body: string) => `<!doctype html><html><body>${body}</body></html>
 async function fakeDist(extra: Record<string, string> = {}): Promise<string> {
   const root = await mkdtemp(join(tmpdir(), 'check-dist-'));
   dirs.push(root);
+  const texts = REQUIRED_TEXT as { path: string; key: keyof typeof en }[];
   for (const path of REQUIRED as string[]) {
     const rel = path.endsWith('/') ? `${path}index.html` : path;
-    await put(root, rel.replace(/^\//, ''), page('<p>ok</p>'));
+    const lines = texts.filter((x) => x.path === path).map((x) => `<p>${en[x.key]}</p>`);
+    await put(root, rel.replace(/^\//, ''), page(`<p>ok</p>${lines.join('')}`));
   }
   for (const [rel, body] of Object.entries(extra)) await put(root, rel, body);
   return root;
@@ -50,6 +53,13 @@ describe('checkDist', () => {
     const r = checkDist(root);
     expect(r.ok).toBe(false);
     expect(r.missing).toContain('/lua/entry-points/');
+  });
+
+  it('fails when a required catalogue text is missing from its page', async () => {
+    const root = await fakeDist({ 'xml/kinds/Planet/index.html': page('<p>ok</p>') });
+    const r = checkDist(root);
+    expect(r.ok).toBe(false);
+    expect(r.missingText).toEqual([{ path: '/xml/kinds/Planet/', text: en['site.kind.predicateNote'] }]);
   });
 
   it('detects names that differ only by case', () => {

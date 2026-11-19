@@ -181,6 +181,7 @@
   "site.subtitle.bitfield": "Enum; bitfield",
   "site.subtitle.set": "Hardcoded set",
   "site.subtitle.kind": "Object kind",
+  "site.kind.predicateNote": "Kind: predicate over object content, not an element name",
   "site.rail.counts": "Counts",
 
   "site.title.luaFunctions": "Lua functions",

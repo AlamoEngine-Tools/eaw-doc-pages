@@ -55,6 +55,7 @@ const description = pageDescription('kind', { name, description: entry.descripti
 ---
 <StarlightPage frontmatter={{ title, description, tableOfContents: false }} headings={headings}>
   <Datasheet rail={rail} title={title} subtitle={t('site.subtitle.kind', undefined, locals)} outline={headings}>
+    <p class="predicate-note">{t('site.kind.predicateNote', undefined, locals)}</p>
     {text && <div class="lead"><Prose lines={textLines(text)} /></div>}
     <Notes notes={entry.notes} />
     {
@@ -69,3 +70,11 @@ const description = pageDescription('kind', { name, description: entry.descripti
     <SourceNote kind="schema" version={model.schemaTag} href={schemaSourceUrl(model.schemaTag, file)} file={file} />
   </Datasheet>
 </StarlightPage>
+
+<style>
+  .predicate-note {
+    margin: 0 0 1rem;
+    color: var(--muted);
+    font-size: var(--sl-text-sm);
+  }
+</style>

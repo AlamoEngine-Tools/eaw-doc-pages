@@ -32,6 +32,10 @@ export const REQUIRED = [
   '/404.html',
 ];
 
+/** Catalogue texts a page must show (looked up in `src/content/i18n/en.json`). */
+export const REQUIRED_TEXT = [{ path: '/xml/kinds/Planet/', key: 'site.kind.predicateNote' }];
+const CATALOGUE = JSON.parse(readFileSync(fileURLToPath(new URL('../src/content/i18n/en.json', import.meta.url)), 'utf8'));
+
 const CASE_DIRS = ['xml/tags', 'lua/classes', 'lua/functions'];
 // `undefined` only counts when it is a whole text node (`<td>undefined</td>`):
 // documentation prose legitimately says "an undefined flag".
@@ -104,6 +108,12 @@ export function checkDist(dir = 'dist') {
   }
 
   const missing = REQUIRED.filter((p) => !exists(dist, p));
+  const missingText = [];
+  for (const { path, key } of REQUIRED_TEXT) {
+    const file = join(dist, path, 'index.html');
+    const text = CATALOGUE[key];
+    if (existsSync(file) && !readFileSync(file, 'utf8').includes(text)) missingText.push({ path, text });
+  }
 
   const collisions = [];
   for (const rel of CASE_DIRS) {
@@ -118,8 +128,8 @@ export function checkDist(dir = 'dist') {
     .sort((a, b) => b.size - a.size)
     .slice(0, 10);
 
-  const ok = !deadLinks.length && !missing.length && !collisions.length && !leaks.length;
-  return { ok, deadLinks, missing, collisions, leaks, pages: htmlFiles.length, linksChecked, largest };
+  const ok = !deadLinks.length && !missing.length && !missingText.length && !collisions.length && !leaks.length;
+  return { ok, deadLinks, missing, missingText, collisions, leaks, pages: htmlFiles.length, linksChecked, largest };
 }
 
 function main() {
@@ -130,6 +140,8 @@ function main() {
   for (const d of r.deadLinks) console.log(`  ${d.page} -> ${d.href}`);
   console.log(`${r.missing.length} missing required paths`);
   for (const p of r.missing) console.log(`  ${p}`);
+  console.log(`${r.missingText.length} missing required texts`);
+  for (const m of r.missingText) console.log(`  ${m.path}: ${m.text}`);
   console.log(`${r.collisions.length} case collisions`);
   for (const c of r.collisions) console.log(`  ${c.dir}: ${c.names.join(' vs ')}`);
   console.log(`${r.leaks.length} leaked strings`);
