@@ -4,6 +4,8 @@ build:
   tools:
     nodejs: "24"
   commands:
+    # Last-updated dates come from git log, so the clone must not be shallow.
+    - git fetch --unshallow || true
     - npm ci
     - npm run build
     - mkdir -p $READTHEDOCS_OUTPUT/html

@@ -1,24 +1,12 @@
-/* Tone of the former Material theme: flat header, wide measure, quiet chrome. */
+/* Tone of the former Material theme: flat header, quiet chrome.
+   Starlight custom properties only; a later task restyles the site. */
 :root {
+  /* Prose column width; Starlight's default is 45rem. */
   --sl-content-width: 50rem;
-  --sl-nav-height: 3.5rem;
 }
 
-/* Flat header, no shadow, a hairline underneath. */
+/* Flat header: no shadow, a hairline underneath. */
 header.header {
   box-shadow: none;
   border-bottom: 1px solid var(--sl-color-hairline);
 }
-
-/* A wider overall page: sidebar, content and table of contents within 70rem. */
-.page, .sl-container { max-width: 70rem; }
-
-.sl-markdown-content h1 { font-weight: 600; }
-.sl-markdown-content h2 { font-weight: 600; margin-top: 2.2em; }
-
-/* Code blocks: smaller type. */
-.expressive-code { --ec-codeFontSize: .72rem; --ec-codeLineHt: 1.5; }
-
-/* Tables: tighter cells. */
-.sl-markdown-content table { font-size: .8rem; }
-.sl-markdown-content :is(th, td) { padding: .5em .8em; }
