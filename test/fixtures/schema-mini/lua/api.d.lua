@@ -1,4 +1,13 @@
 ---@meta
 
+---@alias Faction "EMPIRE"|"REBEL"
+
+---@class Player
+---@field name string The player's name.
+Player = {}
+
 ---@param message string
 function ScriptMessage(message) end
+
+--- Called once when the script state is created.
+function Base_Definitions() end
