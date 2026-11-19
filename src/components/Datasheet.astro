@@ -9,6 +9,7 @@ import { t } from '../lib/i18n';
 import type { RefIndex } from '../model/refs';
 import ColourKey from './ColourKey.astro';
 import FactsRail, { type FactGroup } from './FactsRail.astro';
+import HoverPreview from './HoverPreview.astro';
 
 interface Props {
   rail: FactGroup[];
@@ -54,6 +55,7 @@ const railLabel = t('site.rail.facts', { title }, locals);
     </div>
   </div>
 </div>
+<HoverPreview />
 
 <style is:global>
   /* A datasheet page is wider (rail plus content) and its title is an identifier. */

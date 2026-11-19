@@ -82,6 +82,23 @@ test('unresolved lenient chip renders text, no link', async () => {
   expect(html).not.toContain('href');
 });
 
+test('a tag chip carries its preview URL and a kind-and-name title', async () => {
+  const html = await render({ kind: 'xmlTag', name: 'Owner_Faction', chip: true });
+  expect(html).toContain('data-preview="/xml/tags/Owner_Faction/preview.json"');
+  expect(html).toContain('title="Tag: Owner_Faction"');
+});
+
+test('a chip of a kind without a preview endpoint has no data-preview', async () => {
+  const html = await render({ kind: 'xmlFile', name: 'data/xml/factionfiles.xml', chip: true });
+  expect(html).toContain('href="/xml/files/#data-xml-factionfiles-xml"');
+  expect(html).not.toContain('data-preview');
+});
+
+test('an unresolved chip and a plain link have no data-preview', async () => {
+  expect(await render({ kind: 'xmlType', name: 'Nope', strict: false, chip: true })).not.toContain('data-preview');
+  expect(await render({ kind: 'xmlType', name: 'Faction' })).not.toContain('data-preview');
+});
+
 test('lenient Ref renders the name as text', async () => {
   const html = await render({ kind: 'xmlType', name: 'Nope', strict: false });
   expect(html).toContain('<code');

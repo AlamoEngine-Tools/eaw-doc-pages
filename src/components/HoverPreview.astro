@@ -1,0 +1,77 @@
+---
+/**
+ * The chip hover preview for the page: an empty `HoverCard` in a `<template>` (so the popover has
+ * the card's exact structure, classes and styles) and the client script that fills and places it
+ * (`src/scripts/hover-preview.ts`). Included once by every layout that renders chips; a second
+ * inclusion on a page is skipped.
+ */
+import HoverCard from './HoverCard.astro';
+
+const KEY = Symbol.for('eaw-docs.hoverPreview');
+type Marked = { [KEY]?: boolean };
+const locals = Astro.locals as unknown as Marked;
+const first = !locals[KEY];
+locals[KEY] = true;
+---
+{
+  first && (
+    <template id="hover-preview-template">
+      <HoverCard>
+        <code slot="header" data-slot="header" />
+        <span slot="status" data-slot="status" />
+        <p class="hover-preview__description" data-slot="description" />
+        <dl class="hover-preview__facts" data-slot="facts" />
+      </HoverCard>
+    </template>
+  )
+}
+
+<script>
+  import '../scripts/hover-preview.ts';
+</script>
+
+<style is:global>
+  .hover-preview {
+    position: absolute;
+    z-index: 100;
+    width: max-content;
+    max-width: min(28rem, calc(100vw - 16px));
+    pointer-events: auto;
+  }
+  .hover-preview > article.hover-card {
+    margin: 0;
+  }
+  .hover-preview__description {
+    margin: 0;
+    font-size: var(--sl-text-sm);
+  }
+  .hover-preview__facts {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 0.15rem 1rem;
+    margin: 0.5rem 0 0;
+    font-size: var(--sl-text-sm);
+  }
+  .hover-preview__facts:first-child {
+    margin-top: 0;
+  }
+  .hover-preview__facts dt {
+    margin: 0;
+    color: var(--muted);
+  }
+  .hover-preview__facts dd {
+    margin: 0;
+    font-family: var(--font-mono);
+    overflow-wrap: anywhere;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hover-preview {
+      animation: hover-preview-in 120ms ease-out;
+    }
+  }
+  @keyframes hover-preview-in {
+    from {
+      opacity: 0;
+    }
+  }
+</style>

@@ -9,6 +9,7 @@ import type { RefIndex, RefKind } from '../model/refs';
 import type { SiteModel } from '../model/site-model';
 import ChipList from './ChipList.astro';
 import ColourKey from './ColourKey.astro';
+import HoverPreview from './HoverPreview.astro';
 import SectionHeading from './SectionHeading.astro';
 
 export type IndexList = 'types' | 'enums' | 'sets' | 'kinds';
@@ -49,3 +50,4 @@ const sections = lists
     </section>
   ))
 }
+<HoverPreview />

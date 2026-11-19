@@ -4,6 +4,8 @@
  * generated pages (swatch, kind icon, monospace name); without it, a plain link.
  */
 import type { DiagnosticLevel } from '../loaders/sarif';
+import { t } from '../lib/i18n';
+import { PREVIEW_KINDS, previewUrl } from '../lib/preview';
 import { getRefIndex } from '../model/build-context';
 import { resolveRef, type RefIndex, type RefKind, type RefSource } from '../model/refs';
 import KindIcon from './KindIcon.astro';
@@ -26,15 +28,19 @@ const severity = kind === 'diagnostic' && level && level !== 'none' ? level : un
 const url = resolveRef(index ?? (await getRefIndex()), kind, name);
 if (!url && strict) throw new Error(`Unresolved reference ${kind}:${name} in ${source?.file ?? 'page'}`);
 const text = label ?? name;
+// The hover preview's JSON next to the target page, for kinds that have one (not anchors).
+const preview = chip && url && PREVIEW_KINDS.has(kind) ? previewUrl(url) : undefined;
+// The CSS-only fallback: the kind word and the name as the native tooltip.
+const title = chip ? t('site.ref.title', { kind: t(`site.kind.${kind}`, undefined, Astro.locals), name }, Astro.locals) : undefined;
 ---
 {
   chip ? (
     url ? (
-      <a class="ref-chip" href={url} data-kind={kind} data-level={severity}>
+      <a class="ref-chip" href={url} data-kind={kind} data-level={severity} data-preview={preview} title={title}>
         <span class="ref-chip__swatch" aria-hidden="true" /><KindIcon kind={severity ?? kind} /><span class="ref-chip__label">{text}</span>
       </a>
     ) : (
-      <span class="ref-chip ref-chip--unresolved" data-kind={kind} data-level={severity}>
+      <span class="ref-chip ref-chip--unresolved" data-kind={kind} data-level={severity} title={title}>
         <span class="ref-chip__swatch" aria-hidden="true" /><KindIcon kind={severity ?? kind} /><span class="ref-chip__label">{text}</span>
       </span>
     )

@@ -13,6 +13,7 @@
   "site.severity.error": "Error",
   "site.severity.warning": "Warning",
   "site.severity.note": "Note",
+  "site.ref.title": "{kind}: {name}",
 
   "site.heading.description": "Description",
   "site.heading.target": "Target",

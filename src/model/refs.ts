@@ -63,6 +63,12 @@ const KIND_TEXT: Record<string, string> = {
   unknown: 'site.refText.unknown',
 };
 
+/** The catalogue key describing a `referenceKind` with no page (`textureFile` -> `site.refText.textureFile`), else undefined. */
+export const refTextKey = (referenceKind: string | undefined): string | undefined => {
+  const lower = referenceKind?.toLowerCase();
+  return lower && Object.hasOwn(KIND_TEXT, lower) ? KIND_TEXT[lower] : undefined;
+};
+
 const keyOf = (kind: RefKind, name: string) => (kind === 'xmlTag' ? name.toLowerCase() : name);
 
 export function buildRefIndex(model: SiteModel, warn: (message: string) => void = () => {}): RefIndex {

@@ -11,6 +11,7 @@ export const REQUIRED = [
   '/xml/types/GameObjectType/',
   '/xml/tags/Max_Speed/',
   '/xml/tags/Texture_Name/',
+  '/xml/tags/Armor_Type/preview.json',
   '/xml/enums/AbilityFlagType/',
   '/xml/sets/AbilityType/',
   '/xml/kinds/Planet/',
