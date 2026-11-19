@@ -31,8 +31,44 @@ export function rawUrl(repository: string, tag: string, relPath: string): string
 /** Order in which the schema repository concatenates the index lists when hashing. */
 const HASH_ORDER = ['tags', 'types', 'kinds', 'enums', 'hardcoded', 'meta'] as const;
 
+function parseJson(rel: string, text: string): unknown {
+  try {
+    return JSON.parse(text);
+  } catch (e) {
+    throw new SchemaFetchError(`${rel} is not valid JSON: ${(e as Error).message}`);
+  }
+}
+
+function checkIndex(value: unknown, rel: string): SchemaIndex {
+  if (typeof value !== 'object' || value === null) throw new SchemaFetchError(`${rel} is not a JSON object`);
+  const obj = value as Record<string, unknown>;
+  for (const list of HASH_ORDER) {
+    const v = obj[list];
+    if (!Array.isArray(v) || !v.every((x) => typeof x === 'string')) {
+      throw new SchemaFetchError(`${rel}: list '${list}' is missing or not an array of strings`);
+    }
+  }
+  if (typeof obj.baselineHash !== 'string') {
+    throw new SchemaFetchError(`${rel}: baselineHash is missing or not a string`);
+  }
+  return obj as unknown as SchemaIndex;
+}
+
+function checkLuaManifest(value: unknown, rel: string): LuaManifest {
+  if (typeof value !== 'object' || value === null) throw new SchemaFetchError(`${rel} is not a JSON object`);
+  const obj = value as Record<string, unknown>;
+  if (!Array.isArray(obj.files) || !obj.files.every((x) => typeof x === 'string')) {
+    throw new SchemaFetchError(`${rel}: 'files' is missing or not an array of strings`);
+  }
+  if (typeof obj.entryPoints !== 'string') {
+    throw new SchemaFetchError(`${rel}: 'entryPoints' is missing or not a string`);
+  }
+  return obj as unknown as LuaManifest;
+}
+
 /** SHA-256 over the raw bytes of every file the index lists, as lower-case hex. */
 export async function computeBaselineHash(root: string, index: SchemaIndex): Promise<string> {
+  checkIndex(index, 'eaw/_index.json');
   const hash = createHash('sha256');
   for (const list of HASH_ORDER) {
     for (const rel of index[list]) hash.update(await readFile(join(root, rel)));
@@ -84,7 +120,10 @@ export async function ensureSchema(opts: {
     return bytes;
   };
 
-  const index = JSON.parse((await download('eaw/_index.json')).toString('utf8')) as SchemaIndex;
+  const index = checkIndex(
+    parseJson('eaw/_index.json', (await download('eaw/_index.json')).toString('utf8')),
+    'eaw/_index.json',
+  );
   for (const list of HASH_ORDER) {
     for (const rel of index[list]) await download(`eaw/${rel}`);
   }
@@ -96,7 +135,10 @@ export async function ensureSchema(opts: {
     );
   }
 
-  const manifest = JSON.parse((await download('lua/_files.json')).toString('utf8')) as LuaManifest;
+  const manifest = checkLuaManifest(
+    parseJson('lua/_files.json', (await download('lua/_files.json')).toString('utf8')),
+    'lua/_files.json',
+  );
   for (const rel of manifest.files) await download(`lua/${rel}`);
   await download(`lua/${manifest.entryPoints}`);
 

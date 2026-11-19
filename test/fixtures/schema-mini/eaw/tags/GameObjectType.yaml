@@ -36,3 +36,11 @@ tags:
       - kind: Remark
         text:
           en: "Type annotation is a best guess."
+      - kind: BuggedInEngine
+        text:
+          en: "The engine mishandles more than one entry."
+      - kind: Untested
+        text:
+          en: "Behaviour not verified in game."
+      - kind: Since
+        value: "1.05"

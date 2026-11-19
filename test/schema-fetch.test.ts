@@ -90,6 +90,33 @@ test('ensureSchema throws on baselineHash mismatch', async () => {
   expect(err.message).toContain('baselineHash mismatch');
 });
 
+test('ensureSchema names eaw/_index.json when it is not JSON', async () => {
+  const { impl } = fakeFetch({ 'eaw/_index.json': Buffer.from('{ not json') });
+  const err = await ensureSchema({ repository, tag, cacheDir, fetch: impl }).catch((e) => e);
+  expect(err).toBeInstanceOf(SchemaFetchError);
+  expect(err.message).toContain('eaw/_index.json');
+});
+
+test('ensureSchema names eaw/_index.json when a list is missing', async () => {
+  const index = JSON.parse(await readFile(fixture('eaw/_index.json'), 'utf8'));
+  delete index.tags;
+  const { impl } = fakeFetch({ 'eaw/_index.json': Buffer.from(JSON.stringify(index)) });
+  const err = await ensureSchema({ repository, tag, cacheDir, fetch: impl }).catch((e) => e);
+  expect(err).toBeInstanceOf(SchemaFetchError);
+  expect(err.message).toContain('eaw/_index.json');
+  expect(err.message).toContain('tags');
+});
+
+test('ensureSchema names lua/_files.json when entryPoints is missing', async () => {
+  const manifest = JSON.parse(await readFile(fixture('lua/_files.json'), 'utf8'));
+  delete manifest.entryPoints;
+  const { impl, requested } = fakeFetch({ 'lua/_files.json': Buffer.from(JSON.stringify(manifest)) });
+  const err = await ensureSchema({ repository, tag, cacheDir, fetch: impl }).catch((e) => e);
+  expect(err).toBeInstanceOf(SchemaFetchError);
+  expect(err.message).toContain('lua/_files.json');
+  expect(requested).not.toContain('lua/undefined');
+});
+
 test('ensureSchema reuses a complete cache without calling fetch', async () => {
   const first = fakeFetch();
   const a = await ensureSchema({ repository, tag, cacheDir, fetch: first.impl });
