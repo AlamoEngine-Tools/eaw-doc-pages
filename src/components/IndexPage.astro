@@ -1,0 +1,24 @@
+---
+/** The whole page for one generated index (`/xml/types/`, `/lua/functions/`, ...): Starlight page around an `IndexSheet`. */
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import type { StarlightIcon } from '@astrojs/starlight/types';
+import { toAscii, truncate } from '../lib/page-meta';
+import { getSiteModel } from '../model/build-context';
+import IndexSheet, { type IndexGroup } from './IndexSheet.astro';
+
+interface Props {
+  title: string;
+  /** The page description template, already filled; made ASCII and cut to length here. */
+  description: string;
+  count: string;
+  icon: StarlightIcon;
+  groups: IndexGroup[];
+}
+
+const { title, description, count, icon, groups } = Astro.props;
+const model = await getSiteModel();
+const headings = groups.filter((g) => g.label).map((g) => ({ depth: 2, slug: g.id ?? g.label!, text: g.label! }));
+---
+<StarlightPage frontmatter={{ title, description: truncate(toAscii(description)), tableOfContents: false }} headings={headings}>
+  <IndexSheet title={title} count={count} icon={icon} groups={groups} schemaTag={model.schemaTag} />
+</StarlightPage>

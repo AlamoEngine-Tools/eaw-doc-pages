@@ -1,46 +1,38 @@
 ---
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
-import { getCollection } from 'astro:content';
 import Datasheet from '../../../components/Datasheet.astro';
 import DiagnosticRule from '../../../components/DiagnosticRule.astro';
 import DiagnosticsBody from '../../../components/DiagnosticsBody.astro';
 import type { FactGroup } from '../../../components/FactsRail.astro';
 import SourceNote from '../../../components/SourceNote.astro';
+import { diagnosticPaths, isGroupProps, ruleRail, type DiagnosticProps } from '../../../lib/diagnostic-pages';
 import { pageLang, t } from '../../../lib/i18n';
 import { pageDescription } from '../../../lib/page-meta';
 import { formatCount } from '../../../lib/rail';
 import { assertCaseUnique } from '../../../lib/xml-pages';
-import { groupRules, matchElementToType, type DiagnosticRule as Rule } from '../../../loaders/sarif';
 import { tagsWithValidationId } from '../../../loaders/xml';
 import { getRefIndex, getSiteModel } from '../../../model/build-context';
-import { slugify } from '../../../model/site-model';
 
-type Group = ReturnType<typeof groupRules>[number];
-
-/** One path per rule (its id) and one per group (its slug); the page branches on `props.group`. */
+/** One path per rule (its id) and one per group (its slug); the page branches on the props. */
 export async function getStaticPaths() {
-  const rules = (await getCollection('diagnostics')).map((e) => e.data as Rule);
-  const groups = groupRules(rules);
-  const paths = [
-    ...rules.map((rule) => ({ params: { id: rule.id }, props: { rule, group: undefined as Group | undefined } })),
-    ...groups.map((group) => ({ params: { id: slugify(group.group) }, props: { rule: undefined as Rule | undefined, group } })),
-  ];
+  const paths = diagnosticPaths(await getSiteModel());
   assertCaseUnique(paths.map((p) => p.params.id), 'editor/diagnostics');
   return paths;
 }
 
-const { rule, group } = Astro.props as { rule?: Rule; group?: Group };
+const props = Astro.props as DiagnosticProps;
 const model = await getSiteModel();
 const index = await getRefIndex();
 const locals = Astro.locals;
 const lang = pageLang(Astro.currentLocale);
 const typeNames = model.xml.types.map((x) => x.typeName);
 
-let title = '';
-let description = '';
-let subtitle = '';
-let rail: FactGroup[] = [];
-if (group) {
+let title: string;
+let description: string;
+let subtitle: string;
+let rail: FactGroup[];
+if (isGroupProps(props)) {
+  const { group } = props;
   title = t('site.title.diagnosticGroup', { group: group.group }, locals);
   description = pageDescription('diagnosticGroup', { group: group.group, count: group.rules.length }, locals, lang);
   subtitle = t('site.subtitle.diagnosticGroup', undefined, locals);
@@ -51,42 +43,31 @@ if (group) {
       rows: [{ key: t('site.rail.rules', undefined, locals), value: formatCount(group.rules.length, lang) }],
     },
   ];
-} else if (rule) {
+} else {
+  const { rule } = props;
   title = rule.id;
   description = pageDescription('diagnostic', { id: rule.id, group: rule.group, description: rule.shortDescription }, locals, lang);
   subtitle = t('site.subtitle.diagnostic', { group: rule.group }, locals);
-  const owners = [...new Set(rule.elements.map((e) => matchElementToType(e, typeNames)).filter((x): x is string => !!x))];
-  const level = rule.level && rule.level !== 'none' ? rule.level : undefined;
-  rail = [
-    {
-      title: t('site.rail.diagnostic', undefined, locals),
-      icon: 'approve-check',
-      rows: [
-        { key: t('site.rail.group', undefined, locals), value: rule.group },
-        ...(level ? [{ key: t('site.rail.level', undefined, locals), value: t(`site.severity.${level}`, undefined, locals) }] : []),
-        ...(rule.validationId ? [{ key: t('site.rail.rule', undefined, locals), value: rule.validationId }] : []),
-        ...rule.tags.map((tag) => ({ key: t('site.rail.tag', undefined, locals), value: { kind: 'xmlTag' as const, name: tag } })),
-        ...owners.map((name) => ({ key: t('site.rail.owner', undefined, locals), value: { kind: 'xmlType' as const, name } })),
-      ],
-    },
-  ];
+  rail = [ruleRail(rule, model, locals)];
 }
-const validationTags = rule?.validationId ? tagsWithValidationId(model.xml, rule.validationId) : [];
 ---
 <StarlightPage frontmatter={{ title, description, tableOfContents: false }}>
-  <Datasheet rail={rail} title={title} subtitle={subtitle} identifier={!group}>
+  <Datasheet rail={rail} title={title} subtitle={subtitle} identifier={!isGroupProps(props)}>
     {
-      group ? (
-        <DiagnosticsBody group={group} lang={lang} />
+      isGroupProps(props) ? (
+        <DiagnosticsBody group={props.group} lang={lang} />
       ) : (
-        rule && (
-          <>
-            <DiagnosticRule rule={rule} index={index} typeNames={typeNames} validationTags={validationTags} />
-            {model.diagnosticsVersion && (
-              <SourceNote kind="diagnostics" version={model.diagnosticsVersion} href={rule.helpUri ?? '/editor/diagnostics/'} />
-            )}
-          </>
-        )
+        <>
+          <DiagnosticRule
+            rule={props.rule}
+            index={index}
+            typeNames={typeNames}
+            validationTags={props.rule.validationId ? tagsWithValidationId(model.xml, props.rule.validationId) : []}
+          />
+          {model.diagnosticsVersion && (
+            <SourceNote kind="diagnostics" version={model.diagnosticsVersion} href={props.rule.helpUri ?? '/editor/diagnostics/'} />
+          )}
+        </>
       )
     }
   </Datasheet>

@@ -1,0 +1,53 @@
+---
+/**
+ * The datasheet of a generated index page: a count rail (and source), then one chip list per
+ * group (under a heading when the group has a label), then the source note. `IndexPage` wraps
+ * it in the Starlight page; it is separate so container tests can render it.
+ */
+import type { StarlightIcon } from '@astrojs/starlight/types';
+import { t } from '../lib/i18n';
+import { sourceGroup } from '../lib/rail';
+import { schemaTreeUrl } from '../lib/xml-pages';
+import type { RefIndex, RefKind } from '../model/refs';
+import ChipList from './ChipList.astro';
+import Datasheet from './Datasheet.astro';
+import SectionHeading from './SectionHeading.astro';
+import SourceNote from './SourceNote.astro';
+
+export type IndexGroup = {
+  kind: RefKind;
+  names: string[];
+  /** Heading text (an identifier, such as a first letter); no heading when absent. */
+  label?: string;
+  id?: string;
+};
+
+interface Props {
+  title: string;
+  /** The formatted count shown in the rail. */
+  count: string;
+  icon: StarlightIcon;
+  groups: IndexGroup[];
+  schemaTag: string;
+  index?: RefIndex;
+}
+
+const { title, count, icon, groups, schemaTag, index } = Astro.props;
+const locals = Astro.locals;
+const outline = groups.filter((g) => g.label).map((g) => ({ slug: g.id ?? g.label!, text: g.label! }));
+const rail = [
+  { title: t('site.rail.counts', undefined, locals), icon, rows: [{ key: t('site.rail.count', undefined, locals), value: count }] },
+  sourceGroup(schemaTag, locals),
+];
+---
+<Datasheet rail={rail} title={title} outline={outline} identifier={false} index={index}>
+  {
+    groups.map((g) => (
+      <section>
+        {g.label && <SectionHeading level={2} label={g.label} id={g.id ?? g.label} identifier />}
+        <ChipList kind={g.kind} names={g.names} index={index} />
+      </section>
+    ))
+  }
+  <SourceNote kind="schema" version={schemaTag} href={schemaTreeUrl(schemaTag)} />
+</Datasheet>

@@ -1,7 +1,9 @@
 /** Queries the generated Lua pages share: which functions get a page, what a class or library lists. */
-import { allFunctions } from '../loaders/lua';
+import type { IndexGroup } from '../components/IndexSheet.astro';
+import { allFunctions, classIndex } from '../loaders/lua';
 import type { EntryPoint, LuaFunction, LuaStub, LuaTextBlock } from '../loaders/lua-types';
 import type { SiteModel } from '../model/site-model';
+import { byInitial } from './xml-pages';
 
 /** Every function of the API once (the last definition wins, as in the `luaFunctions` collection) without a dot in its name. */
 export function standaloneFunctions(model: SiteModel): LuaFunction[] {
@@ -37,6 +39,25 @@ export function libraryRequires(blocks: LuaTextBlock[]): string[] {
     }
   }
   return [];
+}
+
+export type LuaIndexList = 'functions' | 'classes' | 'libraries';
+
+/** The chip groups of a Lua index page: by first letter for functions, and for the other lists only when long. */
+export function luaIndexGroups(model: SiteModel, list: LuaIndexList): IndexGroup[] {
+  const kind = { functions: 'luaFunction', classes: 'luaClass', libraries: 'luaLibrary' }[list] as IndexGroup['kind'];
+  const names = {
+    functions: () => standaloneFunctions(model).map((f) => f.name),
+    classes: () => [...classIndex(model.lua).keys()],
+    libraries: () => model.lua.libraries.map((l) => l.name),
+  }[list]().sort((a, b) => a.localeCompare(b, 'en'));
+  if (list !== 'functions' && names.length <= 40) return [{ kind, names }];
+  return byInitial(names, (n) => n).map((l) => ({
+    kind,
+    names: l.items,
+    label: l.initial,
+    id: l.initial === '#' ? 'other' : l.initial,
+  }));
 }
 
 /** Entry points grouped by caller: the engine first, then libraries; each group in file order. */
