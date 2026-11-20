@@ -3,6 +3,8 @@ title: "Story events and rewards"
 description: "A reference for the XML story events and rewards in Forces of Corruption."
 ---
 
+The original 2006 description of the system: [Story mode (2006 document)](/xml/story-mode-2006/).
+
 ## Events
 
 ### STORY_CORRUPTION_INCREASED

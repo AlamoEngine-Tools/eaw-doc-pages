@@ -51,6 +51,7 @@ export default defineConfig({
               items: [
                 { slug: 'tools/eaw', label: 'Overview', translations: {} },
                 { slug: 'tools/eaw/map_editor' },
+                { slug: 'tools/eaw/mod-tools' },
                 { slug: 'tools/eaw/particle_editor' },
                 { slug: 'tools/eaw/alo_viewer' },
               ],
@@ -80,6 +81,7 @@ export default defineConfig({
             { label: 'Kinds', translations: {}, link: '/xml/kinds/' },
             { label: 'Files', translations: {}, link: '/xml/files/' },
             { slug: 'xml/story-events-and-rewards' },
+            { slug: 'xml/story-mode-2006' },
             { label: 'Unresolved references', translations: {}, link: '/xml/unresolved-references/' },
           ],
         },

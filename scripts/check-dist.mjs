@@ -44,6 +44,8 @@ export const REQUIRED = [
   '/editor/whats-new/',
   '/contributing/',
   '/xml/story-events-and-rewards/',
+  '/xml/story-mode-2006/',
+  '/tools/eaw/mod-tools/',
   '/lua/script-lifecycle/',
   '/techdoc/reference/lua/libraries/pgbase/',
   '/sitemap-index.xml',
