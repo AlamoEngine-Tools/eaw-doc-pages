@@ -20,17 +20,18 @@ Games, May 2006, which shipped with the editor.
 Petroglyph hosts the editor on its
 [mod support page](https://www.petroglyphgames.com/eawmodtool/), in the terrain editor section:
 
+- **The original installer**: the 2006 installer, which Petroglyph links on
+  [ModDB](https://www.moddb.com/games/star-wars-empire-at-war/downloads/star-wars-empire-at-war-map-editor-installer).
+- **Patch for the older version**: `FOCMapEditor.msi`, for the 32-bit editor, if necessary. In
+  Petroglyph's words, a previous patch for Steam users made the terrain editor incompatible in
+  2023. The file goes into the folder that holds the old editor and fixes that.
 - **The latest version of the terrain editor**: `EAW_Terrain_Editor_b.zip`, a zip archive with
-  the editor's Windows installer (`.msi`). It's the 64-bit editor, and the current Steam release
-  of the game requires it: the game's executables are 64-bit, and Petroglyph labels the other
-  download as the patch for the 32-bit editor.
-- **Patch for the older version**: `FOCMapEditor.msi`, which Petroglyph labels as being for the
-  32-bit editor, if necessary. A 2023 Steam patch made the older editor incompatible with the
-  game; this file fixes that.
-- **The original installer**: Petroglyph links the 2006 installer on
-  [ModDB](https://www.moddb.com/games/star-wars-empire-at-war/downloads/star-wars-empire-at-war-map-editor-installer)
-  and suggests installing it, because it brings content that helps when you're new to modding:
-  this walkthrough, the [2006 mod tools](/tools/eaw/mod-tools/), and the sample mod.
+  the editor's Windows installer (`.msi`).
+
+Petroglyph suggests the original installer with the patch over the latest version alone, because
+the original brings content that helps when you start making your own: this walkthrough, the
+[2006 mod tools](/tools/eaw/mod-tools/), and the sample mod. Without the patch, the original
+stays available for players who don't have the game on Steam.
 
 The Steam release of the game doesn't include the editor: neither its `GameData` (Empire at War)
 nor its `corruption` (Forces of Corruption) folder has an `EAW Terrain Editor.exe`.
@@ -39,24 +40,13 @@ nor its `corruption` (Forces of Corruption) folder has an `EAW Terrain Editor.ex
 
 | Editor | Game release | Patch |
 | --- | --- | --- |
-| The latest editor, 64-bit | The current Steam release, which requires it | None |
-| The original editor, 32-bit | A disc release, patched to 1.04 or later | `FOCMapEditor.msi`, if necessary |
+| The original editor, 32-bit | The Steam release | `FOCMapEditor.msi` |
+| The original editor, 32-bit | A disc release, patched to 1.04 or later | None |
+| The latest editor | The Steam release | None |
 
 ### Install steps
 
 <Tabs>
-<TabItem label="Latest editor">
-
-<Steps>
-
-1. Download `EAW_Terrain_Editor_b.zip` from Petroglyph's mod support page. It lands in your
-   browser's downloads folder.
-
-2. Extract the archive, and run the `.msi` installer in it like any other Windows installer.
-
-</Steps>
-
-</TabItem>
 <TabItem label="Original installer and patch">
 
 <Steps>
@@ -65,10 +55,10 @@ nor its `corruption` (Forces of Corruption) folder has an `EAW Terrain Editor.ex
    installs into the `GameData` folder of the disc release of Empire at War,
    `C:\Program Files\LucasArts\Star Wars Empire at War\GameData` by default.
 
-2. If the editor needs the patch, download `FOCMapEditor.msi` from Petroglyph's mod support page
-   and run it like any other Windows installer. If it asks for a folder, choose the folder that
-   holds the old editor, next to `EAW Terrain Editor.exe`; that's where Petroglyph's page says
-   the patch belongs.
+2. On the Steam release, download `FOCMapEditor.msi` from Petroglyph's mod support page and run
+   it like any other Windows installer. If it asks for a folder, choose the folder that holds the
+   old editor, next to `EAW Terrain Editor.exe`; that's where Petroglyph's page says the patch
+   belongs.
 
 </Steps>
 
@@ -90,6 +80,18 @@ The installer adds these files to the game folder:
 
 The [2006 mod tools](/tools/eaw/mod-tools/) page covers `MaxPlugin`, `Mods`, and the batch file.
 The story mode document is the base of the [story mode guide](/xml/story-mode/).
+
+</TabItem>
+<TabItem label="Latest editor">
+
+<Steps>
+
+1. Download `EAW_Terrain_Editor_b.zip` from Petroglyph's mod support page. It lands in your
+   browser's downloads folder.
+
+2. Extract the archive, and run the `.msi` installer in it like any other Windows installer.
+
+</Steps>
 
 </TabItem>
 </Tabs>
