@@ -11,7 +11,7 @@ import SectionHeading from '../../../components/SectionHeading.astro';
 import SourceNote from '../../../components/SourceNote.astro';
 import { pageLang, t } from '../../../lib/i18n';
 import { textLines } from '../../../lib/inline';
-import { pageDescription } from '../../../lib/page-meta';
+import { pageDescription, searchTitle } from '../../../lib/page-meta';
 import { formatCount, sourceGroup } from '../../../lib/rail';
 import { resolveText } from '../../../lib/text';
 import { luaFunctionsTypedWith } from '../../../lib/xml-pages';
@@ -55,7 +55,7 @@ const headings = [
 const title = t('site.title.set', { name }, locals);
 const description = pageDescription('set', { name, count: entry.values.length, description: entry.description }, locals, lang);
 ---
-<StarlightPage frontmatter={{ title, description, tableOfContents: false }} headings={headings}>
+<StarlightPage frontmatter={{ title, description, tableOfContents: false, head: [{ tag: 'title', content: searchTitle('set', { name }, locals) }] }} headings={headings}>
   <Datasheet rail={rail} title={title} subtitle={t('site.subtitle.set', undefined, locals)} outline={headings}>
     {text && <div class="lead"><Prose lines={textLines(text)} /></div>}
     <Notes notes={entry.notes} />

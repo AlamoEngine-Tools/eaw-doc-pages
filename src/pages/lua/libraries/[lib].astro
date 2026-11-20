@@ -7,7 +7,7 @@ import LuaLibraryBody from '../../../components/LuaLibraryBody.astro';
 import SourceNote from '../../../components/SourceNote.astro';
 import { pageLang, t } from '../../../lib/i18n';
 import { libraryContent, libraryRequires } from '../../../lib/lua-pages';
-import { pageDescription } from '../../../lib/page-meta';
+import { pageDescription, searchTitle } from '../../../lib/page-meta';
 import { formatCount, sourceGroup } from '../../../lib/rail';
 import { assertCaseUnique, sourceHref } from '../../../lib/xml-pages';
 import { getRefIndex, getSiteModel } from '../../../model/build-context';
@@ -43,7 +43,7 @@ const title = name;
 const description = pageDescription('luaLibrary', { name, count: functions.length }, locals, lang);
 const subtitle = t('site.subtitle.luaLibrary', undefined, locals);
 ---
-<StarlightPage frontmatter={{ title, description, tableOfContents: false }} headings={headings}>
+<StarlightPage frontmatter={{ title, description, tableOfContents: false, head: [{ tag: 'title', content: searchTitle('luaLibrary', { name: title }, locals) }] }} headings={headings}>
   <Datasheet rail={rail} title={title} subtitle={subtitle} outline={headings}>
     <LuaLibraryBody items={items} index={index} />
     <SourceNote

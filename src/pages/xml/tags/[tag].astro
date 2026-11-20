@@ -6,7 +6,7 @@ import type { FactGroup } from '../../../components/FactsRail.astro';
 import SourceNote from '../../../components/SourceNote.astro';
 import XmlTagEntry from '../../../components/XmlTagEntry.astro';
 import { pageLang, t } from '../../../lib/i18n';
-import { pageDescription } from '../../../lib/page-meta';
+import { pageDescription, searchTitle } from '../../../lib/page-meta';
 import { editorGroup, sourceGroup } from '../../../lib/rail';
 import { assertCaseUnique, ownerAnchors, schemaTreeUrl, tagDiagnostics, tagTarget } from '../../../lib/xml-pages';
 import type { TagGroup } from '../../../loaders/xml';
@@ -60,10 +60,11 @@ const anchors = ownerAnchors(owners);
 const headings = several ? owners.map((o, i) => ({ depth: 2, slug: anchors[i], text: o.typeName })) : [];
 const title = group.canonical;
 const description = pageDescription('tag', group, locals, lang);
+const seoTitle = searchTitle('tag', { name: title, owners: owners.map((o) => o.typeName) }, locals);
 const subtitle = t('site.subtitle.tag', { owners: distinct(owners.map((o) => o.typeName)).join(list) }, locals);
 const only = several ? undefined : owners[0];
 ---
-<StarlightPage frontmatter={{ title, description, tableOfContents: false }} headings={headings}>
+<StarlightPage frontmatter={{ title, description, tableOfContents: false, head: [{ tag: 'title', content: seoTitle }] }} headings={headings}>
   <Datasheet rail={rail} title={title} subtitle={subtitle} outline={headings}>
     {owners.map((owner, i) => <XmlTagEntry owner={owner} group={group} model={model} index={index} showHeading={several} anchor={anchors[i]} />)}
     {

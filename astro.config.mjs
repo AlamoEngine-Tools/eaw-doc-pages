@@ -27,13 +27,21 @@ export default defineConfig({
         baseUrl: 'https://github.com/AlamoEngine-Tools/eaw-doc-pages/edit/main/',
       },
       lastUpdated: true,
+      // The link preview image of every page (scripts/make-share-image.mjs renders it).
+      head: [
+        { tag: 'meta', attrs: { property: 'og:image', content: 'https://aet-sweaw-modding.readthedocs.io/og.png' } },
+        { tag: 'meta', attrs: { property: 'og:image:width', content: '1200' } },
+        { tag: 'meta', attrs: { property: 'og:image:height', content: '630' } },
+        { tag: 'meta', attrs: { property: 'og:image:alt', content: 'Empire at War Modding Documentation' } },
+      ],
       // The 404 page is src/pages/404.astro, in the datasheet layout; Starlight's own 404 route
       // would render its default page at the same address.
       disable404Route: true,
-      // Puts "Empire at War Edit" in the search titles of the manual's pages.
+      // Search titles with the product's or the site's name, breadcrumb markup, and previous and
+      // next links named after their section.
       routeMiddleware: './src/route-data.ts',
       components: {
-        // Appends the Giscus thread to hand-written pages that set `comments: true`.
+        // Appends the Giscus thread to every hand-written page unless it sets `comments: false`.
         MarkdownContent: './src/components/overrides/MarkdownContent.astro',
         // Adds the identity line and the repository links under Starlight's footer.
         Footer: './src/components/overrides/Footer.astro',

@@ -6,7 +6,7 @@ import LuaClassBody from '../../../components/LuaClassBody.astro';
 import SourceNote from '../../../components/SourceNote.astro';
 import { pageLang, t } from '../../../lib/i18n';
 import { classMembers } from '../../../lib/lua-pages';
-import { pageDescription } from '../../../lib/page-meta';
+import { pageDescription, searchTitle } from '../../../lib/page-meta';
 import { formatCount, sourceGroup } from '../../../lib/rail';
 import { assertCaseUnique, sourceHref } from '../../../lib/xml-pages';
 import { classIndex } from '../../../loaders/lua';
@@ -43,7 +43,7 @@ const title = cls.name;
 const description = pageDescription('luaClass', { name: cls.name, count: members.length }, locals, lang);
 const subtitle = t('site.subtitle.luaClass', undefined, locals);
 ---
-<StarlightPage frontmatter={{ title, description, tableOfContents: false }} headings={headings}>
+<StarlightPage frontmatter={{ title, description, tableOfContents: false, head: [{ tag: 'title', content: searchTitle('luaClass', { name: title }, locals) }] }} headings={headings}>
   <Datasheet rail={rail} title={title} subtitle={subtitle} outline={headings}>
     <LuaClassBody cls={cls} members={members} index={index} />
     <SourceNote

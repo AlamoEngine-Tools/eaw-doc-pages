@@ -13,7 +13,7 @@ import SourceNote from '../../../components/SourceNote.astro';
 import XmlTypeTable from '../../../components/XmlTypeTable.astro';
 import { pageLang, t } from '../../../lib/i18n';
 import { textLines } from '../../../lib/inline';
-import { pageDescription } from '../../../lib/page-meta';
+import { pageDescription, searchTitle } from '../../../lib/page-meta';
 import { editorGroup, formatCount, sourceGroup } from '../../../lib/rail';
 import { resolveText } from '../../../lib/text';
 import {
@@ -73,7 +73,7 @@ const headings = [
 ].filter((h) => !!h);
 const description = pageDescription('type', { name, count: tags.length, description: type.description }, locals, lang);
 ---
-<StarlightPage frontmatter={{ title: name, description, tableOfContents: false }} headings={headings}>
+<StarlightPage frontmatter={{ title: name, description, tableOfContents: false, head: [{ tag: 'title', content: searchTitle('type', { name }, locals) }] }} headings={headings}>
   <Datasheet rail={rail} title={name} subtitle={t('site.subtitle.type', undefined, locals)} outline={headings}>
     {text && <div class="lead"><Prose lines={textLines(text)} /></div>}
     <ul class="type-facts">

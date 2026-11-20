@@ -1,5 +1,37 @@
 import { describe, expect, test } from 'vitest';
-import { isProductSubpage, productHead, sectionPagination } from '../src/route-data';
+import { breadcrumbJsonLd, breadcrumbs, isProductSubpage, productHead, sectionPagination } from '../src/route-data';
+
+describe('breadcrumbs', () => {
+  const link = (label: string, href: string) => ({ type: 'link', label, href, isCurrent: false, badge: undefined, attrs: {} });
+  const group = (label: string, entries: unknown[]) => ({ type: 'group', label, entries, collapsed: false, badge: undefined });
+  const sidebar = [
+    link('Home', '/'),
+    group('XML', [link('Overview', '/xml/'), link('Tags', '/xml/tags/')]),
+    group('Lua', [link('Overview', '/lua/'), group('Concepts', [link('Script Lifecycle', '/lua/script-lifecycle/')])]),
+  ] as unknown as Parameters<typeof breadcrumbs>[0];
+
+  test('a generated page gets home, each named parent, then itself', () => {
+    expect(breadcrumbs(sidebar, '/xml/tags/Max_Game_Speed/', 'Max_Game_Speed')).toEqual([
+      { name: 'Home', path: '/' },
+      { name: 'XML', path: '/xml/' },
+      { name: 'Tags', path: '/xml/tags/' },
+      { name: 'Max_Game_Speed', path: '/xml/tags/Max_Game_Speed/' },
+    ]);
+  });
+
+  test('parents the sidebar does not name are left out; the home page has no trail', () => {
+    expect(breadcrumbs(sidebar, '/lua/functions/FindPlanet', 'FindPlanet').map((c) => c.name)).toEqual(['Home', 'Lua', 'FindPlanet']);
+    expect(breadcrumbs(sidebar, '/', 'Home')).toEqual([]);
+  });
+
+  test('JSON-LD lists absolute URLs and escapes <', () => {
+    const json = breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: '<b>', path: '/x/' }], new URL('https://example.org'));
+    expect(json).not.toContain('<');
+    const data = JSON.parse(json);
+    expect(data['@type']).toBe('BreadcrumbList');
+    expect(data.itemListElement[1]).toEqual({ '@type': 'ListItem', position: 2, name: '<b>', item: 'https://example.org/x/' });
+  });
+});
 
 describe('sectionPagination', () => {
   const link = (label: string, href: string) => ({ type: 'link', label, href, isCurrent: false, badge: undefined, attrs: {} });

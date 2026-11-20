@@ -9,7 +9,7 @@ import ParamTable from '../../../components/ParamTable.astro';
 import Prose from '../../../components/Prose.astro';
 import SourceNote from '../../../components/SourceNote.astro';
 import { pageLang, t } from '../../../lib/i18n';
-import { pageDescription } from '../../../lib/page-meta';
+import { luaDocLine, pageDescription, searchTitle } from '../../../lib/page-meta';
 import { sourceGroup } from '../../../lib/rail';
 import { assertCaseUnique, sourceHref } from '../../../lib/xml-pages';
 import type { LuaFunction } from '../../../loaders/lua-types';
@@ -48,10 +48,10 @@ const rail: FactGroup[] = [
   sourceGroup(model.schemaTag, locals, [{ file: fn.file, line: fn.line || undefined }]),
 ];
 const title = fn.name;
-const description = pageDescription('luaFunction', { name: fn.name, description: fn.doc.find((l) => l.trim()) }, locals, lang);
+const description = pageDescription('luaFunction', { name: fn.name, library, description: luaDocLine(fn.doc) }, locals, lang);
 const subtitle = t('site.subtitle.luaFunction', undefined, locals);
 ---
-<StarlightPage frontmatter={{ title, description, tableOfContents: false }}>
+<StarlightPage frontmatter={{ title, description, tableOfContents: false, head: [{ tag: 'title', content: searchTitle('luaFunction', { name: title }, locals) }] }}>
   <Datasheet rail={rail} title={title} subtitle={subtitle}>
     <HoverCard>
       <LuaSignature slot="header" fn={fn} index={index} />
