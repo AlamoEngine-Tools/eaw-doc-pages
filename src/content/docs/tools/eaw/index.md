@@ -1,5 +1,5 @@
 ---
-title: "Empire at War tools"
+title: "Empire at War Tools"
 description: "Tools made for the game's own file formats: the Map Editor and the 2006 mod tools, the Particle Editor, and AloViewer."
 ---
 

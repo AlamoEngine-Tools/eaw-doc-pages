@@ -1,5 +1,5 @@
 ---
-title: "Script lifecycle"
+title: "Script Lifecycle"
 description: "How the game creates, pools, saves, restores, and closes Lua script states, and what that requires of a script."
 ---
 
@@ -17,7 +17,7 @@ of its shipped script library under `Data/Scripts/Library`. The counts and libra
 from the vanilla scripts of both games. Statements marked "inferred" follow from the rules on
 this page but weren't observed in a running game.
 
-## 1. Lifecycle of one script state
+## 1. Lifecycle of One Script State
 
 Every script file attached to a unit, a story plot, an AI player, or an AI plan runs in its own
 Lua state. The state lives longer than the object it was created for.
@@ -101,14 +101,14 @@ script when its owner is destroyed only if the script's file (or a library it re
 unpooled by default. A state restored from a save game doesn't enter the pool either: when its
 owner is destroyed, the game closes it, and the next owner receives a fresh state.
 
-### 1.1 Retained on release to the pool
+### 1.1 Retained on Release to the Pool
 
 - Every global whose value is a number, string, boolean, or function.
 - The values stored in `ThreadValue` and the events queued in `GetEvent`, unless a script calls
   their `Reset()`.
 - The loaded module list: reuse doesn't re-execute a `require`.
 
-### 1.2 Removed on release to the pool
+### 1.2 Removed on Release to the Pool
 
 - Every global whose value is a table. The library's `Flush_G` retains only `_LOADED`,
   `coroutine`, `string`, `table`, `security`, `LuaWrapperMetaTable`, and `_G`.
@@ -134,7 +134,7 @@ starting state for every owner. A value assigned at the file's top level, outsid
 is assigned once, when the game creates the state, and never again.
 :::
 
-## 2. Game-level transitions
+## 2. Game-Level Transitions
 
 Three stores outlive any single script: the states in use, the idle pool, and the
 `GlobalValue` store. The save game is a fourth, on disk.
@@ -223,9 +223,9 @@ exists. The restored state carries its own copy of the code. So an edited file d
 existing save, and a function added to the file after the save doesn't exist in the restored
 state.
 
-## 3. Script categories
+## 3. Script Categories
 
-### 3.1 Unit and structure scripts (`Lua_Script` on a game object type)
+### 3.1 Unit and Structure Scripts (`Lua_Script` on a Game Object Type)
 
 - **Pooled:** yes by default. Most shipped unit scripts are pooled.
 - **Host-assigned globals:** `Object`, on a fresh or reused attach. On a load, the game restores
@@ -245,7 +245,7 @@ without service for a long time after reuse (inferred from the service rule, not
 running game).
 :::
 
-### 3.2 Story plot scripts (`Lua_Script` on a story plot)
+### 3.2 Story Plot Scripts (`Lua_Script` on a Story Plot)
 
 - **Pooled:** not by default. The pooling rule is the same as for any script. The story-mode
   library sets `ScriptPoolCount = 0` at its top level, and every shipped plot requires it, so
@@ -257,7 +257,7 @@ running game).
   the saved one.
 - **Carries over:** nothing between plots or campaigns.
 
-### 3.3 AI free-store scripts (one per AI player)
+### 3.3 AI Free-Store Scripts (One per AI Player)
 
 - **Pooled:** yes by default.
 - **Host-assigned globals:** `FreeStore`, `PlayerObject`, and the service timers (`LastService`
@@ -266,7 +266,7 @@ running game).
 - **Carries over:** plain-value globals as in any pooled state. `LastService` is unaffected
   because the host assigns it.
 
-### 3.4 AI plan scripts (one per attached plan)
+### 3.4 AI Plan Scripts (One per Attached Plan)
 
 - **Pooled:** yes by default.
 - **Host-assigned globals:** `Target`, `AITarget`, `Budget`, `PlayerObject`, and one global per
@@ -274,20 +274,22 @@ running game).
 - **Carries over:** plain-value globals between plan instances of the same file. `GetEvent`
   holds the task-force events, so a queue that isn't reset delivers a previous plan's events.
 
-### 3.5 Evaluator scripts (`Data/Scripts/Evaluators`)
+### 3.5 Evaluator Scripts (`Data/Scripts/Evaluators`)
 
 - **Lifetime:** one state per file for the whole session, loaded at launch.
 - **Host calls:** `Evaluate` per request, with `PlayerObject` and `Target` assigned.
   `Evaluator_Clean_Up` is optional.
 - **Carries over:** every global, between evaluations and between games, by design.
 
-### 3.6 Game scoring script (`Game_Scoring_Script_Name` in GameConstants)
+### 3.6 Game Scoring Script (`Game_Scoring_Script_Name` in GameConstants)
 
 - **Lifetime:** one state, re-attached at every player-list reset.
 - **Pooled:** yes, unless the file opts out, so a reset can return the same state with its
   values intact.
 
-## 4. The `GlobalValue` store
+<!-- vale AET.Headings = NO -->
+## 4. The `GlobalValue` Store
+<!-- vale AET.Headings = YES -->
 
 ### 4.1 Semantics
 
@@ -308,7 +310,7 @@ running game).
 - Cleared by a story-driven campaign switch, because the running game ends before the next one
   starts.
 
-## 5. Script setup
+## 5. Script Setup
 
 A unit or structure script follows the shipped pattern: `require("PGStateMachine")`, a
 `Definitions()` that registers states, sets the service rate, and assigns the script's globals,
@@ -323,7 +325,7 @@ When `Base_Definitions` runs, the host-assigned globals (`Object`, `PlayerObject
 `Definitions()` can't use them. A script without `Base_Definitions` isn't an error: the game
 skips the call without notice.
 
-### 5.1 Required practice
+### 5.1 Required Practice
 
 - Assign every initial value in `Definitions()`, unconditionally. It runs for the first owner
   and again at every release, so each owner starts from the same values.
@@ -350,7 +352,7 @@ skips the call without notice.
   like `ScriptExit()`. A pooled script returns to the pool, and the unit runs on without a
   script.
 
-### 5.2 Practices to avoid
+### 5.2 Practices to Avoid
 
 - Don't use `nil` as a first-run marker for a number, string, boolean, or function global.
   Assign it in `Definitions()`.
@@ -379,9 +381,9 @@ skips the call without notice.
 - Don't place machine-local values in globals. In multiplayer, every pooled state is part of
   the synchronisation check.
 
-### 5.3 Reference skeleton
+### 5.3 Reference Skeleton
 
-:::tip[Reference skeleton]
+:::tip[Reference Skeleton]
 ```lua
 require("PGStateMachine")
 

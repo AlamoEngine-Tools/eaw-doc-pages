@@ -1,5 +1,5 @@
 ---
-title: "Story mode"
+title: "Story Mode"
 description: "Empire at War Edit story mode: the Campaign Editor view, the story graph with battles as sub-graphs, edit and simulation modes, campaign diagnostics, cross-language story symbols, and dialog scripts."
 ---
 
@@ -17,7 +17,7 @@ Edit and Simulation modes are experimental, each behind its own setting:
 <Ref kind="editorSetting" name="aet-eaw-edit.experimental.storySimulator" chip icon={false} />.
 For the events and rewards, see [Story events and rewards](/xml/story-events-and-rewards/).
 
-### Campaign Editor view
+### Campaign Editor View
 
 - Campaigns, factions, galactic plot threads, the faction's battles in play order with their own
   plot files and the script their manifest attaches beneath them, and the faction's attached Lua
@@ -26,7 +26,7 @@ For the events and rewards, see [Story events and rewards](/xml/story-events-and
 - Select an item to open its file, or a battle to open its graph
 - <Ref kind="editorCommand" name="EaWEdit: Refresh Story Navigator" /> rebuilds the campaign tree
 
-### Story graph
+### Story Graph
 
 The graph has one panel per campaign faction at the galactic level, and one per battle.
 <Ref kind="editorCommand" name="EaWEdit: Open Story Graph" /> opens a faction's graph and lists
@@ -59,7 +59,7 @@ the battles after their faction.
 - **Large campaigns**: a lightweight overview when zoomed out, and real nodes only for the visible
   part. Campaigns with 1,000 or more events stay responsive.
 
-### Edit mode
+### Edit Mode
 
 Setting: <Ref kind="editorSetting" name="aet-eaw-edit.experimental.storyEditing" chip icon={false} />.
 
@@ -69,7 +69,7 @@ Setting: <Ref kind="editorSetting" name="aet-eaw-edit.experimental.storyEditing"
 - Staged, then applied on save as one `workspace/applyEdit`, with minimal edits and inserted tags
   in the engine's order
 
-### Simulation mode
+### Simulation Mode
 
 Setting: <Ref kind="editorSetting" name="aet-eaw-edit.experimental.storySimulator" chip icon={false} />.
 
@@ -135,7 +135,7 @@ Setting: <Ref kind="editorSetting" name="aet-eaw-edit.experimental.storySimulato
 - **Breakpoints** on any event and on every clock or flag gate. A rewind to any tick replays the
   same answers.
 
-### Campaign diagnostics
+### Campaign Diagnostics
 
 Group <Ref kind="diagnostic" name="aetswg-009-*" chip />.
 
@@ -148,7 +148,7 @@ Group <Ref kind="diagnostic" name="aetswg-009-*" chip />.
 - Suspended plots nothing activates
 - The problems bar can follow the branch filter. Jumping to a hidden problem lifts it.
 
-### Cross-language symbols
+### Cross-Language Symbols
 
 - Event names, flags, and AI-notification ids indexed across XML and Lua
 - Go to definition from `Prereq` tokens and
@@ -156,7 +156,7 @@ Group <Ref kind="diagnostic" name="aetswg-009-*" chip />.
   `Story_Event("...")` call
 - `F2` renames across threads and scripts
 
-### Dialog scripts
+### Dialog Scripts
 
 The `.txt` scripts that the `.pgproj` declares.
 

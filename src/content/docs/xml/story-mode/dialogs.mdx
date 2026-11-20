@@ -1,5 +1,5 @@
 ---
-title: "Story dialogs"
+title: "Story Dialogs"
 description: "Empire at War story dialogs: the dialog and chapter tags of an event, the story log, planet variables in dialog text, where story dialog files live, and their text format, with an example chapter."
 ---
 
@@ -9,7 +9,7 @@ A story dialog is the briefing window that opens when an event triggers: a title
 sound, and movies. The event also runs its reward, if it has one. The dialog itself is a separate
 text file, not XML, divided into chapters.
 
-## Dialog tags of an event
+## Dialog Tags of an Event
 
 | Tag | Value |
 | --- | --- |
@@ -26,7 +26,7 @@ text file, not XML, divided into chapters.
 
 This opens `SampleStory` at chapter 0.
 
-## Where dialog files live
+## Where Dialog Files Live
 
 Both games keep their story dialog files in `Data/Scripts/Story/`, beside the story Lua scripts:
 85 files in Empire at War and 92 in Forces of Corruption, each named `Dialog_*.txt`. Put the
@@ -34,7 +34,7 @@ dialog files of your mod in its own `Data/Scripts/Story/`. `Story_Dialog` gives 
 without the `.txt`; the shipped events write `Dialog_E_FocusDemo` for the file
 `Dialog_e_focusdemo.txt`.
 
-## The story log
+## The Story Log
 
 `Story_Tag` names the dialog's entry in the player's story log, where the player can read it
 again. Rewards that change the entry name it by this tag.
@@ -45,7 +45,7 @@ again. Rewards that change the entry name it by this tag.
   a tag as completed: it stays readable, greyed out.
 - [`REMOVE_STORY_GOAL`](/xml/story-events-and-rewards/#remove_story_goal) removes the entry.
 
-## Planets in the dialog text
+## Planets in the Dialog Text
 
 [`PICK_PLANET`](/xml/story-events-and-rewards/#pick_planet) stores a planet name under a variable
 name. A dialog shows it through `Story_Var`; tutorial text, such as
@@ -55,7 +55,7 @@ name. A dialog shows it through `Story_Var`; tutorial text, such as
 `PICK_PLANET` doesn't pick at random: it takes the first planet, in the game's object order, that
 fulfils its filter.
 
-## The dialog file
+## The Dialog File
 
 A dialog file is a list of chapters. Each chapter starts with a `[CHAPTER n]` heading and holds
 one command per line, which the dialog plays from top to bottom. A line that starts with `#` is a
@@ -67,7 +67,7 @@ comment. The commands are the
 - `WAIT` counts in ticks; in Petroglyph's sample, `WAIT 1000` is one second.
 - `PAUSE 1` pauses the game while the player reads; remember the `PAUSE 0` that ends it.
 
-### Sample chapter
+### Sample Chapter
 
 ```text
 [CHAPTER 0]

@@ -1,5 +1,5 @@
 ---
-title: "Flags and branches"
+title: "Flags and Branches"
 description: "Empire at War story flags (SET_FLAG, INCREMENT_FLAG, STORY_FLAG) and their name rules, branches of events, and the rewards that disable, reset, and trigger events across plots."
 ---
 
@@ -8,7 +8,7 @@ import Ref from '../../../../components/Ref.astro';
 Prerequisites chain events within one plot file. Flags carry a number between events, plots, and
 battles. Branches group events, so that one reward can switch a whole story arc on or off.
 
-## Story flags
+## Story Flags
 
 A flag is a named whole number. Three values work with flags:
 
@@ -30,7 +30,7 @@ The rules for flags:
   flags. It reads the separate triggers that
   [`TRIGGER_AI`](/xml/story-events-and-rewards/#trigger_ai) sets; see [Lua and multiplayer](/xml/story-mode/lua-and-multiplayer/#ai-story-triggers).
 
-### Comparing a flag
+### Comparing a Flag
 
 `STORY_FLAG` takes the flag name in Param 1, the number in Param 2, and the comparison in Param 3,
 one of the <Ref kind="xmlEnum" name="StoryFlagCompareMethod" chip icon={false} /> values:
@@ -78,7 +78,7 @@ other:
 </Event>
 ```
 
-## Controlling single events
+## Controlling Single Events
 
 These rewards act on one event by its name:
 

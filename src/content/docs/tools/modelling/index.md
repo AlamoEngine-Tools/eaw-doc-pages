@@ -1,5 +1,5 @@
 ---
-title: "Modelling and texturing"
+title: "Modelling and Texturing"
 description: "The 3D and texturing suites that produce the game's model, animation, and texture formats."
 ---
 

@@ -9,7 +9,7 @@ A reward is what an event does when it triggers: give credits, spawn a unit, cha
 owner, play a movie, flash a button, or start a battle. Despite the name, most rewards are
 actions, not gifts.
 
-## Reward tags
+## Reward Tags
 
 An event has at most one reward. `Reward_Type` names it, one of the
 <Ref kind="xmlEnum" name="StoryRewardType" chip icon={false} /> values, and its parameters go in
@@ -22,7 +22,7 @@ and still shows its story dialog. To do two things at the same moment, add a sec
 [`STORY_TRIGGER`](/xml/story-events-and-rewards/#story_trigger) that names the first as its
 prerequisite.
 
-## Rewards that use the trigger object
+## Rewards That Use the Trigger Object
 
 Many events pass a trigger object to their reward: the game object involved in what tripped the
 event. Some rewards use it when you leave their planet parameter empty.
@@ -49,7 +49,7 @@ The showcase names the planet, because its reward runs on a `STORY_TRIGGER`:
 </Event>
 ```
 
-## Movies and the pause
+## Movies and the Pause
 
 [`START_MOVIE`](/xml/story-events-and-rewards/#start_movie) plays a movie from `Movies.xml` and
 pauses the game while it plays. The game resumes when a
@@ -94,7 +94,7 @@ display, such as its fleet slots.
   [`STOP_CINEMATIC_MODE`](/xml/story-events-and-rewards/#stop_cinematic_mode). Outside galactic
   mode it does nothing.
 
-### Dialog and completion
+### Dialog and Completion
 
 - [`TUTORIAL_DIALOG`](/xml/story-events-and-rewards/#tutorial_dialog) opens the tutorial dialog.
   Its Continue button raises the generic event `Continue_Tutorial`, which a
@@ -103,7 +103,7 @@ display, such as its fleet slots.
   Its parameter is the campaign name in upper case, `TUTORIAL_ONE` in the shipped scripts. The game
   stores it in the player profile, which sets the checkmark in the Tutorials menu.
 
-## Rewards without an effect
+## Rewards Without an Effect
 
 The game accepts these reward names but does nothing with them:
 

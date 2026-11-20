@@ -84,7 +84,7 @@ describe('SettingsBody', () => {
   test('groups appear in the fixed order under section headings, each with its rows and anchors', async () => {
     const html = await view(SettingsBody, { settings: ext.settings });
     const headings = [...html.matchAll(/<h2[^>]*>(.*?)<\/h2>/g)].map((m) => m[1].replace(/<[^>]+>/g, ''));
-    expect(headings).toEqual(['Game installation and tools', 'Localisation', 'Experimental', 'Development']);
+    expect(headings).toEqual(['Game Installation and Tools', 'Localisation', 'Experimental', 'Development']);
     expect(html.match(/<table/g)).toHaveLength(4);
     expect(html.match(/type="search"/g)).toHaveLength(1);
     expect(html).toMatch(/<tr id="aet-eaw-edit\.lsp\.source\.baseGameDirectory"/);

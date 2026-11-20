@@ -1,5 +1,5 @@
 ---
-title: "Events and prerequisites"
+title: "Events and Prerequisites"
 description: "The Empire at War story event block: the Event element and its tags, numbered parameters and lists, how an event is armed and triggers, the prerequisite syntax, filters, and the plot's local player."
 ---
 
@@ -8,7 +8,7 @@ import Ref from '../../../../components/Ref.astro';
 An event is the unit of a story: it waits for one thing to happen, and when it does, it triggers
 and runs its reward. Prerequisites decide when an event starts waiting.
 
-## The event block
+## The Event Block
 
 Each `Event` element of a plot is one event. Its name is the `Name` attribute, and it must be
 unique within the plot file:
@@ -59,7 +59,7 @@ parameters, `Event_Filter`, `Reward_Type`, the reward parameters, `Prereq`, `Sto
   [`STORY_ENTER`](/xml/story-events-and-rewards/#story_enter) must all be in the arriving fleet (an
   AND condition). The card says which.
 
-## Arming and triggering
+## Arming and Triggering
 
 An event goes through these states:
 
@@ -146,7 +146,7 @@ Some parameters look like filters but are their own kind:
 The StoryParser type also has an <Ref kind="xmlTag" name="Event_Filter" /> tag. The game reads it
 and never uses it, so put the filter in the parameter the card names instead.
 
-## The plot's local player
+## The Plot's Local Player
 
 Each plot belongs to one player: the player the campaign definition assigns the plot to.
 
@@ -170,7 +170,7 @@ rewards act for this player only, whatever their names suggest:
 - [`REVEAL_ALL_PLANETS`](/xml/story-events-and-rewards/#reveal_all_planets) reveals the map for the
   local player.
 
-## Events that share the parameters of STORY_ENTER
+## Events That Share the Parameters of STORY_ENTER
 
 [`STORY_FLEET_BOUNCED`](/xml/story-events-and-rewards/#story_fleet_bounced),
 [`STORY_INVASION_BOUNCED`](/xml/story-events-and-rewards/#story_invasion_bounced),
@@ -181,7 +181,7 @@ planet, Param 2 the filter, Param 3 the unit types that must all arrive, Param 4
 in orbit, and Params 5 to 7 the stealth, count, and raid switches. A planet name in Param 2 is read
 as a filter name, so with Param 1 empty such an event triggers for any planet.
 
-## Generic events
+## Generic Events
 
 [`STORY_GENERIC`](/xml/story-events-and-rewards/#story_generic) waits for a named interface or game
 moment, such as `END_SETUP` at the end of a battle's setup phase or `CLOSE_STORY_DIALOG`. The
@@ -195,7 +195,7 @@ names are the <Ref kind="xmlEnum" name="StoryGenericTriggerType" chip icon={fals
 - The Continue button of the [`TUTORIAL_DIALOG`](/xml/story-events-and-rewards/#tutorial_dialog)
   reward raises `Continue_Tutorial`.
 
-## Event names to check
+## Event Names to Check
 
 Two event names you may meet in older scripts aren't in the game's event table, and one event is
 easily taken for a reward:

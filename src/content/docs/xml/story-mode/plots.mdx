@@ -1,5 +1,5 @@
 ---
-title: "Plots and manifests"
+title: "Plots and Manifests"
 description: "How an Empire at War campaign loads its story: the faction story tags of the campaign, the plot manifest with its active and suspended plots and Lua scripts, and the exact spelling the active plot tag needs."
 ---
 
@@ -8,7 +8,7 @@ import Ref from '../../../../components/Ref.astro';
 A campaign doesn't list its events directly. It names a plot manifest for each faction, and the
 manifest names the plots, the files that hold the events.
 
-## From the campaign to the manifest
+## From the Campaign to the Manifest
 
 A <Ref kind="xmlType" name="Campaign" chip icon={false} /> names the manifest of each playable
 faction in a story tag:
@@ -32,7 +32,7 @@ battles that these plots start. Events and rewards that speak of the local playe
 player; see
 [The plot's local player](/xml/story-mode/events/#the-plots-local-player).
 
-## The plot manifest
+## The Plot Manifest
 
 The manifest's root element is `Story_Mode_Plots`. Three tags list what it loads, each as often as
 you need:
@@ -53,7 +53,7 @@ The showcase's galactic manifest loads one active plot:
 </Story_Mode_Plots>
 ```
 
-### Spelling of the manifest tags
+### Spelling of the Manifest Tags
 
 The game reads the manifest with a reader of its own, which doesn't follow the usual rule that tag
 names match case-insensitively:
@@ -64,7 +64,7 @@ names match case-insensitively:
 
 See also [Engine facts](/xml/#engine-facts).
 
-## Active and suspended plots
+## Active and Suspended Plots
 
 An active plot responds to the game as soon as the manifest loads. A suspended plot waits: its events
 don't respond to the game until an event in an active plot activates it with the
@@ -76,7 +76,7 @@ From Lua, <Ref kind="luaFunction" name="Get_Story_Plot" chip icon={false} /> ret
 <Ref kind="luaClass" name="StoryPlot" chip icon={false} />, which can activate, suspend, and reset
 it.
 
-## The plot file
+## The Plot File
 
 A plot's root element is `Story`, and each `Event` element in it is one event of the
 <Ref kind="xmlType" name="StoryParser" chip icon={false} /> type:
@@ -97,7 +97,7 @@ A plot's root element is `Story`, and each `Event` element in it is one event of
 An event's name must be unique within its plot file. Two plots can each have an event of the same
 name. [Events and prerequisites](/xml/story-mode/events/) covers the event block.
 
-## Plots of tactical battles
+## Plots of Tactical Battles
 
 A tactical battle can run its own plot manifest, with its own plots and Lua script. The galactic
 story names that manifest when it starts the battle;

@@ -48,7 +48,7 @@ export default defineConfig({
           items: [
             { slug: 'tools', label: 'Overview', translations: {} },
             {
-              label: 'Empire at War tools',
+              label: 'Empire at War Tools',
               translations: {},
               items: [
                 { slug: 'tools/eaw', label: 'Overview', translations: {} },
@@ -70,7 +70,7 @@ export default defineConfig({
               ],
             },
             {
-              label: 'Modelling and texturing',
+              label: 'Modelling and Texturing',
               translations: {},
               items: [
                 { slug: 'tools/modelling', label: 'Overview', translations: {} },
@@ -93,9 +93,9 @@ export default defineConfig({
             { label: 'Sets', translations: {}, link: '/xml/sets/' },
             { label: 'Kinds', translations: {}, link: '/xml/kinds/' },
             { label: 'Files', translations: {}, link: '/xml/files/' },
-            { label: 'Story events and rewards', translations: {}, link: '/xml/story-events-and-rewards/' },
+            { label: 'Story Events and Rewards', translations: {}, link: '/xml/story-events-and-rewards/' },
             {
-              label: 'Story mode',
+              label: 'Story Mode',
               translations: {},
               items: [
                 { slug: 'xml/story-mode', label: 'Overview', translations: {} },
@@ -108,7 +108,7 @@ export default defineConfig({
                 { slug: 'xml/story-mode/lua-and-multiplayer' },
               ],
             },
-            { label: 'Unresolved references', translations: {}, link: '/xml/unresolved-references/' },
+            { label: 'Unresolved References', translations: {}, link: '/xml/unresolved-references/' },
           ],
         },
         {
@@ -117,14 +117,14 @@ export default defineConfig({
           items: [
             { label: 'Overview', translations: {}, link: '/lua/' },
             {
-              label: 'Engine functions',
+              label: 'Engine Functions',
               translations: {},
               items: [
                 { label: 'Overview', translations: {}, link: '/lua/engine/' },
                 { label: 'Functions', translations: {}, link: '/lua/functions/' },
                 { label: 'Classes', translations: {}, link: '/lua/classes/' },
                 { label: 'Globals', translations: {}, link: '/lua/globals/' },
-                { label: 'Entry points', translations: {}, link: '/lua/entry-points/' },
+                { label: 'Entry Points', translations: {}, link: '/lua/entry-points/' },
               ],
             },
             {

@@ -37,7 +37,7 @@ navigation and rename, story mode, the localisation editor, model preview and th
 - Marketplace: [`AlamoEngineTools.aet-eaw-edit`](https://marketplace.visualstudio.com/items?itemName=AlamoEngineTools.aet-eaw-edit)
 - Manual: [Empire at War Edit](/eaw-edit/), with the requirements, the setup and every feature
 
-## Other extensions
+## Other Extensions
 
 General XML and Lua extensions that Empire at War Edit replaces, and the one that stays optional:
 

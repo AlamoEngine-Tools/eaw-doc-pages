@@ -1,5 +1,5 @@
 ---
-title: "Tactical battles"
+title: "Tactical Battles"
 description: "Story-driven tactical battles in Empire at War: forcing a battle with LINK_TACTICAL, loading a plot into a battle, and reporting a win or a loss back to the galactic plots with flags and STORY_MISSION_LOST."
 ---
 
@@ -9,7 +9,7 @@ A story mission is a tactical battle with a plot of its own. The galactic story 
 and names the battle's plot manifest; the battle's plot runs while the battle lasts and reports
 the outcome back.
 
-## Linking a battle
+## Linking a Battle
 
 [`LINK_TACTICAL`](/xml/story-events-and-rewards/#link_tactical) forces a battle when its event
 triggers. In galactic mode the battle starts at once; otherwise the game queues it.
@@ -55,13 +55,13 @@ The showcase links a land battle at Endor once the Ewoks have joined:
 `Story_Plots_Endor_Bigger_Land.xml` is a plot manifest like a campaign's; see
 [Plots of tactical battles](/xml/story-mode/plots/#plots-of-tactical-battles).
 
-## Reporting the outcome
+## Reporting the Outcome
 
 Each game mode runs a story of its own, so the battle's plot and the galactic plots are apart while
 the battle lasts. They share flags, and the galactic plot hears about a loss through its own
 event.
 
-### A win
+### A Win
 
 `INCREMENT_FLAG` counts only on a flag that exists; on any other flag the game reports an error.
 Create the flag in the galactic plot before the battle starts. The showcase sets it to `0` right
@@ -99,7 +99,7 @@ Back in the galaxy, a [`STORY_FLAG`](/xml/story-events-and-rewards/#story_flag) 
 the flag; [Comparing a flag](/xml/story-mode/flags-and-branches/#comparing-a-flag) shows the
 showcase's.
 
-### A loss
+### A Loss
 
 In the galactic plot, [`STORY_MISSION_LOST`](/xml/story-events-and-rewards/#story_mission_lost)
 triggers when the battle is lost. Param 1 is the battle's plot manifest file name, the one in
@@ -118,13 +118,13 @@ closes misses it. The showcase arms it with the link:
 </Event>
 ```
 
-### Retrying a lost mission
+### Retrying a Lost Mission
 
 [`USE_RETRY_DIALOG`](/xml/story-events-and-rewards/#use_retry_dialog) opens the retry dialog when
 the player loses the mission, and the retry loads the last auto-save. On the Steam release this is
 partly broken, because the Steam release has auto-saves turned off.
 
-## A plot for a battle the player starts
+## A Plot for a Battle the Player Starts
 
 Not every story battle is linked. To give a plot to a battle that happens in play, use an event:
 
@@ -137,7 +137,7 @@ Not every story battle is linked. To give a plot to a battle that happens in pla
   triggers when a battle starts at a planet, optionally only with given heroes present. The shipped
   game uses neither.
 
-## Inside the battle
+## Inside the Battle
 
 A battle's plot works like a galactic one, with events that make sense in tactical mode:
 [`STORY_TACTICAL_DESTROY`](/xml/story-events-and-rewards/#story_tactical_destroy) counts destroyed

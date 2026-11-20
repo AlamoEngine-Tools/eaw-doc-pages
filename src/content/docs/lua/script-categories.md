@@ -1,5 +1,5 @@
 ---
-title: "Script categories"
+title: "Script Categories"
 description: "The Forces of Corruption script folders, what each kind of script is for, and the dialog file syntax."
 ---
 
@@ -51,13 +51,13 @@ GameScoring, FleetEvents, and other scripts without a folder of their own.
 ## `Story`
 This folder holds all story scripts, and the `.txt` files that define the story logs.
 
-### Lua scripts
+### Lua Scripts
 You can use the scripts in here for galactic campaigns or tactical missions by setting them in a story plot `.xml` file.
 The game calls `Base_Definitions` for these scripts while it loads the galactic campaign or tactical mission. It calls `main` when the respective game starts. Story plot scripts usually rely on PGStoryMode and PGStateMachine rather than implementing their own `main` functions.
 Unlike unit scripts, story plot scripts aren't pooled by default. The game discards them when the game mode ends, so it loads them from the file again when it needs them. [Story plot scripts](/lua/script-lifecycle/#32-story-plot-scripts-lua_script-on-a-story-plot) describes the pooling rule and what a save game restores.
 The game passes story events to the script by calling its `Story_Event_Trigger(name)` function (implemented in PGStoryMode).
 
-### Dialog files
+### Dialog Files
 The dialog files in this folder are text files with a specific syntax that define the story log entries in galactic campaigns. The first entry starts with `[CHAPTER 0]`, and comments start with `#`.
 
 | Command | Arguments | Description |

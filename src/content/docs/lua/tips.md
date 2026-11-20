@@ -1,5 +1,5 @@
 ---
-title: "Lua tips"
+title: "Lua Tips"
 description: "Practical notes on Lua scripting: error handling, cameras, AI scripting, testing, and spawning units."
 ---
 
@@ -19,7 +19,7 @@ A function that uses a local variable declared outside it (an upvalue) loses tha
 
 ---
 
-## Tips and tricks
+## Tips and Tricks
 
 ---
 
@@ -57,7 +57,7 @@ The last parameter only matters together with an attached object: when it's 1, t
 
 ---
 
-### AI scripting
+### AI Scripting
 **Upgrade selection:**
 The vanilla PurchaseLandUpgradesGeneric script contains entries such as `"E_Secure_Area_Upgrade = 0,10"`. Even though the AI can choose only one upgrade, it has a higher chance of choosing an upgrade from a list with a higher number.
 According to Locutus, the AI researches everything weighted 10 almost as soon as it's available, everything weighted 5 soon after, and everything weighted 1 sporadically.
@@ -80,7 +80,7 @@ The rules behind this, described in full under [Game-level transitions](/lua/scr
 
 ---
 
-### Spawning units
+### Spawning Units
 
 ---
 

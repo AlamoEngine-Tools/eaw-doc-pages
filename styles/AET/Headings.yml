@@ -1,9 +1,10 @@
 extends: capitalization
-message: "'%s' should use sentence-style capitalization."
-link: https://learn.microsoft.com/en-us/style-guide/capitalization
+message: "'%s' should use title case (Chicago style)."
+link: https://www.chicagomanualofstyle.org/qanda/data/faq/topics/CapitalizationTitles.html
 level: warning
 scope: heading
-match: $sentence
+match: $title
+style: Chicago
 indicators:
   - ':'
 exceptions:
@@ -25,12 +26,13 @@ exceptions:
   - Lua
   - LuaCATS
   - XML
+  - AI
+  - Ids
   - Galactic Conquest
   - Steam
   - GitHub
   - Read the Docs
   - Mod Browser
-  - Story mode
   - Marketplace
   - Windows
   - I

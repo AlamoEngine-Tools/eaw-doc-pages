@@ -61,7 +61,7 @@ test('XmlIndexLists links each index page with its entry count, no chips', async
   for (const [list, n] of [['types', fx.model.xml.types.length], ['enums', fx.model.xml.enums.length], ['sets', fx.model.xml.sets.length], ['kinds', fx.model.xml.kinds.length]] as const) {
     expect(html).toMatch(new RegExp(`<tr data-list="${list}"[^>]*>[\\s\\S]*?href="/xml/${list}/"[\\s\\S]*?>${n}</td>`));
   }
-  expect(html).toContain('>Index pages<');
+  expect(html).toContain('>Index Pages<');
   expect(html).not.toContain('ref-chip');
 });
 

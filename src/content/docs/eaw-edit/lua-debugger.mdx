@@ -1,5 +1,5 @@
 ---
-title: "Lua debugger"
+title: "Lua Debugger"
 description: "Empire at War Edit Lua debugger: breakpoints, call stack, locals, watches, and the Debug Console, connected to the game's Lua debug server, the launch and attach attributes, the mod chain, the Lua Scripts view, and the debug server's limits."
 ---
 
@@ -36,7 +36,7 @@ a new file; set `program` to the debug build's executable before you launch:
 
 <DebuggerAttributes />
 
-### Launch and the mod chain
+### Launch and the Mod Chain
 
 - One `MODPATH=` per project layer: mod first, dependencies after
 - The game reads a mod folder as-is, so each layer needs:
@@ -47,7 +47,7 @@ a new file; set `program` to the debug build's executable before you launch:
 - A build step for other layouts is planned
   ([#144](https://github.com/AlamoEngine-Tools/pg-starwarsgame-lsp/issues/144))
 
-### Lua Scripts view
+### Lua Scripts View
 
 - Refresh reloads the list: <Ref kind="editorCommand" name="EaWEdit: Refresh Lua Scripts" />
 - Expanding a script fetches its
@@ -57,7 +57,7 @@ a new file; set `program` to the debug build's executable before you launch:
   script or thread. Unavailable, with the reason in the tooltip, while a script is stopped or a
   break is already waiting
 
-### Limits of the game's debug server
+### Limits of the Game's Debug Server
 
 The extension reports these limits rather than hiding them:
 

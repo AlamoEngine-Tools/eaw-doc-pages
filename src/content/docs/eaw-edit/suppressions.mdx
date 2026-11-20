@@ -12,7 +12,7 @@ a file, or the project.
 
 ## Reference
 
-### Diagnostic ids
+### Diagnostic Ids
 
 Every diagnostic carries a stable id of the form `aetswg-<group>-<number>`, shown in the Problems
 panel's Code column. The id holds the group in three digits and the rule within the group in
@@ -21,7 +21,7 @@ has a page under [Diagnostics](/eaw-edit/diagnostics/) at `/eaw-edit/diagnostics
 
 <Diagnostic id="aetswg-003-0069" />
 
-### Quick fixes
+### Quick Fixes
 
 Press `Ctrl+.` on a problem to get four scopes, narrowest first, with none preselected:
 
@@ -40,7 +40,7 @@ any object, a trailing directive) covers its own line only.
 The **across the project** quick fix writes project-wide suppressions to
 `.aetswg/suppressions.json`. Keep that file in version control with the mod.
 
-### Lists, wildcards, and reasons
+### Lists, Wildcards, and Reasons
 
 A directive takes several ids, comma-separated, and a note after `reason::`:
 
@@ -73,7 +73,7 @@ A directive takes several ids, comma-separated, and a note after `reason::`:
 Groups classify the problem, not the language: <Ref kind="diagnostic" name="aetswg-001-*" chip />
 covers XML and Lua alike.
 
-### Invalid directives
+### Invalid Directives
 
 - <Ref kind="diagnostic" name="aetswg-013-0001" chip />: an entry that isn't an id or wildcard
   (a typo, or missing leading zeros: `aetswg-4-1` for `aetswg-004-0001`)
