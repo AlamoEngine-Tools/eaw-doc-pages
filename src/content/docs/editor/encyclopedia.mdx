@@ -1,6 +1,6 @@
 ---
 title: "Encyclopedia preview"
-description: "Empire at War Edit encyclopedia preview: the in-game tooltip card of a game object with its icon, name, class line and wrapped encyclopedia text, per faction and screen size."
+description: "Empire at War Edit encyclopedia preview: the in-game tooltip card of a game object with its icon, name, class line, and wrapped encyclopedia text, by faction and by screen size."
 ---
 
 import Ref from '../../../components/Ref.astro';
@@ -16,8 +16,8 @@ The encyclopedia preview draws the in-game tooltip card of a game object, read-o
   - <Ref kind="xmlTag" name="Encyclopedia_Text" chip icon={false} /> wrapped as the game wraps it
   - Ship names from the game's tables
   - Faction switch
-  - Screen it is drawn for: the game sizes the glyphs from its display; 1920x1080 unless another
-    is picked, kept per user
+  - Target screen: the game sizes the glyphs from its display. 1920x1080 unless you pick another,
+    kept per user
 - **Language**: <Ref kind="editorSetting" name="aet-eaw-edit.lsp.localisation.language" chip icon={false} />
   (the game's language, not the extension's)
 - **Icons**: from the mega texture

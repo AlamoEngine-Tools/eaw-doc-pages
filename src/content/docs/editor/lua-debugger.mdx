@@ -1,6 +1,6 @@
 ---
 title: "Lua debugger"
-description: "Empire at War Edit Lua debugger: breakpoints, call stack, locals, watches and the Debug Console against the game's Lua debug server, the launch and attach attributes, the mod chain, the Lua Scripts view, the debug server's limits."
+description: "Empire at War Edit Lua debugger: breakpoints, call stack, locals, watches, and the Debug Console, connected to the game's Lua debug server, the launch and attach attributes, the mod chain, the Lua Scripts view, and the debug server's limits."
 ---
 
 import { Aside } from '@astrojs/starlight/components';
@@ -11,7 +11,7 @@ The debug type **Empire at War Lua** in Run and Debug connects to the Lua debug 
 debug build of the game.
 
 <Aside>
-Requires a debug build of the game with its Lua debug server running; retail builds have none.
+You need a debug build of the game with its Lua debug server running. Retail builds don't have one.
 </Aside>
 
 ## Reference
@@ -20,14 +20,15 @@ Requires a debug build of the game with its Lua debug server running; retail bui
 
 - Breakpoints in Lua files under the project's script directories
 - Attach to a running game, or launch it with the mod chain
-- Call stack, locals in the Variables view, watches and hovers on plain names
+- Call stack, locals in the Variables view, watches, and hovers on plain names
 - Debug Console running Lua in the selected or stopped script
-- **Lua Scripts** view: every running script instance with its coroutine threads; break in a
-  script or a thread (the game cannot start a script on request)
+- **Lua Scripts** view: every running script instance with its coroutine threads. Break in a
+  script or a thread (the game can't start a script on request)
 
 ### Configuration
 
-`F5` in a Lua file attaches with the defaults below. `launch.json`:
+Press `F5` in a Lua file to attach with the defaults that the attribute table lists. To set up
+the debugger by hand, add configurations to `launch.json`:
 
 ```json
 {
@@ -56,7 +57,7 @@ Requires a debug build of the game with its Lua debug server running; retail bui
 - The game reads a mod folder as-is, so each layer needs:
   - Its declared directories under its `Data/` folder
   - No space in its path
-- A layer that does not comply is refused with the reason
+- The extension refuses a layer that doesn't comply, and gives the reason
 - `modPaths` overrides the chain
 - A build step for other layouts is planned
   ([#144](https://github.com/AlamoEngine-Tools/pg-starwarsgame-lsp/issues/144))
@@ -68,14 +69,14 @@ Requires a debug build of the game with its Lua debug server running; retail bui
   threads: <Ref kind="editorCommand" name="EaWEdit: Refresh Script Threads" />
 - <Ref kind="editorCommand" name="EaWEdit: Break in Script" /> and
   <Ref kind="editorCommand" name="EaWEdit: Break in Thread" />: break at the next Lua line of the
-  script or thread. Greyed out, with the reason in the tooltip, while a script is stopped or a
+  script or thread. Unavailable, with the reason in the tooltip, while a script is stopped or a
   break is already waiting
 
 ### Limits of the game's debug server
 
-Reported rather than hidden:
+The extension reports these limits rather than hiding them:
 
-- Breakpoint conditions, hit counts and log messages are never evaluated; such breakpoints are
+- Breakpoint conditions, hit counts, and log messages are never evaluated. Such breakpoints are
   reported as not set
 - The whole game freezes while a script is stopped
 - Pause takes effect at the next Lua line of the selected script, or of any attached script
@@ -85,11 +86,11 @@ Reported rather than hidden:
 - Tables show as `table: 0x...` without children unless `unsafeTableExpansion` is on
   - The game is reported to crash on member text of 255 bytes or more
 
-Connection problems: [Troubleshooting](/editor/troubleshooting/#debugger).
+For connection problems, see [Troubleshooting](/editor/troubleshooting/#debugger).
 
 ### Acknowledgement
 
 **EvilBobTheBob** ([@andrewfullard](https://github.com/andrewfullard)), of Phoenix Rising and
 EaWX, whose [`eaw-lua-debugger`](https://github.com/andrewfullard/eaw-lua-debugger), a Python
-client, documented the game's Lua debug server protocol. This debugger was built against that
+client, documented the game's Lua debug server protocol. This debugger is built on that
 description.

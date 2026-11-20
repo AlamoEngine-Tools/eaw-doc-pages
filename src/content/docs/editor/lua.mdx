@@ -1,93 +1,103 @@
 ---
 title: "Lua editing"
-description: "Empire at War Edit Lua features: string-argument completion against the workspace, the engine stubs, one Lua state per script, the game's state machine, Lua 5.0 checks, the bundled Lua analyzer."
+description: "Empire at War Edit Lua features: string-argument completion from the workspace, the engine stubs, one Lua state per script, the game's state machine, Lua 5.0 checks, and the bundled Lua analyzer."
 ---
 
 import Ref from '../../../components/Ref.astro';
 import HoverPreview from '../../../components/HoverPreview.astro';
 
-Scripts under the `scripts` directories the `.pgproj` declares are indexed and checked against
-the engine as the game runs them.
+The server indexes the scripts under the `scripts` directories that the `.pgproj` declares, and
+checks them against the engine as the game runs them.
 
 ## Reference
 
 ### Features
 
-- Completion of string arguments that name game objects, text keys and modules
+- Completion of string arguments that name game objects, text keys, and modules
 - Go to definition
 - Rename, including XML objects referenced from Lua
 - Quick fixes
 - Hover and diagnostics
 - **Lua analyzer**: identifier and member completion, the workspace's own functions and types on
-  hover, references, symbols, signature help, folding, semantic highlighting, code lenses and
-  inlay hints; see [Lua analyzer](#lua-analyzer)
+  hover, references, symbols, signature help, folding, semantic highlighting, code lenses, and
+  inlay hints. See [Lua analyzer](#lua-analyzer).
 - **Engine surface from measured stubs**: the registered engine functions, the wrapper classes
-  with their methods, the standard library the game opens (Lua 5.0: no `math`, `io` or `os`) and
-  the globals each script host maps in, as `---@meta` files in the
+  with their methods, the standard library the game opens (Lua 5.0: no `math`, `io`, or `os`),
+  and the globals each script host maps in. They're `---@meta` files in the
   [schema repository](https://github.com/AlamoEngine-Tools/eaw-schema), documented under
-  [Lua](/lua/)
-  - String arguments that name a game object, a faction, a sound or music event, a text key or a
-    movie complete and resolve against the workspace; ability types, animations and reward types
-    complete from the schema enums
-  - A plan script's task forces are globals; a force without its `<Name>_Thread` function is
-    reported (<Ref kind="diagnostic" name="aetswg-011-0007" chip />)
-  - A script's own definition of an engine function takes the engine's parameter and return types
-  - [Entry points](/lua/entry-points/), the functions the game or a vanilla library calls by name,
-    are documented on hover; one the game calls is not renamed
+  [Lua](/lua/).
+  - String arguments that name a game object, a faction, a sound or music event, a text key, or
+    a movie complete and resolve against the workspace. Ability types, animations, and reward
+    types complete from the schema enums.
+  - A plan script's task forces are globals. The server reports a force without its
+    `<Name>_Thread` function (<Ref kind="diagnostic" name="aetswg-011-0007" chip />).
+  - A script's own definition of an engine function takes the engine's parameter and return types.
+  - Hover documents the [entry points](/lua/entry-points/), the functions the game or a vanilla
+    library calls by name. Rename leaves an entry point the game calls unchanged.
 - **One Lua state per script**: the game runs every script with the libraries it requires in a
-  state of its own; references, code lenses and go to definition stay within it; a rename of a
-  global reaches every script sharing a library that defines or calls it
+  state of its own. References, code lenses, and go to definition stay within that state. A rename
+  of a global reaches every script sharing a library that defines or calls it.
 - **The game's state machine**: for scripts whose state machine and story libraries
   (<Ref kind="luaLibrary" name="PGStateMachine" chip icon={false} />,
   <Ref kind="luaLibrary" name="PGStoryMode" chip icon={false} />) keep the game's contract
-  - Hover on state handlers, their message and state names; the message typed `OnEnter`,
-    `OnUpdate` or `OnExit`
+  - Hover on state handlers, their message, and state names. The message is typed `OnEnter`,
+    `OnUpdate`, or `OnExit`.
   - State names: go to the handler, completion in
     <Ref kind="luaFunction" name="Set_Next_State" chip icon={false} />, rename
   - Diagnostics <Ref kind="diagnostic" name="aetswg-011-0008" chip /> to
-    <Ref kind="diagnostic" name="aetswg-011-0013" chip />: a transition to an unregistered state,
-    a non-function registered, a story event naming an undefined function, a state registered
-    twice, a handler not taking one parameter, a message compared with anything else
+    <Ref kind="diagnostic" name="aetswg-011-0013" chip />:
+    - A transition to an unregistered state
+    - A non-function registered
+    - A story event naming an undefined function
+    - A state registered twice
+    - A handler not taking one parameter
+    - A message compared with anything else
 - **A script's state reused between instances**: unless
   <Ref kind="luaGlobal" name="ScriptPoolCount" chip icon={false} /> is `0`, the game hands a
-  script's state to its next instance; <Ref kind="diagnostic" name="aetswg-011-0014" chip /> to
-  <Ref kind="diagnostic" name="aetswg-011-0017" chip />: a host global read at definition time, a
-  global read before it is set at run time and not reset by
-  <Ref kind="luaEntryPoint" name="Definitions" chip icon={false} /> (a reset on `OnUpdate`
-  counts), a reused state without <Ref kind="luaFunction" name="Flush_G" chip icon={false} />, a
-  release that never empties the event queue
-- **Lua 5.0, as the game runs it**: `#`, `%`, `...` as a value and long strings with `=` levels
-  are Lua 5.1 and reported as errors (<Ref kind="diagnostic" name="aetswg-012-3011" chip />): the
-  game does not load a script that uses them. A long comment with `=` levels over several lines is
-  reported too: Lua 5.0 reads `--[=[` as a line comment and the rest as code
+  script's state to its next instance. Diagnostics
+  <Ref kind="diagnostic" name="aetswg-011-0014" chip /> to
+  <Ref kind="diagnostic" name="aetswg-011-0017" chip />:
+  - A host global read at definition time
+  - A global read before it's set at run time and not reset by
+    <Ref kind="luaEntryPoint" name="Definitions" chip icon={false} /> (a reset on `OnUpdate`
+    counts)
+  - A reused state without <Ref kind="luaFunction" name="Flush_G" chip icon={false} />
+  - A release that never empties the event queue
+- **Lua 5.0, as the game runs it**: `#`, `%`, `...` as a value, and long strings with `=` levels
+  are Lua 5.1. The server reports them as errors
+  (<Ref kind="diagnostic" name="aetswg-012-3011" chip />) because the game doesn't load a script
+  that uses them. It reports a long comment with `=` levels over several lines too, because Lua
+  5.0 reads `--[=[` as a line comment and the rest as code.
 
 ### Lua analyzer
 
 [EmmyLua Analyzer](https://github.com/EmmyLuaLs/emmylua-analyzer-rust) (`emmylua_ls` 0.25.1, MIT)
-runs behind the language server, bundled and on by default. The editor talks only to this server;
-it mirrors the open scripts to the analyzer and merges both answers.
+runs behind the language server. It's bundled and on by default. The editor talks only to this
+server, which mirrors the open scripts to the analyzer and merges both answers.
 
-- **Scope**: the project's own scripts are the analyzer's workspace; dependency layers and the
-  engine stubs are its library, read but never edited
-- **Engine stubs**: the `---@meta` files from the schema repository; `---@aetref` tags on their
-  parameters stay this server's, for game-object completion, navigation and rename
-- **Ours where both answer**: hover shows this server's card first; completion keeps this
-  server's item for a label both offer; a rename of an engine name or a game object stays this
-  server's, and an analyzer rename that would edit a file outside the project's scripts is refused
+- **Scope**: the project's own scripts are the analyzer's workspace. Dependency layers and the
+  engine stubs are its library, read but never edited.
+- **Engine stubs**: the `---@meta` files from the schema repository. The `---@aetref` tags on
+  their parameters stay this server's, for game-object completion, navigation, and rename.
+- **Where both answer**:
+  - Hover shows this server's card first.
+  - Completion keeps this server's item for a label both offer.
+  - A rename of an engine name or a game object stays this server's.
+  - The server refuses an analyzer rename that would edit a file outside the project's scripts.
 - **Diagnostics**: one list per script
   - Kept from the analyzer: rules that hold for any Lua, as
     <Ref kind="diagnostic" name="aetswg-016-0001" chip /> to
     <Ref kind="diagnostic" name="aetswg-016-0011" chip /> (group
-    <Ref kind="diagnostic" name="aetswg-016-*" chip />), and a member an engine type does not
-    have as <Ref kind="diagnostic" name="aetswg-016-0012" chip />, since the engine defines all of
+    <Ref kind="diagnostic" name="aetswg-016-*" chip />), and a member an engine type doesn't
+    have, as <Ref kind="diagnostic" name="aetswg-016-0012" chip />, because the engine defines all
     its members
   - A syntax error: <Ref kind="diagnostic" name="aetswg-012-3010" chip />
   - Dropped: rules that depend on the stubs being complete (missing or mismatched parameters, a
     field of a Lua table), and every rule a future analyzer version adds
 - **Not bundled**: on a platform without the bundled analyzer, string-argument completion, engine
-  hover, navigation and rename remain
+  hover, navigation, and rename remain.
 - **Setting**: <Ref kind="editorSetting" name="aet-eaw-edit.lua.analyzerPath" chip icon={false} />
-  runs another `emmylua_ls` instead of the bundled one
+  runs another `emmylua_ls` instead of the bundled one.
 
 With thanks to CppCXY and the [EmmyLua](https://github.com/EmmyLuaLs/emmylua-analyzer-rust)
 contributors, for the analyzer this extension ships unmodified. Its licence is in

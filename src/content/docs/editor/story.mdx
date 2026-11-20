@@ -1,21 +1,21 @@
 ---
 title: "Story mode"
-description: "Empire at War Edit story mode: the Campaign Editor view, the story graph with battles as sub-graphs, edit and simulation modes, campaign diagnostics, cross-language story symbols, dialog scripts."
+description: "Empire at War Edit story mode: the Campaign Editor view, the story graph with battles as sub-graphs, edit and simulation modes, campaign diagnostics, cross-language story symbols, and dialog scripts."
 ---
 
 import Ref from '../../../components/Ref.astro';
 import HoverPreview from '../../../components/HoverPreview.astro';
 
-Campaigns are followed
+The extension follows campaigns
 from <Ref kind="xmlFile" name="data/xml/campaignfiles.xml" label="CampaignFiles.xml" chip icon={false} />
-through the plot manifests to the `Story_*.xml` thread files and understood as one graph.
+through the plot manifests to the `Story_*.xml` thread files, and understands them as one graph.
 
 ## Reference
 
 Edit and Simulation modes are experimental, each behind its own setting:
 <Ref kind="editorSetting" name="aet-eaw-edit.experimental.storyEditing" chip icon={false} /> and
 <Ref kind="editorSetting" name="aet-eaw-edit.experimental.storySimulator" chip icon={false} />.
-Story events and rewards: [Story events and rewards](/xml/story-events-and-rewards/).
+For the events and rewards, see [Story events and rewards](/xml/story-events-and-rewards/).
 
 ### Campaign Editor view
 
@@ -23,107 +23,117 @@ Story events and rewards: [Story events and rewards](/xml/story-events-and-rewar
   plot files and the script their manifest attaches beneath them, and the faction's attached Lua
   scripts
 - Suspended threads marked
-- Click opens the file; a battle opens its graph
+- Select an item to open its file, or a battle to open its graph
 - <Ref kind="editorCommand" name="EaWEdit: Refresh Story Navigator" /> rebuilds the campaign tree
 
 ### Story graph
 
-One panel per campaign faction at the galactic level, and one per battle;
+The graph has one panel per campaign faction at the galactic level, and one per battle.
 <Ref kind="editorCommand" name="EaWEdit: Open Story Graph" /> opens a faction's graph and lists
 the battles after their faction.
 
-- Auto-laid-out event flow with AND/OR junctions and cross-file portals
+- Event flow, laid out automatically, with AND/OR junctions and cross-file portals
 - **Battles as sub-graphs**: the galactic graph shows each tactical mission as one portal that
-  opens the battle's own panel; the battle graph shows the galactic events that link it in and
+  opens the battle's own panel. The battle graph shows the galactic events that link it in and
   listen for its outcome as portals back, each opening the galactic panel on that event. In
-  Simulation a pick on the portal selects the battle's decision beside the dock instead (fight,
-  auto-resolve, won or lost), and the portal's arrow opens the battle's graph into Simulation
+  Simulation, selecting the portal selects the battle's decision beside the dock instead (fight,
+  autoresolve, won or lost), and the portal's arrow opens the battle's graph into Simulation.
 - Node colour by lifecycle: inactive, waiting, armed, fired, disabled
-- Unreachable events dimmed; schema-untested types dashed
-- Filters: name, branch, lifecycle, plot state, the incoming or outgoing chain of one event,
-  inside the panel's scope; the chain runs through a battle's portal
-- **Engine links** (dash-dot): the links the game makes that no prerequisite writes: a speech or
-  movie to the listener that waits for it to end, a tutorial dialog to the listener for its
-  Continue button, a battle to the galactic listeners for its outcome and for the summary dialog
-  closing. Drawn so a sequence the game plays in order reads in order; never a prerequisite
-- Thread lanes on the galactic graph (Empire at War's acts); disabled inside a battle, which is
-  one plot
-- **Params by name**: every event and reward slot carries a label from the schema ("Planets",
-  "Flash id", "Required result"); the description with its legend and ranges is the tooltip, and
-  a missing-param warning quotes the same name after the slot
-- **Colour key**: flyout keying node, border and edge styles, including per-branch hues on
+- Unreachable events dimmed
+- Schema-untested types dashed
+- Filters: name, branch, lifecycle, plot state, and the incoming or outgoing chain of one event,
+  inside the panel's scope. The chain runs through a battle's portal.
+- **Engine links** (dash-dot): the links the game makes that no prerequisite writes. They're drawn
+  so that a sequence the game plays in order reads in order. An engine link is never a
+  prerequisite.
+  - A speech or movie to the listener that waits for it to end
+  - A tutorial dialog to the listener for its Continue button
+  - A battle to the galactic listeners for its outcome and for the summary dialog closing
+- Thread lanes on the galactic graph (Empire at War's acts). Off inside a battle, which is one
+  plot.
+- **Params by name**: every event and reward slot carries a label from the schema (**Planets**,
+  **Flash id**, **Required result**). The tooltip is the description with its legend and ranges,
+  and a missing-param warning quotes the same name after the slot.
+- **Colour key**: a flyout keying node, border, and edge styles, including per-branch hues on
   zoomed-out nodes
-- **Large campaigns**: lightweight overview when zoomed out, real nodes only for the visible part;
-  1000+ events stay responsive
+- **Large campaigns**: a lightweight overview when zoomed out, and real nodes only for the visible
+  part. Campaigns with 1,000 or more events stay responsive.
 
 ### Edit mode
 
-Setting <Ref kind="editorSetting" name="aet-eaw-edit.experimental.storyEditing" chip icon={false} />.
+Setting: <Ref kind="editorSetting" name="aet-eaw-edit.experimental.storyEditing" chip icon={false} />.
 
 - Drag a prerequisite between events
 - Drop event and reward types from the palette
-- Edit names, params, branch, perpetual and dialog in place
-- Staged and applied on save as one `workspace/applyEdit`; minimal edits; inserted tags in the
-  engine's order
+- Edit names, params, branch, perpetual, and dialog in place
+- Staged, then applied on save as one `workspace/applyEdit`, with minimal edits and inserted tags
+  in the engine's order
 
 ### Simulation mode
 
-Setting <Ref kind="editorSetting" name="aet-eaw-edit.experimental.storySimulator" chip icon={false} />.
+Setting: <Ref kind="editorSetting" name="aet-eaw-edit.experimental.storySimulator" chip icon={false} />.
 
 - **Clock**: the campaign runs forward in 1 s ticks by the engine's own event rules: push-based
   arming, campaign-wide trigger rewards, resets, disables, timers from arming, flag comparisons
-  with the engine's defaults, speech and movie completions owed to the next tick
-- **World**: a fact table seeded from the campaign XML (planets and owners, units, tech, credits),
-  written only by rewards and by the author; nothing moves, builds or fights on its own
-- **Decisions**: every trigger the game would decide is a decision for the author: capture a
-  planet, build or destroy a unit, win or lose a battle, send a script event, or assume the
-  trigger met; pickers list what fits the facts first and accept any name
+  with the engine's defaults, and speech and movie completions owed to the next tick
+- **World**: a fact table seeded from the campaign XML (planets and owners, units, tech, credits).
+  Only rewards and you write to it. Nothing moves, builds, or fights on its own.
+- **Decisions**: every trigger the game would decide is a decision for you: capture a planet,
+  build or destroy a unit, win or lose a battle, send a script event, or assume the trigger met.
+  Pickers list what fits the facts first and accept any name.
 - **Battles as their own session**, as the game plays them: the galactic simulation arms the
   galactic listeners only. Entering a battle (from its portal, its row in the dock, or the
   decision that waits on it) opens its panel into Simulation on its own clock, seeded with the
-  galaxy's flags and world, and the galaxy stands still until it resolves. Won or lost, from
-  either panel: the battle's own listeners fire, the flags it wrote cross into the galaxy, and the
-  galactic outcome listeners fire. A rewind replays the outcome as one step without replaying the
-  battle
-- **`Continue_Tutorial` listener**: a decision only while a tutorial dialog shows; the dialog's
-  Continue button is what raises it, a
-  [`TUTORIAL_DIALOG`](/xml/story-events-and-rewards/#tutorial_dialog) reward puts the dialog up
+  galaxy's flags and world, and the galaxy stands still until the battle resolves. When the battle
+  is won or lost, from either panel, the battle's own listeners fire, the flags it wrote cross
+  into the galaxy, and the galactic outcome listeners fire. A rewind replays the outcome as one
+  step without replaying the battle.
+- **`Continue_Tutorial` listener**: a decision only while a tutorial dialog shows. The Continue
+  button of the dialog raises it, a
+  [`TUTORIAL_DIALOG`](/xml/story-events-and-rewards/#tutorial_dialog) reward puts the dialog up,
   and continuing closes it. A flag poll that already holds is the clock's work, not a wait: the
-  story is not waiting for input while a chain behind a flag write is still landing
-- **Rule out**: a decision the author knows will not come in this run (the defeat listener of a
-  battle to be won, say) leaves the list from its flyout. The listener stays armed, as in the
-  game; the Ruled out group at the end of the decisions reverses the call, and the listener firing
-  after all clears it
+  story isn't waiting for input while a chain behind a flag write is still landing.
+- **Rule out**: a decision you know won't come in this run (for example, the defeat listener of a
+  battle you mean to win) leaves the list from its flyout. The listener stays armed, as in the
+  game. The Ruled out group at the end of the decisions reverses the call, and the listener firing
+  after all clears it.
 - **Linked battle pending**, as in the game's pending-battle panel: a
   [`LINK_TACTICAL`](/xml/story-events-and-rewards/#link_tactical) reward makes the battle pending
   and holds gameplay time. The story keeps running (pushes, flag polls, scripts, generic and GUI
-  events); only [`STORY_ELAPSED`](/xml/story-events-and-rewards/#story_elapsed) timers stand
-  still. The decision sits on the battle's portal: **Fight** opens the battle's panel straight
-  into its session, **Auto-resolve** leaves won or lost and the flag picks to the author. A
-  [`FORCE_CLICK_GUI`](/xml/story-events-and-rewards/#force_click_gui) on the left choice button
-  fights by itself, as the tutorial does, and on the right one auto-resolves. The
-  `battle_end_closed` listener is the battle's to raise, not a decision, while one is pending or
-  running; a loss that links the same mission again is a new attempt
+  events). Only [`STORY_ELAPSED`](/xml/story-events-and-rewards/#story_elapsed) timers stand
+  still. The decision sits on the battle's portal:
+  - **Fight** opens the battle's panel straight into its session.
+  - **Auto-resolve** leaves won or lost and the flag picks to you.
+  - A [`FORCE_CLICK_GUI`](/xml/story-events-and-rewards/#force_click_gui) on the left choice
+    button fights by itself, as the tutorial does, and on the right one autoresolves.
+  - While a battle is pending or running, the `battle_end_closed` listener is the battle's to
+    raise, not a decision.
+  - A loss that links the same mission again is a new attempt.
 - **Campaign scripts** run as their
   <Ref kind="luaLibrary" name="PGStateMachine" chip icon={false} />: a fired event enters the
-  state, its `OnEnter` thread sleeps and sends
+  state, and its `OnEnter` thread sleeps and sends
   <Ref kind="luaFunction" name="Story_Event" chip icon={false} /> ids back into the graph, drawn
   as state nodes and links
-- **Dock**: header with the tick and what stopped the clock; content with decisions, world, flags
-  and scripts, each row opening beside the dock; foot with the transport (restart, one tick back,
-  play, one tick, run until the story reaches a new decision, a breakpoint or nothing more can
-  happen) and a pace of pulse, step or a custom rate. The clock is never held back by open
-  decisions: a real campaign has hundreds of armed listeners from tick 0
-- **Switches**, at the end of the transport: Break on gates; Resume after an answer (play picking
-  itself up once the decision it stopped for is answered, kept per user); Speech and movies finish
-  on their own (the session's option, changed from the next tick on and kept through a rewind).
-  All on except Break on gates
+- **Dock**:
+  - Header: the tick and what stopped the clock
+  - Content: decisions, world, flags, and scripts, each row opening beside the dock
+  - Foot: the transport (restart, one tick back, play, one tick, and run until the story reaches a
+    new decision, a breakpoint, or a point where nothing more can happen) and a pace of pulse,
+    step, or a custom rate
+  - Open decisions never hold the clock back: a real campaign has hundreds of armed listeners
+    from tick 0
+- **Switches**, at the end of the transport, all on except Break on gates:
+  - Break on gates
+  - Resume after an answer: play picks itself up once you answer the decision it stopped for.
+    Kept per user.
+  - Speech and movies finish on their own: the session's option, changed from the next tick on
+    and kept through a rewind
 - **Canvas**: the flow along the edges, fire counts, gate meters on armed timers and flag checks,
-  breakpoint marks; lenses for the path taken, the flow tints and the script states
-- **Trace panel**: every transition with its tick, node, cause and source; filter by text or
-  `t12` for one tick; copy
-- **Breakpoints** on any event and on every clock or flag gate; rewind to any tick replays the same
-  answers
+  and breakpoint marks. Lenses for the path taken, the flow tints, and the script states.
+- **Trace panel**: every transition with its tick, node, cause, and source. Filter by text, or by
+  `t12` for one tick, and copy the trace.
+- **Breakpoints** on any event and on every clock or flag gate. A rewind to any tick replays the
+  same answers.
 
 ### Campaign diagnostics
 
@@ -131,16 +141,16 @@ Group <Ref kind="diagnostic" name="aetswg-009-*" chip />.
 
 - Dangling or cyclic prerequisites
 - Duplicate event names
-- Prerequisites, reset and disable targets the engine cannot see because they live in another
-  plot file
+- Prerequisites, reset targets, and disable targets the engine can't see because they live in
+  another plot file
 - Two events of one name in one plot file
 - Events that can never fire
 - Suspended plots nothing activates
-- Problems bar can follow the branch filter; jumping to a hidden problem lifts it
+- The problems bar can follow the branch filter. Jumping to a hidden problem lifts it.
 
 ### Cross-language symbols
 
-- Event names, flags and AI-notification ids indexed across XML and Lua
+- Event names, flags, and AI-notification ids indexed across XML and Lua
 - Go to definition from `Prereq` tokens and
   [`STORY_AI_NOTIFICATION`](/xml/story-events-and-rewards/#story_ai_notification) ids to the Lua
   `Story_Event("...")` call
@@ -148,15 +158,15 @@ Group <Ref kind="diagnostic" name="aetswg-009-*" chip />.
 
 ### Dialog scripts
 
-The `.txt` scripts declared in the `.pgproj`.
+The `.txt` scripts that the `.pgproj` declares.
 
 - Diagnostics
 - Inlay hints with the localisation text of `TEXT` and `TITLE` lines
-- Go to definition on speech, movie and sound arguments
+- Go to definition on speech, movie, and sound arguments
 
 ### Files
 
-Dependency and base-game files are read-only. Node positions, events and junctions, portals and
-script states alike, persist per campaign faction in `.aetswg/story-layout.json`.
+Dependency and base-game files are read-only. Node positions (events and junctions, portals and
+script states alike) persist per campaign faction in `.aetswg/story-layout.json`.
 
 <HoverPreview />

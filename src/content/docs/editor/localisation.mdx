@@ -1,44 +1,45 @@
 ---
 title: "Localisation editor"
-description: "Empire at War Edit localisation editor: text and credits files as a grid, staged edits, validation, languages filled from the game, inherited rows, formats, the credits crawl preview."
+description: "Empire at War Edit localisation editor: text and credits files as a grid, staged edits, validation, languages filled from the game, inherited rows, formats, and the credits crawl preview."
 ---
 
 import Ref from '../../../components/Ref.astro';
 
 The **Localisation Editor** activity bar view groups the project's files into **Text files** and
-**Credits files**; one grid tab per file, splittable side by side.
+**Credits files**. Each file opens in a grid tab of its own, and you can split tabs side by side.
 
 ## Reference
 
 ### Grid
 
-- **Editing**: staged edits, count on **Save**, one all-or-nothing write; refused if the file
-  changed on disk
-- **Validate**: without writing; duplicate and empty keys are errors in text files, expected in
-  credits files
-- **Rows**: right-click menu: add and delete; reorder on credits files
+- **Editing**: staged edits, with a count on **Save**, and one all-or-nothing write. The editor
+  refuses the write if the file changed on disk
+- **Validate**: checks without writing. Duplicate and empty keys are errors in text files and
+  expected in credits files
+- **Rows**: the right-click menu adds and deletes rows, and reorders them in credits files
 - **Add language**: from the game's language list, for formats that hold more than one
 - **Fill language**: from another language or from the game's own translations
-- **Inherited rows**: hidden by default, the **Inherited** toggle shows them; **Reset to inherited
-  value** on overridden rows
-- **Filter**: plain text, wildcard (`*`, `?`) or regex; scoped to keys, one language or everything
-- **Columns**: language columns chosen from the header gear; empty languages hidden at first
+- **Inherited rows**: hidden by default. The **Inherited** toggle shows them. Overridden rows
+  offer **Reset to inherited value**
+- **Filter**: plain text, wildcard (`*`, `?`), or regex, scoped to keys, one language, or
+  everything
+- **Columns**: choose language columns from the header gear. Empty languages are hidden at first
 - **Export to DAT** and **Convert to another format**: from the file's context menu
   (<Ref kind="editorCommand" name="EaWEdit: Export Localisation to DAT" />,
-  <Ref kind="editorCommand" name="EaWEdit: Convert Localisation File to Another Format" />);
-  conversion keeps the original
+  <Ref kind="editorCommand" name="EaWEdit: Convert Localisation File to Another Format" />).
+  Conversion keeps the original
 - **New project**: <Ref kind="editorCommand" name="EaWEdit: New Localisation Project" />,
   initialised from the Empire at War and Forces of Corruption baseline, or imported from existing
-  files; the default format
+  files. The default format comes
   from <Ref kind="editorSetting" name="aet-eaw-edit.localisation.format" chip icon={false} />
 - **Plain text**: <Ref kind="editorCommand" name="EaWEdit: Open Localisation File as Text" />
 
-Saves rewrite changed rows only; untouched rows keep quoting, comments and line endings.
+A save rewrites changed rows only. Untouched rows keep their quoting, comments, and line endings.
 
 ### Credits files
 
-Ordered lists that may repeat a key. Rows are addressed by position, so duplicates, spacer rows
-and order survive editing.
+Ordered lists that can repeat a key. The editor addresses rows by position, so duplicates, spacer
+rows, and order survive editing.
 
 - Line kinds, offered as tiles to drag into the table:
   - `HEADER`: label

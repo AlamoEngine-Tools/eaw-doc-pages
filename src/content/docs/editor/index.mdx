@@ -1,64 +1,68 @@
 ---
 title: "Editor"
-description: "Empire at War Edit for VS Code: requirements, installation and the manual's sections, from set-up and XML editing to the Lua debugger and the diagnostics."
+description: "Empire at War Edit for VS Code: requirements, installation, and the manual's sections, from setup and XML editing to the Lua debugger and the diagnostics."
 ---
 
 import { CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
 import Ref from '../../../components/Ref.astro';
 
-Empire at War Edit, the Alamo Engine Tools extension for VS Code, runs a language server for
+Empire at War Edit is the Alamo Engine Tools extension for VS Code. It runs a language server for
 the XML and Lua files of Empire at War and Forces of Corruption mods.
 
 ## Requirements
 
 - VS Code 1.107 or later
-- Windows 11, x64; Windows 10 is unsupported (end of mainstream support October 2025)
+- Windows 11, x64. Windows 10 isn't supported (end of mainstream support: October 2025).
 
-The language server and the Lua analyzer ship inside the extension, self-contained, with no .NET
-runtime to install. The extension is published for Windows x64 only.
+The language server and the Lua analyzer ship inside the extension, self-contained, so you don't
+install a .NET runtime. The extension ships for Windows x64 only.
 
 ## Installation
 
 <Steps>
 
-1. Install the extension from the Marketplace,
-   [`AlamoEngineTools.aet-eaw-edit`](https://marketplace.visualstudio.com/items?itemName=AlamoEngineTools.aet-eaw-edit),
-   in the Extensions view or with `code --install-extension AlamoEngineTools.aet-eaw-edit`; or
-   `aet-eaw-edit-x.x.x.vsix` from the
-   [Releases page](https://github.com/AlamoEngine-Tools/pg-starwarsgame-lsp/releases), with
-   Extensions: Install from VSIX. After an install or an update the What's New page opens once
-   with the release notes; <Ref kind="editorCommand" name="EaWEdit: What's New" /> opens it again.
+1. Install the extension in one of these ways:
 
-2. Open the mod folder: a folder with a `.pgproj`, or one laid out like a mod.
-   [Set-up](/editor/setup/#mod-folder) lists what counts.
+   - From the Marketplace,
+     [`AlamoEngineTools.aet-eaw-edit`](https://marketplace.visualstudio.com/items?itemName=AlamoEngineTools.aet-eaw-edit),
+     in the Extensions view or with `code --install-extension AlamoEngineTools.aet-eaw-edit`.
+   - From the [Releases page](https://github.com/AlamoEngine-Tools/pg-starwarsgame-lsp/releases):
+     take `aet-eaw-edit-x.x.x.vsix` and run **Extensions: Install from VSIX**.
 
-3. Accept the project file: **Create project file** on the offer writes a `.pgproj` from what the
-   folder holds. [Set-up](/editor/setup/#project-file) has the offer and every key.
+   After you install or update the extension, the What's New page opens once with the release
+   notes. <Ref kind="editorCommand" name="EaWEdit: What's New" /> opens it again.
+
+2. Open the mod folder, either a folder with a `.pgproj` or one laid out like a mod.
+   [Setup](/editor/setup/#mod-folder) lists what counts.
+
+3. Accept the project file. When the extension offers one, select **Create project file** to write
+   a `.pgproj` from what the folder holds. [Setup](/editor/setup/#project-file) has the offer and
+   every key.
 
 </Steps>
 
 ## Sections
 
 <CardGrid>
-  <LinkCard title="Set-up" href="/editor/setup/" description="The mod folder, the .pgproj project file, several projects in one window, upgrading from 0.1.x." />
-  <LinkCard title="XML editing" href="/editor/xml/" description="Completion, hover, diagnostics, navigation and rename; XML structure as the game reads it; formatting." />
-  <LinkCard title="Lua editing" href="/editor/lua/" description="String-argument completion, the engine stubs, the game's state machine, the bundled Lua analyzer." />
-  <LinkCard title="Lua debugger" href="/editor/lua-debugger/" description="Breakpoints, call stack, locals and the Debug Console against the game's debug build." />
-  <LinkCard title="Suppressions" href="/editor/suppressions/" description="Diagnostic ids, quick fixes, directives in XML, Lua and dialog files, project-wide suppressions." />
-  <LinkCard title="Story mode" href="/editor/story/" description="Campaign Editor view, story graph, edit and simulation modes, campaign diagnostics." />
-  <LinkCard title="Model preview" href="/editor/model-preview/" description="Models, animations, the assembled unit with hardpoints and turrets, the gameplay lens, particles." />
+  <LinkCard title="Setup" href="/editor/setup/" description="The mod folder, the .pgproj project file, several projects in one window, and upgrading from 0.1.x." />
+  <LinkCard title="XML editing" href="/editor/xml/" description="Completion, hover, diagnostics, navigation, and rename. XML structure as the game reads it. Formatting." />
+  <LinkCard title="Lua editing" href="/editor/lua/" description="String-argument completion, the engine stubs, the game's state machine, and the bundled Lua analyzer." />
+  <LinkCard title="Lua debugger" href="/editor/lua-debugger/" description="Breakpoints, call stack, locals, and the Debug Console, connected to the game's debug build." />
+  <LinkCard title="Suppressions" href="/editor/suppressions/" description="Diagnostic ids, quick fixes, directives in XML, Lua, and dialog files, and project-wide suppressions." />
+  <LinkCard title="Story mode" href="/editor/story/" description="Campaign Editor view, story graph, edit and simulation modes, and campaign diagnostics." />
+  <LinkCard title="Model preview" href="/editor/model-preview/" description="Models, animations, the assembled unit with hardpoints and turrets, the gameplay lens, and particles." />
   <LinkCard title="Encyclopedia preview" href="/editor/encyclopedia/" description="The in-game encyclopedia card of a unit, wrapped as the game wraps it." />
-  <LinkCard title="Mod Browser" href="/editor/mod-browser/" description="Game data, assets, scripts and the schema as lists, relations and previews." />
-  <LinkCard title="Localisation editor" href="/editor/localisation/" description="Text and credits files as a grid: staged edits, languages, inherited rows, the credits crawl." />
-  <LinkCard title="Downloads" href="/editor/downloads/" description="The three data sources the extension fetches, when, and how each is turned off." />
-  <LinkCard title="Troubleshooting" href="/editor/troubleshooting/" description="Symptoms and fixes: no diagnostics, server start, debugger connection, bug reports." />
+  <LinkCard title="Mod Browser" href="/editor/mod-browser/" description="Game data, assets, scripts, and the schema as lists, relations, and previews." />
+  <LinkCard title="Localisation editor" href="/editor/localisation/" description="Text and credits files as a grid: staged edits, languages, inherited rows, and the credits crawl." />
+  <LinkCard title="Downloads" href="/editor/downloads/" description="The three data sources the extension fetches, when it fetches them, and how to turn each one off." />
+  <LinkCard title="Troubleshooting" href="/editor/troubleshooting/" description="Symptoms and fixes: no diagnostics, server start, debugger connection, and bug reports." />
 </CardGrid>
 
 ## Reference pages
 
 - [Commands](/editor/commands/): every command, with its id and where it appears
 - [Settings](/editor/settings/): every setting, with its type and default
-- [Diagnostics](/editor/diagnostics/): every rule by group, with its level, meaning and suppression
+- [Diagnostics](/editor/diagnostics/): every rule by group, with its level, meaning, and suppression
 - [What's new](/editor/whats-new/): the release notes, newest first
-- [XML](/xml/) and [Lua](/lua/): the tag, type, enum, function and library pages the hover and
+- [XML](/xml/) and [Lua](/lua/): the tag, type, enum, function, and library pages that hover and
   completion draw from

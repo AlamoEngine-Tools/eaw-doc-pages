@@ -34,8 +34,7 @@ Max2Alamo
 AloViewer
 Blender
 Substance
-hardpoint
-hardpoints
+[Hh]ardpoints?
 sandbox
 [Pp]assability
 [Uu]pvalues?
@@ -56,7 +55,7 @@ Autodesk
 userdata
 [Pp]athfinding
 taskforces
-autoresolve
+[Aa]utoresolv(?:e|es|ed)
 reloadable
 splittable
 unindexed
@@ -64,7 +63,7 @@ unpooled
 lightbulb
 letterboxed
 rgba
-Sfx
+(?i)sfx
 FoC
 EaW
 [Ss]pawners?
