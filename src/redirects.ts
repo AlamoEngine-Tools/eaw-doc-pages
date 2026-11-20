@@ -36,6 +36,4 @@ export const redirects: Record<string, string> = {
   '/techdoc/issues/lua/issues/': '/lua/known-issues/',
   // The 2006 map editor walkthrough was one page; its rewrite is a section of subpages.
   '/tools/eaw/map_editor/': '/tools/eaw/map-editor/',
-  // The 2006 story mode document was one page; its rewrite is the story mode guide's subpages.
-  '/xml/story-mode-2006/': '/xml/story-mode/',
 };

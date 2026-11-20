@@ -33,6 +33,6 @@ test('the single-page map editor walkthrough URL leads to the map editor section
   expect(redirects['/tools/eaw/map_editor/']).toBe('/tools/eaw/map-editor/');
 });
 
-test('the single-page 2006 story mode document URL leads to the story mode guide', () => {
-  expect(redirects['/xml/story-mode-2006/']).toBe('/xml/story-mode/');
+test('no redirect for the 2006 story mode page, which was never published', () => {
+  expect(redirects['/xml/story-mode-2006/']).toBeUndefined();
 });

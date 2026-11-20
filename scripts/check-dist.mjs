@@ -54,8 +54,6 @@ export const REQUIRED = [
   '/xml/story-mode/tactical-battles/',
   '/xml/story-mode/dialogs/',
   '/xml/story-mode/lua-and-multiplayer/',
-  // The old single-page 2006 story mode document URL redirects to the story mode guide.
-  '/xml/story-mode-2006/',
   '/tools/eaw/mod-tools/',
   '/tools/eaw/map-editor/',
   '/tools/eaw/map-editor/land-map-checklist/',
