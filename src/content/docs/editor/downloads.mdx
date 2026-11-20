@@ -1,0 +1,19 @@
+---
+title: "Downloads"
+description: "What Empire at War Edit downloads: the XML schema, the game baseline and the shader sources, when each is fetched and how each is turned off; no telemetry."
+---
+
+import Ref from '../../../components/Ref.astro';
+
+Empire at War Edit fetches three data sources; nothing else is sent or received. No telemetry.
+
+## Reference
+
+| Data | Source | Fetched | Off with |
+|---|---|---|---|
+| XML schema | GitHub: the newest compatible [schema](https://github.com/AlamoEngine-Tools/eaw-schema) release | On server start; nothing when the release is already cached; the default branch when no release exists | <Ref kind="editorSetting" name="aet-eaw-edit.lsp.schema.source" chip icon={false} /> = `local` |
+| Game baseline | The configured URL (default: GitHub releases) | Once; cached in `%USERPROFILE%\.aetswg\baselines\`; refreshed on new versions | <Ref kind="editorSetting" name="aet-eaw-edit.lsp.source.baseline.type" chip icon={false} /> = `local` |
+| Shader sources | Petroglyph's published download | Only on <Ref kind="editorCommand" name="EaWEdit: Set Up Base Shader Sources" /> | Not running the command; <Ref kind="editorSetting" name="aet-eaw-edit.shaders.directory" chip icon={false} /> set to a copy at hand |
+
+The baseline is the snapshot of every vanilla object and localisation key the server checks a mod
+against.

@@ -54,6 +54,11 @@ test('resolves every kind on the fixture model', () => {
   expect(resolveRef(idx, 'xmlType', 'Nope')).toBeUndefined();
 });
 
+test('a diagnostic group wildcard resolves to the group page', () => {
+  expect(resolveRef(idx, 'diagnostic', 'aetswg-003-*')).toBe('/editor/diagnostics/values/');
+  expect(resolveRef(idx, 'diagnostic', 'aetswg-099-*')).toBeUndefined();
+});
+
 test('xml tag lookup is case-insensitive', () =>
   expect(resolveRef(idx, 'xmlTag', 'texture_name')).toBe('/xml/tags/Texture_Name/'));
 

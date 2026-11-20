@@ -1,0 +1,121 @@
+---
+title: "Set-up"
+description: "Empire at War Edit set-up: the mod folder the language server starts for, the .pgproj project file and its keys, several projects in one window, upgrading from 0.1.x."
+---
+
+import Ref from '../../../components/Ref.astro';
+
+The mod folder and its `.pgproj` project file decide what the language server indexes and which
+game it checks the mod against. Installation: [Editor](/editor/#installation).
+
+## Reference
+
+### Mod folder
+
+The language server starts for a workspace with a `.pgproj`, or for a folder laid out like a mod
+without one: a `Data` folder holding `XML`, `Scripts`, `Art`, `Audio`, `Text` or a MEG archive,
+or a `modinfo.json`. The game's own folder and any other folder get no server.
+
+### Project file
+
+A mod opened without a `.pgproj` is offered one, once.
+
+- **Create project file**: writes it from what the folder holds (the directories that exist, the
+  text format found in `Data/Text`, the name from `modinfo.json`) and opens it. Nothing else is
+  created and `modinfo.json` is not changed.
+- **Not for this folder**: stops the offer for good.
+- <Ref kind="editorCommand" name="EaWEdit: New Mod Project" />: a `.pgproj` and the initial
+  directories, without the offer.
+
+By hand, the `.pgproj` goes at the root of the mod workspace:
+
+```json
+{
+  "_type": "aetswg.ModProject",
+  "_typeVersion": "aetswg-1.1.0",
+  "game": "foc",
+  "name": "My Mod",
+  "directories": {
+    "xml":     ["data/xml"],
+    "scripts": ["data/scripts"],
+    "art":     ["data/art"],
+    "audio":   ["data/audio"]
+  },
+  "localisation": {
+    "type": "CSV",
+    "directory": "data/text"
+  },
+  "projectReferences": []
+}
+```
+
+Paths are relative to the `.pgproj`.
+
+| Key | Value |
+|---|---|
+| `_type` | `aetswg.ModProject`; written and maintained by the extension |
+| `_typeVersion` | The file's format, `aetswg-1.1.0`; written and maintained by the extension. A file without it loads as format 1.0.0; a newer format than the extension understands is refused |
+| `game` | `eaw` or `foc`: the game the mod is checked against. Required from format 1.1.0; an older file is offered an update that writes `foc`. An `eaw` project cannot reference a `foc` project |
+| `name` | Name of the mod |
+| `directories` | `xml`, `scripts`, `art`, `audio`: lists of the mod's data folders. Only listed directories are indexed |
+| `localisation.type` | `CSV`, `DAT`, `XML` or `NLS` |
+| `localisation.directory` | Folder of the text files |
+| `localisation.credits` | Optional. `detection`: `convention` (default; engine naming, `credits*`), `explicit` (only the files listed) or `none`; `files`: the credits files. See [Credits files](/editor/localisation/#credits-files) |
+| `projectReferences` | Other `.pgproj` files whose symbols the mod inherits, for example a base game project |
+| `icons` | Optional. `megaTexture`: the atlas pair without extension, for example `data/art/textures/mt_commandbar`; `sourceRoots`: loose icon folders. Omitted: engine convention |
+
+No `$schema` line. The extension validates every `.pgproj` with the schema it ships, which matches
+the installed version; a `$schema` URL replaces it with a copy from elsewhere that can be a format
+behind or ahead. Another editor may point `$schema` at the release's copy:
+
+```text
+https://raw.githubusercontent.com/AlamoEngine-Tools/pg-starwarsgame-lsp/refs/tags/v<version>/PG.StarWarsGame.LSP.Client.VSCode/aet-eaw-edit/resources/pgproj.schema.json
+```
+
+After an edit by hand, <Ref kind="editorCommand" name="EaWEdit: Reload Mod Project" /> re-reads
+the `.pgproj` and re-indexes.
+
+### Several projects in one window
+
+Every `.pgproj` under the open folders is a project with a language server of its own.
+
+- A file belongs to the project whose directory holds it. A dependency outside every folder
+  belongs to the first project that references it; the others see its changes on save.
+- A `.pgproj` inside another project's directory is served as that project's dependency, not as
+  a project.
+- Diagnostics name their project: `aetswg (<project name>)`.
+- Commands act on the project of the document in front; with none, on the project picked last in
+  the window, or on one from a picker. <Ref kind="editorCommand" name="EaWEdit: Select Project" />
+  changes the pick.
+- The story and localisation navigators list one group per project.
+- Each project has its own output channel and log file, in its own directory.
+- A single project behaves as before: one server, no project level anywhere.
+
+### Upgrading from 0.1.x
+
+**Required `.pgproj` change.** Localisation moved from `directories` to its own node:
+
+```diff
+   "directories": {
+     "xml": ["data/xml"],
+     "scripts": ["data/scripts"],
+     "art": ["data/art"],
+-    "audio": ["data/audio"],
+-    "text": ["data/text"],
+-    "textResourceType": "Csv"
++    "audio": ["data/audio"]
+   },
++  "localisation": {
++    "type": "CSV",
++    "directory": "data/text"
++  },
+   "projectReferences": []
+```
+
+A `.pgproj` in the old shape fails to load with a notification naming this fix.
+
+**Several `.pgproj` files.** Each one gets a language server of its own; see
+[Several projects in one window](#several-projects-in-one-window).
+
+**Cached indexes.** Delete `.aetswg` next to every `.pgproj` and `%USERPROFILE%\.aetswg\`, then run
+<Ref kind="editorCommand" name="EaWEdit: Restart LSP Server" />. Both are rebuilt automatically.

@@ -30,8 +30,10 @@ const severity = kind === 'diagnostic' && level && level !== 'none' ? level : un
 const url = resolveRef(index ?? (await getRefIndex()), kind, name);
 if (!url && strict) throw new Error(`Unresolved reference ${kind}:${name} in ${source?.file ?? 'page'}`);
 const text = label ?? name;
-// The hover preview's JSON next to the target page, for kinds that have one (not anchors).
-const preview = chip && url && PREVIEW_KINDS.has(kind) ? previewUrl(url) : undefined;
+// The hover preview's JSON next to the target page, for kinds that have one (not anchors, not a
+// diagnostic group's wildcard: group pages have no preview).
+const group = kind === 'diagnostic' && name.endsWith('-*');
+const preview = chip && url && !group && PREVIEW_KINDS.has(kind) ? previewUrl(url) : undefined;
 // The CSS-only fallback: the kind word and the name as the native tooltip.
 const title = chip ? t('site.ref.title', { kind: t(`site.kind.${kind}`, undefined, Astro.locals), name }, Astro.locals) : undefined;
 ---

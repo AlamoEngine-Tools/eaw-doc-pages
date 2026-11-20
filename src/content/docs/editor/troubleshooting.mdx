@@ -1,0 +1,61 @@
+---
+title: "Troubleshooting"
+description: "Empire at War Edit troubleshooting: no diagnostics, server start failures, version mismatch, unindexed files, old project files, Lua debugger connection and breakpoints, server output, bug reports."
+---
+
+import Ref from '../../../components/Ref.astro';
+
+Symptoms and fixes for the language server, the project file and the Lua debugger.
+
+## Reference
+
+### Language server
+
+**No diagnostics.** The workspace needs a `.pgproj`, or a mod's `Data` folder
+([Set-up](/editor/setup/#mod-folder));
+<Ref kind="editorSetting" name="aet-eaw-edit.lsp.executable" chip icon={false} /> empty (the
+bundled server) or pointing to a `PG.StarWarsGame.LSP.Server.exe`; then
+<Ref kind="editorCommand" name="EaWEdit: Restart LSP Server" />.
+
+**"LSP server failed to start".** Windows may have blocked the downloaded executable: Properties >
+**Unblock** on `PG.StarWarsGame.LSP.Server.exe`, then restart the server. Otherwise **Show Output**
+in the notification.
+
+**Version mismatch.** Reported only for a server set in
+<Ref kind="editorSetting" name="aet-eaw-edit.lsp.executable" chip icon={false} />; the bundled one
+always matches. Clearing the setting uses it.
+
+**Features in some files only.** Only directories listed in the `.pgproj` are indexed; the paths
+belong in `directories.xml` or `directories.scripts` ([Project file](/editor/setup/#project-file)).
+
+**"'directories.text'/'directories.textResourceType' were removed".** A `.pgproj` from before
+0.2.0; see [Upgrading from 0.1.x](/editor/setup/#upgrading-from-01x).
+
+**Raw server output.** <Ref kind="editorSetting" name="aet-eaw-edit.lsp.debug.trace.server" chip icon={false} />
+= `messages`; the **EaWEdit** output channel.
+
+**No diagnostics at all, for any file.**
+<Ref kind="editorSetting" name="aet-eaw-edit.lsp.debug.logLevel" chip icon={false} /> = `Debug`,
+then a restart of the server and the **EaWEdit** output channel (a Debug build of the server also
+writes `aetswg-*.log` in each project's folder): it records whether XML document sync was
+registered and whether each `didOpen` reached the handler. At the default level neither line is
+written.
+
+### Debugger
+
+**"The game did not answer on 127.0.0.1:1234 within 60 s".** A debug build with `luadebug` run in
+its console is required; retail builds never answer. A second game instance listens on 1235: set
+`port`. Remote machine: UDP to that port allowed. Attributes: [Lua debugger](/editor/lua-debugger/#configuration).
+
+**Breakpoint: "The file is under none of the configured script roots".** The file is outside every
+project layer's script directories; moving it, or adding its root to `sourceRoots`, fixes it.
+
+**Launch refused: layer not runnable.** Declared directories under `Data/` and no space in the
+path, or the folders passed via `modPaths`. See
+[Launch and the mod chain](/editor/lua-debugger/#launch-and-the-mod-chain).
+
+### Bug reports
+
+<Ref kind="editorCommand" name="EaWEdit: Copy Bug Report Info" /> copies the client and server
+status for a public issue, without paths. Issues:
+[AlamoEngine-Tools/pg-starwarsgame-lsp/issues](https://github.com/AlamoEngine-Tools/pg-starwarsgame-lsp/issues).

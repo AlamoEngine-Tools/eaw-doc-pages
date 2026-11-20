@@ -1,7 +1,8 @@
 import { allFunctions } from '../loaders/lua';
 import type { LuaType } from '../loaders/lua-types';
-import { matchElementToType } from '../loaders/sarif';
+import { groupRules, matchElementToType } from '../loaders/sarif';
 import {
+  diagnosticGroupUrl,
   diagnosticUrl,
   editorCommandUrl,
   editorSettingUrl,
@@ -78,6 +79,9 @@ export const refTextKey = (referenceKind: string | undefined): string | undefine
   return lower && Object.hasOwn(KIND_TEXT, lower) ? KIND_TEXT[lower] : undefined;
 };
 
+/** The suppression wildcard of a diagnostic group: `aetswg-004-*` for group 4. */
+export const groupWildcard = (groupNumber: number) => `aetswg-${String(groupNumber).padStart(3, '0')}-*`;
+
 const keyOf = (kind: RefKind, name: string) => (kind === 'xmlTag' ? name.toLowerCase() : name);
 
 export function buildRefIndex(model: SiteModel, warn: (message: string) => void = () => {}): RefIndex {
@@ -106,6 +110,8 @@ export function buildRefIndex(model: SiteModel, warn: (message: string) => void 
   }
   for (const e of model.lua.entryPoints) maps.luaEntryPoint.set(e.name, luaEntryPointUrl(e.name));
   for (const r of model.diagnostics) maps.diagnostic.set(r.id, diagnosticUrl(r.id));
+  // A group wildcard as a directive writes it (`aetswg-004-*`) names the group's page.
+  for (const g of groupRules(model.diagnostics)) maps.diagnostic.set(groupWildcard(g.groupNumber), diagnosticGroupUrl(g));
   for (const c of model.extension?.commands ?? []) {
     const url = editorCommandUrl(c.id);
     maps.editorCommand.set(c.id, url);

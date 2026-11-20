@@ -1,0 +1,62 @@
+---
+title: "Model preview"
+description: "Empire at War Edit model preview: the Alamo Model Preview editor for .alo and .ala files, the assembled unit with hardpoints, turrets and firing arcs, the model, animation and gameplay lenses, particles, shaders."
+---
+
+import Ref from '../../../components/Ref.astro';
+
+The preview draws a model or an animation file on its own, or a unit as the game assembles it
+from its XML.
+
+## Reference
+
+### Editors and commands
+
+- **Alamo Model Preview**: the editor for `.alo` models and `.ala` animations; the file only, no
+  XML. <Ref kind="editorCommand" name="EaWEdit: Preview Model" /> opens a model by file name
+- **Preview Assembled Unit** (<Ref kind="editorCommand" name="EaWEdit: Preview Assembled Unit" />
+  and the GameObject code lens): the unit as the game builds it
+  - Hardpoints on their attachment bones
+  - Movable turrets
+  - Firing arcs
+  - Team colour
+- **Diagnostics**: group <Ref kind="diagnostic" name="aetswg-014-*" chip />, what assembling a
+  unit or reading a particle file found
+
+### Lenses
+
+- **Model lens**
+  - Model tree with per-part visibility
+  - LOD and ALT levels
+  - Skeleton, cameras, info inspector
+  - Scene and light settings
+- **Animation lens**
+  - Clip library by family, action and take
+  - The game's loop rule: idle repeats, death does not
+  - Transport, playback speed
+- **Gameplay lens**
+  - Attacker weapons and abilities against the unit
+  - Shields and hardpoint health
+  - Destroy and repair hardpoints, with damage smoke and death clone
+  - Damage log naming the armour type per hit
+- **Particles**: effects, groups and emitters of a particle system
+- **Saved shots**: captures kept in a set
+
+### Sources and tools
+
+- **Handoff**: *Open in AloViewer* and *Open in Particle Editor*,
+  through <Ref kind="editorSetting" name="aet-eaw-edit.tools.aloViewerExecutable" chip icon={false} />
+  and <Ref kind="editorSetting" name="aet-eaw-edit.tools.particleEditorExecutable" chip icon={false} />
+  ([AloViewer](/tools/eaw/alo_viewer/), [Particle Editor](/tools/eaw/particle_editor/))
+- **Shaders**: <Ref kind="editorCommand" name="EaWEdit: Set Up Base Shader Sources" /> fetches
+  Petroglyph's published shader sources into
+  <Ref kind="editorSetting" name="aet-eaw-edit.shaders.directory" chip icon={false} />; never
+  redistributed ([Downloads](/editor/downloads/))
+- **Game models**: from the game install, found in the Steam library or the Windows registry, or
+  set in <Ref kind="editorSetting" name="aet-eaw-edit.lsp.source.baseGameDirectory" chip icon={false} />
+  and, for Forces of
+  Corruption, <Ref kind="editorSetting" name="aet-eaw-edit.lsp.source.expansionDirectory" chip icon={false} />
+- **Energy pool**: behind
+  <Ref kind="editorSetting" name="aet-eaw-edit.features.preview.energyPool" chip icon={false} />,
+  a development setting and off on purpose: the engine implements it, the shipped game disables it
+- **Not covered**: sounds and animation SFX maps; AloViewer remains the tool for those

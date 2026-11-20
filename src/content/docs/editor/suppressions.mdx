@@ -1,0 +1,95 @@
+---
+title: "Suppressions"
+description: "Suppression of Empire at War Edit diagnostics: diagnostic ids, quick fixes, directives in XML, Lua and dialog files, lists, group wildcards, reasons, project-wide suppressions."
+---
+
+import Ref from '../../../components/Ref.astro';
+import HoverPreview from '../../../components/HoverPreview.astro';
+import { Diagnostic } from '../../../components/embed';
+
+A suppression silences one diagnostic, a list of them or a whole group, for a line, an object,
+a file or the project.
+
+## Reference
+
+### Diagnostic ids
+
+Every diagnostic carries a stable id of the form `aetswg-<group>-<number>`, shown in the Problems
+panel's Code column: the group in three digits, the rule within the group in four, for example
+<Ref kind="diagnostic" name="aetswg-003-0069" chip /> below. Each rule has a page under
+[Diagnostics](/editor/diagnostics/) at `/editor/diagnostics/<id>/`.
+
+<Diagnostic id="aetswg-003-0069" />
+
+### Quick fixes
+
+`Ctrl+.` on a problem offers four scopes, narrowest first, none preselected:
+
+- **Suppress ... for this line**
+- **Suppress ... for this `<Unit>` / function / chapter**: only with an enclosing declaration
+- **Suppress ... in this file**
+- **Suppress ... across the project**
+
+### Directives
+
+| Language | Comment form |
+|---|---|
+| XML | `<!-- aetswg:suppress aetswg-004-0001 -->` |
+| Lua | `-- aetswg:suppress aetswg-004-0001` |
+| Story dialog (`.txt`) | `# aetswg:suppress aetswg-004-0001` |
+
+| Keyword | Covers |
+|---|---|
+| `aetswg:suppress` | The next element (XML), statement (Lua) or command line (dialog) |
+| `aetswg:suppress-object` | The enclosing object element, function or `[CHAPTER n]` section |
+| `aetswg:suppress-file` | The whole file |
+
+A directive may share a longer comment. A scope with no target (an `-object` directive outside
+any object, a trailing directive) covers its own line only.
+
+Project-wide suppressions live in `.aetswg/suppressions.json`, written by the **across the
+project** quick fix. The file belongs in version control with the mod.
+
+### Lists, wildcards and reasons
+
+Several ids per directive, comma-separated; a note after `reason::`:
+
+```xml
+<!-- aetswg:suppress aetswg-010-0006, aetswg-010-0008 reason:: deliberate shadow, cleared with the art team -->
+```
+
+`*` in place of the number silences a group, for example
+<Ref kind="diagnostic" name="aetswg-004-*" chip /> for every asset-file check:
+
+| Group | Covers |
+|---|---|
+| <Ref kind="diagnostic" name="aetswg-001-*" chip icon={false} /> | References that do not resolve |
+| <Ref kind="diagnostic" name="aetswg-002-*" chip icon={false} /> | Enum values |
+| <Ref kind="diagnostic" name="aetswg-003-*" chip icon={false} /> | Value format: numbers, booleans, tuples, arity |
+| <Ref kind="diagnostic" name="aetswg-004-*" chip icon={false} /> | Asset files: models, textures, audio, maps |
+| <Ref kind="diagnostic" name="aetswg-005-*" chip icon={false} /> | Localisation keys |
+| <Ref kind="diagnostic" name="aetswg-006-*" chip icon={false} /> | Document structure |
+| <Ref kind="diagnostic" name="aetswg-007-*" chip icon={false} /> | Cross-tag rules within one object |
+| <Ref kind="diagnostic" name="aetswg-008-*" chip icon={false} /> | Variant inheritance |
+| <Ref kind="diagnostic" name="aetswg-009-*" chip icon={false} /> | Story and campaigns |
+| <Ref kind="diagnostic" name="aetswg-010-*" chip icon={false} /> | Symbols and layers: duplicates, shadowing |
+| <Ref kind="diagnostic" name="aetswg-011-*" chip icon={false} /> | Engine constraints |
+| <Ref kind="diagnostic" name="aetswg-012-*" chip icon={false} /> | Syntax errors, and XML files the game drops |
+| <Ref kind="diagnostic" name="aetswg-013-*" chip icon={false} /> | Suppression comments themselves |
+| <Ref kind="diagnostic" name="aetswg-014-*" chip icon={false} /> | Model preview: what assembling a unit or reading a particle file found |
+| <Ref kind="diagnostic" name="aetswg-015-*" chip icon={false} /> | XML strictness: XML the game reads that standard tools reject, or reads differently |
+| <Ref kind="diagnostic" name="aetswg-016-*" chip icon={false} /> | Lua analyzer: findings that hold for any Lua (unused or redefined locals, unreachable code, annotation errors) |
+
+Groups classify the problem, not the language: <Ref kind="diagnostic" name="aetswg-001-*" chip />
+covers XML and Lua alike.
+
+### Invalid directives
+
+- <Ref kind="diagnostic" name="aetswg-013-0001" chip />: an entry that is not an id or wildcard
+  (a typo, or missing leading zeros: `aetswg-4-1` for `aetswg-004-0001`)
+- <Ref kind="diagnostic" name="aetswg-013-0002" chip />: a directive naming no diagnostic
+
+Only the bad entry is rejected; the rest of the list applies. Silenced with
+<Ref kind="diagnostic" name="aetswg-013-*" chip />.
+
+<HoverPreview />

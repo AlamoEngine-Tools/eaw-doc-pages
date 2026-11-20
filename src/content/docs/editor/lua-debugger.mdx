@@ -1,0 +1,95 @@
+---
+title: "Lua debugger"
+description: "Empire at War Edit Lua debugger: breakpoints, call stack, locals, watches and the Debug Console against the game's Lua debug server, the launch and attach attributes, the mod chain, the Lua Scripts view, the debug server's limits."
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Ref from '../../../components/Ref.astro';
+import DebuggerAttributes from '../../../components/DebuggerAttributes.astro';
+
+The debug type **Empire at War Lua** in Run and Debug connects to the Lua debug server of a
+debug build of the game.
+
+<Aside>
+Requires a debug build of the game with its Lua debug server running; retail builds have none.
+</Aside>
+
+## Reference
+
+### Features
+
+- Breakpoints in Lua files under the project's script directories
+- Attach to a running game, or launch it with the mod chain
+- Call stack, locals in the Variables view, watches and hovers on plain names
+- Debug Console running Lua in the selected or stopped script
+- **Lua Scripts** view: every running script instance with its coroutine threads; break in a
+  script or a thread (the game cannot start a script on request)
+
+### Configuration
+
+`F5` in a Lua file attaches with the defaults below. `launch.json`:
+
+```json
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "eaw-lua",
+      "request": "attach",
+      "name": "Attach to Empire at War (Lua)"
+    },
+    {
+      "type": "eaw-lua",
+      "request": "launch",
+      "name": "Launch Empire at War (Lua)",
+      "program": "<the debug StarWarsI.exe>"
+    }
+  ]
+}
+```
+
+<DebuggerAttributes />
+
+### Launch and the mod chain
+
+- One `MODPATH=` per project layer: mod first, dependencies after
+- The game reads a mod folder as-is, so each layer needs:
+  - Its declared directories under its `Data/` folder
+  - No space in its path
+- A layer that does not comply is refused with the reason
+- `modPaths` overrides the chain
+- A build step for other layouts is planned
+  ([#144](https://github.com/AlamoEngine-Tools/pg-starwarsgame-lsp/issues/144))
+
+### Lua Scripts view
+
+- Refresh reloads the list: <Ref kind="editorCommand" name="EaWEdit: Refresh Lua Scripts" />
+- Expanding a script fetches its
+  threads: <Ref kind="editorCommand" name="EaWEdit: Refresh Script Threads" />
+- <Ref kind="editorCommand" name="EaWEdit: Break in Script" /> and
+  <Ref kind="editorCommand" name="EaWEdit: Break in Thread" />: break at the next Lua line of the
+  script or thread. Greyed out, with the reason in the tooltip, while a script is stopped or a
+  break is already waiting
+
+### Limits of the game's debug server
+
+Reported rather than hidden:
+
+- Breakpoint conditions, hit counts and log messages are never evaluated; such breakpoints are
+  reported as not set
+- The whole game freezes while a script is stopped
+- Pause takes effect at the next Lua line of the selected script, or of any attached script
+- Locals are the names found in scope at the stopped line
+  - Upvalues resolve to the global of the same name
+  - Numbers are reported as integers
+- Tables show as `table: 0x...` without children unless `unsafeTableExpansion` is on
+  - The game is reported to crash on member text of 255 bytes or more
+
+Connection problems: [Troubleshooting](/editor/troubleshooting/#debugger).
+
+### Acknowledgement
+
+**EvilBobTheBob** ([@andrewfullard](https://github.com/andrewfullard)), of Phoenix Rising and
+EaWX, whose [`eaw-lua-debugger`](https://github.com/andrewfullard/eaw-lua-debugger), a Python
+client, documented the game's Lua debug server protocol. This debugger was built against that
+description.

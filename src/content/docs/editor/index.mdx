@@ -1,61 +1,64 @@
 ---
 title: "Editor"
-description: "Set-up of the Empire at War language server for VS Code: installation, requirements, the project file, the Problems panel and suppressions."
+description: "Empire at War Edit for VS Code: requirements, installation and the manual's sections, from set-up and XML editing to the Lua debugger and the diagnostics."
 ---
 
-import { Content as Suppression } from '../../snippets/suppression.md';
-import { Diagnostic } from '../../../components/embed';
+import { CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
+import Ref from '../../../components/Ref.astro';
 
-The Alamo Engine Tools extension for VS Code, Empire at War Edit, runs a language server for
-the game's XML and Lua files: completion, hover, diagnostics, go to definition, find all
-references and rename.
-
-## Installation
-
-- Marketplace: [`AlamoEngineTools.aet-eaw-edit`](https://marketplace.visualstudio.com/items?itemName=AlamoEngineTools.aet-eaw-edit),
-  from the Extensions view or with `code --install-extension AlamoEngineTools.aet-eaw-edit`.
-- VSIX: the `.vsix` file from the
-  [Releases page](https://github.com/AlamoEngine-Tools/pg-starwarsgame-lsp/releases), installed
-  with Extensions: Install from VSIX.
+Empire at War Edit, the Alamo Engine Tools extension for VS Code, runs a language server for
+the XML and Lua files of Empire at War and Forces of Corruption mods.
 
 ## Requirements
 
-- VS Code 1.107 or later.
-- Windows 11, x64.
+- VS Code 1.107 or later
+- Windows 11, x64; Windows 10 is unsupported (end of mainstream support October 2025)
 
-## Project file
+The language server and the Lua analyzer ship inside the extension, self-contained, with no .NET
+runtime to install. The extension is published for Windows x64 only.
 
-The server starts for a workspace that holds a `.pgproj` project file, or for a folder laid out
-like a mod: a `Data` folder with `XML`, `Scripts`, `Art`, `Audio`, `Text` or a MEG archive in it,
-or a `modinfo.json`. A mod opened without a `.pgproj` is offered one.
+## Installation
 
-The `.pgproj` is a JSON file at the root of the mod, with these keys:
+<Steps>
 
-| Key | Value |
-|---|---|
-| `_type` | `aetswg.ModProject` |
-| `_typeVersion` | Version of the project file format |
-| `game` | `eaw` or `foc` |
-| `name` | Name of the mod |
-| `directories` | `xml`, `scripts`, `art`, `audio`: the mod's data folders |
-| `localisation` | `type`: `CSV`, `DAT`, `XML` or `NLS`; `directory`: the folder of the text files |
-| `projectReferences` | Further projects the mod builds on |
+1. Install the extension from the Marketplace,
+   [`AlamoEngineTools.aet-eaw-edit`](https://marketplace.visualstudio.com/items?itemName=AlamoEngineTools.aet-eaw-edit),
+   in the Extensions view or with `code --install-extension AlamoEngineTools.aet-eaw-edit`; or
+   `aet-eaw-edit-x.x.x.vsix` from the
+   [Releases page](https://github.com/AlamoEngine-Tools/pg-starwarsgame-lsp/releases), with
+   Extensions: Install from VSIX. After an install or an update the What's New page opens once
+   with the release notes; <Ref kind="editorCommand" name="EaWEdit: What's New" /> opens it again.
 
-## Problems panel
+2. Open the mod folder: a folder with a `.pgproj`, or one laid out like a mod.
+   [Set-up](/editor/setup/#mod-folder) lists what counts.
 
-Every diagnostic in the Problems panel carries an id of the form `aetswg-GGG-NNNN`: `GGG` is the
-group, `NNNN` the rule within the group, for example `aetswg-003-0069` below. Each rule has a page
-under [Diagnostics](/editor/diagnostics/) at `/editor/diagnostics/<id>/`.
+3. Accept the project file: **Create project file** on the offer writes a `.pgproj` from what the
+   folder holds. [Set-up](/editor/setup/#project-file) has the offer and every key.
 
-<Diagnostic id="aetswg-003-0069" />
+</Steps>
 
-## Suppression
+## Sections
 
-<Suppression />
+<CardGrid>
+  <LinkCard title="Set-up" href="/editor/setup/" description="The mod folder, the .pgproj project file, several projects in one window, upgrading from 0.1.x." />
+  <LinkCard title="XML editing" href="/editor/xml/" description="Completion, hover, diagnostics, navigation and rename; XML structure as the game reads it; formatting." />
+  <LinkCard title="Lua editing" href="/editor/lua/" description="String-argument completion, the engine stubs, the game's state machine, the bundled Lua analyzer." />
+  <LinkCard title="Lua debugger" href="/editor/lua-debugger/" description="Breakpoints, call stack, locals and the Debug Console against the game's debug build." />
+  <LinkCard title="Suppressions" href="/editor/suppressions/" description="Diagnostic ids, quick fixes, directives in XML, Lua and dialog files, project-wide suppressions." />
+  <LinkCard title="Story mode" href="/editor/story/" description="Campaign Editor view, story graph, edit and simulation modes, campaign diagnostics." />
+  <LinkCard title="Model preview" href="/editor/model-preview/" description="Models, animations, the assembled unit with hardpoints and turrets, the gameplay lens, particles." />
+  <LinkCard title="Encyclopedia preview" href="/editor/encyclopedia/" description="The in-game encyclopedia card of a unit, wrapped as the game wraps it." />
+  <LinkCard title="Mod Browser" href="/editor/mod-browser/" description="Game data, assets, scripts and the schema as lists, relations and previews." />
+  <LinkCard title="Localisation editor" href="/editor/localisation/" description="Text and credits files as a grid: staged edits, languages, inherited rows, the credits crawl." />
+  <LinkCard title="Downloads" href="/editor/downloads/" description="The three data sources the extension fetches, when, and how each is turned off." />
+  <LinkCard title="Troubleshooting" href="/editor/troubleshooting/" description="Symptoms and fixes: no diagnostics, server start, debugger connection, bug reports." />
+</CardGrid>
 
 ## Reference pages
 
-- [Diagnostics](/editor/diagnostics/): every rule by group, with its level, meaning and
-  suppression.
+- [Commands](/editor/commands/): every command, with its id and where it appears
+- [Settings](/editor/settings/): every setting, with its type and default
+- [Diagnostics](/editor/diagnostics/): every rule by group, with its level, meaning and suppression
+- [What's new](/editor/whats-new/): the release notes, newest first
 - [XML](/xml/) and [Lua](/lua/): the tag, type, enum, function and library pages the hover and
-  completion draw from.
+  completion draw from

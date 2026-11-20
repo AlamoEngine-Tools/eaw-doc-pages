@@ -1,71 +1,39 @@
 ---
 title: "VS Code"
-description: "Visual Studio Code, a free source-code editor by Microsoft, and the extensions for Empire at War modding."
+description: "Visual Studio Code with Empire at War Edit, the extension for the game's XML and Lua files, and the general extensions it replaces."
 ---
 
-Visual Studio Code is a free source-code editor made by Microsoft for Windows, Linux and macOS. Features include support for debugging, syntax highlighting, intelligent code completion, snippets, code refactoring, and embedded Git. Users can change the theme, keyboard shortcuts, preferences, and install extensions that add additional functionality.
+Visual Studio Code is the source-code editor by Microsoft for Windows, Linux and macOS that
+Empire at War Edit runs in. Download: [code.visualstudio.com](https://code.visualstudio.com).
 
-## Download
+VS Code sends telemetry by default. Off with this line in `settings.json`:
 
-Official Download from Microsoft: https://code.visualstudio.com
-
-The official VS Code includes telemetry and tracking. To opt out, add the following setting to the `settings.json` file:
-
-```
+```json
 "telemetry.telemetryLevel": "off"
 ```
 
-The older setting `"telemetry.enableTelemetry": false` is deprecated and has been replaced by `telemetry.telemetryLevel`.
+The older `"telemetry.enableTelemetry": false` is deprecated and replaced by `telemetry.telemetryLevel`.
 
-Alternatively there is [VSCodium](https://vscodium.com/), a community build of VS Code with telemetry disabled, but it may not support all extensions.
+[VSCodium](https://vscodium.com/) is a community build of VS Code with telemetry off; not every extension supports it.
 
-## Extensions
+## Empire at War Edit
 
-Alamo Engine Tools - Empire at War Edit is the extension and language server made for Empire at War and Forces of Corruption mod development: XML and Lua completion, hover, diagnostics, navigation and rename, and story, localisation and model preview tooling. Installation, requirements and the project file are on the [Editor](/editor/) page.
+Empire at War Edit, by Alamo Engine Tools, is the extension and language server built for the
+files of Empire at War and Forces of Corruption: XML and Lua completion, hover, diagnostics,
+navigation and rename, story mode, the localisation editor, model preview and the Lua debugger.
 
-The readmes of the other packages give their installation instructions and requirements.
+- Marketplace: [`AlamoEngineTools.aet-eaw-edit`](https://marketplace.visualstudio.com/items?itemName=AlamoEngineTools.aet-eaw-edit)
+- Manual: [Editor](/editor/), with the requirements, the set-up and every feature
 
-- [XML Language Support by Red Hat (XML)](https://marketplace.visualstudio.com/items?itemName=redhat.vscode-xml) - Enhances XML editing by providing:
-    - Syntax error reporting
-    - General code completion
-    - Auto-close tags
-    - Automatic node indentation
-    - Symbol highlighting
-    - Document folding
-    - Document links
-    - Document symbols and outline
-    - Renaming support
-    - Document Formatting
-    - DTD validation
-    - DTD completion
-    - DTD formatting
-    - XSD validation
-    - XSD based hover
-    - XSD based code completion
-    - XSL support
-    - XML catalogs
-    - File associations
-    - Code actions
-    - Schema Caching
-- [Lua (Lua)](https://marketplace.visualstudio.com/items?itemName=sumneko.lua) - Enhances the support for Lua by providing:
-    - Goto Definition
-    - Find All References
-    - Hover
-    - Diagnostics
-    - Rename
-    - Auto Completion
-    - IntelliSense
-    - Signature Help
-    - Document Symbols
-    - Workspace Symbols
-    - Syntax Check
-    - Highlight
-    - Code Action
-    - EmmyLua Annotation
-    - Multi Workspace
-    - Semantic Tokens
-- [vscode-lua-format](https://marketplace.visualstudio.com/items?itemName=Koihik.vscode-lua-format) - Provides auto-format capabilities for Lua.
+## Other extensions
 
-## Remarks
+General XML and Lua extensions that Empire at War Edit replaces, and the one that stays optional:
 
-To complement the Lua plugin, include the [latest version](https://github.com/AlamoEngine-Tools/eaw-emmyluadoc/releases) of [eaw-emmyluadoc](https://github.com/AlamoEngine-Tools/eaw-emmyluadoc) in the mod to further improve syntax highlighting, type checking and code completions.
+- [XML Language Support by Red Hat](https://marketplace.visualstudio.com/items?itemName=redhat.vscode-xml):
+  validates against XSD and DTD, as standard XML, and reports the game's XML as broken where the
+  game reads it. The difference: [XML structure](/editor/xml/#xml-structure).
+- [Lua by sumneko](https://marketplace.visualstudio.com/items?itemName=sumneko.lua) and
+  [eaw-emmyluadoc](https://github.com/AlamoEngine-Tools/eaw-emmyluadoc): superseded by the
+  [Lua analyzer](/editor/lua/#lua-analyzer) bundled with the extension and the engine stubs from
+  the [schema repository](https://github.com/AlamoEngine-Tools/eaw-schema).
+- Lua formatter, optional: [vscode-lua-format](https://marketplace.visualstudio.com/items?itemName=Koihik.vscode-lua-format).
