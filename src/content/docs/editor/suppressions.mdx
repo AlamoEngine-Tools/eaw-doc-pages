@@ -32,19 +32,9 @@ Press `Ctrl+.` on a problem to get four scopes, narrowest first, with none prese
 
 ### Directives
 
-| Language | Comment form |
-|---|---|
-| XML | `<!-- aetswg:suppress aetswg-004-0001 -->` |
-| Lua | `-- aetswg:suppress aetswg-004-0001` |
-| Story dialog (`.txt`) | `# aetswg:suppress aetswg-004-0001` |
-
-| Keyword | Covers |
-|---|---|
-| `aetswg:suppress` | The next element (XML), statement (Lua), or command line (dialog) |
-| `aetswg:suppress-object` | The enclosing object element, function, or `[CHAPTER n]` section |
-| `aetswg:suppress-file` | The whole file |
-
-A directive can share a longer comment. A scope with no target (an `-object` directive outside
+The **Suppression** list on every rule card, like the one above, gives the comment form for each
+language and the three keywords, filled in with that rule's id. A directive can share a longer
+comment. A scope with no target (an `-object` directive outside
 any object, a trailing directive) covers its own line only.
 
 The **across the project** quick fix writes project-wide suppressions to
