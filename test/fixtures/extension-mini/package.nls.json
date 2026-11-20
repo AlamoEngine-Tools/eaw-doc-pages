@@ -15,5 +15,6 @@
   "config.experimental.storyEditing.markdownDescription": "Turns on story editing.",
   "debugger.eaw-lua.label": "Empire at War Lua",
   "debugger.eaw-lua.attach.host.description": "Host the debug server listens on.",
-  "debugger.eaw-lua.launch.program.description": "The game executable."
+  "debugger.eaw-lua.launch.program.description": "The game executable.",
+  "debugger.eaw-lua.initial.attach.name": "Attach to the game"
 }

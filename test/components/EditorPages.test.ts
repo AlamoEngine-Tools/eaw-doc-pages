@@ -2,6 +2,7 @@ import { join } from 'node:path';
 import { beforeAll, describe, expect, test } from 'vitest';
 import CommandsTable from '../../src/components/CommandsTable.astro';
 import DebuggerAttributes from '../../src/components/DebuggerAttributes.astro';
+import DebuggerLaunchJson from '../../src/components/DebuggerLaunchJson.astro';
 import ReleaseNotes from '../../src/components/ReleaseNotes.astro';
 import SettingsBody from '../../src/components/SettingsBody.astro';
 import SourceNote from '../../src/components/SourceNote.astro';
@@ -176,6 +177,20 @@ describe('DebuggerAttributes', () => {
 
   test('no attributes renders nothing', async () => {
     expect(await view(DebuggerAttributes, { attributes: [] })).not.toContain('<table');
+  });
+});
+
+describe('DebuggerLaunchJson', () => {
+  test('prints the initial configurations as a launch.json', async () => {
+    const html = await view(DebuggerLaunchJson, { configurations: ext.debugger!.initialConfigurations });
+    expect(html).toContain('launch.json');
+    expect(html).toContain('0.2.0');
+    expect(html).toContain('Attach to the game');
+    expect(html).toContain('Launch it');
+  });
+
+  test('no configurations renders nothing', async () => {
+    expect((await view(DebuggerLaunchJson, { configurations: [] })).trim()).toBe('');
   });
 });
 

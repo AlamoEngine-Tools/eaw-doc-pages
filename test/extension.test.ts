@@ -128,6 +128,19 @@ describe('debugger', () => {
     ]);
   });
 
+  test('initial configurations keep their order with names resolved', async () => {
+    const { model } = await load();
+    expect(model.debugger?.initialConfigurations).toEqual([
+      { type: 'eaw-lua', request: 'attach', name: 'Attach to the game' },
+      { type: 'eaw-lua', request: 'launch', name: 'Launch it', program: '' },
+    ]);
+  });
+
+  test('no initial configurations gives an empty list', async () => {
+    const dir = await variant((pkg) => delete pkg.contributes.debuggers[0].initialConfigurations);
+    expect((await load(dir)).model.debugger?.initialConfigurations).toEqual([]);
+  });
+
   test('no debuggers contribution gives undefined', async () => {
     const dir = await variant((pkg) => delete pkg.contributes.debuggers);
     expect((await load(dir)).model.debugger).toBeUndefined();

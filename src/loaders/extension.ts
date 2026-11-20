@@ -51,7 +51,13 @@ export type ExtensionModel = {
   version: string;
   commands: ExtensionCommand[];
   settings: ExtensionSetting[];
-  debugger?: { type: string; label: string; attributes: DebuggerAttribute[] };
+  debugger?: {
+    type: string;
+    label: string;
+    attributes: DebuggerAttribute[];
+    /** `initialConfigurations` from the manifest, strings resolved; empty when it has none. */
+    initialConfigurations: Record<string, unknown>[];
+  };
   releases: ExtensionRelease[];
 };
 
@@ -341,7 +347,16 @@ export async function loadExtension(dir: string, warn: (message: string) => void
         });
       }
     }
-    debuggerModel = { type: dbg.type, label: resolve(dbg.label) ?? dbg.type, attributes: [...attributes.values()] };
+    // The configurations VS Code writes into a new launch.json, with `%key%` strings resolved.
+    const initialConfigurations = ((Array.isArray(dbg.initialConfigurations) ? dbg.initialConfigurations : []) as Json[])
+      .filter((c) => c && typeof c === 'object' && !Array.isArray(c))
+      .map((c) => Object.fromEntries(Object.entries(c as Record<string, unknown>).map(([k, v]) => [k, resolve(v) ?? v])));
+    debuggerModel = {
+      type: dbg.type,
+      label: resolve(dbg.label) ?? dbg.type,
+      attributes: [...attributes.values()],
+      initialConfigurations,
+    };
   }
 
   const base = basename(dir);

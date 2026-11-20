@@ -150,7 +150,11 @@
               "sourceRoots": { "type": "array", "items": { "type": "string" }, "description": "Folders the sources map to." }
             }
           }
-        }
+        },
+        "initialConfigurations": [
+          { "type": "eaw-lua", "request": "attach", "name": "%debugger.eaw-lua.initial.attach.name%" },
+          { "type": "eaw-lua", "request": "launch", "name": "Launch it", "program": "" }
+        ]
       }
     ]
   }

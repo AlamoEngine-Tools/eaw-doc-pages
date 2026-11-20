@@ -6,6 +6,7 @@ description: "Empire at War Edit Lua debugger: breakpoints, call stack, locals, 
 import { Aside } from '@astrojs/starlight/components';
 import Ref from '../../../components/Ref.astro';
 import DebuggerAttributes from '../../../components/DebuggerAttributes.astro';
+import DebuggerLaunchJson from '../../../components/DebuggerLaunchJson.astro';
 
 The debug type **Empire at War Lua** in Run and Debug connects to the Lua debug server of a
 debug build of the game.
@@ -28,26 +29,10 @@ You need a debug build of the game with its Lua debug server running. Retail bui
 ### Configuration
 
 Press `F5` in a Lua file to attach with the defaults that the attribute table lists. To set up
-the debugger by hand, add configurations to `launch.json`:
+the debugger by hand, add configurations to `launch.json`. These are the ones VS Code writes for
+a new file; set `program` to the debug build's executable before you launch:
 
-```json
-{
-  "version": "0.2.0",
-  "configurations": [
-    {
-      "type": "eaw-lua",
-      "request": "attach",
-      "name": "Attach to Empire at War (Lua)"
-    },
-    {
-      "type": "eaw-lua",
-      "request": "launch",
-      "name": "Launch Empire at War (Lua)",
-      "program": "<the debug StarWarsI.exe>"
-    }
-  ]
-}
-```
+<DebuggerLaunchJson />
 
 <DebuggerAttributes />
 
@@ -83,8 +68,8 @@ The extension reports these limits rather than hiding them:
 - Locals are the names found in scope at the stopped line
   - Upvalues resolve to the global of the same name
   - Numbers are reported as integers
-- Tables show as `table: 0x...` without children unless `unsafeTableExpansion` is on
-  - The game is reported to crash on member text of 255 bytes or more
+- Tables show as `table: 0x...` without children unless `unsafeTableExpansion` is on (risks in
+  its row of the attribute table)
 
 For connection problems, see [Troubleshooting](/editor/troubleshooting/#debugger).
 

@@ -1,0 +1,18 @@
+---
+/**
+ * The launch.json that VS Code writes for the Lua debugger: the pinned extension manifest's
+ * `initialConfigurations`, names resolved from package.nls.json. Nothing when the manifest has none.
+ */
+import { Code } from '@astrojs/starlight/components';
+import { getSiteModel } from '../model/build-context';
+
+interface Props {
+  /** Overrides the pinned release's configurations; for tests. */
+  configurations?: Record<string, unknown>[];
+}
+
+const configurations =
+  Astro.props.configurations ?? (await getSiteModel()).extension?.debugger?.initialConfigurations ?? [];
+const json = JSON.stringify({ version: '0.2.0', configurations }, null, 2);
+---
+{configurations.length > 0 && <Code code={json} lang="json" title="launch.json" />}
