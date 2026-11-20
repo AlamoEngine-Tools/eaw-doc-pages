@@ -849,12 +849,12 @@ No parameters. Never used. There are game constants entries that look like confi
 ---
 ### LINK_TACTICAL
 * Parameter 1: Planet (required)
-* Parameter 2: SPACE/LAND (required)
+* Parameter 2: SPACE/LAND (required; GROUND is accepted as LAND)
 * Parameter 3: Faction (Attacker; required)
 * Parameter 4: Map file name (required)
 * Parameter 5: Faction (Defender; required)
 * Parameter 6: Hero unit type (optional)
-* Parameter 7: Script name (optional)
+* Parameter 7: Story plot file of the battle (optional; vanilla: `Story_Plots_Empire_ActIV_M10_SPACE.xml`)
 * Parameter 8: 1/0 (Use sandbox units; only for the player; optional, default 0)
 
     Only a human player's units are carried into the battle; an AI side never gets its sandbox units.
