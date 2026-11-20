@@ -60,10 +60,11 @@ committed. The XML editing tutorial makes each one and fixes it.
 
 - **Starts from:** `finished`.
 - **Edits:** open `Campaign_Endor_Bigger` in the Campaign Editor view; follow `Rebels_Arrive_Endor` ->
-  `Ewoks_Notice` -> `Battle_Of_Endor_Again` and the battle portal into `Story_Endor_Bigger_Land.xml`; simulate to the
-  battle's decision and lose it, so `Battle_Of_Endor_Again_Lost` fires `Ewoks_Grow_Further` (won, the battle's
-  `Endor_Bigger_Victory` sets `ENDOR_BIGGER_WON` and `Battle_Of_Endor_Again_Won` hears the flag); in Edit mode, drop
-  one event on the won branch and save.
+  `Ewoks_Notice` -> `Endor_Scoreboard_Zeroed` (sets `ENDOR_BIGGER_WON` to 0) -> `Battle_Of_Endor_Again` and the
+  battle portal into `Story_Endor_Bigger_Land.xml`; simulate to the battle's decision and lose it, so
+  `Battle_Of_Endor_Again_Lost` fires `Ewoks_Grow_Further` (won, the battle's `Endor_Bigger_Victory` increments
+  `ENDOR_BIGGER_WON` and `Battle_Of_Endor_Again_Won` hears the flag); in Edit mode, drop one event on the won branch
+  and save.
 - **Ends at:** `finished` plus the new event; reverted afterwards.
 
 ## Model preview

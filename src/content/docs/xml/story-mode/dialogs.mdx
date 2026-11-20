@@ -1,6 +1,6 @@
 ---
 title: "Story dialogs"
-description: "Empire at War story dialogs: the dialog and chapter tags of an event, the story log, planet variables in dialog text, and the text format of a story dialog file, with an example chapter."
+description: "Empire at War story dialogs: the dialog and chapter tags of an event, the story log, planet variables in dialog text, where story dialog files live, and their text format, with an example chapter."
 ---
 
 import Ref from '../../../../components/Ref.astro';
@@ -25,6 +25,14 @@ text file, not XML, divided into chapters.
 ```
 
 This opens `SampleStory` at chapter 0.
+
+## Where dialog files live
+
+Both games keep their story dialog files in `Data/Scripts/Story/`, beside the story Lua scripts:
+85 files in Empire at War and 92 in Forces of Corruption, each named `Dialog_*.txt`. Put the
+dialog files of your mod in its own `Data/Scripts/Story/`. `Story_Dialog` gives the file name
+without the `.txt`; the shipped events write `Dialog_E_FocusDemo` for the file
+`Dialog_e_focusdemo.txt`.
 
 ## The story log
 

@@ -50,7 +50,7 @@ No game file is copied. The mod holds new files only and reaches everything else
 | `Data/XML/CampaignFiles.xml`                        | The game's campaign registry plus `Campaigns_Endor_Bigger.xml`             | finished     |
 | `Data/XML/Campaigns_Endor_Bigger.xml`               | `Campaign_Endor_Bigger` (Rebel, galactic)                                  | finished     |
 | `Data/XML/Story_Plots_Endor_Bigger.xml`             | The campaign's plot                                                        | finished     |
-| `Data/XML/Story_Endor_Bigger.xml`                   | Galactic events: arrival, the Ewoks, the battle, its outcome               | finished     |
+| `Data/XML/Story_Endor_Bigger.xml`                   | Galactic events: arrival, the Ewoks, the win flag, the battle, its outcome | finished     |
 | `Data/XML/Story_Plots_Endor_Bigger_Land.xml`        | The battle's plot, with its script                                         | finished     |
 | `Data/XML/Story_Endor_Bigger_Land.xml`              | The battle's events: the script's notification, the victory flag           | finished     |
 | `Data/Scripts/Story/Story_Endor_Bigger.lua`         | Battle script: `Waiting`, `Enlarging`, `Done`                              | finished     |

@@ -48,7 +48,7 @@ The showcase links a land battle at Endor once the Ewoks have joined:
 	<Reward_Param6></Reward_Param6>
 	<Reward_Param7>Story_Plots_Endor_Bigger_Land.xml</Reward_Param7>
 	<Reward_Param8>1</Reward_Param8>
-	<Prereq>Ewoks_Notice</Prereq>
+	<Prereq>Endor_Scoreboard_Zeroed</Prereq>
 </Event>
 ```
 
@@ -57,14 +57,32 @@ The showcase links a land battle at Endor once the Ewoks have joined:
 
 ## Reporting the outcome
 
-The battle's plot and the galactic plots don't share prerequisites, because prerequisites name
-events of the same plot file. They share flags, and the galactic plot hears about a loss through
-its own event.
+Each game mode runs a story of its own, so the battle's plot and the galactic plots are apart while
+the battle lasts. They share flags, and the galactic plot hears about a loss through its own
+event.
 
 ### A win
 
+`INCREMENT_FLAG` counts only on a flag that exists; on any other flag the game reports an error.
+Create the flag in the galactic plot before the battle starts. The showcase sets it to `0` right
+before the link, which then takes this event as its prerequisite:
+
+```xml
+<!--
+	Nobody has won at Endor yet, and the game wants that in writing: INCREMENT_FLAG refuses to
+	count on a flag that SET_FLAG never created.
+-->
+<Event Name="Endor_Scoreboard_Zeroed">
+	<Event_Type>STORY_TRIGGER</Event_Type>
+	<Reward_Type>SET_FLAG</Reward_Type>
+	<Reward_Param1>ENDOR_BIGGER_WON</Reward_Param1>
+	<Reward_Param2>0</Reward_Param2>
+	<Prereq>Ewoks_Notice</Prereq>
+</Event>
+```
+
 In the battle's plot, [`STORY_VICTORY`](/xml/story-events-and-rewards/#story_victory) triggers when
-the faction in Param 1 wins. Give it a flag reward, and give it no prerequisite:
+the faction in Param 1 wins. Give it the flag reward, and give it no prerequisite:
 
 ```xml
 <!-- Reports a Rebel win to the galactic plot (Battle_Of_Endor_Again_Won). -->
@@ -79,8 +97,7 @@ the faction in Param 1 wins. Give it a flag reward, and give it no prerequisite:
 
 Back in the galaxy, a [`STORY_FLAG`](/xml/story-events-and-rewards/#story_flag) event waits for
 the flag; [Comparing a flag](/xml/story-mode/flags-and-branches/#comparing-a-flag) shows the
-showcase's. `INCREMENT_FLAG` expects the flag to exist, so for a flag that nothing has set before
-the battle, [`SET_FLAG`](/xml/story-events-and-rewards/#set_flag) to `1` is the safer reward.
+showcase's.
 
 ### A loss
 

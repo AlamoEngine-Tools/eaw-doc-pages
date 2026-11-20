@@ -35,11 +35,12 @@ type page lists every tag with its value type.
 | Order | `Prereq`, `Perpetual`, `Branch` | This page, [Flags and branches](/xml/story-mode/flags-and-branches/) |
 | Dialog | `Story_Dialog`, `Story_Chapter`, `Story_Tag`, `Story_Var`, `Story_Dialog_Popup` | [Story dialogs](/xml/story-mode/dialogs/) |
 
-Write the tags in this order: `Event_Type`, the event parameters, `Event_Filter`, `Reward_Type`,
-the reward parameters, `Prereq`, `Story_Dialog`, `Story_Chapter`, `Story_Tag`, `Story_Var`,
-`Branch`, `Perpetual`, `Multiplayer`, `Story_Dialog_Popup`. Petroglyph's document warns that an
-event with its tags in another order may not work. Empire at War Edit inserts new tags in this
-order when you edit the story graph.
+The order of the tags in an event doesn't matter. The game stores each tag of the block in a field
+of its own and builds the event from those fields once it has read the whole block. Empire at War
+Edit inserts new tags in this order when you edit the story graph: `Event_Type`, the event
+parameters, `Event_Filter`, `Reward_Type`, the reward parameters, `Prereq`, `Story_Dialog`,
+`Story_Chapter`, `Story_Tag`, `Story_Var`, `Branch`, `Perpetual`, `Multiplayer`,
+`Story_Dialog_Popup`.
 
 ## Parameters
 
@@ -101,8 +102,11 @@ armed:
 This event is armed once `Event_A` and `Event_B` have both triggered, or once `Event_C` has. In
 C-style notation: `(Event_A && Event_B) || Event_C`.
 
-A prerequisite names an event of the same plot file. Empire at War Edit reports a prerequisite
-that names an event in another file, because the game doesn't see it there.
+Name events of the same plot file. Empire at War Edit reports a prerequisite that names an event
+in another file; how the game treats such a prerequisite hasn't been measured. To make events of
+two plots depend on each other, use a [story flag](/xml/story-mode/flags-and-branches/#story-flags)
+or [`TRIGGER_EVENT`](/xml/story-events-and-rewards/#trigger_event), which reaches every plot of
+the current game mode.
 
 ## Filters
 
@@ -139,13 +143,21 @@ Some parameters look like filters but are their own kind:
   [`STORY_CHECK_DESTROYED`](/xml/story-events-and-rewards/#story_check_destroyed) takes one of the
   `DESTROY_*` values, such as `DESTROY_ALL_UNITS`.
 
-The StoryParser type also has an <Ref kind="xmlTag" name="Event_Filter" /> tag. Put the filter in
-the parameter the card names instead.
+The StoryParser type also has an <Ref kind="xmlTag" name="Event_Filter" /> tag. The game reads it
+and never uses it, so put the filter in the parameter the card names instead.
 
 ## The plot's local player
 
-Each plot belongs to one player, the player of the faction whose story tag loaded it. "Friendly"
-in a filter means this player, and so does "the local player" on the cards. A few events and
+Each plot belongs to one player: the player the campaign definition assigns the plot to.
+
+- A galactic plot belongs to the player of the faction whose story tag in the campaign names its
+  manifest; see [From the campaign to the manifest](/xml/story-mode/plots/#from-the-campaign-to-the-manifest).
+- A battle's plot belongs to the same player as the galactic plot that started the battle, with
+  [`LINK_TACTICAL`](/xml/story-events-and-rewards/#link_tactical),
+  [`STORY_LAND_TACTICAL`](/xml/story-events-and-rewards/#story_land_tactical), or
+  [`STORY_SPACE_TACTICAL`](/xml/story-events-and-rewards/#story_space_tactical).
+
+"Friendly" in a filter means this player, and so does "the local player" on the cards. A few events and
 rewards act for this player only, whatever their names suggest:
 
 - [`STORY_SELECT_UNIT`](/xml/story-events-and-rewards/#story_select_unit) triggers only when the
