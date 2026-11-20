@@ -3,8 +3,6 @@ title: "Setup"
 description: "Empire at War Edit setup: the mod folder, the .pgproj project file and its keys, several projects in one window, and upgrading from 0.1.x."
 ---
 
-import { Steps } from '@astrojs/starlight/components';
-import Capture from '../../../components/Capture.astro';
 import PgprojKeys from '../../../components/PgprojKeys.astro';
 import Ref from '../../../components/Ref.astro';
 
@@ -116,45 +114,3 @@ A `.pgproj` in the old shape fails to load with a notification naming this fix.
 **Cached indexes.** Delete `.aetswg` next to every `.pgproj` and `%USERPROFILE%\.aetswg\`, then run
 <Ref kind="editorCommand" name="EaWEdit: Restart LSP Server" />. The server rebuilds both
 automatically.
-
-## Tutorial
-
-Open [Steve's Ewok Mod](/eaw-edit/#tutorials) for the first time and let the extension write its
-project file.
-
-<Steps>
-
-1. Download [`StevesEwokMod-start.zip`](/downloads/StevesEwokMod-start.zip) and unzip it. Delete
-   `StevesEwokMod.pgproj`, so the folder is a mod without a project file.
-
-2. In VS Code, open the `StevesEwokMod` folder. It has a `Data/XML` folder, so the language
-   server starts and the extension offers a project file.
-
-3. Select **Create project file**. The extension writes `StevesEwokMod.pgproj` from what the
-   folder holds and opens it.
-
-   <Capture id="setup/project-offer" alt="The Create project file and Not for this folder buttons in a notification over the Ewok mod's folder" caption="Project file offer" />
-
-4. Check `game`. The mod is for Empire at War, so it reads `eaw`.
-
-5. Add what the later tutorials need: the `scripts` directory and the `localisation` node. The
-   start state has neither folder yet, so the extension didn't list them.
-
-   ```json
-   "directories": {
-     "xml": ["Data/XML"],
-     "scripts": ["Data/Scripts"]
-   },
-   "localisation": {
-     "type": "CSV",
-     "directory": "Data/Text"
-   },
-   ```
-
-6. Save the file and run <Ref kind="editorCommand" name="EaWEdit: Reload Mod Project" />.
-
-7. Open the Problems panel with `Ctrl+Shift+M`. On the first start, the server downloads the
-   Empire at War baseline and scans the mod; diagnostics follow. Each one names its id in the Code
-   column. Select a diagnostic to open its line.
-
-</Steps>

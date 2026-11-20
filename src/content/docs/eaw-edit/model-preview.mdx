@@ -3,7 +3,6 @@ title: "Model Preview"
 description: "Empire at War Edit model preview: ALO models and ALA animations, the assembled unit with hardpoints, turrets, and firing arcs, particles, and shaders."
 ---
 
-import { Steps } from '@astrojs/starlight/components';
 import Capture from '../../../components/Capture.astro';
 import Ref from '../../../components/Ref.astro';
 
@@ -68,28 +67,3 @@ from its XML.
   <Ref kind="editorSetting" name="aet-eaw-edit.features.preview.energyPool" chip icon={false} />,
   a development setting, off on purpose. The engine implements it, but the shipped game disables it
 - **Not covered**: sounds and animation SFX maps. AloViewer remains the tool for those
-
-## Tutorial
-
-Look at the Ewok mod's walker as the game assembles it, then shoot at it. The walker is a variant
-of the game's captured AT-ST, so its model, hardpoints, and turret come from the game install.
-Start from [`StevesEwokMod-finished.zip`](/downloads/StevesEwokMod-finished.zip).
-
-<Steps>
-
-1. Open `Data/XML/GroundVehicles_Ewoks.xml`. Above `AT_ST_Walker_Ewok_Crewed`, select the code
-   lens **Preview Assembled Unit**.
-
-2. The walker opens with its hardpoints on their attachment bones. Turn the turret by its handle
-   and turn on the firing arcs.
-
-   <Capture id="model-preview/assembled" alt="The Ewok-crewed AT-ST assembled with its hardpoints, the turret turned by its handle, and the firing arcs on" caption="Assembled unit" />
-
-3. Switch to the Gameplay lens. Pick an attacker and its weapon, then destroy a hardpoint. Damage
-   smoke rises from it, and the damage log names the armour type of each hit.
-
-   <Capture id="model-preview/gameplay" alt="The Gameplay lens on the walker: an attacker's weapon, a destroyed hardpoint with smoke, and the damage log" caption="Gameplay lens" />
-
-4. Repair the hardpoint to return the walker to its full state.
-
-</Steps>

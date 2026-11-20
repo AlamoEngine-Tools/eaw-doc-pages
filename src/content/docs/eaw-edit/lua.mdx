@@ -3,8 +3,6 @@ title: "Lua Editing"
 description: "Empire at War Edit Lua features: string-argument completion, the engine stubs, one Lua state per script, Lua 5.0 checks, and the bundled Lua analyzer."
 ---
 
-import { Steps } from '@astrojs/starlight/components';
-import Capture from '../../../components/Capture.astro';
 import Ref from '../../../components/Ref.astro';
 import HoverPreview from '../../../components/HoverPreview.astro';
 
@@ -104,86 +102,5 @@ server, which mirrors the open scripts to the analyzer and merges both answers.
 With thanks to CppCXY and the [EmmyLua](https://github.com/EmmyLuaLs/emmylua-analyzer-rust)
 contributors, for the analyzer this extension ships unmodified. Its licence is in
 `ThirdPartyNotices.txt`.
-
-## Tutorial
-
-Write the story script of the Ewok mod's land battle: it waits for the first Ewok on the map and
-tells the battle's plot. Start from
-[`StevesEwokMod-finished.zip`](/downloads/StevesEwokMod-finished.zip) and delete
-`Data/Scripts/Story/Story_Endor_Bigger.lua`. The battle's plot manifest,
-`Story_Plots_Endor_Bigger_Land.xml`, still names the script in `Lua_Script`.
-
-<Steps>
-
-1. Create `Data/Scripts/Story/Story_Endor_Bigger.lua` and require the game's state machine and
-   story libraries. Inside the quotes, completion offers the module names.
-
-   ```lua
-   require("PGStateMachine")
-   require("PGStoryMode")
-   ```
-
-2. Register three states in <Ref kind="luaEntryPoint" name="Definitions" chip icon={false} />,
-   the entry point the game calls when it sets up the script:
-
-   ```lua
-   function Definitions()
-   	Define_State("Waiting", State_Waiting)
-   	Define_State("Enlarging", State_Enlarging)
-   	Define_State("Done", State_Done)
-   end
-   ```
-
-   Until the three functions exist, the server reports each registration: what it registers isn't
-   a function yet.
-
-3. Write the first state. Inside the quotes of `Find_First_Object`, type `Ewok`: completion lists
-   the game objects of that name, the mod's variants among them. Pick `Ewok_Hunter`.
-
-   ```lua
-   function State_Waiting(message)
-   	if message == OnUpdate then
-   		local ewok = Find_First_Object("Ewok_Hunter")
-   		if TestValid(ewok) then
-   			Set_Next_State("Enlarging")
-   		end
-   	end
-   end
-   ```
-
-   <Capture id="lua/completion" alt="Completion inside Find_First_Object listing Ewok_Hunter and its variants" caption="Completion of a game object name in Lua" />
-
-4. Hover over `message` in `State_Waiting`. Its type is the state message: `OnEnter`, `OnUpdate`,
-   or `OnExit`. Inside `Set_Next_State`, completion offers the three state names, and a name you
-   didn't register is a diagnostic.
-
-   <Capture id="lua/state-machine" alt="Hover on a state handler's message parameter, typed OnEnter, OnUpdate, or OnExit" caption="State machine hover" />
-
-5. Hover over `TestValid`. The engine's card comes first, then the analyzer's answer.
-
-   <Capture id="lua/analyzer-hover" alt="Hover on TestValid with the engine card above the analyzer's signature" caption="Engine card and analyzer hover" />
-
-6. Write the other two states. The text key completes from the mod's text file, and
-   `EWOKS_ENLARGED` is the id the battle's plot waits for:
-
-   ```lua
-   function State_Enlarging(message)
-   	if message == OnEnter then
-   		Game_Message("TEXT_STORY_ENDOR_BIGGER_EWOKS_ENLARGED")
-   		Story_Event("EWOKS_ENLARGED")
-   		Set_Next_State("Done")
-   	end
-   end
-
-   function State_Done(message)
-   end
-   ```
-
-7. Open `Data/XML/Story_Endor_Bigger_Land.xml` and press `F12` on `EWOKS_ENLARGED` in the
-   `STORY_AI_NOTIFICATION` event. The script opens at its `Story_Event` call.
-
-</Steps>
-
-The script now matches the finished state, except for its comments and debug messages.
 
 <HoverPreview />

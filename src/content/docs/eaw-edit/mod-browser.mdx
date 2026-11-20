@@ -3,8 +3,6 @@ title: "Mod Browser"
 description: "Empire at War Edit Mod Browser: a read-only view of the game data, assets, scripts, and schema, with a rail, paged lists, relations, and preview tiles."
 ---
 
-import { Steps } from '@astrojs/starlight/components';
-import Capture from '../../../components/Capture.astro';
 import Ref from '../../../components/Ref.astro';
 
 The Mod Browser lists what the project indexes, by type, with each entry's relations and a
@@ -82,32 +80,3 @@ preview. It's read-only.
   - Preview on its model (an animation, with its model's clip selected)
   - Reveal in File Explorer
   - Copy name
-
-## Tutorial
-
-Find every object of the Ewok mod and the game that uses one armour type, and follow Steve's
-`Ewok_Hunter` from the list to its definition. Start from
-[`StevesEwokMod-finished.zip`](/downloads/StevesEwokMod-finished.zip).
-
-<Steps>
-
-1. Run <Ref kind="editorCommand" name="EaWEdit: Open Mod Browser" />.
-
-2. Under Schema, open the enum `ArmorType` and select its value `Armor_Infantry`. The value lists
-   the objects using it, from the game and the mod.
-
-   <Capture id="mod-browser/schema" alt="The Schema outline with the ArmorType enum open and Armor_Infantry listing the objects that use it" caption="An enum value and its users" />
-
-3. Under Game Data, open the game objects list and type `Ewok` in the name column's filter. The
-   list shows each object once, as the definition the game uses, with its origin.
-
-   <Capture id="mod-browser/list" alt="The game objects list filtered to Ewok, with the origin column showing the mod for Ewok_Hunter and Game for the others" caption="A filtered list" />
-
-4. Double-click `Ewok_Hunter`. Its origin is the mod, and it overrides the game's definition. The
-   tiles show its header, its problems, its encyclopedia card, and its references.
-
-   <Capture id="mod-browser/entry" alt="The entry of Ewok_Hunter: header with the mod as origin and the game's definition it overrides, problems, encyclopedia card, and references" caption="An entry's tiles" />
-
-5. Press `F12`. `GroundIndigenous_Ewoks.xml` opens at Steve's definition.
-
-</Steps>

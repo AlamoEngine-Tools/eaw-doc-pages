@@ -3,8 +3,7 @@ title: "Lua Debugger"
 description: "Empire at War Edit Lua debugger: breakpoints, call stack, locals, watches, and the Debug Console in the running game, plus launch and attach settings."
 ---
 
-import { Aside, Steps } from '@astrojs/starlight/components';
-import Capture from '../../../components/Capture.astro';
+import { Aside } from '@astrojs/starlight/components';
 import Ref from '../../../components/Ref.astro';
 import DebuggerAttributes from '../../../components/DebuggerAttributes.astro';
 import DebuggerLaunchJson from '../../../components/DebuggerLaunchJson.astro';
@@ -80,36 +79,3 @@ For connection problems, see [Troubleshooting](/eaw-edit/troubleshooting/#debugg
 EaWX, whose [`eaw-lua-debugger`](https://github.com/andrewfullard/eaw-lua-debugger), a Python
 client, documented the game's Lua debug server protocol. This debugger is built on that
 description.
-
-## Tutorial
-
-Stop the Ewok mod's battle script when the first Ewok appears. You need the game's debug build.
-Start from [`StevesEwokMod-finished.zip`](/downloads/StevesEwokMod-finished.zip), unzipped to a
-path without spaces.
-
-<Steps>
-
-1. Open `Data/Scripts/Story/Story_Endor_Bigger.lua` and set a breakpoint on
-   `Set_Next_State("Enlarging")` in `State_Waiting`.
-
-2. In Run and Debug, create `launch.json` with the **Empire at War Lua** configurations and set
-   `program` to the debug build's executable. Start the launch configuration. The game starts with
-   `MODPATH=` set to the mod.
-
-3. Start Galactic Conquest **Endor, Bigger** as the Rebel Alliance and move a unit to Endor. The
-   Ewoks join, and the land battle at Endor starts with the battle script attached.
-
-4. When the first Ewok appears on the map, the game stops at the breakpoint. The call stack shows
-   `State_Waiting`, the Variables view shows `ewok`, and the **Lua Scripts** view lists the script
-   with its threads.
-
-   <Capture id="lua-debugger/breakpoint" alt="The battle script stopped in State_Waiting, with the call stack, the ewok local, and the Lua Scripts view" caption="Stopped at a breakpoint" />
-
-5. In the Debug Console, evaluate `tostring(ewok)`. The console runs it in the stopped script.
-
-   <Capture id="lua-debugger/console" alt="The Debug Console evaluating tostring(ewok) in the stopped battle script" caption="Debug Console in a stopped script" />
-
-6. Continue with `F5`. The script moves to `Enlarging` and sends `EWOKS_ENLARGED` to the battle's
-   plot.
-
-</Steps>

@@ -3,8 +3,6 @@ title: "XML Editing"
 description: "Empire at War Edit XML features: completion, hover, diagnostics, navigation, rename, code lens, variant inheritance, and formatting."
 ---
 
-import { Steps } from '@astrojs/starlight/components';
-import Capture from '../../../components/Capture.astro';
 import Ref from '../../../components/Ref.astro';
 import HoverPreview from '../../../components/HoverPreview.astro';
 
@@ -120,85 +118,5 @@ reads changes.
   refuses a changed result
 - **Vanilla**: all 993 well-formed shipped files format with unchanged diagnostics and line
   endings. A second pass changes nothing
-
-## Tutorial
-
-Add two bigger Ewoks to [Steve's Ewok Mod](/eaw-edit/#tutorials) as variants of his `Ewok_Hunter`,
-give them a walker and a company, then break the file in four ways and repair it. Start from
-[`StevesEwokMod-start.zip`](/downloads/StevesEwokMod-start.zip).
-
-<Steps>
-
-1. Open `Data/XML/GroundIndigenous_Ewoks.xml`. Below Steve's `Ewok_Hunter`, start a new unit:
-
-   ```xml
-   <Indigenous_Unit Name="Ewok_Hunter_Even_Huger">
-   	<Variant_Of_Existing_Type></Variant_Of_Existing_Type>
-   </Indigenous_Unit>
-   ```
-
-2. Inside `Variant_Of_Existing_Type`, type `Ewok_`. Completion lists the objects of that name from
-   the mod and the game. Pick `Ewok_Hunter`.
-
-   <Capture id="xml/completion" alt="Completion inside Variant_Of_Existing_Type listing Ewok_Hunter, Ewok_Hunter_B, and other Ewok objects from the mod and the game" caption="Completion of a game object name" />
-
-3. Add `<Scale_Factor>` and hover over the tag name. The hover shows the tag's value type, its
-   description, and its owner.
-
-   <Capture id="xml/hover" alt="Hover on Scale_Factor showing its float type, description, and owning type" caption="Hover on a tag" />
-
-4. Set the value and add Steve's kind of comment:
-
-   ```xml
-   <!-- Steve was being cautious -->
-   <Scale_Factor>8.0</Scale_Factor>
-   ```
-
-5. `Ctrl+Click` on `Ewok_Hunter` in `Variant_Of_Existing_Type`. The definition the game uses opens:
-   Steve's, above. `Shift+F12` lists every reference to it, the game's own variants included.
-
-   <Capture id="xml/definition" alt="Go to definition from Variant_Of_Existing_Type to Steve's Ewok_Hunter, then the references list" caption="Go to definition and references" />
-
-6. With the caret in the new unit, run
-   <Ref kind="editorCommand" name="EaWEdit: Show Effective Object (Variant Inheritance)" />. The
-   merged XML opens beside it: every tag of `Ewok_Hunter`, with `Scale_Factor` at 8.0.
-
-   <Capture id="xml/effective-object" alt="The merged XML of Ewok_Hunter_Even_Huger beside its source, with Scale_Factor 8.0" caption="Effective object of a variant" />
-
-7. Add `Ewok_Chief_Absolute_Unit` the same way: a variant of `Ewok_Hunter` with `Scale_Factor` 6.0,
-   and `Tactical_Health` 150000 under the comment `For when 15000 is not enough`.
-
-8. From [`StevesEwokMod-finished.zip`](/downloads/StevesEwokMod-finished.zip), copy
-   `GroundVehicles_Ewoks.xml` and `GroundCompanies_Ewoks.xml` into `Data/XML`. Register both in
-   `Data/XML/GameObjectFiles.xml`: the vehicles after `GroundVehicles.xml`, which defines their
-   parent, and the company after `GroundCompaniesIndigenous.xml`.
-
-9. Back in `GroundIndigenous_Ewoks.xml`, the code lens above each unit counts its references.
-   `Ewok_Hunter_Even_Huger` now has them from the company's `Company_Units`.
-
-   <Capture id="xml/code-lens" alt="Reference counts above Ewok_Hunter, Ewok_Hunter_Even_Huger, and Ewok_Chief_Absolute_Unit" caption="Reference counts" />
-
-10. On `Ewok_Hunter_Even_Huger`, press `F2` and type a new name. The preview lists the edits in
-    both files. Apply it, then rename it back.
-
-    <Capture id="xml/rename" alt="Rename of Ewok_Hunter_Even_Huger previewing the edits in GroundIndigenous_Ewoks.xml and GroundCompanies_Ewoks.xml" caption="Rename across files" />
-
-11. Break the file one way at a time. Read each problem in the Problems panel, then fix it with
-    `Ctrl+.`:
-    - Spell the tag `<Scale_Facter>`. The diagnostic suggests the tag's name.
-    - Set `<Tactical_Health>a lot</Tactical_Health>`. The value isn't a number.
-    - Add `<Death_SFXEvent_Start_Die>SFX_Ewok_Roar_Louder</Death_SFXEvent_Start_Die>`. No sound
-      event of that name exists.
-
-12. Delete the end tags `</Indigenous_Unit>` of both variants. The game would drop the whole file,
-    so the server reports one error, where the game's reader stops. Open the lightbulb and select
-    **Fix all repairable XML structure problems in this file**. The end tags come back where the
-    file shows each element ends.
-
-    <Capture id="xml/fix-all" alt="Fix all repairable XML structure problems restoring two deleted end tags in GroundIndigenous_Ewoks.xml" caption="Fix all on an element left open" />
-
-</Steps>
-
-The mod's XML now matches the finished state.
 
 <HoverPreview />
