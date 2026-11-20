@@ -1,7 +1,7 @@
 /**
  * Starlight route middleware. Pages of the Empire at War Edit manual (`/eaw-edit/...`) carry the
  * product's name in the search title instead of the site's: `Lua debugger | Empire at War Edit`
- * rather than `Lua debugger | Empire at War modding documentation`. The visible heading stays
+ * rather than `Lua debugger | Empire at War Modding Documentation`. The visible heading stays
  * short. The manual's own front page keeps the site's name, since its heading is the product's.
  */
 import { defineRouteMiddleware, type StarlightRouteData } from '@astrojs/starlight/route-data';

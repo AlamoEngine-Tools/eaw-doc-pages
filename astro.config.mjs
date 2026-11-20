@@ -7,7 +7,7 @@ export default defineConfig({
   site: 'https://aet-sweaw-modding.readthedocs.io',
   integrations: [
     starlight({
-      title: 'Empire at War modding documentation',
+      title: 'Empire at War Modding Documentation',
       favicon: '/aet_icon.png',
       logo: { src: './public/aet_icon.png', alt: 'Alamo Engine Tools' },
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/AlamoEngine-Tools' }],

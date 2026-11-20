@@ -16,7 +16,7 @@ describe('isProductSubpage', () => {
 describe('productHead', () => {
   const head = [
     { tag: 'meta', attrs: { charset: 'utf-8' } },
-    { tag: 'title', content: 'Lua debugger | Empire at War modding documentation' },
+    { tag: 'title', content: 'Lua debugger | Empire at War Modding Documentation' },
     { tag: 'meta', attrs: { property: 'og:title', content: 'Lua debugger' } },
     { tag: 'meta', attrs: { name: 'description', content: 'x' } },
   ] as Parameters<typeof productHead>[0];

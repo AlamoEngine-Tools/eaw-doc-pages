@@ -1,4 +1,4 @@
-# Empire at War modding documentation
+# Empire at War Modding Documentation
 
 Documentation for modding Star Wars: Empire at War and Star Wars: Empire at War: Forces of
 Corruption, published at <https://aet-sweaw-modding.readthedocs.io>. An Astro and Starlight site:
