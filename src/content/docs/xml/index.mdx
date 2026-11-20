@@ -1,31 +1,31 @@
 ---
 title: XML
-description: The game's XML data, the tags the parser reads by owning type, and the engine facts that govern how tag names are matched.
+description: The game's XML data, the tags the parser reads by owning type, and the engine facts on tag-name matching.
 ---
 
 import XmlIndexLists from '../../../components/XmlIndexLists.astro';
 
-The game's data lives in XML: units, factions, campaigns, story plots and much else. These pages
+The game's data lives in XML: units, factions, campaigns, story plots, and much else. These pages
 cover what the parser accepts and how the story system reads its events and rewards.
 
 - [Tags](/xml/tags/): every tag the game parses, by owning type, generated from the schema.
 - [Story events and rewards](/xml/story-events-and-rewards/): every `STORY_*` event type and
-  `Reward_Type` with its parameters, what triggers it, and what was verified on the game.
+  `Reward_Type` with its parameters, what triggers it, and what was verified in the game.
 
 ## Engine facts
 
-The tag reference started from the database map export that shipped with the game's map editor.
-Every tag in it is still parsed by the current release of Forces of Corruption, under the same
-element, and the export's type numbers agree with the current game except where noted here.
-Being parsed does not mean a tag has an effect: a small number of the listed tags are accepted and
-stored but never used by the game.
+The tag reference started from the database map export that shipped with the game's Map Editor.
+The current release of Forces of Corruption still parses every tag in it, under the same element,
+and the export's type numbers agree with the current game except where noted here. Being parsed
+doesn't mean a tag has an effect: the game accepts and stores a small number of the listed tags,
+but never uses them.
 
-Tag names are matched case-insensitively. The story plot manifest tags `Active_Plot`,
-`Suspended_Plot` and `Lua_Script` are read by a separate reader: `Lua_Script` is matched
-case-insensitively, but `Active_Plot` must be written exactly so. Any other spelling of
+The game matches tag names case-insensitively. A separate reader reads the story plot manifest
+tags `Active_Plot`, `Suspended_Plot`, and `Lua_Script`. It matches `Lua_Script`
+case-insensitively, but you must write `Active_Plot` exactly so. Any other spelling of
 `Active_Plot` loads the plot as suspended, so the plot never starts, without an error.
 
-Tags the current release parses that the export does not list:
+Tags the current release parses that the export doesn't list:
 
 - Campaign: `Story_Name`
 - GameConstants: `Master_Decal_Slot_Count`, `Strategic_Command_Bar_Buildable_Row_Count`,

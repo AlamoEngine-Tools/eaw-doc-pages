@@ -5,20 +5,20 @@ description: "How to edit these pages, where the generated content comes from, a
 
 ## Where to edit
 
-- Hand-written pages (tools, XML and Lua concepts, editor set-up): edit or add a Markdown file
+- Hand-written pages (tools, XML and Lua concepts, editor setup): edit or add a Markdown file
   under `src/content/docs/` in the
-  [documentation repository](https://github.com/AlamoEngine-Tools/eaw-doc-pages) and open a pull
+  [documentation repository](https://github.com/AlamoEngine-Tools/eaw-doc-pages), and open a pull
   request. Each such page carries an edit link in its footer that opens its source file.
-- XML tag, type, enum and set pages, and the Lua reference and library pages: generated; edit the
-  YAML and the stubs in the [schema repository](https://github.com/AlamoEngine-Tools/eaw-schema).
+- XML tag, type, enum, and set pages, and the Lua reference and library pages: generated. Edit
+  the YAML and the stubs in the [schema repository](https://github.com/AlamoEngine-Tools/eaw-schema).
   Each generated page links to its source.
-- Diagnostics text: edited in the
+- Diagnostics text: edit it in the
   [language server repository](https://github.com/AlamoEngine-Tools/pg-starwarsgame-lsp).
 
 ## Project
 
-Alamo Engine Tools and contributors; MIT licence. Related repositories in the
-[GitHub organisation](https://github.com/AlamoEngine-Tools):
+Alamo Engine Tools and contributors maintain this site under the MIT licence. The
+[GitHub organisation](https://github.com/AlamoEngine-Tools) holds the related repositories:
 
 | Repository | Holds |
 | --- | --- |
@@ -30,24 +30,24 @@ Alamo Engine Tools and contributors; MIT licence. Related repositories in the
 
 ## Running the site locally
 
-Node 24 or later:
+You need Node 24 or later:
 
 ```sh
 npm install
 npm run dev
 ```
 
-Before a pull request:
+Before you open a pull request, run:
 
 ```sh
 npm run build && npm run check
 ```
 
-`npm run check` type-checks the site, runs the tests and inspects the built `dist/` for dead
-links, missing pages and leaked template strings.
+`npm run check` type-checks the site, runs the tests, and inspects the built `dist/` for dead
+links, missing pages, and leaked template strings.
 
-Prose is checked with [Vale](https://vale.sh) against the Microsoft Writing Style Guide and the
-house style in `styles/AET/`. Install it with `winget install errata-ai.Vale` (Windows) or
+[Vale](https://vale.sh) checks the prose against the Microsoft Writing Style Guide and the house
+style in `styles/AET/`. Install it with `winget install errata-ai.Vale` (Windows) or
 `brew install vale` (macOS), then run:
 
 ```sh
@@ -56,15 +56,15 @@ npm run lint:prose
 
 ## Where generated content comes from
 
-- The schema release is pinned by tag in `sources.json` (`schema.tag`); the build downloads that
-  release of the schema repository and caches it.
+- `sources.json` pins the schema release by tag (`schema.tag`). The build downloads that release
+  of the schema repository and caches it.
 - The diagnostics catalogue is a SARIF file, `data/diagnostics.sarif.json`, generated from the
   language server at the commit named in `sources.json` (`diagnostics.generatedFrom`).
-- A change to either source reaches the site by bumping that entry in `sources.json`.
+- To bring a change in either source to the site, bump that entry in `sources.json`.
 
 ## Text rules
 
 - Labels and headings are nominal: a noun phrase, no sentence.
 - ASCII only in the source text.
-- Every UI string is a `site.` key in `src/content/i18n/en.json`, read through `t()`; no label is
-  written into a component.
+- Every UI string is a `site.` key in `src/content/i18n/en.json`, read through `t()`. Don't write
+  a label into a component.

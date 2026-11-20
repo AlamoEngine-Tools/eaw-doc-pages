@@ -70,3 +70,6 @@ EaW
 [Hh]yperspacing
 [Cc]hokepoint
 (?i)xml
+eaw-doc-pages
+eaw-schema
+eaw-emmyluadoc
