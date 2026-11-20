@@ -23,7 +23,7 @@ checks them against the engine as the game runs them.
   inlay hints. See [Lua analyzer](#lua-analyzer).
 - **Engine surface from measured stubs**: the registered engine functions, the wrapper classes
   with their methods, the standard library the game opens (Lua 5.0: no `math`, `io`, or `os`),
-  and the globals each script host maps in. They're `---@meta` files in the
+  and the globals the game sets for each kind of script. They're `---@meta` files in the
   [schema repository](https://github.com/AlamoEngine-Tools/eaw-schema), documented under
   [Lua](/lua/).
   - String arguments that name a game object, a faction, a sound or music event, a text key, or

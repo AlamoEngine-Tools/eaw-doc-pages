@@ -73,13 +73,15 @@ Setting: <Ref kind="editorSetting" name="aet-eaw-edit.experimental.storyEditing"
 
 Setting: <Ref kind="editorSetting" name="aet-eaw-edit.experimental.storySimulator" chip icon={false} />.
 
-- **Clock**: the campaign runs forward in 1 s ticks by the engine's own event rules: push-based
-  arming, campaign-wide trigger rewards, resets, disables, timers from arming, flag comparisons
-  with the engine's defaults, and speech and movie completions owed to the next tick
+- **Clock**: the campaign runs forward in 1 s ticks and follows the engine's own event rules.
+  These cover push-based arming, campaign-wide trigger rewards, resets, disables, timers from
+  arming, flag comparisons with the engine's defaults, and speech and movie completions, which
+  arrive on the next tick.
 - **World**: a fact table seeded from the campaign XML (planets and owners, units, tech, credits).
   Only rewards and you write to it. Nothing moves, builds, or fights on its own.
-- **Decisions**: every trigger the game would decide is a decision for you: capture a planet,
-  build or destroy a unit, win or lose a battle, send a script event, or assume the trigger met.
+- **Decisions**: you decide every trigger the game would decide, such as capturing a planet,
+  building or destroying a unit, winning or losing a battle, sending a script event, or treating
+  the trigger as met.
   Pickers list what fits the facts first and accept any name.
 - **Battles as their own session**, as the game plays them: the galactic simulation arms the
   galactic listeners only. Entering a battle (from its portal, its row in the dock, or the
@@ -125,7 +127,7 @@ Setting: <Ref kind="editorSetting" name="aet-eaw-edit.experimental.storySimulato
 - **Switches**, at the end of the transport, all on except Break on gates:
   - Break on gates
   - Resume after an answer: play picks itself up once you answer the decision it stopped for.
-    Kept per user.
+    The setting is kept per user.
   - Speech and movies finish on their own: the session's option, changed from the next tick on
     and kept through a rewind
 - **Canvas**: the flow along the edges, fire counts, gate meters on armed timers and flag checks,

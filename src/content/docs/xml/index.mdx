@@ -1,6 +1,6 @@
 ---
 title: XML
-description: The game's XML data, the tags the parser reads by owning type, and the engine facts on tag-name matching.
+description: "The game's XML data: every tag the parser reads, grouped by the type that owns it, and how the game matches tag names."
 ---
 
 import XmlIndexLists from '../../../components/XmlIndexLists.astro';
@@ -8,7 +8,8 @@ import XmlIndexLists from '../../../components/XmlIndexLists.astro';
 The game's data lives in XML: units, factions, campaigns, story plots, and much else. These pages
 cover what the parser accepts and how the story system reads its events and rewards.
 
-- [Tags](/xml/tags/): every tag the game parses, by owning type, generated from the schema.
+- [Tags](/xml/tags/): every tag the game parses, grouped by the type that owns it. Generated from
+  the schema.
 - [Story events and rewards](/xml/story-events-and-rewards/): every `STORY_*` event type and
   `Reward_Type` with its parameters, what triggers it, and what was verified in the game.
 - [Story mode](/xml/story-mode/): how campaigns load plots, how events, prerequisites, and

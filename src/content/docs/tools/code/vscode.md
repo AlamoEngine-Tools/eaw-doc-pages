@@ -3,8 +3,8 @@ title: "VS Code"
 description: "Visual Studio Code with Empire at War Edit, the extension for the game's XML and Lua files, and the general extensions it replaces."
 ---
 
-Visual Studio Code is the source-code editor by Microsoft for Windows, Linux and macOS that
-Empire at War Edit runs in. Download: [code.visualstudio.com](https://code.visualstudio.com).
+Visual Studio Code is Microsoft's source-code editor for Windows, Linux, and macOS, and the
+editor Empire at War Edit runs in.
 
 ## Installation
 
@@ -18,7 +18,7 @@ Empire at War Edit runs in. Download: [code.visualstudio.com](https://code.visua
 
 ## Telemetry
 
-VS Code sends telemetry by default. Off with this line in `settings.json`:
+VS Code sends telemetry by default. To turn it off, add this line to `settings.json`:
 
 ```json
 "telemetry.telemetryLevel": "off"
@@ -32,7 +32,7 @@ The older `"telemetry.enableTelemetry": false` is deprecated and replaced by `te
 
 Empire at War Edit, by Alamo Engine Tools, is the extension and language server built for the
 files of Empire at War and Forces of Corruption: XML and Lua completion, hover, diagnostics,
-navigation and rename, story mode, the localisation editor, model preview and the Lua debugger.
+navigation and rename, story mode, the localisation editor, model preview, and the Lua debugger.
 
 - Marketplace: [`AlamoEngineTools.aet-eaw-edit`](https://marketplace.visualstudio.com/items?itemName=AlamoEngineTools.aet-eaw-edit)
 - Manual: [Empire at War Edit](/eaw-edit/), with the requirements, the setup and every feature
@@ -42,10 +42,11 @@ navigation and rename, story mode, the localisation editor, model preview and th
 General XML and Lua extensions that Empire at War Edit replaces, and the one that stays optional:
 
 - [XML Language Support by Red Hat](https://marketplace.visualstudio.com/items?itemName=redhat.vscode-xml):
-  validates against XSD and DTD, as standard XML, and reports the game's XML as broken where the
-  game reads it. The difference: [XML structure](/eaw-edit/xml/#xml-structure).
+  validates files as standard XML against XSD and DTD, so it reports the game's XML as broken
+  where the game reads it fine. [XML structure](/eaw-edit/xml/#xml-structure) explains the
+  difference.
 - [Lua by sumneko](https://marketplace.visualstudio.com/items?itemName=sumneko.lua) and
   [eaw-emmyluadoc](https://github.com/AlamoEngine-Tools/eaw-emmyluadoc): superseded by the
   [Lua analyzer](/eaw-edit/lua/#lua-analyzer) bundled with the extension and the engine stubs from
   the [schema repository](https://github.com/AlamoEngine-Tools/eaw-schema).
-- Lua formatter, optional: [vscode-lua-format](https://marketplace.visualstudio.com/items?itemName=Koihik.vscode-lua-format).
+- [vscode-lua-format](https://marketplace.visualstudio.com/items?itemName=Koihik.vscode-lua-format): a Lua formatter, still optional.
