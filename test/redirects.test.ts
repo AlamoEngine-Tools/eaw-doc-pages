@@ -21,9 +21,9 @@ test.skipIf(!existsSync(cachedFiles))('the library names are the schema librarie
   expect([...luaLibraries]).toEqual(Object.keys(files.libraries));
 });
 
-test('every redirect is an old /techdoc/ or moved /tools/ URL to a site URL', () => {
+test('every redirect is an old /techdoc/ or moved /tools/ or /xml/ URL to a site URL', () => {
   for (const [from, to] of Object.entries(redirects)) {
-    expect(from).toMatch(/^\/(techdoc|tools)\/(.*\/)?$/);
+    expect(from).toMatch(/^\/(techdoc|tools|xml)\/(.*\/)?$/);
     expect(to).toMatch(/^\/(xml|lua|tools)\/.*$/);
     expect(to.endsWith('/')).toBe(true);
   }
@@ -31,4 +31,8 @@ test('every redirect is an old /techdoc/ or moved /tools/ URL to a site URL', ()
 
 test('the single-page map editor walkthrough URL leads to the map editor section', () => {
   expect(redirects['/tools/eaw/map_editor/']).toBe('/tools/eaw/map-editor/');
+});
+
+test('the single-page 2006 story mode document URL leads to the story mode guide', () => {
+  expect(redirects['/xml/story-mode-2006/']).toBe('/xml/story-mode/');
 });

@@ -105,7 +105,7 @@ const description = truncate(toAscii(t('site.story.describe', { events: formatCo
     <StoryFamilyKey slot="rail" />
     {lead.length > 0 && <div class="lead"><Prose lines={lead.flatMap((l, i) => (i ? ['', ...textLines(l)] : textLines(l)))} /></div>}
     <p class="story-background">
-      <Icon name="open-book" /><a href="/xml/story-mode-2006/">{t('site.story.background', undefined, locals)}</a>
+      <Icon name="open-book" /><a href="/xml/story-mode/">{t('site.story.background', undefined, locals)}</a>
     </p>
     <IndexFilter total={events.length + rewards.length} countKey="site.enum.values" lang={lang} />
     <section data-filter-group>

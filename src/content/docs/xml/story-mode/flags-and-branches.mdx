@@ -1,0 +1,95 @@
+---
+title: "Flags and branches"
+description: "Empire at War story flags (SET_FLAG, INCREMENT_FLAG, STORY_FLAG) and their name rules, branches of events, and the rewards that disable, reset, and trigger events across plots."
+---
+
+import Ref from '../../../../components/Ref.astro';
+
+Prerequisites chain events within one plot file. Flags carry a number between events, plots, and
+battles. Branches group events, so that one reward can switch a whole story arc on or off.
+
+## Story flags
+
+A flag is a named whole number. Three values work with flags:
+
+| Value | Kind | Effect |
+| --- | --- | --- |
+| [`SET_FLAG`](/xml/story-events-and-rewards/#set_flag) | Reward | Creates the flag if needed and sets it to a value |
+| [`INCREMENT_FLAG`](/xml/story-events-and-rewards/#increment_flag) | Reward | Adds a positive or negative amount to an existing flag |
+| [`STORY_FLAG`](/xml/story-events-and-rewards/#story_flag) | Event | Triggers when the flag's value compares true |
+
+The rules for flags:
+
+- All plots share the flags, galactic and tactical alike. A battle's plot can set a flag that a
+  galactic plot waits for; [Tactical battles](/xml/story-mode/tactical-battles/) shows this.
+- Flag names are case-insensitive and cut to 31 characters, so two names that differ only after
+  the 31st character are the same flag.
+- Create a flag with `SET_FLAG` before you increment it. The game reports `INCREMENT_FLAG` on a
+  flag that doesn't exist as an error.
+- Lua's <Ref kind="luaFunction" name="Check_Story_Flag" chip icon={false} /> doesn't see these
+  flags. It reads the separate triggers that
+  [`TRIGGER_AI`](/xml/story-events-and-rewards/#trigger_ai) sets; see [Lua and multiplayer](/xml/story-mode/lua-and-multiplayer/#ai-story-triggers).
+
+### Comparing a flag
+
+`STORY_FLAG` takes the flag name in Param 1, the number in Param 2, and the comparison in Param 3,
+one of the <Ref kind="xmlEnum" name="StoryFlagCompareMethod" chip icon={false} /> values:
+
+- An empty comparison means `EQUAL_TO`.
+- `NOT_EQUAL_TO` is accepted but never triggers the event.
+- Param 1 can list several flags; any one of them that compares true triggers the event.
+
+The showcase's galactic plot waits for the battle's win:
+
+```xml
+<!-- Won: the battle's plot sets ENDOR_BIGGER_WON (Story_Endor_Bigger_Land.xml). -->
+<Event Name="Battle_Of_Endor_Again_Won">
+	<Event_Type>STORY_FLAG</Event_Type>
+	<Event_Param1>ENDOR_BIGGER_WON</Event_Param1>
+	<Event_Param2>1</Event_Param2>
+	<Event_Param3>GREATER_THAN_EQUAL_TO</Event_Param3>
+</Event>
+```
+
+This event has no prerequisite, so it's armed from the start and triggers once the flag
+reaches 1.
+
+## Branches
+
+<Ref kind="xmlTag" name="Branch" /> gives an event a branch name. Give the same name to every event
+of one story arc, and a single reward then acts on all of them:
+
+- [`DISABLE_BRANCH`](/xml/story-events-and-rewards/#disable_branch) disables every event of the
+  branch (Param 2 `1`) or enables them again (`0`).
+- [`RESET_BRANCH`](/xml/story-events-and-rewards/#reset_branch) resets every event and counter of
+  the branch, so that the events can trigger again. With an event name in Param 2, it triggers
+  that event after the reset.
+
+Branches are how a story splits. When the player commits to one path, disable the branch of the
+other:
+
+```xml
+<Event Name="Took_Endor_First">
+	<Event_Type>STORY_CONQUER</Event_Type>
+	<Event_Param1>Endor</Event_Param1>
+	<Reward_Type>DISABLE_BRANCH</Reward_Type>
+	<Reward_Param1>Sullust_Arc</Reward_Param1>
+	<Reward_Param2>1</Reward_Param2>
+</Event>
+```
+
+## Controlling single events
+
+These rewards act on one event by its name:
+
+- [`DISABLE_STORY_EVENT`](/xml/story-events-and-rewards/#disable_story_event) disables an event
+  (Param 2 `1`) or enables it (`0`). With Param 3 set to `1`, it affects every event of that name in
+  all plots; otherwise only the event in the reward's own plot.
+- [`RESET_EVENT`](/xml/story-events-and-rewards/#reset_event) resets an event and its counters, so
+  that it can trigger a second time.
+- [`TRIGGER_EVENT`](/xml/story-events-and-rewards/#trigger_event) forces an event to trigger. It
+  triggers the named event in every plot of the current game mode, including plots that aren't
+  active.
+
+To make an event trigger every time its condition holds, rather than resetting it after each
+time, set <Ref kind="xmlTag" name="Perpetual" /> to `true`.

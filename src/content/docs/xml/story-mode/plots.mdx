@@ -1,0 +1,119 @@
+---
+title: "Plots and manifests"
+description: "How an Empire at War campaign loads its story: the faction story tags of the campaign, the plot manifest with its active and suspended plots and Lua scripts, and the exact spelling the active plot tag needs."
+---
+
+import Ref from '../../../../components/Ref.astro';
+
+A campaign doesn't list its events directly. It names a plot manifest for each faction, and the
+manifest names the plots, the files that hold the events.
+
+## From the campaign to the manifest
+
+A <Ref kind="xmlType" name="Campaign" chip icon={false} /> names the manifest of each playable
+faction in a story tag:
+
+| Tag | Value |
+| --- | --- |
+| <Ref kind="xmlTag" name="Rebel_Story_Name" /> | The manifest file name |
+| <Ref kind="xmlTag" name="Empire_Story_Name" /> | The manifest file name |
+| <Ref kind="xmlTag" name="Underworld_Story_Name" /> | The manifest file name |
+| <Ref kind="xmlTag" name="Story_Name" /> | `Faction, PlotFile` pairs, for any faction, including those without a tag of their own |
+
+The showcase campaign plays the Rebels only:
+
+```xml
+<Starting_Active_Player>Rebel</Starting_Active_Player>
+<Rebel_Story_Name>Story_Plots_Endor_Bigger.xml</Rebel_Story_Name>
+```
+
+Every plot that the manifest loads belongs to that faction's player. Events and rewards that
+speak of the local player mean this player; see
+[The plot's local player](/xml/story-mode/events/#the-plots-local-player).
+
+## The plot manifest
+
+The manifest's root element is `Story_Mode_Plots`. Three tags list what it loads, each as often as
+you need:
+
+| Tag | Value | Effect |
+| --- | --- | --- |
+| <Ref kind="xmlTag" name="Active_Plot" /> | Plot file name, with extension | The plot starts active and responds to the game at once |
+| <Ref kind="xmlTag" name="Suspended_Plot" /> | Plot file name, with extension | The plot starts inactive until an event activates it |
+| <Ref kind="xmlTag" name="Lua_Script" /> | Script name, without extension | A Lua script that loads with the plots |
+
+The showcase's galactic manifest loads one active plot:
+
+```xml
+<Story_Mode_Plots>
+
+	<Active_Plot>Story_Endor_Bigger.xml</Active_Plot>
+
+</Story_Mode_Plots>
+```
+
+### Spelling of the manifest tags
+
+The game reads the manifest with a reader of its own, which doesn't follow the usual rule that tag
+names match case-insensitively:
+
+- Write `Active_Plot` exactly so. Any other spelling, such as `ACTIVE_PLOT` or `Active_plot`, loads
+  the plot as suspended. The plot then never starts, and the game reports no error.
+- `Lua_Script` matches case-insensitively.
+
+See also [Engine facts](/xml/#engine-facts).
+
+## Active and suspended plots
+
+An active plot responds to the game as soon as the manifest loads. A suspended plot waits: its events
+don't respond to the game until an event in an active plot activates it with the
+[`STORY_ELEMENT`](/xml/story-events-and-rewards/#story_element) reward. That reward takes the plot
+file name without its extension.
+
+Use suspended plots for story arcs that start later, so that their events can't trigger early.
+From Lua, <Ref kind="luaFunction" name="Get_Story_Plot" chip icon={false} /> returns a plot as a
+<Ref kind="luaClass" name="StoryPlot" chip icon={false} />, which can activate, suspend, and reset
+it.
+
+## The plot file
+
+A plot's root element is `Story`, and each `Event` element in it is one event of the
+<Ref kind="xmlType" name="StoryParser" chip icon={false} /> type:
+
+```xml
+<Story>
+
+	<!-- Any Rebel unit entering Endor orbit. -->
+	<Event Name="Rebels_Arrive_Endor">
+		<Event_Type>STORY_ENTER</Event_Type>
+		<Event_Param1>Endor</Event_Param1>
+		<Event_Param2>FILTER_FRIENDLY_ONLY</Event_Param2>
+	</Event>
+
+</Story>
+```
+
+An event's name must be unique within its plot file. Two plots can each have an event of the same
+name. [Events and prerequisites](/xml/story-mode/events/) covers the event block.
+
+## Plots of tactical battles
+
+A tactical battle can run its own plot manifest, with its own plots and Lua script. The galactic
+story names that manifest when it starts the battle;
+[Tactical battles](/xml/story-mode/tactical-battles/) covers how. The showcase's battle manifest
+loads the battle's script and plot:
+
+```xml
+<Story_Mode_Plots>
+
+	<Lua_Script>Story_Endor_Bigger</Lua_Script>
+	<Active_Plot>Story_Endor_Bigger_Land.xml</Active_Plot>
+
+</Story_Mode_Plots>
+```
+
+## Checks
+
+Empire at War Edit follows a campaign through its manifests to the plot files and reports
+problems such as duplicate event names and suspended plots that no event activates:
+<Ref kind="diagnostic" name="aetswg-009-*" chip />.

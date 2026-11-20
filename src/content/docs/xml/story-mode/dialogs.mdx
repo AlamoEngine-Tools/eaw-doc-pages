@@ -1,0 +1,94 @@
+---
+title: "Story dialogs"
+description: "Empire at War story dialogs: the dialog and chapter tags of an event, the story log, planet variables in dialog text, and the text format of a story dialog file, with an example chapter."
+---
+
+import Ref from '../../../../components/Ref.astro';
+
+A story dialog is the briefing window that opens when an event triggers: a title, text, an image,
+sound, and movies. The event also runs its reward, if it has one. The dialog itself is a separate
+text file, not XML, divided into chapters.
+
+## Dialog tags of an event
+
+| Tag | Value |
+| --- | --- |
+| <Ref kind="xmlTag" name="Story_Dialog" /> | The dialog file name, without extension |
+| <Ref kind="xmlTag" name="Story_Chapter" /> | The chapter of the file to show, counted from 0 |
+| <Ref kind="xmlTag" name="Story_Tag" /> | A unique name for the entry in the story log |
+| <Ref kind="xmlTag" name="Story_Var" /> | A variable whose value goes into the dialog text |
+| <Ref kind="xmlTag" name="Story_Dialog_Popup" /> | `true` (default) for a window in the middle of the screen |
+
+```xml
+<Story_Dialog>SampleStory</Story_Dialog>
+<Story_Chapter>0</Story_Chapter>
+```
+
+This opens `SampleStory` at chapter 0.
+
+## The story log
+
+`Story_Tag` names the dialog's entry in the player's story log, where the player can read it
+again. Rewards that change the entry name it by this tag.
+
+- With `Story_Dialog_Popup` set to `false`, the dialog doesn't open by itself. The player gets a
+  notice on the radar screen and reads the briefing in the story log.
+- [`STORY_GOAL_COMPLETED`](/xml/story-events-and-rewards/#story_goal_completed) marks the entry of
+  a tag as completed: it stays readable, greyed out.
+- [`REMOVE_STORY_GOAL`](/xml/story-events-and-rewards/#remove_story_goal) removes the entry.
+
+## Planets in the dialog text
+
+[`PICK_PLANET`](/xml/story-events-and-rewards/#pick_planet) stores a planet name under a variable
+name. A dialog shows it through `Story_Var`; tutorial text, such as
+[`SCREEN_TEXT`](/xml/story-events-and-rewards/#screen_text), inserts it where the text line has
+`%s`.
+
+`PICK_PLANET` doesn't pick at random: it takes the first planet, in the game's object order, that
+fulfils its filter.
+
+## The dialog file
+
+A dialog file is a list of chapters. Each chapter starts with a `[CHAPTER n]` heading and holds
+one command per line, which the dialog plays from top to bottom. A line that starts with `#` is a
+comment. The commands are the
+<Ref kind="xmlEnum" name="StoryDialogCommand" chip icon={false} /> values.
+
+- `TEXTCOLOR` colours the next `TEXT` line, in red, green, blue, and alpha values from 0 to 255.
+- `TEXT` and `TITLE` take localisation keys.
+- `WAIT` counts in ticks; in Petroglyph's sample, `WAIT 1000` is one second.
+- `PAUSE 1` pauses the game while the player reads; remember the `PAUSE 0` that ends it.
+
+### Sample chapter
+
+```text
+[CHAPTER 0]
+
+# Window title and mission name
+TITLE TEXT_STORY_TRANSMISSION_17
+TEXTCOLOR 255 255 255 255
+TEXT TEXT_STORY_ENDOR_BIGGER_00
+IMAGE Mon_Mothma.tga
+
+# The briefing, spoken
+WAIT 500
+SFX Button_Press
+NEWLINE 1
+TEXTCOLOR 255 255 255 176
+TEXT TEXT_STORY_ENDOR_BIGGER_01
+
+# One second later, the first task, with the game paused
+WAIT 1000
+PAUSE 1
+SFX Button_Press
+NEWLINE 2
+TEXTCOLOR 255 255 255 176
+TEXT TEXT_STORY_ENDOR_BIGGER_02
+
+# Ten seconds later, the game runs again
+WAIT 10000
+PAUSE 0
+```
+
+Empire at War Edit checks dialog files that your `.pgproj` declares and shows the localised text of
+`TEXT` and `TITLE` lines beside them; see [Dialog scripts](/editor/story/#dialog-scripts).
