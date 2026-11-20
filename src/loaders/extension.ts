@@ -107,7 +107,7 @@ async function readJson(dir: string, file: string): Promise<Json> {
     throw new SchemaFetchError(`extension: ${file} is missing in ${dir}`);
   }
   try {
-    const value = JSON.parse(text.replace(/^﻿/, ''));
+    const value = JSON.parse((text.charCodeAt(0) === 0xfeff ? text.slice(1) : text));
     if (typeof value !== 'object' || value === null) throw new Error('not a JSON object');
     return value as Json;
   } catch (e) {

@@ -89,7 +89,8 @@ jobs:
       # The extension: starts from the base commit again, so each pull request carries one change.
 
       - name: Reset the working tree
-        run: git reset --hard "$GITHUB_SHA"
+        # Only matters after a schema pull request step, which may leave its branch checked out.
+        run:git reset --hard "$GITHUB_SHA"
 
       - name: Bump the extension pin
         id: bump_extension

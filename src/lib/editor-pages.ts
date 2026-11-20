@@ -4,6 +4,7 @@ import type { FactGroup } from '../components/FactsRail.astro';
 import { t } from './i18n';
 import { escapeHtml, inlineHtml } from './inline';
 import type { IndexRow } from './index-table';
+import { sanitizeHtml } from './sanitize-html';
 
 /** Catalogue key of the short word a menu id shows as in the Where column. */
 const WHERE_KEYS: Record<string, string> = {
@@ -78,7 +79,7 @@ export type MarkdownRenderer = (markdown: string) => Promise<string>;
  * (the same heading text repeats across releases).
  */
 export async function renderInline(markdown: string, render: MarkdownRenderer): Promise<string> {
-  const html = (await render(markdown)).trim().replace(/(<h[1-6])\s+id="[^"]*"/g, '$1');
+  const html = sanitizeHtml(await render(markdown)).trim();
   const single = /^<p>([\s\S]*)<\/p>$/.exec(html);
   return single && !single[1].includes('<p>') ? single[1] : html;
 }
@@ -106,7 +107,7 @@ export async function renderReleases(releases: readonly ExtensionRelease[], rend
   const out: RenderedRelease[] = [];
   for (const r of releases) {
     const sections: RenderedRelease['sections'] = [];
-    for (const s of r.sections) sections.push({ ...s, html: (await render(sectionMarkdown(s))).replace(/(<h[1-6])\s+id="[^"]*"/g, '$1') });
+    for (const s of r.sections) sections.push({ ...s, html: sanitizeHtml(await render(sectionMarkdown(s))) });
     out.push({ version: r.version, sections });
   }
   return out;
