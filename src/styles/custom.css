@@ -44,10 +44,14 @@ header.header {
   font-weight: 600;
 }
 
-/* Hand-written prose: an identifier in inline code or a reference never breaks inside the word
-   (density); the line breaks around it. One longer than the column (a setting id at phone width)
-   scrolls inside its own box rather than widening the page; a table scrolls in its container. */
-.sl-markdown-content :is(p, li, td, th) :is(code, .ref-chip):not(pre code) {
+/* Prose in `.sl-markdown-content` (hand-written pages and the upstream Markdown rendered into
+   generated pages: release notes, setting and enum descriptions): an identifier in inline code or
+   a chip never breaks inside the word (density); the line breaks around it. One longer than the
+   column (a setting id at phone width) scrolls inside its own box rather than widening the page;
+   a table scrolls in its container. Block code (`pre code`) is never matched: it keeps
+   `white-space: pre` and scrolls in its `pre`, below. */
+.sl-markdown-content :is(p, li, td, th) code:not(pre code),
+.sl-markdown-content :is(p, li, td, th) .ref-chip {
   white-space: nowrap;
   overflow-wrap: normal;
   max-width: 100%;
@@ -60,4 +64,11 @@ header.header {
 .sl-markdown-content :is(p, li) .ref-chip {
   overflow-x: auto;
   vertical-align: bottom;
+}
+/* A plain `pre` (rendered upstream Markdown; Expressive Code blocks have their own frame) scrolls
+   inside itself instead of widening the page. */
+.sl-markdown-content pre:not(.expressive-code pre) {
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: pre;
 }
