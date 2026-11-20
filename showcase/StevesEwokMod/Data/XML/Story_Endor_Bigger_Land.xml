@@ -10,4 +10,13 @@
 		<Event_Param2>EWOKS_ENLARGED</Event_Param2>
 	</Event>
 
+	<!-- Reports a Rebel win to the galactic plot (Battle_Of_Endor_Again_Won). -->
+	<Event Name="Endor_Bigger_Victory">
+		<Event_Type>STORY_VICTORY</Event_Type>
+		<Event_Param1>Rebel</Event_Param1>
+		<Reward_Type>INCREMENT_FLAG</Reward_Type>
+		<Reward_Param1>ENDOR_BIGGER_WON</Reward_Param1>
+		<Reward_Param2>1</Reward_Param2>
+	</Event>
+
 </Story>

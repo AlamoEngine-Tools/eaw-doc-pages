@@ -52,9 +52,8 @@ committed. The XML editing tutorial makes each one and fixes it.
 ## Suppressions
 
 - **Starts from:** `start`.
-- **Edits:** take a diagnostic raised by the deliberate shadow of `Ewok_Hunter`; suppress it for the object with
-  `reason:: Steve's enlargement, intended`; then the same across the project (`.aetswg/suppressions.json`), and show
-  that the `<Override>` comment is a declaration, not a suppression.
+- **Edits:** target diagnostic chosen after the mod is opened in VS Code. Suppress it for the object with a
+  `reason::`, then the same across the project (`.aetswg/suppressions.json`).
 - **Ends at:** `start` plus the suppression; reverted afterwards.
 
 ## Story mode
@@ -62,8 +61,9 @@ committed. The XML editing tutorial makes each one and fixes it.
 - **Starts from:** `finished`.
 - **Edits:** open `Campaign_Endor_Bigger` in the Campaign Editor view; follow `Rebels_Arrive_Endor` ->
   `Ewoks_Notice` -> `Battle_Of_Endor_Again` and the battle portal into `Story_Endor_Bigger_Land.xml`; simulate to the
-  battle's decision and lose it, so `Battle_Of_Endor_Again_Lost` fires `Ewoks_Grow_Further`; in Edit mode, drop one
-  event on the won branch (`Battle_Of_Endor_Again_Won`) and save.
+  battle's decision and lose it, so `Battle_Of_Endor_Again_Lost` fires `Ewoks_Grow_Further` (won, the battle's
+  `Endor_Bigger_Victory` sets `ENDOR_BIGGER_WON` and `Battle_Of_Endor_Again_Won` hears the flag); in Edit mode, drop
+  one event on the won branch and save.
 - **Ends at:** `finished` plus the new event; reverted afterwards.
 
 ## Model preview

@@ -13,6 +13,7 @@
 	<Event Name="Rebels_Arrive_Endor">
 		<Event_Type>STORY_ENTER</Event_Type>
 		<Event_Param1>Endor</Event_Param1>
+		<Event_Param2>FILTER_FRIENDLY_ONLY</Event_Param2>
 	</Event>
 
 	<!-- The Ewoks join the fleet at Endor. -->
@@ -25,7 +26,11 @@
 		<Prereq>Rebels_Arrive_Endor</Prereq>
 	</Event>
 
-	<!-- Land battle at Endor on the planet's own map, Rebel attacking, the player's own forces. -->
+	<!--
+		Land battle at Endor on the planet's own map, Rebel attacking. Sandbox units, as every
+		vanilla link: the Rebel player fields the units the map places for the Rebels; the Empire,
+		an AI side that never gets sandbox units, fields its Endor garrison.
+	-->
 	<Event Name="Battle_Of_Endor_Again">
 		<Event_Type>STORY_TRIGGER</Event_Type>
 		<Reward_Type>LINK_TACTICAL</Reward_Type>
@@ -36,17 +41,19 @@
 		<Reward_Param5>Empire</Reward_Param5>
 		<Reward_Param6></Reward_Param6>
 		<Reward_Param7>Story_Plots_Endor_Bigger_Land.xml</Reward_Param7>
-		<Reward_Param8>0</Reward_Param8>
+		<Reward_Param8>1</Reward_Param8>
 		<Prereq>Ewoks_Notice</Prereq>
 	</Event>
 
-	<!-- Outcome. Both listeners arm with the link, before the battle starts. -->
+	<!-- Won: the battle's plot sets ENDOR_BIGGER_WON (Story_Endor_Bigger_Land.xml). -->
 	<Event Name="Battle_Of_Endor_Again_Won">
-		<Event_Type>STORY_VICTORY</Event_Type>
-		<Event_Param1>Rebel</Event_Param1>
-		<Prereq>Battle_Of_Endor_Again</Prereq>
+		<Event_Type>STORY_FLAG</Event_Type>
+		<Event_Param1>ENDOR_BIGGER_WON</Event_Param1>
+		<Event_Param2>1</Event_Param2>
+		<Event_Param3>GREATER_THAN_EQUAL_TO</Event_Param3>
 	</Event>
 
+	<!-- Lost: armed with the link, before the battle starts. -->
 	<Event Name="Battle_Of_Endor_Again_Lost">
 		<Event_Type>STORY_MISSION_LOST</Event_Type>
 		<Event_Param1>Story_Plots_Endor_Bigger_Land.xml</Event_Param1>

@@ -18,7 +18,6 @@
 
 <Indigenous_Units>
 
-	<!-- <Override Name="Ewok_Hunter"/> -->
 	<Indigenous_Unit Name="Ewok_Hunter">
 
 		<!-- Identity -->

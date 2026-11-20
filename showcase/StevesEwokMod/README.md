@@ -28,7 +28,6 @@ No game file is copied. The mod holds new files only and reaches everything else
   definition of a name wins, so the mod's registry lists `GroundIndigenous_Ewoks.xml` ahead of `GroundIndigenous.xml`.
   The shipped `Ewok_Hunter` is never used; its variants (`Ewok_Hunter_B`, `Ewok_Hunter_C`, the death clones) take
   Steve's values from the mod's.
-- **`<!-- <Override Name="Ewok_Hunter"/> -->`** above the object declares the shadowing as intended.
 - **Registries are written out in full.** A mod's `GameObjectFiles.xml` or `CampaignFiles.xml` replaces the game's,
   so each repeats the game's list in the game's order with the mod's files added. They are file indexes, not game
   content.
@@ -53,7 +52,7 @@ No game file is copied. The mod holds new files only and reaches everything else
 | `Data/XML/Story_Plots_Endor_Bigger.xml`             | The campaign's plot                                                        | finished     |
 | `Data/XML/Story_Endor_Bigger.xml`                   | Galactic events: arrival, the Ewoks, the battle, its outcome               | finished     |
 | `Data/XML/Story_Plots_Endor_Bigger_Land.xml`        | The battle's plot, with its script                                         | finished     |
-| `Data/XML/Story_Endor_Bigger_Land.xml`              | The battle's listener for the script                                       | finished     |
+| `Data/XML/Story_Endor_Bigger_Land.xml`              | The battle's events: the script's notification, the victory flag           | finished     |
 | `Data/Scripts/Story/Story_Endor_Bigger.lua`         | Battle script: `Waiting`, `Enlarging`, `Done`                              | finished     |
 | `Data/Text/MasterTextFile.csv`                      | Names, encyclopedia entries and messages, English and German               | finished     |
 | `Data/Text/Credits_Ewoks.csv`                       | Credits                                                                    | finished     |
@@ -72,11 +71,12 @@ folder to either.
 
 ## Running it
 
-1. Copy `StevesEwokMod` into the game's `Mods` folder: `GameData\Mods\StevesEwokMod` for Empire at War.
-2. From `GameData`: `sweaw.exe MODPATH=Mods\StevesEwokMod`.
+Empire at War only.
 
-Forces of Corruption takes the same form, `swfoc.exe MODPATH=Mods\StevesEwokMod` from `corruption`, with the caveat
-above.
+1. Copy `StevesEwokMod` into the game's `Mods` folder: `GameData\Mods\StevesEwokMod`.
+2. From `GameData`: `sweaw.exe MODPATH=Mods\StevesEwokMod`.
+3. For the campaign (`finished`): Galactic Conquest, **Endor, Bigger**, as the Rebel Alliance. The campaign is the
+   only member of its campaign set (`Endor_Bigger`): there is no Empire side to pick, and the plot is the Rebels'.
 
 The `start` state needs nothing else. The `finished` state's text is kept as CSV, the extension's source format; the
 game reads compiled `MasterTextFile_ENGLISH.dat` and `CreditsText_ENGLISH.dat`, written by **EaWEdit: Export
