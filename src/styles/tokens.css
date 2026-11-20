@@ -117,7 +117,7 @@
   --radius-chip: 999px;
   --swatch: 7px;
   --text-chip: 0.75rem;
-  --text-group: 0.75rem;
+  --text-group: var(--sl-text-sm);
 }
 
 /* Keyboard focus is always visible, in the accent colour. */

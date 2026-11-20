@@ -1,6 +1,6 @@
 ---
 /**
- * A content section heading on a generated page: an icon before the noun, uppercase group style.
+ * A content section heading on a generated page: an icon before the noun, group style (small, semibold).
  * An `identifier` heading (a type name, a file path) keeps its case and uses the monospace face.
  */
 import { Icon } from '@astrojs/starlight/components';
@@ -34,8 +34,6 @@ const Tag = `h${level}` as const;
     font-family: var(--__sl-font);
     font-size: var(--text-group);
     font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
   }
   .section-heading--identifier {
     color: var(--ink);
