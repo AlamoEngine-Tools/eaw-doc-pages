@@ -258,12 +258,5 @@
   "site.footer.repository": "This repository",
   "site.footer.schema": "eaw-schema",
   "site.footer.server": "pg-starwarsgame-lsp",
-  "site.footer.marketplace": "Marketplace",
-  "site.footer.licence": "Alamo Engine Tools and contributors. MIT licence.",
-  "site.footer.links": "Project links",
-  "site.footer.organisation": "GitHub organisation",
-  "site.footer.repository": "This repository",
-  "site.footer.schema": "eaw-schema",
-  "site.footer.server": "pg-starwarsgame-lsp",
   "site.footer.marketplace": "Marketplace"
 }
