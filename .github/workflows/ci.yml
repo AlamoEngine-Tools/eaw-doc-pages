@@ -12,5 +12,9 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - uses: errata-ai/vale-action@v2
+        with:
+          files: src/content/docs
+          fail_on_error: true
       - run: npm run build
       - run: npm run check

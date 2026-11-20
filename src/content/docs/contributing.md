@@ -46,6 +46,14 @@ npm run build && npm run check
 `npm run check` type-checks the site, runs the tests and inspects the built `dist/` for dead
 links, missing pages and leaked template strings.
 
+Prose is checked with [Vale](https://vale.sh) against the Microsoft Writing Style Guide and the
+house style in `styles/AET/`. Install it with `winget install errata-ai.Vale` (Windows) or
+`brew install vale` (macOS), then run:
+
+```sh
+npm run lint:prose
+```
+
 ## Where generated content comes from
 
 - The schema release is pinned by tag in `sources.json` (`schema.tag`); the build downloads that

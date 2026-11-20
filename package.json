@@ -11,7 +11,9 @@
     "build": "astro build",
     "preview": "astro preview",
     "test": "vitest run --passWithNoTests",
-    "check": "astro check && vitest run && node scripts/check-dist.mjs"
+    "lint:prose": "vale src/content/docs",
+    "lint:catalogue": "node scripts/lint-catalogue.mjs",
+    "check": "node scripts/lint-catalogue.mjs && astro check && vitest run && node scripts/check-dist.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",

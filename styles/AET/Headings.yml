@@ -1,0 +1,36 @@
+extends: capitalization
+message: "'%s' should use sentence-style capitalization."
+link: https://learn.microsoft.com/en-us/style-guide/capitalization
+level: warning
+scope: heading
+match: $sentence
+indicators:
+  - ':'
+exceptions:
+  - Empire at War
+  - Forces of Corruption
+  - Star Wars
+  - Alamo
+  - Alamo Engine Tools
+  - Petroglyph
+  - LucasArts
+  - Map Editor
+  - Campaign Editor
+  - Terrain Editor
+  - Particle Editor
+  - AloViewer
+  - VS Code
+  - Blender
+  - Substance
+  - Lua
+  - LuaCATS
+  - XML
+  - Galactic Conquest
+  - Steam
+  - GitHub
+  - Read the Docs
+  - Mod Browser
+  - Story mode
+  - Marketplace
+  - Windows
+  - I
