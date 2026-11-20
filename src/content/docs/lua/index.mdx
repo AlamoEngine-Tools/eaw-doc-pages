@@ -1,10 +1,10 @@
 ---
 title: Lua
-description: The game's Lua 5.0 scripts, the functions, classes and globals the engine offers them, the vanilla libraries, and the entry points the game calls.
+description: The game's Lua 5.0 scripts, the functions, classes, and globals the engine offers them, the vanilla libraries, and the entry points the game calls.
 ---
 
 The game runs Lua 5.0 scripts for units and structures, story plots, AI plans and evaluators,
-free stores and the scoring hooks. The reference comes in two groups, then the concepts.
+free stores, and the scoring hooks. The reference comes in two groups, followed by the concepts.
 
 1. [Engine functions](/lua/engine/): what the engine offers a script. Generated from the
    language server's stubs.
@@ -18,11 +18,11 @@ free stores and the scoring hooks. The reference comes in two groups, then the c
 
 The concepts, in reading order:
 
-1. [Script lifecycle](/lua/script-lifecycle/): how a script state is created, serviced,
-   pooled and reused, what a save game contains and what a load rebuilds, and the setup rules
-   that follow from it. The one page every script author should read.
+1. [Script lifecycle](/lua/script-lifecycle/): how the engine creates, services, pools, and
+   reuses a script state, what a save game contains and what a load rebuilds, and the setup rules
+   that follow from it. If you read one page, read this one.
 2. [Script categories](/lua/script-categories/): the script folders and what each kind of script
    is for, which entry points the game calls, and the dialog file syntax.
-3. [Tips](/lua/tips/): practical notes on cameras, hyperspace, pooling and saving.
+3. [Tips](/lua/tips/): practical notes on cameras, hyperspace, pooling, and saving.
 4. [Known issues and quirks](/lua/known-issues/): engine behaviour that works against
    a script author, with what to do instead.

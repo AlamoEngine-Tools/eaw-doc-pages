@@ -62,7 +62,7 @@ unindexed
 unpooled
 lightbulb
 letterboxed
-rgba
+(?i)rgba
 (?i)sfx
 FoC
 EaW

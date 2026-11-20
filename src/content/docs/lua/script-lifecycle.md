@@ -1,24 +1,25 @@
 ---
 title: "Script lifecycle"
-description: "How the game creates, pools, saves, restores and closes Lua script states, and what that requires of a script."
+description: "How the game creates, pools, saves, restores, and closes Lua script states, and what that requires of a script."
 ---
 
 This page describes the lifetime of a Lua script state in the game: what happens to a
 script's global variables when the object it belongs to is destroyed, when a tactical battle
-starts under a galactic campaign, and when the player saves, loads or starts a campaign. The
+starts under a galactic campaign, and when the player saves, loads, or starts a campaign. The
 game reuses script states instead of rebuilding them, so a global variable can outlive the
-object it was written for. Two terms are used throughout: a value **carries over** when it
-survives into a later owner or a later game, and it is **reset** when the game or the shipped
-script library clears it.
+object it was written for. The page uses two terms throughout:
 
-The behaviour described is that of Forces of Corruption as shipped on Steam (2024 release) and
-of its shipped script library under `Data/Scripts/Library`; the counts and library details come
+- A value **carries over** when it survives into a later owner or a later game.
+- A value is **reset** when the game or the shipped script library clears it.
+
+The behaviour described is that of Forces of Corruption as shipped on Steam (2024 release), and
+of its shipped script library under `Data/Scripts/Library`. The counts and library details come
 from the vanilla scripts of both games. Statements marked "inferred" follow from the rules on
-this page but were not observed in a running game.
+this page but weren't observed in a running game.
 
 ## 1. Lifecycle of one script state
 
-Every script file attached to a unit, a story plot, an AI player or an AI plan runs in its own
+Every script file attached to a unit, a story plot, an AI player, or an AI plan runs in its own
 Lua state. The state lives longer than the object it was created for.
 
 <figure class="diagram">
@@ -83,55 +84,54 @@ stateDiagram-v2
 
 | Transition | Behaviour |
 |---|---|
-| first attach, Fresh | the file is executed, `Base_Definitions` is called, `main` is started |
-| Running to Idle | the owner is destroyed and the script is pooled: `Flush_G` removes tables and engine object references, `Base_Definitions` is called again, plain values remain |
-| Idle to Reused | the next object with the same script file takes the idle state: the file is not executed, `Base_Definitions` is not called, `main` is started |
-| Running to Closed | the owner is destroyed and the file set `ScriptPoolCount = 0`: the state is closed and nothing is retained |
-| Running to Saved | the whole state is written, code included |
-| Saved to Restored | a bare state is created and the saved state merged in: the file is not executed, `Base_Definitions` is not called, `main` is not restarted; the script resumes inside the yield it was saved in |
-| Restored to Closed | a restored state is never pooled; the owner's destruction closes it |
+| First attach, Fresh | The game executes the file, calls `Base_Definitions`, and starts `main` |
+| Running to Idle | The owner is destroyed and the script is pooled: `Flush_G` removes tables and engine object references, the game calls `Base_Definitions` again, and plain values remain |
+| Idle to Reused | The next object with the same script file takes the idle state. The game doesn't execute the file or call `Base_Definitions`, and starts `main` |
+| Running to Closed | The owner is destroyed and the file set `ScriptPoolCount = 0`: the game closes the state and retains nothing |
+| Running to Saved | The game writes the whole state, code included |
+| Saved to Restored | The game creates a bare state and merges the saved state in. It doesn't execute the file, call `Base_Definitions`, or restart `main`. The script resumes inside the yield it was saved in |
+| Restored to Closed | A restored state is never pooled. The owner's destruction closes it |
 
-Pooling is the default. The first time a script file is needed, the game loads it; if the file
-sets `ScriptPoolCount`, the game loads that many states at once, even if not all of them are
-needed. The count is not a limit: when every state is in use, the game loads another one. The
-game reads `ScriptPoolCount` after the file and everything it requires have run. Only a script
-whose file (or a library it requires) sets
-`ScriptPoolCount = 0` is closed when its owner is destroyed; the shipped story-mode library
-does so, which makes story plot scripts unpooled by default. A state restored from a save game
-does not enter the pool either: when its owner is destroyed it is closed, and the next owner
-receives a fresh state.
+Pooling is the default. The first time a script file is needed, the game loads it. If the file
+sets `ScriptPoolCount`, the game loads that many states at once, even if it doesn't need them
+all. The count isn't a limit: when every state is in use, the game loads another one. The game
+reads `ScriptPoolCount` after the file and everything it requires have run. The game closes a
+script when its owner is destroyed only if the script's file (or a library it requires) sets
+`ScriptPoolCount = 0`. The shipped story-mode library does so, which makes story plot scripts
+unpooled by default. A state restored from a save game doesn't enter the pool either: when its
+owner is destroyed, the game closes it, and the next owner receives a fresh state.
 
 ### 1.1 Retained on release to the pool
 
-- Every global whose value is a number, string, boolean or function.
-- The values stored in `ThreadValue` and the events queued in `GetEvent`, unless their
-  `Reset()` is called.
-- The loaded module list: a `require` is not re-executed on reuse.
+- Every global whose value is a number, string, boolean, or function.
+- The values stored in `ThreadValue` and the events queued in `GetEvent`, unless a script calls
+  their `Reset()`.
+- The loaded module list: reuse doesn't re-execute a `require`.
 
 ### 1.2 Removed on release to the pool
 
 - Every global whose value is a table. The library's `Flush_G` retains only `_LOADED`,
-  `coroutine`, `string`, `table`, `security`, `LuaWrapperMetaTable` and `_G`.
+  `coroutine`, `string`, `table`, `security`, `LuaWrapperMetaTable`, and `_G`.
 - Every global that holds an engine object: units, types, players, planets, plots, task
   forces, targets. `Flush_G` deletes every global userdata whose `Is_Pool_Safe()` returns
-  false; engine commands and `Script` are kept. The reference is deleted from the state; the
-  object may no longer exist.
+  false, and keeps engine commands and `Script`. The reference is deleted from the state. The
+  object might no longer exist.
 - All running threads, including `main`. The next owner starts `main` again.
 
-A script that defines no `Flush_G` is not an error: the game skips the call silently and the
-state keeps all its globals.
+A script that defines no `Flush_G` isn't an error: the game skips the call without notice, and
+the state keeps all its globals.
 
 ### 1.3 Consequence
 
 :::caution
-The shipped library's `Common_Base_Definitions` sets the globals it knows about to `nil` and
-calls `ThreadValue.Reset()` and `GetEvent.Reset()`. Script-specific globals are not on that
-list. A number, string or boolean assigned during one owner's lifetime is still assigned when
-the next object with the same script file takes the state, which may be a different unit type
+The shipped library's `Common_Base_Definitions` sets the globals it knows about to `nil`, and
+calls `ThreadValue.Reset()` and `GetEvent.Reset()`. Script-specific globals aren't on that
+list. A number, string, or boolean assigned during one owner's lifetime is still assigned when
+the next object with the same script file takes the state, which might be a different unit type
 or a later battle. The library's `Base_Definitions` calls the script's `Definitions()` at that
-moment, so a `Definitions` that assigns its initial values unconditionally restores a defined
+moment. So a `Definitions` that assigns its initial values unconditionally restores a defined
 starting state for every owner. A value assigned at the file's top level, outside any function,
-is assigned once, when the state is created, and never again.
+is assigned once, when the game creates the state, and never again.
 :::
 
 ## 2. Game-level transitions
@@ -199,182 +199,184 @@ flowchart LR
 
 | # | Transition | Scripts in use | Idle pool | GlobalValue |
 |---|---|---|---|---|
-| - | Game launch | none; the AI plan definition files are executed once and their states released | pre-filled with those plan states | empty |
-| 1 | Start a campaign from the menu | new: fresh, or reused from the pool when the file has an idle state | retained | empty (cleared when the previous game ended) |
-| 2 | Start a skirmish, multiplayer or replay game | new | freed | unchanged |
-| 3 | A battle starts under the campaign | galactic scripts retain their state but are not serviced until the battle ends; a unit in the battle is a new object with its own fresh or reused state, linked to its galactic unit by id only | retained | retained, by design |
-| 4 | The battle ends | battle objects destroyed: their states become idle | grows | retained |
-| 5 | The game ends: quit, victory, defeat, or a story-driven campaign switch | all owners destroyed: pooled states become idle, the rest are closed | retained | cleared |
-| 6 | Return to the menu | none | retained | empty |
-| 7 | Story-driven campaign switch (`LOAD_CAMPAIGN` reward) | the ended game is followed by a start as in 1 | retained | empty |
-| 8 | Save a game | each script's whole state is written: globals, functions, tables, suspended threads, queued events | idle states of every saved script file are closed | written; a function value stored in it cannot be saved |
-| 9 | Load a save game | the previous game ends; every saved script is restored as it was | freed | replaced by the saved store |
+| - | Game launch | None. The game executes the AI plan definition files once and releases their states | Pre-filled with those plan states | Empty |
+| 1 | Start a campaign from the menu | New: fresh, or reused from the pool when the file has an idle state | Retained | Empty (cleared when the previous game ended) |
+| 2 | Start a skirmish, multiplayer, or replay game | New | Freed | Unchanged |
+| 3 | A battle starts under the campaign | Galactic scripts retain their state, but the game doesn't service them until the battle ends. A unit in the battle is a new object with its own fresh or reused state, linked to its galactic unit by id only | Retained | Retained, by design |
+| 4 | The battle ends | Battle objects destroyed: their states become idle | Grows | Retained |
+| 5 | The game ends: quit, victory, defeat, or a story-driven campaign switch | All owners destroyed: pooled states become idle, and the game closes the rest | Retained | Cleared |
+| 6 | Return to the menu | None | Retained | Empty |
+| 7 | Story-driven campaign switch (`LOAD_CAMPAIGN` reward) | A start as in 1 follows the ended game | Retained | Empty |
+| 8 | Save a game | The game writes each script's whole state: globals, functions, tables, suspended threads, queued events | The game closes the idle states of every saved script file | Written. A function value stored in it can't be saved |
+| 9 | Load a save game | The previous game ends. The game restores every saved script as it was | Freed | Replaced by the saved store |
 
 The idle pool survives every transition a single-player campaign can perform: a battle, the end
-of the game, a new campaign from the menu, a story-driven campaign switch. Only loading a save
-game or starting a skirmish, multiplayer or replay game empties it. `GlobalValue` behaves the
-other way round: retained through battles by design, cleared whenever the game ends, replaced
-on load.
+of the game, a new campaign from the menu, and a story-driven campaign switch. Only loading a
+save game or starting a skirmish, multiplayer, or replay game empties it. `GlobalValue` behaves
+the other way round: it's retained through battles by design, cleared whenever the game ends,
+and replaced on load.
 
-No Lua function is called when a save game is loaded, and no story event signals it. A
-restored script continues inside the `Sleep` or `coroutine.yield` it was saved in, on its
-owner's next service tick. The script file on disk is opened only to confirm that it exists;
-the restored state carries its own copy of the code. An edited file therefore does not affect
-an existing save, and a function added to the file after the save does not exist in the
-restored state.
+The game calls no Lua function when it loads a save game, and no story event signals the load.
+A restored script continues inside the `Sleep` or `coroutine.yield` it was saved in, on its
+owner's next service tick. The game opens the script file on disk only to confirm that it
+exists. The restored state carries its own copy of the code. So an edited file doesn't affect an
+existing save, and a function added to the file after the save doesn't exist in the restored
+state.
 
 ## 3. Script categories
 
 ### 3.1 Unit and structure scripts (`Lua_Script` on a game object type)
 
-- **Pooled:** yes by default; most shipped unit scripts are.
-- **Host-assigned globals:** `Object`, on a fresh or reused attach; on a load it is restored
-  from the save.
+- **Pooled:** yes by default. Most shipped unit scripts are pooled.
+- **Host-assigned globals:** `Object`, on a fresh or reused attach. On a load, the game restores
+  it from the save.
 - **Service:** once per `ServiceRate` seconds of the object's game mode, gated on
-  `LastService`; not at all while the galactic game is paused or a battle runs under it. The
-  game reads `LastService` and `ServiceRate` from the script and services it only when the
-  current game time minus `LastService` exceeds `ServiceRate`; a `nil` `LastService` is
-  replaced by the game on the first service. A script whose `ServiceRate` is nil or not a number is never
-  serviced: its `main` never runs. The shipped state-machine library sets it to 0.2 before
+  `LastService`. Not at all while the galactic game is paused or a battle runs under it. The
+  game reads `LastService` and `ServiceRate` from the script, and services it only when the
+  current game time minus `LastService` exceeds `ServiceRate`. On the first service, the game
+  replaces a `nil` `LastService`. The game never services a script whose `ServiceRate` is nil or
+  not a number: its `main` never runs. The shipped state-machine library sets it to 0.2 before
   `Definitions` runs.
 
 :::caution
-`LastService` is a plain number and carries over; the library clears it in
-`Common_Base_Definitions`. A script that bypasses that call can inherit a stale value and
-remain unserviced for a long time after reuse (inferred from the service rule; not observed
-in a running game).
+`LastService` is a plain number and carries over. The library clears it in
+`Common_Base_Definitions`. A script that bypasses that call can inherit a stale value and go
+without service for a long time after reuse (inferred from the service rule, not observed in a
+running game).
 :::
 
 ### 3.2 Story plot scripts (`Lua_Script` on a story plot)
 
-- **Pooled:** not by default. The pooling rule is the same as for any script; the story-mode
-  library sets `ScriptPoolCount = 0` at its top level and every shipped plot requires it, so a
-  plot script is closed when its plot is removed. A plot that does not require the library, or
-  sets the count itself after the require, is pooled like a unit script. The default is
-  appropriate because a plot normally exists once per campaign and gains nothing from reuse.
+- **Pooled:** not by default. The pooling rule is the same as for any script. The story-mode
+  library sets `ScriptPoolCount = 0` at its top level, and every shipped plot requires it, so
+  the game closes a plot script when its plot is removed. A plot that doesn't require the
+  library, or sets the count itself after the require, is pooled like a unit script. The default
+  suits plots: a plot normally exists once per campaign and gains nothing from reuse.
 - **Host calls:** `Story_Event_Trigger(name)` by name, once per matching event.
-- **On load:** the plot list is rebuilt; each fresh state is discarded and replaced by the saved
-  one.
+- **On load:** the game rebuilds the plot list, discards each fresh state, and replaces it with
+  the saved one.
 - **Carries over:** nothing between plots or campaigns.
 
 ### 3.3 AI free-store scripts (one per AI player)
 
 - **Pooled:** yes by default.
-- **Host-assigned globals:** `FreeStore`, `PlayerObject` and the service timers (`LastService`
+- **Host-assigned globals:** `FreeStore`, `PlayerObject`, and the service timers (`LastService`
   among them), on every attach, load included.
 - **Host calls:** `Base_Definitions`, `main`, `On_Unit_Added`.
-- **Carries over:** plain-value globals as in any pooled state; `LastService` is unaffected
+- **Carries over:** plain-value globals as in any pooled state. `LastService` is unaffected
   because the host assigns it.
 
 ### 3.4 AI plan scripts (one per attached plan)
 
 - **Pooled:** yes by default.
-- **Host-assigned globals:** `Target`, `AITarget`, `Budget`, `PlayerObject`, one global per
+- **Host-assigned globals:** `Target`, `AITarget`, `Budget`, `PlayerObject`, and one global per
   task force, all assigned after `Base_Definitions`.
-- **Carries over:** plain-value globals between plan instances of the same file; `GetEvent`
-  holds the task-force events, so a queue that is not reset delivers a previous plan's events.
+- **Carries over:** plain-value globals between plan instances of the same file. `GetEvent`
+  holds the task-force events, so a queue that isn't reset delivers a previous plan's events.
 
 ### 3.5 Evaluator scripts (`Data/Scripts/Evaluators`)
 
 - **Lifetime:** one state per file for the whole session, loaded at launch.
-- **Host calls:** `Evaluate` per request, with `PlayerObject` and `Target` assigned;
-  `Evaluator_Clean_Up` optional.
+- **Host calls:** `Evaluate` per request, with `PlayerObject` and `Target` assigned.
+  `Evaluator_Clean_Up` is optional.
 - **Carries over:** every global, between evaluations and between games, by design.
 
 ### 3.6 Game scoring script (`Game_Scoring_Script_Name` in GameConstants)
 
 - **Lifetime:** one state, re-attached at every player-list reset.
-- **Pooled:** yes unless the file opts out, so a reset can return the same state with its
+- **Pooled:** yes, unless the file opts out, so a reset can return the same state with its
   values intact.
 
-## 4. The GlobalValue store
+## 4. The `GlobalValue` store
 
 ### 4.1 Semantics
 
 - One store for the whole game session, shared by every script of every category.
-- `GlobalValue.Set(name, value)` stores a copy. Numbers, strings and booleans are accepted; a
-  table is deep-copied; an engine object (unit, player, planet, the script itself) is rejected
+- `GlobalValue.Set(name, value)` stores a copy. It accepts numbers, strings, and booleans,
+  deep-copies a table, and rejects an engine object (unit, player, planet, the script itself)
   with an error.
 - `GlobalValue.Get(name)` returns a fresh copy, or `nil` when the key is absent. Two scripts
   never share a table through it.
-- A function value is accepted at run time but cannot be saved.
+- The store accepts a function value at run time, but can't save it.
 
 ### 4.2 Lifetime
 
 - Empty at launch and after every game end.
-- Retained through every battle under a campaign; the shipped AI scripts count attacks in it
+- Retained through every battle under a campaign. The shipped AI scripts count attacks in it
   for this reason.
-- Written into a save game and replaced when one is loaded.
+- Written into a save game, and replaced when the game loads one.
 - Cleared by a story-driven campaign switch, because the running game ends before the next one
   starts.
 
 ## 5. Script setup
 
 A unit or structure script follows the shipped pattern: `require("PGStateMachine")`, a
-`Definitions()` that registers states, sets the service rate and assigns the script's globals,
-and a `main` provided by the library. The library's `Base_Definitions` calls
-`Common_Base_Definitions()`, rebuilds the state-machine tables and then calls the script's
-`Definitions()`. The game calls `Base_Definitions` on the first load of a state and again every
-time a state is released to the pool. `Definitions` is therefore the one function that runs for
-every owner.
+`Definitions()` that registers states, sets the service rate, and assigns the script's globals,
+and a `main` that the library provides. The library's `Base_Definitions` calls
+`Common_Base_Definitions()`, rebuilds the state-machine tables, and then calls the script's
+`Definitions()`. The game calls `Base_Definitions` on the first load of a state, and again every
+time it releases a state to the pool. So `Definitions` is the one function that runs for every
+owner.
 
 When `Base_Definitions` runs, the host-assigned globals (`Object`, `PlayerObject`, `Target`,
-`AITarget`, `Budget`, `FreeStore`) are not yet set; the game assigns them afterwards, so
-`Definitions()` cannot use them. A script without `Base_Definitions` is not an error; the game
-skips the call silently.
+`AITarget`, `Budget`, `FreeStore`) aren't set yet. The game assigns them afterward, so
+`Definitions()` can't use them. A script without `Base_Definitions` isn't an error: the game
+skips the call without notice.
 
 ### 5.1 Required practice
 
 - Assign every initial value in `Definitions()`, unconditionally. It runs for the first owner
   and again at every release, so each owner starts from the same values.
-- Keep per-owner data in tables created in `Definitions()`; tables are rebuilt for every
+- Keep per-owner data in tables created in `Definitions()`. Those tables are rebuilt for every
   owner.
 - Give the state machine a setup state that handles `OnEnter` only, acquires what the script
-  needs and transitions to the first operational state. It runs for every fresh or reused
-  owner because `main` is restarted for each.
-- Begin the setup state with a game-mode check and `ScriptExit()` when the mode is not the
-  intended one. The same script file is attached to the unit in galactic, space and land mode
-  alike; the shipped hero scripts exit this way before any mode-specific call.
-- Acquire engine objects (units, players, planets, plots) in a state's `OnEnter` and validate
+  needs, and transitions to the first operational state. It runs for every fresh or reused
+  owner because the game restarts `main` for each.
+- Begin the setup state with a game-mode check, and call `ScriptExit()` when the mode isn't the
+  intended one. The same script file is attached to the unit in galactic, space, and land mode
+  alike. The shipped hero scripts exit this way before any mode-specific call.
+- Acquire engine objects (units, players, planets, plots) in a state's `OnEnter`, and validate
   them with `TestValid()` before use.
 - Keep the data a resumed script needs in globals, and write each state so that resuming in
   the middle of a `Sleep` has no side effects.
-- Use `GlobalValue` for values that cross scripts or battles; prefix keys with the mod's name;
-  store plain values or small tables.
+- Use `GlobalValue` for values that cross scripts or battles. Prefix keys with the mod's name,
+  and store plain values or small tables.
 - Verify behaviour in a second battle as well as the first, and after a save and load taken in
   the middle of a state.
-- Monitor the script log during tests: a thread that raises a Lua error is removed, and the rest
-  of the script continues. An argument error in an engine function (wrong parameter count or
-  type, a function used in the wrong game mode, `Prevent_AI_Usage` on an owner whose AI is not
-  active) is logged and ends the whole script at the end of that service tick, like
-  `ScriptExit()`; a pooled script returns to the pool and the unit runs on without a script.
+- Monitor the script log during tests. The game removes a thread that raises a Lua error, and
+  the rest of the script continues. The game logs an argument error in an engine function
+  (wrong parameter count or type, a function used in the wrong game mode, `Prevent_AI_Usage` on
+  an owner whose AI isn't active) and ends the whole script at the end of that service tick,
+  like `ScriptExit()`. A pooled script returns to the pool, and the unit runs on without a
+  script.
 
 ### 5.2 Practices to avoid
 
-- Do not use `nil` as a first-run marker for a number, string, boolean or function global;
-  assign it in `Definitions()`.
-- Do not assign a script global at the file's top level; that statement runs once, when the
-  state is created, and never for a later owner.
-- Do not retain engine objects in globals beyond the state that acquired them; they are removed
-  at release and invalid once the object is gone.
-- Do not define `Base_Definitions` in a script that requires the library; it replaces the
-  library's, which is what calls `Common_Base_Definitions()` (the `LastService`, `ThreadValue`
-  and `GetEvent` resets) and the script's `Definitions()`. If it is unavoidable, call both.
-- Do not set `ScriptPoolCount = 0` on a common unit script as a workaround for reset problems;
-  it costs a file parse per attach. Correct `Definitions()` instead.
-- Do not use upvalues in any script that can be in a save game. A function that captures a
-  local declared outside it is saved as its code plus the number of captured variables and is
-  restored with undefined bindings, so its next use of such a variable after a load crashes
-  the game or corrupts memory. Functions that use only globals, their parameters and their
-  own locals are safe. Independently of that, an edit to a script file does not reach an
-  existing save, which carries its own copy of the code, so a loaded game can run the saved
+- Don't use `nil` as a first-run marker for a number, string, boolean, or function global.
+  Assign it in `Definitions()`.
+- Don't assign a script global at the file's top level. That statement runs once, when the
+  game creates the state, and never for a later owner.
+- Don't retain engine objects in globals beyond the state that acquired them. They're removed
+  at release, and invalid once the object is gone.
+- Don't define `Base_Definitions` in a script that requires the library. It replaces the
+  library's version, which is what calls `Common_Base_Definitions()` (the `LastService`,
+  `ThreadValue`, and `GetEvent` resets) and the script's `Definitions()`. If you can't avoid
+  it, call both.
+- Don't set `ScriptPoolCount = 0` on a common unit script as a workaround for reset problems.
+  It costs a file parse per attach. Correct `Definitions()` instead.
+- Don't use upvalues in any script that can be in a save game. The game saves a function that
+  captures a local declared outside it as its code plus the number of captured variables, and
+  restores it with undefined bindings. So its next use of such a variable after a load crashes
+  the game or corrupts memory. Functions that use only globals, their parameters, and their
+  own locals are safe. Independently of that, an edit to a script file doesn't reach an
+  existing save, which carries its own copy of the code. So a loaded game can run the saved
   version of a script next to the new version in states created later.
-- Do not wait for a load event or restart `main` logic manually; no such event exists, and a
+- Don't wait for a load event or restart `main` logic manually. No such event exists, and a
   restored script continues where it was.
-- Do not expect a galactic unit's script to run during a battle or a galactic pause, and do not
+- Don't expect a galactic unit's script to run during a battle or a galactic pause, and don't
   measure time by wall clock.
-- Do not store functions or engine objects in `GlobalValue`.
-- Do not place machine-local values in globals; in multiplayer every pooled state is part of
+- Don't store functions or engine objects in `GlobalValue`.
+- Don't place machine-local values in globals. In multiplayer, every pooled state is part of
   the synchronisation check.
 
 ### 5.3 Reference skeleton
