@@ -34,14 +34,15 @@ The paths belong in `directories.xml` or `directories.scripts`
 
 **Raw server output**: set
 <Ref kind="editorSetting" name="aet-eaw-edit.lsp.debug.trace.server" chip icon={false} /> to
-`messages` and open the **EaWEdit** output channel.
+`messages` and open the **EaWEdit LSP Trace** output channel. With several projects open, each
+project has its own, with the project name in parentheses.
 
 **No diagnostics at all, for any file**: set
-<Ref kind="editorSetting" name="aet-eaw-edit.lsp.debug.logLevel" chip icon={false} /> to `Debug`,
-restart the server, and open the **EaWEdit** output channel. A Debug build of the server also
-writes `aetswg-*.log` in each project's folder. The log records whether XML document sync was
-registered and whether each `didOpen` reached the handler. At the default level, the server writes
-neither line.
+<Ref kind="editorSetting" name="aet-eaw-edit.lsp.debug.logLevel" chip icon={false} /> to `Debug`
+and restart the server. The setting names the output channel and the log file. With several
+projects open, each project has its own output channel, with the project name in parentheses. A
+Debug build of the server then writes its `aetswg-*.log` in each project's folder instead of the
+first workspace folder.
 
 ### Debugger
 
