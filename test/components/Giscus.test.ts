@@ -13,7 +13,9 @@ test('Giscus carries the repository attributes and a catalogue heading', async (
   expect(html).toContain('data-repo="AlamoEngine-Tools/eaw-doc-pages"');
   expect(html).toContain('data-repo-id="MDEwOlJlcG9zaXRvcnkzNDg2MzIwMzg="');
   expect(html).toContain('data-category-id="DIC_kwDOFMez5s4CYtkS"');
-  expect(html).toContain('data-mapping="title"');
+  expect(html).toContain('data-mapping="specific"');
+  expect(html).toContain('data-strict="1"');
+  expect(html).toMatch(/data-term="\/[^"]*"/);
   expect(html).toContain('data-lang="en"');
   expect(html).toContain('>Comments</h2>');
   expect(html).toContain('dataset.theme');
