@@ -313,6 +313,7 @@
   "site.error.section.editor": "VS Code extension: manual, commands, settings, diagnostics",
   "site.product.extension": "Empire at War Edit",
   "site.seo.diagnostic": "{id}: {message}",
+  "site.backToTop": "Back to top",
   "site.error.section.tools": "Map editor, particle editor, model viewers, 3D suites",
   "site.error.home": "Home",
   "site.story.title": "Story events and rewards",

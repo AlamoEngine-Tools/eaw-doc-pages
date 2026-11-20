@@ -5,6 +5,7 @@
  */
 import Default from '@astrojs/starlight/components/Footer.astro';
 import { t } from '../../lib/i18n';
+import BackToTop from '../BackToTop.astro';
 
 const locals = Astro.locals;
 const links = [
@@ -24,6 +25,7 @@ const links = [
     </ul>
   </nav>
 </div>
+<BackToTop />
 
 <style>
   .site-footer {
