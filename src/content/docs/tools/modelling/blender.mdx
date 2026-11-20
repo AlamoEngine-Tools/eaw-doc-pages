@@ -7,7 +7,8 @@ import { Aside, Steps } from '@astrojs/starlight/components';
 
 Blender is the free and open source 3D creation suite. With the community Alamo Tools add-on, it
 imports and exports the game's models (`.alo`) and animations (`.ala`). It's the maintained route
-for the game's 3D assets; the [3ds Max exporters](/tools/modelling/autodesk/) are outdated.
+for the game's 3D assets; the [3ds Max exporters](/tools/modelling/autodesk/) are legacy, and
+discouraged.
 
 ## Installation
 
@@ -18,16 +19,22 @@ for the game's 3D assets; the [3ds Max exporters](/tools/modelling/autodesk/) ar
   series no longer gets fixes.
 - **Alamo Tools**: the
   [`andrewfullard/Blender-ALAMO-Plugin`](https://github.com/andrewfullard/Blender-ALAMO-Plugin)
-  fork is the most actively maintained, tested with Blender 3.6. Its current release is
+  fork by EvilBobTheBob is the most actively maintained. Its current release is
   [v0.0.3.6](https://github.com/andrewfullard/Blender-ALAMO-Plugin/releases/tag/v0.0.3.6),
-  April 2026. The original,
+  April 2026, released as the Blender 3.6 version; its README says it's tested with Blender 3.6.
+  The original,
   [`Gaukler/Blender-ALAMO-Plugin`](https://github.com/Gaukler/Blender-ALAMO-Plugin), was tested
   with Blender 2.82. Both are under the MIT license. Other forks:
   [forks of the original](https://github.com/Gaukler/Blender-ALAMO-Plugin/forks).
 
 ### Supported versions
 
-- Blender 3.6 for the maintained fork. The add-on declares Blender 2.93 as its minimum.
+- Blender 3.6 for the maintained fork: the version its release and its README name. The add-on
+  declares Blender 2.93 as its minimum.
+- Blender 4.x and 5.x: not in a release yet. The fork has them as open release candidates,
+  [Blender 4.x](https://github.com/andrewfullard/Blender-ALAMO-Plugin/pull/12) and
+  [Blender 5.x](https://github.com/andrewfullard/Blender-ALAMO-Plugin/pull/13), each with a known
+  issue listed.
 - Models of Empire at War and Forces of Corruption. Animations in the Forces of Corruption format
   only; convert base game animations with the
   [Animation Converter](https://github.com/GlyphXTools/animation-converter).
