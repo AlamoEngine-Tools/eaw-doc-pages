@@ -20,10 +20,6 @@
 	<File>GroundTurrets.xml</File>
 	<File>GroundInfantry.xml</File>
 	<File>GroundVehicles.xml</File>
-
-	<!-- Variants of the game's walkers. After GroundVehicles.xml, which defines the parents. -->
-	<File>GroundVehicles_Ewoks.xml</File>
-
 	<File>GroundCompaniesRebel.xml</File>
 	<File>GroundCompaniesEmpire.xml</File>
 
@@ -32,10 +28,6 @@
 
 	<File>GroundIndigenous.xml</File>
 	<File>GroundCompaniesIndigenous.xml</File>
-
-	<!-- The mod's companies, after the game's. -->
-	<File>GroundCompanies_Ewoks.xml</File>
-
 	<File>GroundBuildablesRebel.xml</File>
 	<File>GroundBuildablesEmpire.xml</File>
 	<File>GroundBuildablesPirate.xml</File>
