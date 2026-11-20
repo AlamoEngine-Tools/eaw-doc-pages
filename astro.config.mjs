@@ -168,7 +168,7 @@ export default defineConfig({
             { slug: 'eaw-edit/downloads' },
             { slug: 'eaw-edit/troubleshooting' },
             { label: 'Diagnostics', translations: {}, link: '/eaw-edit/diagnostics/' },
-            { label: "What's new", translations: {}, link: '/eaw-edit/whats-new/' },
+            { label: "What's New", translations: {}, link: '/eaw-edit/whats-new/' },
           ],
         },
         { slug: 'contributing' },
