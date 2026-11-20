@@ -1,0 +1,138 @@
+<?xml version="1.0" ?>
+
+<!--
+	Steve Tall's Ewok sample mod, shipped with the Empire at War map editor, 2006.
+
+	The original shipped a full copy of GroundIndigenous.xml with two values changed on
+	Ewok_Hunter. This file carries only Ewok_Hunter.
+
+	GameObjectFiles.xml lists this file ahead of GroundIndigenous.xml. The first definition of
+	a game object name wins, so this Ewok_Hunter is the one the game uses and the shipped one
+	is never used. The game has no way to change one tag of a shipped object in place: a
+	redefinition replaces the object wholesale and inherits nothing, so every tag the unit
+	needs is listed below. Values are the shipped ones except where marked.
+
+	Ewok_Hunter_B, Ewok_Hunter_C and the death clones are variants of Ewok_Hunter and pick up
+	both changes.
+-->
+
+<Indigenous_Units>
+
+	<!-- <Override Name="Ewok_Hunter"/> -->
+	<Indigenous_Unit Name="Ewok_Hunter">
+
+		<!-- Identity -->
+		<Text_ID>TEXT_INDIG_EWOK</Text_ID>
+		<Encyclopedia_Unit_Class>TEXT_ENCYCLOPEDIA_CLASS_INDIGENOUS</Encyclopedia_Unit_Class>
+		<Encyclopedia_Text>TEXT_TOOLTIP_UNIT_CAPTURE_ABILITY</Encyclopedia_Text>
+		<Icon_Name>i_button_Ewok.tga</Icon_Name>
+		<Affiliation>Rebel</Affiliation>
+		<Victory_Relevant>No</Victory_Relevant>
+		<Influences_Capture_Point>True</Influences_Capture_Point>
+		<AI_Combat_Power>5</AI_Combat_Power>
+
+		<!-- Model -->
+		<Land_Model_Name>NI_Ewok.alo</Land_Model_Name>
+		<Land_Model_Anim_Override_Name>NI_Ewok.alo</Land_Model_Anim_Override_Name>
+		<Loop_Idle_Anim_00>No</Loop_Idle_Anim_00>
+		<Movement_Animation_Speed>0.8</Movement_Animation_Speed>
+		<Rotation_Animation_Speed>20.0</Rotation_Animation_Speed>
+
+		<!-- Huge Ewoks for sample mod -->
+		<Scale_Factor>4.0</Scale_Factor>
+
+		<!-- Behaviour -->
+		<Behavior>SELECTABLE</Behavior>
+		<LandBehavior>SURFACE_FX, LAND_TEAM_INFANTRY_LOCOMOTOR, IDLE, WEAPON, REVEAL, HIDE_WHEN_FOGGED</LandBehavior>
+		<Create_Team>True</Create_Team>
+		<CategoryMask>Infantry</CategoryMask>
+		<MovementClass>Infantry</MovementClass>
+		<Weather_Category>Infantry</Weather_Category>
+		<Space_Layer>None</Space_Layer>
+		<OccupationStyle>1x1</OccupationStyle>
+
+		<!-- Selection and display -->
+		<Is_Visible_On_Radar>Yes</Is_Visible_On_Radar>
+		<Select_Box_Scale>0</Select_Box_Scale>
+		<Select_Box_Z_Adjust>3.0</Select_Box_Z_Adjust>
+		<GUI_Bracket_Size>0</GUI_Bracket_Size>
+		<Mouse_Collide_Override_Sphere_Radius>10.0</Mouse_Collide_Override_Sphere_Radius>
+		<SurfaceFX_Name>Generic_Footprint, Good_Ground</SurfaceFX_Name>
+		<Blob_Shadow_Below_Detail_Level>3</Blob_Shadow_Below_Detail_Level>
+		<Blob_Shadow_Scale>10.0, 10.0</Blob_Shadow_Scale>
+		<Blob_Shadow_Material_Name>Generic_Shadow</Blob_Shadow_Material_Name>
+		<Blob_Shadow_Bone_Name>B_Chest</Blob_Shadow_Bone_Name>
+
+		<!-- Movement -->
+		<Mass>1.0</Mass>
+		<Max_Speed>1</Max_Speed>
+		<Min_Speed>0.1</Min_Speed>
+		<Max_Rate_Of_Turn>12.0</Max_Rate_Of_Turn>
+		<OverrideAcceleration>0.1</OverrideAcceleration>
+		<OverrideDeceleration>0.1</OverrideDeceleration>
+		<Custom_Soft_Footprint_Radius>3.0</Custom_Soft_Footprint_Radius>
+		<Custom_Hard_XExtent>2.0</Custom_Hard_XExtent>
+		<Custom_Hard_YExtent>2.0</Custom_Hard_YExtent>
+		<UnitCollisionClass>Infantry</UnitCollisionClass>
+		<CanCellStack>Yes</CanCellStack>
+		<MinimumPushReturnDistance>10</MinimumPushReturnDistance>
+		<FormationSpacing>0.5</FormationSpacing>
+		<FormationOrder>2</FormationOrder>
+		<FormationGrouping>Standard</FormationGrouping>
+		<FormationRaggedness>0.9</FormationRaggedness>
+
+		<!-- Health -->
+		<Armor_Type>Armor_Infantry</Armor_Type>
+		<Size_Value>10</Size_Value>
+		<Damage>5</Damage>
+
+		<!-- Extremely healthy Ewoks for sample mod -->
+		<Tactical_Health>15000</Tactical_Health>
+
+		<Collidable_By_Projectile_Living>Yes</Collidable_By_Projectile_Living>
+		<Ground_Infantry_Turret_Target>Yes</Ground_Infantry_Turret_Target>
+		<Is_Squashable>Yes</Is_Squashable>
+		<Is_Combustible>Yes</Is_Combustible>
+		<On_Fire_Speed_Modifier>1.2</On_Fire_Speed_Modifier>
+		<Targeting_Allowed_When_Burning>No</Targeting_Allowed_When_Burning>
+		<Burning_Damage_Per_Second>0.1</Burning_Damage_Per_Second>
+
+		<!-- Weapon -->
+		<Projectile_Types>Proj_Ewok_Rock</Projectile_Types>
+		<Projectile_Fire_Recharge_Seconds>2.0</Projectile_Fire_Recharge_Seconds>
+		<Projectile_Fire_Pulse_Count>1</Projectile_Fire_Pulse_Count>
+		<Projectile_Fire_Pulse_Delay_Seconds>0.2</Projectile_Fire_Pulse_Delay_Seconds>
+		<Projectile_Appearance_Delay_Frames>6</Projectile_Appearance_Delay_Frames>
+		<Targeting_Fire_Inaccuracy>Infantry, 2.0</Targeting_Fire_Inaccuracy>
+		<Targeting_Fire_Inaccuracy>Vehicle, 8.0</Targeting_Fire_Inaccuracy>
+		<Targeting_Fire_Inaccuracy>Air, 70.0</Targeting_Fire_Inaccuracy>
+		<Targeting_Fire_Inaccuracy>Structure, 8.0</Targeting_Fire_Inaccuracy>
+		<Targeting_Max_Attack_Distance>80.0</Targeting_Max_Attack_Distance>
+		<Targeting_Priority_Set>AntiInfantry</Targeting_Priority_Set>
+		<Ranged_Target_Z_Adjust>7.0</Ranged_Target_Z_Adjust>
+		<Land_FOW_Reveal_Range>120.0</Land_FOW_Reveal_Range>
+		<Dense_FOW_Reveal_Range_Multiplier>1.0</Dense_FOW_Reveal_Range_Multiplier>
+		<Idle_Chase_Range>50.0</Idle_Chase_Range>
+		<Guard_Chase_Range>200.0</Guard_Chase_Range>
+		<Attack_Move_Response_Range>150.0</Attack_Move_Response_Range>
+
+		<!-- Sound -->
+		<SFXEvent_Select>Unit_Select_Ewok</SFXEvent_Select>
+		<SFXEvent_Move>Unit_Move_Ewok</SFXEvent_Move>
+		<SFXEvent_Attack>Unit_Attack_Ewok</SFXEvent_Attack>
+		<SFXEvent_Guard>Unit_Guard_Ewok</SFXEvent_Guard>
+		<SFXEvent_Assist_Move>Unit_Assist_Move_Ewok</SFXEvent_Assist_Move>
+		<SFXEvent_Assist_Attack>Unit_Attack_Ewok</SFXEvent_Assist_Attack>
+		<SFXEvent_Fire>Unit_Ewok_Rock_Throw</SFXEvent_Fire>
+		<Death_SFXEvent_Start_Die>Unit_Ewok_Death</Death_SFXEvent_Start_Die>
+
+		<!-- Death -->
+		<Death_Clone>Damage_Force_Whirlwind, Ewok_A_Force_Whirlwind_Death_Clone</Death_Clone>
+		<Death_Clone>Damage_Force_Lightning, Ewok_A_Force_Lightning_Death_Clone</Death_Clone>
+		<Death_Clone>Damage_Fire, Ewok_A_Fire_Death_Clone</Death_Clone>
+		<Death_Fade_Time>0.25</Death_Fade_Time>
+		<Death_Persistence_Duration>0.0</Death_Persistence_Duration>
+
+	</Indigenous_Unit>
+
+</Indigenous_Units>

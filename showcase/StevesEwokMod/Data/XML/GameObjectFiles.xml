@@ -1,0 +1,99 @@
+<?xml version="1.0" ?>
+
+<!--
+	Game object file registry for Steve's Ewok Mod.
+
+	A mod's GameObjectFiles.xml replaces the game's: only the files listed here are loaded.
+	The list is therefore the game's own, in the game's order, with this mod's files added.
+
+	Order matters. Files load top to bottom and the first definition of a name wins, so a file
+	that redefines a shipped object goes ahead of the file it shadows.
+-->
+
+<Game_Object_Files>
+
+	<File>TransportUnits.xml</File>
+
+	<File>TechBuilding.xml</File>
+	<File>GroundBases.xml</File>
+	<File>GroundStructures.xml</File>
+	<File>GroundTurrets.xml</File>
+	<File>GroundInfantry.xml</File>
+	<File>GroundVehicles.xml</File>
+	<File>GroundCompaniesRebel.xml</File>
+	<File>GroundCompaniesEmpire.xml</File>
+
+	<!-- Steve's Ewok_Hunter. Ahead of GroundIndigenous.xml, which it shadows. -->
+	<File>GroundIndigenous_Ewoks.xml</File>
+
+	<File>GroundIndigenous.xml</File>
+	<File>GroundCompaniesIndigenous.xml</File>
+	<File>GroundBuildablesRebel.xml</File>
+	<File>GroundBuildablesEmpire.xml</File>
+	<File>GroundBuildablesPirate.xml</File>
+	<File>GroundBuildablesSkirmish.xml</File>
+
+	<File>SpaceProps.xml</File>
+	<File>SpaceUnitsCapital.xml</File>
+	<File>SpaceUnitsFighters.xml</File>
+	<File>SpaceUnitsCorvettes.xml</File>
+	<File>SpaceUnitsFrigates.xml</File>
+	<File>SpaceUnitsSupers.xml</File>
+	<File>SpacePrimarySkydomes.xml</File>
+	<File>SpaceSecondarySkydomes.xml</File>
+	<File>SpaceBuildablesSkirmish.xml</File>
+
+	<File>NamedHeroUnits.xml</File>
+	<File>GenericHeroUnits.xml</File>
+	<File>HeroCompanies.xml</File>
+
+	<File>LandPrimarySkydomes.xml</File>
+	<File>LandSecondarySkydomes.xml</File>
+
+	<File>LandBombingRunUnits.xml</File>
+
+	<File>SpecialStructures.xml</File>
+	<File>StarBases.xml</File>
+
+	<File>Squadrons.xml</File>
+
+	<File>Planets.xml</File>
+
+	<File>Projectiles.xml</File>
+
+	<File>SpecialEffects.xml</File>
+	<File>Particles.xml</File>
+	<File>Markers.xml</File>
+	<File>UniqueUnits.xml</File>
+	<File>Containers.xml</File>
+	<File>ScriptMarkers.xml</File>
+
+	<File>MiscObjects.xml</File>
+	<File>UpgradeObjects.xml</File>
+	<File>SecondaryStructures.xml</File>
+
+	<File>Props_Temperate.xml</File>
+	<File>Props_Swamp.xml</File>
+	<File>Props_Volcanic.xml</File>
+	<File>Props_Forest.xml</File>
+	<File>Props_Snow.xml</File>
+	<File>Props_Desert.xml</File>
+	<File>Props_Urban.xml</File>
+	<File>Props_Generic.xml</File>
+	<File>Props_Story.xml</File>
+
+	<File>CIN_SpaceUnitsCapital.xml</File>
+	<File>CIN_SpaceUnitsFighters.xml</File>
+	<File>CIN_SpaceUnitsCorvettes.xml</File>
+	<File>CIN_SpaceUnitsFrigates.xml</File>
+	<File>CIN_GroundInfantry.xml</File>
+	<File>CIN_GroundVehicles.xml</File>
+	<File>CIN_SpaceProps.xml</File>
+	<File>CIN_TransportUnits.xml</File>
+	<File>CIN_Projectiles.xml</File>
+	<File>CIN_GroundProps.xml</File>
+	<File>CIN_GroundTurrets.xml</File>
+
+	<File>MOV_Cinematics.xml</File>
+
+</Game_Object_Files>
