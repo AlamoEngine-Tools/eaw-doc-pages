@@ -27,8 +27,8 @@ export default defineConfig({
         baseUrl: 'https://github.com/AlamoEngine-Tools/eaw-doc-pages/edit/main/',
       },
       lastUpdated: true,
-      // The 404 page is src/content/docs/404.md, rendered by the docs route; Starlight's own 404
-      // route would render the same entry a second time and conflict with it.
+      // The 404 page is src/pages/404.astro, in the datasheet layout; Starlight's own 404 route
+      // would render its default page at the same address.
       disable404Route: true,
       components: {
         // Appends the Giscus thread to hand-written pages that set `comments: true`.

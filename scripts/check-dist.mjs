@@ -53,7 +53,11 @@ export const REQUIRED = [
 ];
 
 /** Catalogue texts a page must show (looked up in `src/content/i18n/en.json`). */
-export const REQUIRED_TEXT = [{ path: '/xml/kinds/Planet/', key: 'site.kind.predicateNote' }];
+export const REQUIRED_TEXT = [
+  { path: '/xml/kinds/Planet/', key: 'site.kind.predicateNote' },
+  // The error page is the site's own datasheet, not Starlight's default page.
+  { path: '/404.html', key: 'site.error.subtitle' },
+];
 const CATALOGUE = JSON.parse(readFileSync(fileURLToPath(new URL('../src/content/i18n/en.json', import.meta.url)), 'utf8'));
 
 const CASE_DIRS = ['xml/tags', 'lua/classes', 'lua/functions'];
@@ -180,7 +184,7 @@ export function checkDist(dir = 'dist') {
   const missing = REQUIRED.filter((p) => !exists(dist, p));
   const missingText = [];
   for (const { path, key } of REQUIRED_TEXT) {
-    const file = join(dist, path, 'index.html');
+    const file = path.endsWith('.html') ? join(dist, path) : join(dist, path, 'index.html');
     const text = CATALOGUE[key];
     if (existsSync(file) && !readFileSync(file, 'utf8').includes(text)) missingText.push({ path, text });
   }

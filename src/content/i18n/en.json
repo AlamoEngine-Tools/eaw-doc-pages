@@ -296,5 +296,19 @@
   "site.rail.commands": "Commands",
   "site.rail.settings": "Settings",
   "site.rail.releases": "Releases",
-  "site.source.extension": "Source: aet-eaw-edit {version}, {file}"
+  "site.source.extension": "Source: aet-eaw-edit {version}, {file}",
+
+  "site.error.title": "Page not found",
+  "site.error.subtitle": "Error 404",
+  "site.error.lead": "No page at this address.",
+  "site.error.rail": "Request",
+  "site.error.status": "Status",
+  "site.error.address": "Address",
+  "site.error.sections": "Sections",
+  "site.error.indexes": "Indexes",
+  "site.error.section.xml": "XML types, tags, enums, sets, kinds and files; story events and rewards",
+  "site.error.section.lua": "Engine functions, classes, globals, entry points and libraries",
+  "site.error.section.editor": "Empire at War Edit for VS Code: manual, commands, settings, diagnostics",
+  "site.error.section.tools": "Map editor, particle editor, model viewers, 3D suites",
+  "site.error.home": "Home"
 }

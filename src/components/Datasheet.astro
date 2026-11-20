@@ -23,11 +23,13 @@ interface Props {
   identifier?: boolean;
   /** Takes the full main column (up to 96rem) instead of the 60rem prose measure (default on). */
   wide?: boolean;
+  /** Shows the reference colour key in the rail (default on); off for pages without references. */
+  colourKey?: boolean;
   /** Overrides the build-wide index; for tests. */
   index?: RefIndex;
 }
 
-const { rail, title, subtitle, outline = [], identifier = true, wide = true, index } = Astro.props;
+const { rail, title, subtitle, outline = [], identifier = true, wide = true, colourKey = true, index } = Astro.props;
 const locals = Astro.locals;
 const railLabel = t('site.rail.facts', { title }, locals);
 ---
@@ -50,7 +52,7 @@ const railLabel = t('site.rail.facts', { title }, locals);
           </nav>
         )
       }
-      <ColourKey />
+      {colourKey && <ColourKey />}
     </div>
     <div class="datasheet__content">
       <slot />

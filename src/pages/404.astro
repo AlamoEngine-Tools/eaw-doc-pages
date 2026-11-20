@@ -1,0 +1,171 @@
+---
+/**
+ * The error page, in the generated pages' datasheet layout rather than Starlight's default: a
+ * facts rail with the status and the requested address, then the site's sections and its index
+ * pages. Read the Docs serves it as `404.html` for every unknown address.
+ */
+import { Icon } from '@astrojs/starlight/components';
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import type { StarlightIcon } from '@astrojs/starlight/types';
+import Datasheet from '../components/Datasheet.astro';
+import type { FactGroup } from '../components/FactsRail.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { t } from '../lib/i18n';
+
+const locals = Astro.locals;
+const title = t('site.error.title', undefined, locals);
+
+const sections: { href: string; icon: StarlightIcon; name: string; text: string }[] = [
+  { href: '/xml/', icon: 'puzzle', name: 'XML', text: t('site.error.section.xml', undefined, locals) },
+  { href: '/lua/', icon: 'moon', name: 'Lua', text: t('site.error.section.lua', undefined, locals) },
+  { href: '/editor/', icon: 'laptop', name: 'Editor', text: t('site.error.section.editor', undefined, locals) },
+  { href: '/tools/', icon: 'setting', name: 'Tools', text: t('site.error.section.tools', undefined, locals) },
+];
+
+const indexes: { href: string; icon: StarlightIcon; key: string }[] = [
+  { href: '/xml/types/', icon: 'puzzle', key: 'site.title.types' },
+  { href: '/xml/tags/', icon: 'pen', key: 'site.title.tags' },
+  { href: '/xml/enums/', icon: 'list-format', key: 'site.title.enums' },
+  { href: '/xml/files/', icon: 'document', key: 'site.title.files' },
+  { href: '/lua/functions/', icon: 'moon', key: 'site.title.luaFunctions' },
+  { href: '/lua/libraries/', icon: 'moon', key: 'site.title.luaLibraries' },
+  { href: '/editor/diagnostics/', icon: 'approve-check', key: 'site.title.diagnostics' },
+  { href: '/editor/commands/', icon: 'laptop', key: 'site.title.commands' },
+  { href: '/editor/settings/', icon: 'setting', key: 'site.title.settings' },
+];
+
+const rail: FactGroup[] = [
+  {
+    title: t('site.error.rail', undefined, locals),
+    icon: 'warning',
+    rows: [
+      { key: t('site.error.status', undefined, locals), value: '404' },
+      { key: t('site.error.address', undefined, locals), value: '/' },
+    ],
+  },
+];
+
+const headings = [
+  { depth: 2, slug: 'sections', text: t('site.error.sections', undefined, locals) },
+  { depth: 2, slug: 'indexes', text: t('site.error.indexes', undefined, locals) },
+];
+---
+<StarlightPage
+  frontmatter={{ title, description: t('site.error.lead', undefined, locals), tableOfContents: false, pagefind: false, editUrl: false, lastUpdated: false }}
+  headings={headings}
+>
+  <Datasheet rail={rail} title={title} subtitle={t('site.error.subtitle', undefined, locals)} identifier={false} colourKey={false}>
+    <p class="lead">{t('site.error.lead', undefined, locals)}</p>
+    <section>
+      <SectionHeading level={2} icon="open-book" label={t('site.error.sections', undefined, locals)} id="sections" />
+      <ul class="error-sections">
+        {sections.map((s) => (
+          <li>
+            <a href={s.href}>
+              <Icon name={s.icon} />
+              <span class="error-sections__name">{s.name}</span>
+              <span class="error-sections__text">{s.text}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+    <section>
+      <SectionHeading level={2} icon="list-format" label={t('site.error.indexes', undefined, locals)} id="indexes" />
+      <ul class="error-indexes">
+        {indexes.map((i) => (
+          <li>
+            <a href={i.href}><Icon name={i.icon} />{t(i.key, undefined, locals)}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </Datasheet>
+</StarlightPage>
+
+<script>
+  // The requested address, which only the browser knows: the page is one static file for all of them.
+  // Row two of the rail's first group is the address row (see `rail` above).
+  const address = document.querySelector('.datasheet .facts-rail__group .facts-rail__row:nth-of-type(2) dd');
+  if (address) {
+    let path = location.pathname;
+    try {
+      path = decodeURI(path);
+    } catch {
+      // A malformed escape stays as the browser sent it.
+    }
+    address.textContent = path;
+    address.classList.add('error-address');
+  }
+</script>
+
+<style>
+  .error-sections {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .error-sections li {
+    margin: 0;
+  }
+  .error-sections a {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.15rem 0.6rem;
+    height: 100%;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    background: var(--panel);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .error-sections a:hover {
+    border-color: var(--accent);
+  }
+  .error-sections :global(svg) {
+    grid-row: span 2;
+    color: var(--accent);
+    font-size: 1.4rem;
+  }
+  .error-sections__name {
+    font-weight: 600;
+  }
+  .error-sections__text {
+    color: var(--muted);
+    font-size: var(--sl-text-sm);
+  }
+  .error-indexes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--sl-text-sm);
+  }
+  .error-indexes li {
+    margin: 0;
+  }
+  .error-indexes a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--ink);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .error-indexes a:hover {
+    color: var(--accent);
+  }
+  .error-indexes :global(svg) {
+    color: var(--muted);
+  }
+  :global(.error-address) {
+    font-family: var(--font-mono);
+    overflow-wrap: anywhere;
+  }
+</style>
