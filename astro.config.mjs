@@ -30,6 +30,8 @@ export default defineConfig({
       // The 404 page is src/pages/404.astro, in the datasheet layout; Starlight's own 404 route
       // would render its default page at the same address.
       disable404Route: true,
+      // Puts "Empire at War Edit" in the search titles of the manual's pages.
+      routeMiddleware: './src/route-data.ts',
       components: {
         // Appends the Giscus thread to hand-written pages that set `comments: true`.
         MarkdownContent: './src/components/overrides/MarkdownContent.astro',
@@ -134,7 +136,7 @@ export default defineConfig({
           ],
         },
         {
-          label: 'Editor',
+          label: 'Empire at War Edit',
           translations: {},
           items: [
             { slug: 'editor', label: 'Overview', translations: {} },

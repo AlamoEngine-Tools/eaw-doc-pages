@@ -12,8 +12,8 @@ The **Localisation Editor** activity bar view groups the project's files into **
 
 ### Grid
 
-- **Editing**: staged edits, with a count on **Save**, and one all-or-nothing write. The editor
-  refuses the write if the file changed on disk
+- **Editing**: staged edits, with a count on **Save**, and one all-or-nothing write. The Localisation
+  Editor refuses the write if the file changed on disk
 - **Validate**: checks without writing. Duplicate and empty keys are errors in text files and
   expected in credits files
 - **Rows**: the right-click menu adds and deletes rows, and reorders them in credits files
@@ -38,7 +38,7 @@ A save rewrites changed rows only. Untouched rows keep their quoting, comments, 
 
 ### Credits files
 
-Ordered lists that can repeat a key. The editor addresses rows by position, so duplicates, spacer
+Ordered lists that can repeat a key. The Localisation Editor addresses rows by position, so duplicates, spacer
 rows, and order survive editing.
 
 - Line kinds, offered as tiles to drag into the table:
@@ -69,4 +69,4 @@ This project treats `rolls.csv` as a credits file next to the `credits*` files:
 One format per project: a CSV project's credits file is a `.csv`. `"type": "DAT"` projects edit
 compiled `.dat` files directly (language from the file name, sort order preserved).
 <Ref kind="editorCommand" name="EaWEdit: Set Localisation Project Format" /> changes the format
-from the editor.
+from inside EaWEdit.

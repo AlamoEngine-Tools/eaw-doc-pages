@@ -10,8 +10,8 @@ Empire at War Edit runs in. Download: [code.visualstudio.com](https://code.visua
 
 1. Download VS Code from [code.visualstudio.com](https://code.visualstudio.com/download) and run
    the installer. The VS Code version and the Windows version that Empire at War Edit needs are
-   in [Editor requirements](/editor/#requirements).
-2. Install Empire at War Edit, as [Editor installation](/editor/#installation) describes: from the
+   in its [requirements](/editor/#requirements).
+2. Install Empire at War Edit, as [EaWEdit installation](/editor/#installation) describes: from the
    Marketplace in the Extensions view, or from a `.vsix` on the Releases page.
 3. Check that it works: open a mod folder. The extension offers a `.pgproj` project file, or
    starts its language server for the folder's project file.
@@ -35,7 +35,7 @@ files of Empire at War and Forces of Corruption: XML and Lua completion, hover, 
 navigation and rename, story mode, the localisation editor, model preview and the Lua debugger.
 
 - Marketplace: [`AlamoEngineTools.aet-eaw-edit`](https://marketplace.visualstudio.com/items?itemName=AlamoEngineTools.aet-eaw-edit)
-- Manual: [Editor](/editor/), with the requirements, the set-up and every feature
+- Manual: [Empire at War Edit](/editor/), with the requirements, the setup and every feature
 
 ## Other extensions
 

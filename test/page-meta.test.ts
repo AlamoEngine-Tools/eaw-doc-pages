@@ -9,8 +9,8 @@ test('Lua and diagnostics kinds compose from the catalogue templates', () => {
   expect(pageDescription('luaFunction', { name: 'FindPlanet', description: 'Finds a planet by name.' })).toBe('Finds a planet by name.');
   expect(pageDescription('luaClass', { name: 'GameObject', count: 1234 })).toBe('Lua class GameObject: 1,234 members');
   expect(pageDescription('luaLibrary', { name: 'PGCommands', count: 12 })).toBe('Lua library PGCommands: 12 functions');
-  expect(pageDescription('diagnosticGroup', { group: 'Values', count: 3 })).toBe('Diagnostics Values: 3 rules');
-  expect(pageDescription('diagnostic', { id: 'aetswg-003-0069', group: 'Values' })).toBe('Diagnostic aetswg-003-0069 (Values)');
+  expect(pageDescription('diagnosticGroup', { group: 'Values', count: 3 })).toBe('Empire at War Edit diagnostics, Values: 3 rules');
+  expect(pageDescription('diagnostic', { id: 'aetswg-003-0069', group: 'Values' })).toBe('Empire at War Edit diagnostic aetswg-003-0069 (Values)');
 });
 
 const owner = (typeName: string, entry: TagGroup['owners'][number]['entry']) => ({
@@ -46,7 +46,7 @@ test('type, enum, set, kind and diagnostic templates', () => {
   expect(pageDescription('enum', { name: 'AbilityFlagType', count: 3 })).toBe('Enum AbilityFlagType: 3 values');
   expect(pageDescription('set', { name: 'AbilityType', count: 2 })).toBe('Hardcoded set AbilityType: 2 values');
   expect(pageDescription('kind', { name: 'Planet' })).toBe('Object kind Planet');
-  expect(pageDescription('diagnostic', { id: 'aetswg-003-0069', group: 'Values' })).toBe('Diagnostic aetswg-003-0069 (Values)');
+  expect(pageDescription('diagnostic', { id: 'aetswg-003-0069', group: 'Values' })).toBe('Empire at War Edit diagnostic aetswg-003-0069 (Values)');
 });
 
 test('a schema description wins over the template', () => {
