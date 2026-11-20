@@ -1,8 +1,9 @@
+import { readFileSync } from 'node:fs';
 import { mkdtemp, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { expect, test } from 'vitest';
-import { groupRules, loadDiagnostics, matchElementToType } from '../src/loaders/sarif';
+import { GROUP_NAMES, groupRules, loadDiagnostics, matchElementToType } from '../src/loaders/sarif';
 
 const FIXTURE = join(__dirname, 'fixtures', 'diagnostics-mini.sarif.json');
 
@@ -102,4 +103,17 @@ test('unknown group number, bad level and malformed files', async () => {
   const noRuns = join(dir, 'r.json');
   await writeFile(noRuns, '{}');
   await expect(loadDiagnostics(noRuns, () => {})).rejects.toThrow(noRuns);
+});
+
+test('fallbackGroupNamesMatchTheCatalogue', () => {
+  // The fallback only fires when a rule lacks `properties.group`; it must name each group the way
+  // the catalogue does, or such a rule lands on the wrong group page.
+  const sarif = JSON.parse(readFileSync(join(__dirname, '..', 'data', 'diagnostics.sarif.json'), 'utf8'));
+  const seen = new Map<number, string>();
+  for (const r of sarif.runs[0].tool.driver.rules) {
+    const group = r.properties?.group;
+    if (typeof group === 'string') seen.set(Number(r.id.slice(7, 10)), group);
+  }
+  expect(seen.size).toBeGreaterThan(0);
+  for (const [number, name] of seen) expect(GROUP_NAMES[number]).toBe(name);
 });

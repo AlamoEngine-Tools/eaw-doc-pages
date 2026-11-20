@@ -32,9 +32,9 @@ export const GROUP_NAMES: Record<number, string> = {
   10: 'Symbols',
   11: 'Engine',
   12: 'Syntax',
-  13: 'XmlStrictness',
-  14: 'Suppression',
-  15: 'Preview',
+  13: 'Suppression',
+  14: 'Preview',
+  15: 'XmlStrictness',
   16: 'LuaAnalyzer',
 };
 
