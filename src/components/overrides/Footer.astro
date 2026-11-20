@@ -18,7 +18,10 @@ const links = [
 ---
 <Default><slot /></Default>
 <div class="site-footer">
-  <p class="site-footer__licence">{t('site.footer.licence', undefined, locals)}</p>
+  <p class="site-footer__licence">
+    {t('site.footer.licence', undefined, locals)}{' '}
+    <a href="https://github.com/microsoft/vscode-codicons">{t('site.footer.icons', undefined, locals)}</a>
+  </p>
   <nav aria-label={t('site.footer.links', undefined, locals)}>
     <ul class="site-footer__links">
       {links.map((l) => <li><a href={l.href}>{t(`site.footer.${l.key}`, undefined, locals)}</a></li>)}
@@ -37,6 +40,12 @@ const links = [
   }
   .site-footer__licence {
     margin: 0 0 0.4rem;
+  }
+  .site-footer__licence a {
+    color: inherit;
+  }
+  .site-footer__licence a:hover {
+    color: var(--accent);
   }
   .site-footer__links {
     display: flex;

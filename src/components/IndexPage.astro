@@ -1,7 +1,7 @@
 ---
 /** The whole page for one generated index (`/xml/types/`, `/lua/functions/`, ...): Starlight page around an `IndexSheet`. */
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
-import type { StarlightIcon } from '@astrojs/starlight/types';
+import type { CodiconName } from '../lib/codicons';
 import { pageLang, t } from '../lib/i18n';
 import type { IndexRow } from '../lib/index-table';
 import { toAscii, truncate } from '../lib/page-meta';
@@ -14,7 +14,7 @@ interface Props {
   titleKey: string;
   /** The catalogue key of the page description (`site.describe.*`), filled with `{count}`; made ASCII and cut to length here. */
   describeKey: string;
-  icon: StarlightIcon;
+  icon: CodiconName;
   rows: IndexRow[];
   /** The count column's header; no count column without it. */
   countLabel?: string;

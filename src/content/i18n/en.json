@@ -258,6 +258,7 @@
   "site.diagnostics.unknownGroup": "Group {n}",
   "site.diagnostics.syntaxBand": "Parser errors aetswg-012-0001 to aetswg-012-2999: mapped from the Loretta parser; no page per id",
   "site.footer.licence": "Alamo Engine Tools and contributors. MIT licence.",
+  "site.footer.icons": "Icons: Codicons by Microsoft, CC BY 4.0.",
   "site.footer.links": "Project links",
   "site.footer.organisation": "GitHub organisation",
   "site.footer.repository": "This repository",

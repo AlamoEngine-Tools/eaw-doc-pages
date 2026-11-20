@@ -39,7 +39,7 @@ const hasPredicate = [entry.behaviors, entry.flags, entry.memberOf].some((l) => 
 const rail: FactGroup[] = [
   {
     title: t('site.rail.object', undefined, locals),
-    icon: 'analytics',
+    icon: 'symbol-namespace',
     rows: [{ key: t('site.rail.references', undefined, locals), value: formatCount(tags.length + lua.length, lang) }],
   },
   sourceGroup(model.schemaTag, locals, [{ file }]),
@@ -61,7 +61,7 @@ const description = pageDescription('kind', { name, description: entry.descripti
     {
       hasPredicate && (
         <section>
-          <SectionHeading level={2} icon="analytics" label={t('site.heading.predicate', undefined, locals)} id="predicate" />
+          <SectionHeading level={2} icon="symbol-namespace" label={t('site.heading.predicate', undefined, locals)} id="predicate" />
           <KindPredicate kind={entry} index={index} />
         </section>
       )

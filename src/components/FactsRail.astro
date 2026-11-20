@@ -3,14 +3,14 @@
  * The datasheet's facts rail: groups of key/value rows (muted key, right-aligned value, dotted
  * hairline between rows). A value is text or a reference, rendered as a lenient chip.
  */
-import { Icon } from '@astrojs/starlight/components';
-import type { StarlightIcon } from '@astrojs/starlight/types';
+import Codicon from './Codicon.astro';
+import type { CodiconName } from '../lib/codicons';
 import type { DiagnosticLevel } from '../loaders/sarif';
 import type { RefIndex, RefKind } from '../model/refs';
 import Ref from './Ref.astro';
 
 export type FactValue = string | { kind: RefKind; name: string; label?: string; level?: DiagnosticLevel };
-export type FactGroup = { title: string; icon?: StarlightIcon; rows: { key: string; value: FactValue }[] };
+export type FactGroup = { title: string; icon?: CodiconName; rows: { key: string; value: FactValue }[] };
 
 interface Props {
   groups: FactGroup[];
@@ -26,7 +26,7 @@ const shown = groups.filter((g) => g.rows.length > 0);
     <aside class="facts-rail">
       {shown.map((g) => (
         <section class="facts-rail__group">
-          <h2 class="facts-rail__title">{g.icon && <Icon name={g.icon} />}{g.title}</h2>
+          <h2 class="facts-rail__title">{g.icon && <Codicon name={g.icon} />}{g.title}</h2>
           <dl>
             {g.rows.map((r) => (
               <div class="facts-rail__row">

@@ -20,7 +20,7 @@ const groups = groupEntryPoints(entries);
 {
   groups.map((g) => (
     <section class="entry-points" data-caller={g.caller}>
-      <SectionHeading level={2} icon="moon" label={t(`site.caller.${g.caller}`, undefined, locals)} id={g.caller} />
+      <SectionHeading level={2} icon="symbol-event" label={t(`site.caller.${g.caller}`, undefined, locals)} id={g.caller} />
       {g.entries.map((e) => (
         <article class="entry-point" id={e.name}>
           <h3 class="entry-point__name">{e.name}</h3>

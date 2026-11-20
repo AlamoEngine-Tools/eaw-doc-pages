@@ -3,4 +3,4 @@ import IndexPage from '../../../components/IndexPage.astro';
 import { luaIndexRows } from '../../../lib/lua-pages';
 import { getSiteModel } from '../../../model/build-context';
 ---
-<IndexPage titleKey="site.title.luaFunctions" describeKey="site.describe.luaFunctions" icon="moon" rows={luaIndexRows(await getSiteModel(), 'functions')} />
+<IndexPage titleKey="site.title.luaFunctions" describeKey="site.describe.luaFunctions" icon="symbol-method" rows={luaIndexRows(await getSiteModel(), 'functions')} />

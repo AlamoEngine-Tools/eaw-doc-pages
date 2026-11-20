@@ -32,7 +32,7 @@ const rows: FactGroup['rows'] = [
   ...(members.length > 0 ? [{ key: t('site.rail.members', undefined, locals), value: formatCount(members.length, lang) }] : []),
 ];
 const rail: FactGroup[] = [
-  { title: t('site.rail.class', undefined, locals), icon: 'puzzle', rows },
+  { title: t('site.rail.class', undefined, locals), icon: 'symbol-class', rows },
   sourceGroup(model.schemaTag, locals, [{ file: cls.file, line: cls.line || undefined }]),
 ];
 const headings = members.map((fn) => {

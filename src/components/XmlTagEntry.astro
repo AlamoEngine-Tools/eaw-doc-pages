@@ -55,7 +55,7 @@ const since = entry.notes?.find((n) => n.kind === 'Since')?.value;
 const otherNotes = entry.notes?.filter((n) => n.kind !== 'Since');
 ---
 <section class="xml-tag-entry" data-owner={owner.typeName}>
-  {showHeading && <SectionHeading level={2} icon="puzzle" label={owner.typeName} id={anchor} identifier />}
+  {showHeading && <SectionHeading level={2} icon="symbol-class" label={owner.typeName} id={anchor} identifier />}
   <HoverCard>
     <code slot="header">{owner.typeName}::{owner.spelling}</code>
     <span slot="status" class="status">

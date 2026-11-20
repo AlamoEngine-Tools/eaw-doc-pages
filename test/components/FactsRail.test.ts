@@ -10,7 +10,7 @@ test('FactsRail renders group titles with icons and key/value rows', async () =>
   const html = await render(FactsRail, {
     index: fx.index,
     groups: [
-      { title: 'Value', icon: 'document', rows: [{ key: 'Shape', value: 'Float' }] },
+      { title: 'Value', icon: 'symbol-field', rows: [{ key: 'Shape', value: 'Float' }] },
       { title: 'Owner', rows: [{ key: 'Type', value: { kind: 'xmlType', name: 'Faction' } }] },
     ],
   });

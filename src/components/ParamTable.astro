@@ -42,7 +42,7 @@ const source = (p: { name: string }) => ({ file: fn.file, line: fn.line, context
 {
   hasParams && (
     <>
-      <SectionHeading level={headingLevel} icon="setting" label={t('site.heading.parameters', undefined, locals)} />
+      <SectionHeading level={headingLevel} icon="symbol-parameter" label={t('site.heading.parameters', undefined, locals)} />
       <div class="lua-table-scroll"><table class="lua-table">
         <thead>
           <tr>
@@ -88,7 +88,7 @@ const source = (p: { name: string }) => ({ file: fn.file, line: fn.line, context
 {
   fn.returns.length > 0 && (
     <>
-      <SectionHeading level={headingLevel} icon="right-arrow" label={t('site.heading.returns', undefined, locals)} />
+      <SectionHeading level={headingLevel} icon="arrow-right" label={t('site.heading.returns', undefined, locals)} />
       <div class="lua-table-scroll"><table class="lua-table">
         <thead>
           <tr>

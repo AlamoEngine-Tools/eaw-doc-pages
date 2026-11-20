@@ -14,6 +14,7 @@ import { firstSentence, LETTER_THRESHOLD, letterId, letterStarts, sortRows, type
 import { formatCount } from '../lib/rail';
 import type { RefIndex } from '../model/refs';
 import IndexFilter from './IndexFilter.astro';
+import KindIcon from './KindIcon.astro';
 import Ref from './Ref.astro';
 
 interface Props {
@@ -76,6 +77,8 @@ const plain = (text: string | undefined) => (text ?? '').replaceAll('`', '').toL
               data-text={plain(row.text ?? row.description)}
             >
               <th scope="row">
+                {/* A rule's severity leads its row, as in VS Code's Problems panel. */}
+                {row.level && row.level !== 'none' && <KindIcon kind={row.level} />}
                 {row.kind ? (
                   <Ref kind={row.kind} name={row.name} level={row.level} strict={false} chip icon={false} index={index} />
                 ) : row.href ? (
@@ -141,7 +144,7 @@ const plain = (text: string | undefined) => (text ?? '').replaceAll('`', '').toL
   }
   .index-table th,
   .index-table td {
-    padding: 0.35rem 0.5rem;
+    padding: 0.25rem 0.5rem;
     border: 0;
     border-bottom: 1px solid var(--line);
     vertical-align: baseline;
@@ -170,6 +173,10 @@ const plain = (text: string | undefined) => (text ?? '').replaceAll('`', '').toL
     font-weight: 400;
     overflow-wrap: normal;
     white-space: nowrap;
+  }
+  .index-table tbody th > .kind-icon {
+    margin-inline-end: 0.4rem;
+    vertical-align: -0.15em;
   }
   .index-table__flag {
     margin-inline-start: 0.5rem;

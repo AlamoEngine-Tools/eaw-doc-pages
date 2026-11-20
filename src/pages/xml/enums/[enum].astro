@@ -50,7 +50,7 @@ const families = category ? [...new Set(values.map((v) => storyFamily(category, 
 const rail: FactGroup[] = [
   {
     title: t('site.rail.value', undefined, locals),
-    icon: 'list-format',
+    icon: 'symbol-enum',
     rows: [
       { key: t('site.rail.values', undefined, locals), value: formatCount(values.length, lang) },
       ...(entry.isBitfield ? [{ key: t('site.rail.bitfield', undefined, locals), value: yes }] : []),
@@ -78,7 +78,7 @@ const subtitle = t(entry.isBitfield ? 'site.subtitle.bitfield' : 'site.subtitle.
     {
       values.length > 0 && (
         <section>
-          <SectionHeading level={2} icon="list-format" label={t('site.heading.values', undefined, locals)} id="values" />
+          <SectionHeading level={2} icon="list-unordered" label={t('site.heading.values', undefined, locals)} id="values" />
           {cards ? <StoryCardGrid values={values} ids={cardIds} category={category} /> : <EnumValues enum={entry} collapsedAfter={Infinity} />}
         </section>
       )

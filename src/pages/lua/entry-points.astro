@@ -23,7 +23,7 @@ const description = truncate(toAscii(t('site.describe.entryPoints', { count }, l
 const rail = [
   {
     title: t('site.rail.counts', undefined, locals),
-    icon: 'moon' as const,
+    icon: 'symbol-event' as const,
     rows: [
       { key: t('site.rail.count', undefined, locals), value: count },
       ...groups.map((g) => ({ key: t(`site.caller.${g.caller}`, undefined, locals), value: formatCount(g.entries.length, lang) })),

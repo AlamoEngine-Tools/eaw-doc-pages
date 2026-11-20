@@ -25,7 +25,7 @@ const owners = groupByOwner(tags);
 {
   owners.length > 0 && (
     <section class="referenced-by">
-      <SectionHeading level={2} icon="random" label={t('site.heading.referencedBy', undefined, locals)} id="referenced-by" />
+      <SectionHeading level={2} icon="references" label={t('site.heading.referencedBy', undefined, locals)} id="referenced-by" />
       <dl>
         {owners.map((o) => (
           <div class="referenced-by__owner">
@@ -44,7 +44,7 @@ const owners = groupByOwner(tags);
 {
   lua.length > 0 && (
     <section class="lua-references">
-      <SectionHeading level={2} icon="moon" label={t('site.heading.luaReferences', undefined, locals)} id="lua-references" />
+      <SectionHeading level={2} icon="symbol-method" label={t('site.heading.luaReferences', undefined, locals)} id="lua-references" />
       <ChipList kind="luaFunction" names={lua} index={index} />
     </section>
   )

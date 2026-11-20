@@ -11,6 +11,45 @@ header.header {
   border-bottom: 1px solid var(--sl-color-hairline);
 }
 
+/* List states as VS Code draws them: a neutral hover tint, and the open page as the selected row
+   rather than an accent fill. */
+.sidebar-content a:hover {
+  background: var(--hover);
+}
+.sidebar-content a[aria-current='page'],
+.sidebar-content a[aria-current='page']:hover,
+.sidebar-content a[aria-current='page']:focus {
+  color: var(--sl-color-white);
+  background: var(--selection);
+}
+
+/* Keys as VS Code's keybinding labels: one raised key per <kbd>, joined by +
+   (src/lib/remark-keys.ts writes them from inline code). */
+.sl-markdown-content kbd.keybinding {
+  white-space: nowrap;
+  font: inherit;
+}
+.sl-markdown-content kbd.keybinding > kbd {
+  display: inline-block;
+  margin: 0 1px;
+  padding: 0 5px;
+  border: 1px solid var(--key-border);
+  border-bottom-color: var(--key-border-bottom);
+  border-radius: 3px;
+  box-shadow: inset 0 -1px 0 var(--key-border-bottom);
+  background: var(--key-bg);
+  color: var(--key-ink);
+  font-family: var(--__sl-font);
+  font-size: 0.8em;
+  line-height: 1.6;
+  vertical-align: 0.1em;
+}
+
+/* Table rows take the same hover tint, as rows in the Problems panel. */
+.sl-markdown-content tbody tr:hover {
+  background: var(--hover);
+}
+
 /* Inline SVG diagrams on hand-written pages: colours from currentColor and the tokens only. */
 .diagram svg {
   display: block;

@@ -28,7 +28,7 @@ const description = truncate(toAscii(t('site.describe.luaGlobals', { count }, lo
 const rail = [
   {
     title: t('site.rail.counts', undefined, locals),
-    icon: 'moon' as const,
+    icon: 'symbol-variable' as const,
     rows: [{ key: t('site.engine.globals', undefined, locals), value: count }],
   },
   sourceGroup(model.schemaTag, locals, files.map((f) => ({ file: f.file }))),

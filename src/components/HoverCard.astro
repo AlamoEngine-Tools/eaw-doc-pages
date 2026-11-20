@@ -23,10 +23,10 @@ const hasBody = Astro.slots.has('default');
 <style>
   .hover-card {
     margin-block: 1rem;
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius-card);
+    /* VS Code's hover widget: its border and 3px radius, flat on the page. */
+    border: 1px solid var(--widget-border);
+    border-radius: 3px;
     background: var(--panel);
-    box-shadow: var(--shadow-card);
     color: var(--ink);
   }
   .hover-card__head {

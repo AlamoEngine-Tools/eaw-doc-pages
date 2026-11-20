@@ -4,9 +4,9 @@
  * facts rail with the status and the requested address, then the site's sections and its index
  * pages. Read the Docs serves it as `404.html` for every unknown address.
  */
-import { Icon } from '@astrojs/starlight/components';
+import Codicon from '../components/Codicon.astro';
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
-import type { StarlightIcon } from '@astrojs/starlight/types';
+import type { CodiconName } from '../lib/codicons';
 import Datasheet from '../components/Datasheet.astro';
 import type { FactGroup } from '../components/FactsRail.astro';
 import SectionHeading from '../components/SectionHeading.astro';
@@ -15,23 +15,23 @@ import { t } from '../lib/i18n';
 const locals = Astro.locals;
 const title = t('site.error.title', undefined, locals);
 
-const sections: { href: string; icon: StarlightIcon; name: string; text: string }[] = [
-  { href: '/xml/', icon: 'puzzle', name: 'XML', text: t('site.error.section.xml', undefined, locals) },
-  { href: '/lua/', icon: 'moon', name: 'Lua', text: t('site.error.section.lua', undefined, locals) },
-  { href: '/eaw-edit/', icon: 'laptop', name: t('site.product.extension', undefined, locals), text: t('site.error.section.editor', undefined, locals) },
-  { href: '/tools/', icon: 'setting', name: 'Tools', text: t('site.error.section.tools', undefined, locals) },
+const sections: { href: string; icon: CodiconName; name: string; text: string }[] = [
+  { href: '/xml/', icon: 'file-code', name: 'XML', text: t('site.error.section.xml', undefined, locals) },
+  { href: '/lua/', icon: 'symbol-method', name: 'Lua', text: t('site.error.section.lua', undefined, locals) },
+  { href: '/eaw-edit/', icon: 'extensions', name: t('site.product.extension', undefined, locals), text: t('site.error.section.editor', undefined, locals) },
+  { href: '/tools/', icon: 'tools', name: 'Tools', text: t('site.error.section.tools', undefined, locals) },
 ];
 
-const indexes: { href: string; icon: StarlightIcon; key: string }[] = [
-  { href: '/xml/types/', icon: 'puzzle', key: 'site.title.types' },
-  { href: '/xml/tags/', icon: 'pen', key: 'site.title.tags' },
-  { href: '/xml/enums/', icon: 'list-format', key: 'site.title.enums' },
-  { href: '/xml/files/', icon: 'document', key: 'site.title.files' },
-  { href: '/lua/functions/', icon: 'moon', key: 'site.title.luaFunctions' },
-  { href: '/lua/libraries/', icon: 'moon', key: 'site.title.luaLibraries' },
-  { href: '/eaw-edit/diagnostics/', icon: 'approve-check', key: 'site.title.diagnostics' },
-  { href: '/eaw-edit/commands/', icon: 'laptop', key: 'site.title.commands' },
-  { href: '/eaw-edit/settings/', icon: 'setting', key: 'site.title.settings' },
+const indexes: { href: string; icon: CodiconName; key: string }[] = [
+  { href: '/xml/types/', icon: 'symbol-class', key: 'site.title.types' },
+  { href: '/xml/tags/', icon: 'symbol-property', key: 'site.title.tags' },
+  { href: '/xml/enums/', icon: 'symbol-enum', key: 'site.title.enums' },
+  { href: '/xml/files/', icon: 'file-code', key: 'site.title.files' },
+  { href: '/lua/functions/', icon: 'symbol-method', key: 'site.title.luaFunctions' },
+  { href: '/lua/libraries/', icon: 'library', key: 'site.title.luaLibraries' },
+  { href: '/eaw-edit/diagnostics/', icon: 'issues', key: 'site.title.diagnostics' },
+  { href: '/eaw-edit/commands/', icon: 'terminal', key: 'site.title.commands' },
+  { href: '/eaw-edit/settings/', icon: 'settings-gear', key: 'site.title.settings' },
 ];
 
 const rail: FactGroup[] = [
@@ -57,12 +57,12 @@ const headings = [
   <Datasheet rail={rail} title={title} subtitle={t('site.error.subtitle', undefined, locals)} identifier={false} colourKey={false}>
     <p class="lead">{t('site.error.lead', undefined, locals)}</p>
     <section>
-      <SectionHeading level={2} icon="open-book" label={t('site.error.sections', undefined, locals)} id="sections" />
+      <SectionHeading level={2} icon="book" label={t('site.error.sections', undefined, locals)} id="sections" />
       <ul class="error-sections">
         {sections.map((s) => (
           <li>
             <a href={s.href}>
-              <Icon name={s.icon} />
+              <Codicon name={s.icon} />
               <span class="error-sections__name">{s.name}</span>
               <span class="error-sections__text">{s.text}</span>
             </a>
@@ -71,11 +71,11 @@ const headings = [
       </ul>
     </section>
     <section>
-      <SectionHeading level={2} icon="list-format" label={t('site.error.indexes', undefined, locals)} id="indexes" />
+      <SectionHeading level={2} icon="list-unordered" label={t('site.error.indexes', undefined, locals)} id="indexes" />
       <ul class="error-indexes">
         {indexes.map((i) => (
           <li>
-            <a href={i.href}><Icon name={i.icon} />{t(i.key, undefined, locals)}</a>
+            <a href={i.href}><Codicon name={i.icon} />{t(i.key, undefined, locals)}</a>
           </li>
         ))}
       </ul>

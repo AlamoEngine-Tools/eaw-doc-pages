@@ -38,7 +38,7 @@ const completes = owners.some((o) => tagTarget(index, o.entry).completes);
 const rail: FactGroup[] = [
   {
     title: t('site.rail.value', undefined, locals),
-    icon: 'document',
+    icon: 'symbol-field',
     rows: [
       ...distinct(owners.map((o) => o.entry.type)).map((value) => ({ key: t('site.rail.shape', undefined, locals), value })),
       { key: t('site.rail.names', undefined, locals), value: distinct(owners.map((o) => o.spelling)).join(list) },
@@ -49,7 +49,7 @@ const rail: FactGroup[] = [
   },
   {
     title: t('site.rail.owner', undefined, locals),
-    icon: 'puzzle',
+    icon: 'symbol-class',
     rows: distinct(owners.map((o) => o.typeName)).map((name) => ({ key: t('site.rail.type', undefined, locals), value: { kind: 'xmlType' as const, name } })),
   },
   editorGroup(rules, completes, locals),

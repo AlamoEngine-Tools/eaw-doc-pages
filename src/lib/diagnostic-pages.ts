@@ -29,7 +29,7 @@ export function ruleRail(rule: DiagnosticRule, model: SiteModel, locals?: App.Lo
   const level = rule.level && rule.level !== 'none' ? rule.level : undefined;
   return {
     title: t('site.rail.diagnostic', undefined, locals),
-    icon: 'approve-check',
+    icon: 'issues',
     rows: [
       { key: t('site.rail.group', undefined, locals), value: groupName(rule, locals) },
       ...(level ? [{ key: t('site.rail.level', undefined, locals), value: t(`site.severity.${level}`, undefined, locals) }] : []),

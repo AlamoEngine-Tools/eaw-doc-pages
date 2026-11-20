@@ -3,7 +3,7 @@
  * The story value family key: one swatch and nominal word per colour family, in the editor's
  * family order. The cards carry no family name; this key names the colours. Rail group style.
  */
-import { Icon } from '@astrojs/starlight/components';
+import Codicon from './Codicon.astro';
 import { t } from '../lib/i18n';
 import { FAMILY_ORDER, type StoryFamily } from '../lib/story-family';
 
@@ -17,7 +17,7 @@ const locals = Astro.locals;
 const title = t('site.story.families', undefined, locals);
 ---
 <section class="family-key" aria-label={title}>
-  <h2 class="family-key__title"><Icon name="analytics" />{title}</h2>
+  <h2 class="family-key__title"><Codicon name="symbol-color" />{title}</h2>
   <ul>
     {
       FAMILY_ORDER.filter((f) => shown.has(f)).map((f) => (

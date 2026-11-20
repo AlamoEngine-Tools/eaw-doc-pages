@@ -4,7 +4,7 @@
  * index table, then the source note. `IndexPage` wraps it in the Starlight page; it is separate
  * so container tests can render it.
  */
-import type { StarlightIcon } from '@astrojs/starlight/types';
+import type { CodiconName } from '../lib/codicons';
 import { t } from '../lib/i18n';
 import type { IndexRow } from '../lib/index-table';
 import { sourceGroup } from '../lib/rail';
@@ -18,7 +18,7 @@ interface Props {
   title: string;
   /** The formatted count shown in the rail. */
   count: string;
-  icon: StarlightIcon;
+  icon: CodiconName;
   rows: IndexRow[];
   /** The count column's header; no count column without it. */
   countLabel?: string;

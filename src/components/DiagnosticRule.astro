@@ -101,7 +101,7 @@ const snippet = textLines(suppression)
     }
   </dl>
   {rule.retired && <Aside type="caution" title={label('retired')} />}
-  <SectionHeading level={3} icon="comment-alt" label={t('site.heading.suppression', undefined, locals)} />
+  <SectionHeading level={3} icon="comment" label={t('site.heading.suppression', undefined, locals)} />
   <ul class="suppression">
     {snippet.map((line) => <li set:html={line} />)}
   </ul>

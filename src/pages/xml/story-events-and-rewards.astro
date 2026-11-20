@@ -6,7 +6,7 @@
  * (`#story_flag`), `#events` and `#rewards`, and the anchors of its auxiliary tables on the list
  * of parameter enums (those tables are generated enum pages now).
  */
-import { Icon } from '@astrojs/starlight/components';
+import Codicon from '../../components/Codicon.astro';
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import { getCollection } from 'astro:content';
 import Datasheet from '../../components/Datasheet.astro';
@@ -75,7 +75,7 @@ const title = t('site.story.title', undefined, locals);
 const rail: FactGroup[] = [
   {
     title: t('site.rail.counts', undefined, locals),
-    icon: 'list-format',
+    icon: 'symbol-event',
     rows: [
       { key: t('site.story.events', undefined, locals), value: formatCount(events.length, lang) },
       { key: t('site.story.rewards', undefined, locals), value: formatCount(rewards.length, lang) },
@@ -83,7 +83,7 @@ const rail: FactGroup[] = [
   },
   {
     title: t('site.heading.enums', undefined, locals),
-    icon: 'list-format',
+    icon: 'star-full',
     rows: [
       { key: t('site.story.events', undefined, locals), value: { kind: 'xmlEnum', name: 'StoryEventType' } },
       { key: t('site.story.rewards', undefined, locals), value: { kind: 'xmlEnum', name: 'StoryRewardType' } },
@@ -105,7 +105,7 @@ const description = truncate(toAscii(t('site.story.describe', { events: formatCo
     <StoryFamilyKey slot="rail" />
     {lead.length > 0 && <div class="lead"><Prose lines={lead.flatMap((l, i) => (i ? ['', ...textLines(l)] : textLines(l)))} /></div>}
     <p class="story-background">
-      <Icon name="open-book" /><a href="/xml/story-mode/">{t('site.story.background', undefined, locals)}</a>
+      <Codicon name="book" /><a href="/xml/story-mode/">{t('site.story.background', undefined, locals)}</a>
     </p>
     <IndexFilter total={events.length + rewards.length} countKey="site.enum.values" lang={lang} />
     <section data-filter-group>
@@ -113,11 +113,11 @@ const description = truncate(toAscii(t('site.story.describe', { events: formatCo
       <StoryCardGrid values={events} ids={eventIds} category="event" />
     </section>
     <section data-filter-group>
-      <SectionHeading level={2} icon="star" label={t('site.story.rewards', undefined, locals)} id="rewards" />
+      <SectionHeading level={2} icon="star-full" label={t('site.story.rewards', undefined, locals)} id="rewards" />
       <StoryCardGrid values={rewards} ids={rewardIds} category="reward" />
     </section>
     <section>
-      <SectionHeading level={2} icon="list-format" label={t('site.story.enums', undefined, locals)} id="parameter-enums" />
+      <SectionHeading level={2} icon="symbol-enum" label={t('site.story.enums', undefined, locals)} id="parameter-enums" />
       <ul class="story-enums">
         {
           paramEnums.map((name) => {

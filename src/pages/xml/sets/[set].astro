@@ -38,7 +38,7 @@ const text = resolveText(entry.description, lang);
 const rail: FactGroup[] = [
   {
     title: t('site.rail.value', undefined, locals),
-    icon: 'database',
+    icon: 'symbol-constant',
     rows: [
       { key: t('site.rail.values', undefined, locals), value: formatCount(entry.values.length, lang) },
       { key: t('site.rail.references', undefined, locals), value: formatCount(tags.length + lua.length, lang) },
@@ -62,7 +62,7 @@ const description = pageDescription('set', { name, count: entry.values.length, d
     {
       entry.values.length > 0 && (
         <section>
-          <SectionHeading level={2} icon="list-format" label={t('site.heading.values', undefined, locals)} id="values" />
+          <SectionHeading level={2} icon="list-unordered" label={t('site.heading.values', undefined, locals)} id="values" />
           <EnumValues enum={entry} collapsedAfter={Infinity} />
         </section>
       )

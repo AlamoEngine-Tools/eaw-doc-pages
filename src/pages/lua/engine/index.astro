@@ -24,7 +24,7 @@ const headings = sections.map((s) => ({ depth: 2, slug: s.list, text: t(`site.en
 const rail = [
   {
     title: t('site.rail.counts', undefined, locals),
-    icon: 'moon' as const,
+    icon: 'symbol-method' as const,
     rows: sections.map((s) => ({ key: t(`site.engine.${s.list}`, undefined, locals), value: counts[s.list] })),
   },
   sourceGroup(model.schemaTag, locals),
@@ -35,7 +35,7 @@ const rail = [
     {
       sections.filter((s) => s.total > 0).map((s) => (
         <section>
-          <SectionHeading level={2} icon="moon" label={t(`site.engine.${s.list}`, undefined, locals)} id={s.list} />
+          <SectionHeading level={2} icon="symbol-method" label={t(`site.engine.${s.list}`, undefined, locals)} id={s.list} />
           <ChipList kind={s.kind} names={s.names} index={index} />
           <p><a href={s.href}>{t(`site.engine.all.${s.list}`, undefined, locals)}</a></p>
         </section>

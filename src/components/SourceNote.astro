@@ -1,6 +1,6 @@
 ---
 /** The last line of a generated page: `Source: eaw-schema <version>[, <file>[:<line>]]`, linked. */
-import { Icon } from '@astrojs/starlight/components';
+import Codicon from './Codicon.astro';
 import { t } from '../lib/i18n';
 
 interface Props {
@@ -24,7 +24,7 @@ const key =
         : 'site.source.schema';
 const text = t(key, { version, file: file ?? '', line: line ?? '' }, Astro.locals);
 ---
-<p class="source-note"><Icon name="github" /><a href={href}>{text}</a></p>
+<p class="source-note"><Codicon name="github" /><a href={href}>{text}</a></p>
 
 <style>
   .source-note {

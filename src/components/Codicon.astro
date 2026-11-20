@@ -1,0 +1,27 @@
+---
+/**
+ * One Codicon, inlined as SVG in currentColor at 1em. `label` names it for assistive technology;
+ * without one it is decorative. The names: src/lib/codicons.ts.
+ */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import type { CodiconName } from '../lib/codicons';
+
+interface Props {
+  name: CodiconName;
+  label?: string;
+}
+
+const cache = ((globalThis as { __codicons?: Map<string, string> }).__codicons ??= new Map<string, string>());
+const { name, label } = Astro.props;
+let svg = cache.get(name);
+if (svg === undefined) {
+  const file = join(process.cwd(), 'node_modules', '@vscode', 'codicons', 'src', 'icons', `${name}.svg`);
+  svg = readFileSync(file, 'utf8')
+    .replace(/\s(width|height)="16"/g, '')
+    .replace('<svg ', '<svg class="codicon" width="1em" height="1em" aria-hidden="true" focusable="false" ');
+  cache.set(name, svg);
+}
+const html = label ? svg.replace('aria-hidden="true"', `role="img" aria-label="${label.replace(/[&"<]/g, (c) => `&#${c.charCodeAt(0)};`)}"`) : svg;
+---
+<Fragment set:html={html} />

@@ -37,7 +37,7 @@ const groups = [...byType.entries()]
 const rail: FactGroup[] = [
   {
     title: t('site.rail.counts', undefined, locals),
-    icon: 'document',
+    icon: 'file-code',
     rows: [
       { key: t('site.rail.entries', undefined, locals), value: formatCount(metafiles.length, lang) },
       { key: t('site.rail.directories', undefined, locals), value: formatCount(scannedDirectories.length, lang) },
@@ -63,7 +63,7 @@ const pair = t('site.sep.pair', undefined, locals);
     {
       groups.map((g) => (
         <section>
-          <SectionHeading level={2} icon="document" label={g.label} id={slugify(g.type)} />
+          <SectionHeading level={2} icon="file-code" label={g.label} id={slugify(g.type)} />
           {g.entries.map((m) => (
             <article class="file-entry">
               <SectionHeading level={3} label={m.path} id={slugify(m.path)} identifier />
@@ -84,7 +84,7 @@ const pair = t('site.sep.pair', undefined, locals);
     {
       scannedDirectories.length > 0 && (
         <section>
-          <SectionHeading level={2} icon="open-book" label={t('site.heading.scannedDirectories', undefined, locals)} id="scanned-directories" />
+          <SectionHeading level={2} icon="folder" label={t('site.heading.scannedDirectories', undefined, locals)} id="scanned-directories" />
           {scannedDirectories.map((d) => (
             <article class="file-entry">
               <SectionHeading level={3} label={d.path} id={slugify(d.path)} identifier />

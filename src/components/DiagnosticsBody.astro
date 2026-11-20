@@ -41,7 +41,7 @@ const groupRows: IndexRow[] = groups.map((g) => ({ name: groupName(g, locals), h
   group ? (
     <>
       {group.groupNumber === SYNTAX_GROUP && <p class="syntax-band">{t('site.diagnostics.syntaxBand', undefined, locals)}</p>}
-      <SectionHeading level={2} icon="approve-check" label={t('site.heading.rules', undefined, locals)} id="rules" />
+      <SectionHeading level={2} icon="issues" label={t('site.heading.rules', undefined, locals)} id="rules" />
       <IndexTable rows={ruleRows(group)} lang={lang} index={index} />
     </>
   ) : groups.length === 0 ? (

@@ -24,7 +24,7 @@ export function editorGroup(rules: DiagnosticRule[], completes: boolean, locals?
     value: { kind: 'diagnostic', name: d.id, level: d.level },
   }));
   if (completes) rows.push({ key: t('site.rail.completion', undefined, locals), value: t('site.value.yes', undefined, locals) });
-  return { title: t('site.rail.editor', undefined, locals), icon: 'approve-check', rows };
+  return { title: t('site.rail.editor', undefined, locals), icon: 'extensions', rows };
 }
 
 /** A count formatted for the page language. */

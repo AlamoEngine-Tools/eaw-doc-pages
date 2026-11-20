@@ -30,7 +30,7 @@ const requires = libraryRequires(items.flatMap((i) => (i.kind === 'text' ? [i] :
 const rail: FactGroup[] = [
   {
     title: t('site.rail.library', undefined, locals),
-    icon: 'document',
+    icon: 'library',
     rows: [
       { key: t('site.rail.functions', undefined, locals), value: formatCount(functions.length, lang) },
       ...requires.map((r) => ({ key: t('site.rail.requires', undefined, locals), value: { kind: 'luaLibrary' as const, name: r } })),

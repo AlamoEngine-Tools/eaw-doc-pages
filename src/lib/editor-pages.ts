@@ -137,7 +137,7 @@ export function enumListHtml(setting: RenderedSetting): string {
 /** The rail of an extension page: its own count row, then the pinned extension version. */
 export function extensionRail(version: string, count: { key: string; value: string }, locals?: App.Locals): FactGroup[] {
   return [
-    { title: t('site.rail.counts', undefined, locals), icon: 'laptop', rows: [count] },
+    { title: t('site.rail.counts', undefined, locals), icon: 'extensions', rows: [count] },
     { title: t('site.rail.source', undefined, locals), icon: 'github', rows: [{ key: t('site.rail.extension', undefined, locals), value: `v${version}` }] },
   ];
 }
