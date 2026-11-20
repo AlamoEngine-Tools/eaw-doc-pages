@@ -68,5 +68,6 @@ old MkDocs URLs under `/techdoc/` redirect to their new pages (`src/redirects.ts
 ## Contributing
 
 Edit or add pages under `src/content/docs/` and open a pull request. Tag, type and Lua reference
-text comes from the schema; change it in the eaw-schema repository instead. A hand-written page
-opts into comments with `comments: true` in its front matter.
+text comes from the schema; change it in the eaw-schema repository instead. Every hand-written
+page ends in a comment thread (GitHub Discussions through Giscus); `comments: false` in its front
+matter turns it off. Generated pages carry none: their text is fixed upstream.

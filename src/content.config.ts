@@ -61,7 +61,7 @@ const siteStrings = z.object(Object.fromEntries(Object.keys(catalogue).map((key)
 export const collections = {
   docs: defineCollection({
     loader: docsLoader(),
-    // `comments: true` on a hand-written page appends the Giscus thread (MarkdownContent override).
+    // Hand-written pages carry the Giscus thread (MarkdownContent override); `comments: false` opts out.
     schema: docsSchema({ extend: z.object({ comments: z.boolean().optional() }) }),
   }),
   i18n: defineCollection({ loader: i18nLoader(), schema: i18nSchema({ extend: siteStrings }) }),

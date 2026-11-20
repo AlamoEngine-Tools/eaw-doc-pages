@@ -1,7 +1,6 @@
 ---
 title: "Known Issues and Quirks"
 description: "Engine behaviour of the Lua runtime that works against a script author, with what to do instead."
-comments: true
 ---
 
 ## Upvalues
