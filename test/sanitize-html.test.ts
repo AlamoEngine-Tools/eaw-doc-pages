@@ -33,6 +33,12 @@ describe('sanitizeHtml', () => {
     expect(sanitizeHtml('<a href="https://x.example/" title="T">x</a>')).toBe('<a href="https://x.example/" title="T">x</a>');
   });
 
+  test('attributes are decoded once and escaped once', () => {
+    expect(sanitizeHtml('<a href="https://a.example/?q=1&amp;r=2">x</a>')).toBe('<a href="https://a.example/?q=1&amp;r=2">x</a>');
+    expect(sanitizeHtml('<a href="/x" title="say &quot;hi&quot;">x</a>')).toBe('<a href="/x" title="say &quot;hi&quot;">x</a>');
+    expect(sanitizeHtml('<a title=\'a"b\'>x</a>')).toBe('<a title="a&quot;b">x</a>');
+  });
+
   test('allowed markup survives', () => {
     const html = '<p><strong>b</strong> <em>e</em> <code>c</code></p><ul><li>one</li></ul><table><thead><tr><th>h</th></tr></thead><tbody><tr><td>d</td></tr></tbody></table><h4>t</h4>';
     expect(sanitizeHtml(html)).toBe(html);

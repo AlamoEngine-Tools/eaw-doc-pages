@@ -90,7 +90,7 @@ jobs:
 
       - name: Reset the working tree
         # Only matters after a schema pull request step, which may leave its branch checked out.
-        run:git reset --hard "$GITHUB_SHA"
+        run: git reset --hard "$GITHUB_SHA"
 
       - name: Bump the extension pin
         id: bump_extension

@@ -47,8 +47,9 @@ function anchorAttributes(source: string): string {
   for (const m of source.matchAll(ATTRIBUTE)) {
     const name = m[1].toLowerCase();
     const value = m[2] ?? m[3] ?? m[4] ?? '';
-    if (name === 'href' && isSafeHref(value)) out += ` href="${escapeAttribute(value)}"`;
-    else if (name === 'title') out += ` title="${escapeAttribute(value)}"`;
+    // The value is decoded once and escaped once, so `&amp;` stays `&amp;` and `&quot;` stays `&quot;`.
+    if (name === 'href' && isSafeHref(value)) out += ` href="${escapeAttribute(decode(value))}"`;
+    else if (name === 'title') out += ` title="${escapeAttribute(decode(value))}"`;
   }
   return out;
 }
