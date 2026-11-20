@@ -1,0 +1,66 @@
+<?xml version="1.0" ?>
+
+<!--
+	Steve's Ewok Mod: galactic events of Campaign_Endor_Bigger.
+
+	Rebels_Arrive_Endor -> Ewoks_Notice -> Battle_Of_Endor_Again -> won or lost.
+	The battle runs its own plot, Story_Plots_Endor_Bigger_Land.xml, with the script.
+-->
+
+<Story>
+
+	<!-- Any Rebel unit entering Endor orbit. -->
+	<Event Name="Rebels_Arrive_Endor">
+		<Event_Type>STORY_ENTER</Event_Type>
+		<Event_Param1>Endor</Event_Param1>
+	</Event>
+
+	<!-- The Ewoks join the fleet at Endor. -->
+	<Event Name="Ewoks_Notice">
+		<Event_Type>STORY_TRIGGER</Event_Type>
+		<Reward_Type>UNIQUE_UNIT</Reward_Type>
+		<Reward_Param1>Endor_Ewok_Enlargement_Party</Reward_Param1>
+		<Reward_Param2>Endor</Reward_Param2>
+		<Reward_Param3>1</Reward_Param3>
+		<Prereq>Rebels_Arrive_Endor</Prereq>
+	</Event>
+
+	<!-- Land battle at Endor on the planet's own map, Rebel attacking, the player's own forces. -->
+	<Event Name="Battle_Of_Endor_Again">
+		<Event_Type>STORY_TRIGGER</Event_Type>
+		<Reward_Type>LINK_TACTICAL</Reward_Type>
+		<Reward_Param1>Endor</Reward_Param1>
+		<Reward_Param2>GROUND</Reward_Param2>
+		<Reward_Param3>Rebel</Reward_Param3>
+		<Reward_Param4>_Land_Planet_Endor_02.ted</Reward_Param4>
+		<Reward_Param5>Empire</Reward_Param5>
+		<Reward_Param6></Reward_Param6>
+		<Reward_Param7>Story_Plots_Endor_Bigger_Land.xml</Reward_Param7>
+		<Reward_Param8>0</Reward_Param8>
+		<Prereq>Ewoks_Notice</Prereq>
+	</Event>
+
+	<!-- Outcome. Both listeners arm with the link, before the battle starts. -->
+	<Event Name="Battle_Of_Endor_Again_Won">
+		<Event_Type>STORY_VICTORY</Event_Type>
+		<Event_Param1>Rebel</Event_Param1>
+		<Prereq>Battle_Of_Endor_Again</Prereq>
+	</Event>
+
+	<Event Name="Battle_Of_Endor_Again_Lost">
+		<Event_Type>STORY_MISSION_LOST</Event_Type>
+		<Event_Param1>Story_Plots_Endor_Bigger_Land.xml</Event_Param1>
+		<Prereq>Battle_Of_Endor_Again</Prereq>
+	</Event>
+
+	<!-- Lost: two more parties at Endor for the next attempt. -->
+	<Event Name="Ewoks_Grow_Further">
+		<Event_Type>STORY_TRIGGER</Event_Type>
+		<Reward_Type>UNIQUE_UNIT</Reward_Type>
+		<Reward_Param1>Endor_Ewok_Enlargement_Party</Reward_Param1>
+		<Reward_Param2>Endor</Reward_Param2>
+		<Reward_Param3>2</Reward_Param3>
+		<Prereq>Battle_Of_Endor_Again_Lost</Prereq>
+	</Event>
+
+</Story>

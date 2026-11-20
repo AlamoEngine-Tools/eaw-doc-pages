@@ -4,7 +4,7 @@
 	Steve Tall's Ewok sample mod, shipped with the Empire at War map editor, 2006.
 
 	The original shipped a full copy of GroundIndigenous.xml with two values changed on
-	Ewok_Hunter. This file carries only Ewok_Hunter.
+	Ewok_Hunter. This file carries Ewok_Hunter and the mod's new Ewoks.
 
 	GameObjectFiles.xml lists this file ahead of GroundIndigenous.xml. The first definition of
 	a game object name wins, so this Ewok_Hunter is the one the game uses and the shipped one
@@ -133,6 +133,32 @@
 		<Death_Fade_Time>0.25</Death_Fade_Time>
 		<Death_Persistence_Duration>0.0</Death_Persistence_Duration>
 
+	</Indigenous_Unit>
+
+	<!--
+		Variants of Steve's Ewok_Hunter. A variant takes every tag of its parent and replaces the
+		ones it lists. Death clones are Ewok_Hunter's and play at its scale, 4.0.
+	-->
+
+	<Indigenous_Unit Name="Ewok_Hunter_Even_Huger">
+		<Variant_Of_Existing_Type>Ewok_Hunter</Variant_Of_Existing_Type>
+		<Text_ID>TEXT_UNIT_EWOK_EVEN_HUGER</Text_ID>
+		<Encyclopedia_Text>TEXT_TOOLTIP_EWOK_EVEN_HUGER TEXT_TOOLTIP_UNIT_CAPTURE_ABILITY</Encyclopedia_Text>
+
+		<!-- Steve was being cautious -->
+		<Scale_Factor>8.0</Scale_Factor>
+	</Indigenous_Unit>
+
+	<Indigenous_Unit Name="Ewok_Chief_Absolute_Unit">
+		<Variant_Of_Existing_Type>Ewok_Hunter</Variant_Of_Existing_Type>
+		<Text_ID>TEXT_UNIT_EWOK_CHIEF_ABSOLUTE_UNIT</Text_ID>
+		<Encyclopedia_Text>TEXT_TOOLTIP_EWOK_CHIEF_ABSOLUTE_UNIT TEXT_TOOLTIP_UNIT_CAPTURE_ABILITY</Encyclopedia_Text>
+
+		<!-- One per party. Between Steve's 4.0 and the 8.0 above. -->
+		<Scale_Factor>6.0</Scale_Factor>
+
+		<!-- For when 15000 is not enough -->
+		<Tactical_Health>150000</Tactical_Health>
 	</Indigenous_Unit>
 
 </Indigenous_Units>

@@ -1,0 +1,13 @@
+<?xml version="1.0" ?>
+
+<!--
+	Steve's Ewok Mod: the plot of Battle_Of_Endor_Again, linked by its LINK_TACTICAL reward.
+	The galactic plot names this file to hear that the battle was lost.
+-->
+
+<Story_Mode_Plots>
+
+	<Lua_Script>Story_Endor_Bigger</Lua_Script>
+	<Active_Plot>Story_Endor_Bigger_Land.xml</Active_Plot>
+
+</Story_Mode_Plots>

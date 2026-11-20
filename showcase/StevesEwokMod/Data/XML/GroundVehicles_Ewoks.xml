@@ -1,0 +1,25 @@
+<?xml version="1.0" ?>
+
+<!--
+	Steve's Ewok Mod: vehicles.
+
+	Loaded after GroundVehicles.xml, which defines the parent.
+-->
+
+<GroundVehicles>
+
+	<!--
+		The captured AT-ST from GroundVehicles.xml under an Ewok crew. Model, hardpoints, turret,
+		weapons and abilities are the captured walker's.
+	-->
+	<GroundVehicle Name="AT_ST_Walker_Ewok_Crewed">
+		<Variant_Of_Existing_Type>AT_ST_Walker_Captured</Variant_Of_Existing_Type>
+		<Text_ID>TEXT_UNIT_AT_ST_WALKER_EWOK_CREWED</Text_ID>
+		<Encyclopedia_Text>TEXT_TOOLTIP_AT_ST_WALKER_EWOK_CREWED</Encyclopedia_Text>
+		<Affiliation>Rebel</Affiliation>
+
+		<!-- Driver cannot see over the dashboard. Speed reduced accordingly. -->
+		<Max_Speed>0.6</Max_Speed>  <!-- AT_ST_Walker: 1.2 -->
+	</GroundVehicle>
+
+</GroundVehicles>
