@@ -1,7 +1,8 @@
 ---
 /**
  * The filter control of an index page: a search box and the `Rows: <n>` line. The client script
- * (`src/scripts/index-filter.ts`) narrows every `tr[data-name]` of the page as the reader types.
+ * (`src/scripts/index-filter.ts`) narrows every `tr[data-name]` and `[data-filter-item]` of the
+ * page as the reader types, and hides a `[data-filter-group]` left with no visible item.
  * Without JavaScript the full table and the static count stay. Use once per page.
  */
 import { pageLang, t } from '../lib/i18n';
@@ -11,14 +12,16 @@ interface Props {
   /** The number of rows the filter covers. */
   total: number;
   lang?: string;
+  /** The count line's catalogue template, with a `{count}` placeholder (default `site.index.rows`). */
+  countKey?: string;
 }
 
-const { total } = Astro.props;
+const { total, countKey = 'site.index.rows' } = Astro.props;
 const lang = Astro.props.lang ?? pageLang(Astro.currentLocale);
 const locals = Astro.locals;
 const label = t('site.index.filter', undefined, locals);
 // The count line's template with its placeholder kept, for the script to fill.
-const template = t('site.index.rows', { count: '{count}' }, locals);
+const template = t(countKey, { count: '{count}' }, locals);
 ---
 <div class="index-filter" data-index-filter>
   <input
@@ -31,7 +34,7 @@ const template = t('site.index.rows', { count: '{count}' }, locals);
     data-index-query
   />
   <p class="index-filter__count" aria-live="polite" data-index-count data-template={template} data-lang={lang}>
-    {t('site.index.rows', { count: formatCount(total, lang) }, locals)}
+    {t(countKey, { count: formatCount(total, lang) }, locals)}
   </p>
 </div>
 

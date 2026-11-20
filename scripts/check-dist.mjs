@@ -57,6 +57,50 @@ export const REQUIRED_TEXT = [
   { path: '/xml/kinds/Planet/', key: 'site.kind.predicateNote' },
   // The error page is the site's own datasheet, not Starlight's default page.
   { path: '/404.html', key: 'site.error.subtitle' },
+  // Story events and rewards is generated from the schema (cards), not the old hand-written page.
+  { path: '/xml/story-events-and-rewards/', key: 'site.story.subtitle' },
+];
+
+/**
+ * Anchors that must exist whether or not a page links to them: the hand-written story page's
+ * heading slugs, kept by the generated page for links from outside the site. The value anchors
+ * are spot checks (the old page had one per value); the auxiliary table anchors are all of them.
+ */
+export const REQUIRED_FRAGMENTS = [
+  ...[
+    'events',
+    'rewards',
+    'story_flag',
+    'story_objective_timeout',
+    'story_conquer',
+    'story_ai_notification',
+    'link_tactical',
+    'objective_complete',
+    'enable_galactic_corruption_hologram',
+    'buildable_unit',
+    'corruption-types',
+    'galactic-ability-slots',
+    'battle-result-types',
+    'destruction-types',
+    'commandbar-regions',
+    'unit-categories',
+    'contains-filters',
+    'comparison-types',
+    'tutorial-event-types',
+    'flash-types',
+    'statistics-types',
+    'filter-types',
+    'generic-event-types',
+    'planet-visibility-types',
+    // The same tables' heading slugs, where they differ from the explicit anchor.
+    'special-ability-slots',
+    'tactical-battle-result-types',
+    'planet-statistics-types',
+    'filters',
+    'planet-visibility-modifiers',
+  ].map((id) => `/xml/story-events-and-rewards/#${id}`),
+  '/xml/enums/StoryEventType/#story_flag',
+  '/xml/enums/StoryRewardType/#link_tactical',
 ];
 const CATALOGUE = JSON.parse(readFileSync(fileURLToPath(new URL('../src/content/i18n/en.json', import.meta.url)), 'utf8'));
 
@@ -189,6 +233,15 @@ export function checkDist(dir = 'dist') {
     if (existsSync(file) && !readFileSync(file, 'utf8').includes(text)) missingText.push({ path, text });
   }
 
+  const missingFragments = [];
+  for (const ref of REQUIRED_FRAGMENTS) {
+    const [path, fragment] = ref.split('#');
+    const target = pageFile(dist, path);
+    if (!target || !existsSync(target)) continue; // a missing page is reported as a missing path
+    if (!idCache.has(target)) idCache.set(target, idsOf(target));
+    if (!idCache.get(target).has(fragment)) missingFragments.push(ref);
+  }
+
   const collisions = [];
   for (const rel of CASE_DIRS) {
     const base = join(dist, rel);
@@ -202,8 +255,9 @@ export function checkDist(dir = 'dist') {
     .sort((a, b) => b.size - a.size)
     .slice(0, 10);
 
-  const ok = !deadLinks.length && !deadFragments.length && !missing.length && !missingText.length && !collisions.length && !leaks.length;
-  return { ok, deadLinks, deadFragments, missing, missingText, collisions, leaks, pages: htmlFiles.length, linksChecked, fragmentsChecked, largest };
+  const ok =
+    !deadLinks.length && !deadFragments.length && !missing.length && !missingText.length && !missingFragments.length && !collisions.length && !leaks.length;
+  return { ok, deadLinks, deadFragments, missing, missingText, missingFragments, collisions, leaks, pages: htmlFiles.length, linksChecked, fragmentsChecked, largest };
 }
 
 function main() {
@@ -219,6 +273,8 @@ function main() {
   for (const p of r.missing) console.log(`  ${p}`);
   console.log(`${r.missingText.length} missing required texts`);
   for (const m of r.missingText) console.log(`  ${m.path}: ${m.text}`);
+  console.log(`${r.missingFragments.length} missing required anchors`);
+  for (const f of r.missingFragments) console.log(`  ${f}`);
   console.log(`${r.collisions.length} case collisions`);
   for (const c of r.collisions) console.log(`  ${c.dir}: ${c.names.join(' vs ')}`);
   console.log(`${r.leaks.length} leaked strings`);

@@ -1,0 +1,172 @@
+---
+/**
+ * Story events and rewards, generated from the `StoryEventType` and `StoryRewardType` enums: one
+ * card per value, shaped like the story graph editor's node, grouped by colour family. Replaces
+ * the hand-written page at the same URL and keeps its anchors: every value's heading slug
+ * (`#story_flag`), `#events` and `#rewards`, and the anchors of its auxiliary tables on the list
+ * of parameter enums (those tables are generated enum pages now).
+ */
+import { Icon } from '@astrojs/starlight/components';
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { getCollection } from 'astro:content';
+import Datasheet from '../../components/Datasheet.astro';
+import type { FactGroup } from '../../components/FactsRail.astro';
+import IndexFilter from '../../components/IndexFilter.astro';
+import Prose from '../../components/Prose.astro';
+import Ref from '../../components/Ref.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import SourceNote from '../../components/SourceNote.astro';
+import StoryCardGrid from '../../components/StoryCardGrid.astro';
+import StoryFamilyKey from '../../components/StoryFamilyKey.astro';
+import { pageLang, t } from '../../lib/i18n';
+import { textLines } from '../../lib/inline';
+import { toAscii, truncate } from '../../lib/page-meta';
+import { formatCount, sourceGroup } from '../../lib/rail';
+import { groupByFamily, storyAnchor } from '../../lib/story-family';
+import { resolveText } from '../../lib/text';
+import type { EnumFile } from '../../loaders/xml-types';
+import { getSiteModel } from '../../model/build-context';
+import { schemaSourceUrl } from '../../model/site-model';
+
+/**
+ * The hand-written page's auxiliary tables, now enum pages: their old anchors by enum (the
+ * explicit anchor name first, then the heading's own slug where it differed). Several tables
+ * became one enum (filters and destruction types; containment filters and unit classes).
+ */
+const OLD_TABLE_ANCHORS: Record<string, string[]> = {
+  CorruptionType: ['corruption-types'],
+  GalacticAbilitySlot: ['galactic-ability-slots', 'special-ability-slots'],
+  BattleResultType: ['battle-result-types', 'tactical-battle-result-types'],
+  StoryEventFilter: ['filter-types', 'filters', 'destruction-types'],
+  StoryCommandBarRegion: ['commandbar-regions'],
+  StoryContainmentFilter: ['contains-filters', 'unit-categories'],
+  StoryFlagCompareMethod: ['comparison-types'],
+  StoryTutorialEventType: ['tutorial-event-types'],
+  StoryPlanetGuiFlashElement: ['flash-types'],
+  PlanetStatisticsType: ['statistics-types', 'planet-statistics-types'],
+  StoryGenericTriggerType: ['generic-event-types'],
+  StoryPlanetVisibilityModifier: ['planet-visibility-types', 'planet-visibility-modifiers'],
+};
+
+const model = await getSiteModel();
+const locals = Astro.locals;
+const lang = pageLang(Astro.currentLocale);
+const enums = new Map((await getCollection('xmlEnums')).map((e) => [e.id, e.data as EnumFile]));
+const eventEnum = enums.get('StoryEventType');
+const rewardEnum = enums.get('StoryRewardType');
+if (!eventEnum || !rewardEnum) throw new Error('story-events-and-rewards: StoryEventType or StoryRewardType missing from the schema');
+const events = eventEnum.values ?? [];
+const rewards = rewardEnum.values ?? [];
+
+// Anchors in page order: events first, so an event keeps a slug a reward shares
+// (`#story_objective_timeout` is the event; the reward card is `#reward-story_objective_timeout`).
+const taken = new Set(['events', 'rewards', 'parameter-enums', ...Object.values(OLD_TABLE_ANCHORS).flat()]);
+const anchorsOf = (category: 'event' | 'reward', values: { name: string }[]) =>
+  new Map(groupByFamily(category, values).flatMap((g) => g.values).map((v) => [v.name, storyAnchor(v.name, taken, category)]));
+const eventIds = anchorsOf('event', events);
+const rewardIds = anchorsOf('reward', rewards);
+
+const paramEnums = [...new Set([...events, ...rewards].flatMap((v) => (v.params ?? []).map((p) => p.enumName).filter((n): n is string => !!n)))].sort(
+  (a, b) => a.localeCompare(b, 'en'),
+);
+
+const files = ['enums/StoryEventType.yaml', 'enums/StoryRewardType.yaml'];
+const title = t('site.story.title', undefined, locals);
+const rail: FactGroup[] = [
+  {
+    title: t('site.rail.counts', undefined, locals),
+    icon: 'list-format',
+    rows: [
+      { key: t('site.story.events', undefined, locals), value: formatCount(events.length, lang) },
+      { key: t('site.story.rewards', undefined, locals), value: formatCount(rewards.length, lang) },
+    ],
+  },
+  {
+    title: t('site.heading.enums', undefined, locals),
+    icon: 'list-format',
+    rows: [
+      { key: t('site.story.events', undefined, locals), value: { kind: 'xmlEnum', name: 'StoryEventType' } },
+      { key: t('site.story.rewards', undefined, locals), value: { kind: 'xmlEnum', name: 'StoryRewardType' } },
+    ],
+  },
+  sourceGroup(model.schemaTag, locals, files.map((file) => ({ file }))),
+];
+
+const headings = [
+  { depth: 2, slug: 'events', text: t('site.story.events', undefined, locals) },
+  { depth: 2, slug: 'rewards', text: t('site.story.rewards', undefined, locals) },
+  { depth: 2, slug: 'parameter-enums', text: t('site.story.enums', undefined, locals) },
+];
+const lead = [resolveText(eventEnum.description, lang), resolveText(rewardEnum.description, lang)].filter((s): s is string => !!s);
+const description = truncate(toAscii(t('site.story.describe', { events: formatCount(events.length, lang), rewards: formatCount(rewards.length, lang) }, locals)));
+---
+<StarlightPage frontmatter={{ title, description, tableOfContents: false }} headings={headings}>
+  <Datasheet rail={rail} title={title} subtitle={t('site.story.subtitle', undefined, locals)} outline={headings} identifier={false}>
+    <StoryFamilyKey slot="rail" />
+    {lead.length > 0 && <div class="lead"><Prose lines={lead.flatMap((l, i) => (i ? ['', ...textLines(l)] : textLines(l)))} /></div>}
+    <p class="story-background">
+      <Icon name="open-book" /><a href="/xml/story-mode-2006/">{t('site.story.background', undefined, locals)}</a>
+    </p>
+    <IndexFilter total={events.length + rewards.length} countKey="site.enum.values" lang={lang} />
+    <section data-filter-group>
+      <SectionHeading level={2} icon="rocket" label={t('site.story.events', undefined, locals)} id="events" />
+      <StoryCardGrid values={events} ids={eventIds} category="event" />
+    </section>
+    <section data-filter-group>
+      <SectionHeading level={2} icon="star" label={t('site.story.rewards', undefined, locals)} id="rewards" />
+      <StoryCardGrid values={rewards} ids={rewardIds} category="reward" />
+    </section>
+    <section>
+      <SectionHeading level={2} icon="list-format" label={t('site.story.enums', undefined, locals)} id="parameter-enums" />
+      <ul class="story-enums">
+        {
+          paramEnums.map((name) => {
+            const [first, ...more] = OLD_TABLE_ANCHORS[name] ?? [];
+            return (
+              <li id={first}>
+                {more.map((id) => <span id={id} />)}
+                <Ref kind="xmlEnum" name={name} strict={false} chip icon={false} />
+              </li>
+            );
+          })
+        }
+      </ul>
+    </section>
+    <div class="story-sources">
+      {files.map((file) => <SourceNote kind="schema" version={model.schemaTag} href={schemaSourceUrl(model.schemaTag, file)} file={file} />)}
+    </div>
+  </Datasheet>
+</StarlightPage>
+
+<style>
+  .story-background {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: var(--sl-text-sm);
+  }
+  .story-background :global(svg) {
+    flex: none;
+    color: var(--muted);
+  }
+  .story-sources :global(.source-note + .source-note) {
+    margin-top: 0.25rem;
+    padding-top: 0;
+    border-top: 0;
+  }
+  section[hidden] {
+    display: none;
+  }
+  .story-enums {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .story-enums li {
+    margin: 0;
+    scroll-margin-top: calc(var(--sl-nav-height, 3.5rem) + 1rem);
+  }
+</style>

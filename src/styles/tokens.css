@@ -28,6 +28,14 @@
   --kind-note: #5b6878;
   --kind-tag: #5b6878;
 
+  /* Data hues (VS Code chart colours), light: the story value families */
+  --data-blue: #1a85ff;
+  --data-green: #388a34;
+  --data-orange: #d18616;
+  --data-purple: #652d90;
+  --data-red: #e51400;
+  --data-yellow: #bf8803;
+
   --shadow-card: 0 1px 2px rgb(28 36 48 / 0.06), 0 4px 12px rgb(28 36 48 / 0.08);
 
   /* Starlight mapping, light */
@@ -79,6 +87,14 @@
   --kind-note: #9a9a9a;
   --kind-tag: #9a9a9a;
 
+  /* Data hues (VS Code chart colours), dark: the story value families */
+  --data-blue: #3794ff;
+  --data-green: #89d185;
+  --data-orange: #d18616;
+  --data-purple: #b180d7;
+  --data-red: #f14c4c;
+  --data-yellow: #cca700;
+
   --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 14px rgb(0 0 0 / 0.35);
 
   /* Starlight mapping, dark */
@@ -119,6 +135,15 @@
   --text-chip: 0.75rem;
   --text-group: var(--sl-text-sm);
 }
+
+/* Story value families (the story graph editor's palette): each sets --family to its data hue. */
+[data-family='flag'] { --family: var(--data-orange); }
+[data-family='battle'] { --family: var(--data-red); }
+[data-family='media'] { --family: var(--data-purple); }
+[data-family='timing'] { --family: var(--data-yellow); }
+[data-family='control'],
+[data-family='event'] { --family: var(--data-blue); }
+[data-family='reward'] { --family: var(--data-green); }
 
 /* Keyboard focus is always visible, in the accent colour. */
 :where(a, button, summary, [tabindex]):focus-visible {

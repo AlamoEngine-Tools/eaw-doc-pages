@@ -1,0 +1,377 @@
+---
+/**
+ * One story event or reward value as a card shaped like the story graph editor's node: a header
+ * washed in the value's family colour (kind glyph, name, note glyphs), the description, then a
+ * Trigger (event) or Reward (reward) section of parameter rows (position, label, type chip,
+ * optional mark, description). A bugged value takes a dashed error border, an untested one a
+ * dashed border, a deprecated one a struck-through name. Without a category (an enum whose
+ * values carry parameters but are not story types) the card is neutral and the section is
+ * `Parameters`.
+ */
+import { Icon } from '@astrojs/starlight/components';
+import type { StarlightIcon } from '@astrojs/starlight/types';
+import type { EnumValue } from '../loaders/xml-types';
+import { pageLang, t } from '../lib/i18n';
+import { inlineHtml, textLines } from '../lib/inline';
+import { paramLabel, storyFamily, type StoryCategory } from '../lib/story-family';
+import { resolveText } from '../lib/text';
+import { getRefIndex } from '../model/build-context';
+import { resolveSchemaRef, type RefIndex, type RefKind } from '../model/refs';
+import Notes from './Notes.astro';
+import Prose from './Prose.astro';
+import Ref from './Ref.astro';
+
+interface Props {
+  value: EnumValue;
+  /** The card's anchor: the hand-written page's heading slug (`story_flag`). */
+  id: string;
+  category?: StoryCategory;
+  /** The heading level of the name (default 3: under a section h2). */
+  level?: 3 | 4;
+  /** Overrides the build-wide index; for tests. */
+  index?: RefIndex;
+}
+
+const { value, id, category, level = 3, index } = Astro.props;
+const locals = Astro.locals;
+const lang = pageLang(Astro.currentLocale);
+const refIndex = index ?? (await getRefIndex());
+const family = category ? storyFamily(category, value.name) : undefined;
+const description = resolveText(value.description, lang);
+const notes = value.notes ?? [];
+const has = (kind: string) => notes.some((n) => n.kind === kind);
+
+const NOTE_ICONS: [string, StarlightIcon][] = [
+  ['BuggedInEngine', 'error'],
+  ['Deprecated', 'warning'],
+  ['Untested', 'question-circle'],
+];
+const kindLabel = category ? t(`site.story.kind.${category}`, undefined, locals) : undefined;
+const noteGlyphs = NOTE_ICONS.filter(([kind]) => has(kind)).map(([kind, icon]) => ({ kind, icon, label: t(`site.note.${kind}`, undefined, locals) }));
+
+const PLAIN_SHAPES = new Set(['NameReference', 'DynamicEnumValue']);
+type Chip = { kind: RefKind; name: string };
+const params = [...(value.params ?? [])]
+  .map((p, i) => ({ p, position: p.position ?? i }))
+  .sort((a, b) => a.position - b.position)
+  .map(({ p, position }) => {
+    const n = position + 1;
+    const generic = t('site.story.param', { n }, locals);
+    const text = resolveText(p.description, lang);
+    const label = paramLabel({ label: resolveText(p.label, lang), description: text, type: p.type }, generic);
+    let chip: Chip | undefined;
+    let refText: string | undefined;
+    if (p.enumName) chip = { kind: 'xmlEnum', name: p.enumName };
+    else if (p.referenceKind) {
+      const r = resolveSchemaRef(refIndex, p);
+      if ('kind' in r) chip = r;
+      else if ('textKey' in r) refText = t(r.textKey, undefined, locals);
+      else refText = r.raw;
+    } else if (p.referenceType) {
+      const name = p.referenceType;
+      chip = { kind: !refIndex.maps.xmlType.has(name) && refIndex.maps.xmlKind.has(name) ? 'xmlKind' : 'xmlType', name };
+    }
+    // The value shape beside the chip only when it says more than the chip (a list); alone otherwise.
+    const shape = p.type && (!(chip || refText) || !PLAIN_SHAPES.has(p.type)) ? p.type : undefined;
+    // A description that only repeats the label adds nothing.
+    const same = text && text.replace(/[.\s]+$/, '').toLowerCase() === label.toLowerCase();
+    return { n, generic, label, chip, refText, shape, optional: !!p.optional, text: same ? undefined : text };
+  });
+const section = category === 'event' ? 'site.story.trigger' : category === 'reward' ? 'site.story.reward' : 'site.heading.parameters';
+const optional = t('site.story.optional', undefined, locals);
+const Name = `h${level}` as const;
+---
+<article
+  class="story-card"
+  id={id}
+  data-family={family}
+  data-bugged={has('BuggedInEngine') ? '' : undefined}
+  data-deprecated={has('Deprecated') ? '' : undefined}
+  data-untested={has('Untested') ? '' : undefined}
+  data-filter-item
+  data-name={value.name}
+  data-text={description ?? ''}
+>
+  <header class="story-card__header">
+    {
+      category && (
+        <span class="story-card__kind" data-kind={category} role="img" aria-label={kindLabel} title={kindLabel} />
+      )
+    }
+    <Name class="story-card__name"><a href={`#${id}`}>{value.name}</a></Name>
+    {
+      noteGlyphs.length > 0 && (
+        <span class="story-card__notes">
+          {noteGlyphs.map((g) => (
+            <span class="story-card__note" data-note={g.kind} title={g.label}>
+              <Icon name={g.icon} label={g.label} />
+            </span>
+          ))}
+        </span>
+      )
+    }
+  </header>
+  <div class="story-card__body">
+    {description && <div class="story-card__text"><Prose lines={textLines(description)} /></div>}
+    {
+      params.length > 0 && (
+        <section class="story-card__section">
+          <p class="story-card__section-head">{t(section, undefined, locals)}</p>
+          <dl class="story-card__params">
+            {params.map((r) => (
+              <div class="story-card__param">
+                <dt title={r.generic}>
+                  <span class="story-card__pos" aria-hidden="true">{r.n}</span>
+                  <span class="story-card__label">{r.label}</span>
+                </dt>
+                <dd>
+                  <span class="story-card__type">
+                    {r.chip && <Ref kind={r.chip.kind} name={r.chip.name} strict={false} chip icon={false} index={refIndex} />}
+                    {r.refText && <span class="story-card__ref-text">{r.refText}</span>}
+                    {r.shape && <code class="story-card__shape">{r.shape}</code>}
+                    {r.optional && <span class="story-card__optional" role="img" aria-label={optional} title={optional} />}
+                  </span>
+                  {r.text && <span class="story-card__param-text" set:html={inlineHtml(r.text)} />}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )
+    }
+    {notes.length > 0 && <div class="story-card__notes-body"><Notes notes={notes} /></div>}
+  </div>
+</article>
+
+<style is:global>
+  /* Global, every selector under .story-card: a page holds two hundred cards, and scoped styles
+     would stamp a scope attribute on each of their elements. */
+  /* --family comes from the global [data-family] rules (tokens.css); a card without one is neutral. */
+  .story-card {
+    container: story-card / inline-size;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin: 0;
+    border: 1px solid var(--family, var(--line-strong));
+    border-radius: var(--radius-card);
+    background: var(--panel);
+    font-size: var(--sl-text-sm);
+    line-height: 1.5;
+    scroll-margin-top: calc(var(--sl-nav-height, 3.5rem) + 1rem);
+  }
+  .story-card[hidden] {
+    display: none;
+  }
+  .story-card:target {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  /* Untested: nobody verified it against the game. Bugged: it does not work. */
+  .story-card[data-untested] {
+    border-style: dashed;
+  }
+  .story-card[data-bugged] {
+    border-color: var(--kind-error);
+    border-style: dashed;
+  }
+  .story-card[data-deprecated] .story-card__name {
+    text-decoration: line-through;
+  }
+
+  .story-card__header {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0.3rem 0.6rem;
+    border-bottom: 1px solid var(--family, var(--line-strong));
+    border-radius: var(--radius-card) var(--radius-card) 0 0;
+    background: color-mix(in srgb, var(--family, var(--line-strong)) 20%, var(--panel));
+    color: var(--ink);
+  }
+  .story-card__kind,
+  .story-card__note {
+    display: inline-flex;
+    flex: none;
+    line-height: 1;
+  }
+  /* The kind glyph: Starlight's rocket (event) and star (reward) icons as a mask, so the path is
+     shipped once in the stylesheet rather than once per card (icons: Starlight, MIT). */
+  .story-card__kind {
+    width: 1em;
+    height: 1em;
+    background: currentColor;
+    mask: var(--glyph) center / contain no-repeat;
+  }
+  .story-card__kind[data-kind='event'] {
+    --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M1.44 8.855v-.001l3.527-3.516c.34-.344.802-.541 1.285-.548h6.649l.947-.947c3.07-3.07 6.207-3.072 7.62-2.868a1.821 1.821 0 0 1 1.557 1.557c.204 1.413.203 4.55-2.868 7.62l-.946.946v6.649a1.845 1.845 0 0 1-.549 1.286l-3.516 3.528a1.844 1.844 0 0 1-3.11-.944l-.858-4.275-4.52-4.52-2.31-.463-1.964-.394A1.847 1.847 0 0 1 .98 10.693a1.843 1.843 0 0 1 .46-1.838Zm5.379 2.017-3.873-.776L6.32 6.733h4.638l-4.14 4.14Zm8.403-5.655c2.459-2.46 4.856-2.463 5.89-2.33.134 1.035.13 3.432-2.329 5.891l-6.71 6.71-3.561-3.56 6.71-6.711Zm-1.318 15.837-.776-3.873 4.14-4.14v4.639l-3.364 3.374Z'/%3E%3Cpath d='M9.318 18.345a.972.972 0 0 0-1.86-.561c-.482 1.435-1.687 2.204-2.934 2.619a8.22 8.22 0 0 1-1.23.302c.062-.365.157-.79.303-1.229.415-1.247 1.184-2.452 2.62-2.935a.971.971 0 1 0-.62-1.842c-.12.04-.236.084-.35.13-2.02.828-3.012 2.588-3.493 4.033a10.383 10.383 0 0 0-.51 2.845l-.001.016v.063c0 .536.434.972.97.972H2.24a7.21 7.21 0 0 0 .878-.065c.527-.063 1.248-.19 2.02-.447 1.445-.48 3.205-1.472 4.033-3.494a5.828 5.828 0 0 0 .147-.407Z'/%3E%3C/svg%3E");
+  }
+  .story-card__kind[data-kind='reward'] {
+    --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M22 9.67a1 1 0 0 0-.86-.67l-5.69-.83L12.9 3a1 1 0 0 0-1.8 0L8.55 8.16 2.86 9a1 1 0 0 0-.81.68 1 1 0 0 0 .25 1l4.13 4-1 5.68a1 1 0 0 0 1.45 1.07L12 18.76l5.1 2.68c.14.08.3.12.46.12a1 1 0 0 0 .99-1.19l-1-5.68 4.13-4A1 1 0 0 0 22 9.67Zm-6.15 4a1 1 0 0 0-.29.89l.72 4.19-3.76-2a1 1 0 0 0-.94 0l-3.76 2 .72-4.19a1 1 0 0 0-.29-.89l-3-3 4.21-.61a1 1 0 0 0 .76-.55L12 5.7l1.88 3.82a1 1 0 0 0 .76.55l4.21.61-3 2.99Z'/%3E%3C/svg%3E");
+  }
+  .story-card__note svg {
+    width: 1em;
+    height: 1em;
+  }
+  .story-card__name {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: var(--sl-text-sm);
+    font-weight: 600;
+    line-height: 1.5;
+    /* An identifier never breaks inside the word; a longer one than the card scrolls. */
+    white-space: nowrap;
+    overflow-x: auto;
+  }
+  .story-card__name a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .story-card__name a:hover {
+    text-decoration: underline;
+  }
+  .story-card__notes {
+    display: inline-flex;
+    gap: 0.25rem;
+    margin: 0;
+  }
+  .story-card__note[data-note='BuggedInEngine'] {
+    color: var(--kind-error);
+  }
+  .story-card__note[data-note='Deprecated'] {
+    color: var(--kind-warning);
+  }
+
+  .story-card__body {
+    padding: 0.45rem 0.6rem 0.55rem;
+    margin: 0;
+  }
+  .story-card__body > * + * {
+    margin-top: 0.45rem;
+  }
+  .story-card__text p {
+    margin: 0;
+  }
+  .story-card__text p + p {
+    margin-top: 0.35rem;
+  }
+
+  .story-card__section-head {
+    margin: 0;
+    padding-top: 0.35rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: var(--text-chip);
+    font-weight: 600;
+  }
+  .story-card__params {
+    margin: 0.2rem 0 0;
+  }
+  .story-card__param {
+    display: grid;
+    grid-template-columns: minmax(6rem, 9rem) minmax(0, 1fr);
+    gap: 0 0.6rem;
+    margin: 0;
+    padding-block: 0.2rem;
+  }
+  .story-card__param + .story-card__param {
+    border-top: 1px dotted var(--line-strong);
+  }
+  .story-card__param dt {
+    display: flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    margin: 0;
+    color: var(--muted);
+    font-weight: 400;
+    min-width: 0;
+  }
+  .story-card__pos {
+    flex: none;
+    min-width: 1.1em;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-chip);
+    text-align: right;
+  }
+  .story-card__label {
+    min-width: 0;
+    color: var(--ink);
+  }
+  .story-card__param dd {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    min-width: 0;
+    margin: 0;
+  }
+  .story-card__type {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.4rem;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .story-card__shape,
+  .story-card__ref-text {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-chip);
+    white-space: nowrap;
+  }
+  .story-card__shape {
+    padding: 0;
+    background: none;
+  }
+  /* Optional: a dashed ring, the parameter may stay empty. */
+  .story-card__optional {
+    flex: none;
+    width: 0.7rem;
+    height: 0.7rem;
+    border: 1.5px dashed var(--muted);
+    border-radius: 50%;
+  }
+  .story-card__param-text {
+    color: var(--muted);
+  }
+  .story-card__param-text code,
+  .story-card__text code {
+    white-space: nowrap;
+    font-size: 0.9em;
+  }
+  /* The notes are the site's callouts, tightened to the card. */
+  .story-card__notes-body .starlight-aside {
+    margin: 0;
+    padding: 0.4rem 0.6rem;
+    font-size: var(--sl-text-sm);
+  }
+  .story-card__notes-body .starlight-aside + .starlight-aside,
+  .story-card__notes-body * + .starlight-aside {
+    margin-top: 0.35rem;
+  }
+  .story-card__notes-body .starlight-aside p {
+    margin: 0;
+  }
+  .story-card__notes-body .starlight-aside__title {
+    font-size: var(--text-chip);
+    line-height: 1.4;
+  }
+  .story-card__notes-body .starlight-aside__title + * {
+    margin-top: 0.15rem;
+  }
+  .story-card__notes-body .note-since {
+    margin: 0;
+  }
+
+  /* A narrow card stacks each row: label over value. */
+  @container story-card (max-width: 25rem) {
+    .story-card__param {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

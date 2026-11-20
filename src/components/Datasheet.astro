@@ -38,6 +38,7 @@ const railLabel = t('site.rail.facts', { title }, locals);
   <div class="datasheet__grid">
     <div class="datasheet__rail" role="complementary" aria-label={railLabel}>
       <FactsRail groups={rail} index={index} />
+      <slot name="rail" />
       {
         outline.length > 1 && (
           <nav class="datasheet__outline" aria-label={t('site.rail.contents', undefined, locals)}>

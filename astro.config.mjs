@@ -80,7 +80,7 @@ export default defineConfig({
             { label: 'Sets', translations: {}, link: '/xml/sets/' },
             { label: 'Kinds', translations: {}, link: '/xml/kinds/' },
             { label: 'Files', translations: {}, link: '/xml/files/' },
-            { slug: 'xml/story-events-and-rewards' },
+            { label: 'Story events and rewards', translations: {}, link: '/xml/story-events-and-rewards/' },
             { slug: 'xml/story-mode-2006' },
             { label: 'Unresolved references', translations: {}, link: '/xml/unresolved-references/' },
           ],

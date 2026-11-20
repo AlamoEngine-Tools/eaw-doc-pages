@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 // @ts-expect-error plain ESM script without types
-import { checkDist, findCollisions, REQUIRED, REQUIRED_TEXT } from '../scripts/check-dist.mjs';
+import { checkDist, findCollisions, REQUIRED, REQUIRED_FRAGMENTS, REQUIRED_TEXT } from '../scripts/check-dist.mjs';
 import en from '../src/content/i18n/en.json';
 
 const dirs: string[] = [];
@@ -27,6 +27,16 @@ async function fakeDist(extra: Record<string, string> = {}): Promise<string> {
     const rel = path.endsWith('/') ? `${path}index.html` : path;
     const lines = texts.filter((x) => x.path === path).map((x) => `<p>${en[x.key]}</p>`);
     await put(root, rel.replace(/^\//, ''), page(`<p>ok</p>${lines.join('')}`));
+  }
+  // The required anchors, on their pages (creating the pages that are not required paths).
+  const anchors = new Map<string, string[]>();
+  for (const ref of REQUIRED_FRAGMENTS as string[]) {
+    const [path, id] = ref.split('#');
+    anchors.set(path, [...(anchors.get(path) ?? []), id]);
+  }
+  for (const [path, ids] of anchors) {
+    const lines = texts.filter((x) => x.path === path).map((x) => `<p>${en[x.key]}</p>`);
+    await put(root, `${path.replace(/^\//, '')}index.html`, page(`<p>ok</p>${lines.join('')}${ids.map((id) => `<span id="${id}"></span>`).join('')}`));
   }
   for (const [rel, body] of Object.entries(extra)) await put(root, rel, body);
   return root;
@@ -80,6 +90,14 @@ describe('checkDist', () => {
     const r = checkDist(root);
     expect(r.ok).toBe(false);
     expect(r.missingText).toEqual([{ path: '/xml/kinds/Planet/', text: en['site.kind.predicateNote'] }]);
+  });
+
+  it('fails when a required anchor is missing from its page', async () => {
+    const root = await fakeDist({ 'xml/story-events-and-rewards/index.html': page(`<p>${en['site.story.subtitle']}</p><h2 id="events">e</h2>`) });
+    const r = checkDist(root);
+    expect(r.ok).toBe(false);
+    expect(r.missingFragments).toContain('/xml/story-events-and-rewards/#story_flag');
+    expect(r.missingFragments).not.toContain('/xml/story-events-and-rewards/#events');
   });
 
   it('detects names that differ only by case', () => {

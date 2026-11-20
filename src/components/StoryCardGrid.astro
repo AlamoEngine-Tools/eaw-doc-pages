@@ -1,0 +1,57 @@
+---
+/**
+ * Story value cards in a dense responsive grid, one grid per colour family in the editor's family
+ * order. A family carries no visible name (the colour key names it); its group's accessible name
+ * is the family word. Without a category the values form one neutral grid in schema order.
+ */
+import type { EnumValue } from '../loaders/xml-types';
+import { t } from '../lib/i18n';
+import { groupByFamily, type StoryCategory, type StoryFamily } from '../lib/story-family';
+import type { RefIndex } from '../model/refs';
+import StoryTypeCard from './StoryTypeCard.astro';
+
+interface Props {
+  values: EnumValue[];
+  /** The anchor of each value by name (computed once per page, so the ids stay unique). */
+  ids: Map<string, string>;
+  category?: StoryCategory;
+  level?: 3 | 4;
+  /** Overrides the build-wide index; for tests. */
+  index?: RefIndex;
+}
+
+const { values, ids, category, level = 3, index } = Astro.props;
+const locals = Astro.locals;
+const groups: { family?: StoryFamily; values: EnumValue[] }[] = category ? groupByFamily(category, values) : [{ values }];
+---
+{
+  groups.map((g) => (
+    <div
+      class="story-family"
+      role={g.family ? 'group' : undefined}
+      aria-label={g.family ? t(`site.story.family.${g.family}`, undefined, locals) : undefined}
+      data-family-group={g.family}
+      data-filter-group
+    >
+      {g.values.map((v) => (
+        <StoryTypeCard value={v} id={ids.get(v.name) ?? v.name.toLowerCase()} category={category} level={level} index={index} />
+      ))}
+    </div>
+  ))
+}
+
+<style>
+  .story-family {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 23rem), 1fr));
+    gap: 0.6rem;
+    align-items: start;
+    margin: 0;
+  }
+  .story-family[hidden] {
+    display: none;
+  }
+  .story-family + .story-family {
+    margin-top: 1rem;
+  }
+</style>
