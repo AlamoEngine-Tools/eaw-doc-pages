@@ -3,6 +3,8 @@ import type { LuaType } from '../loaders/lua-types';
 import { matchElementToType } from '../loaders/sarif';
 import {
   diagnosticUrl,
+  editorCommandUrl,
+  editorSettingUrl,
   enumUrl,
   fileAnchor,
   kindUrl,
@@ -30,7 +32,9 @@ export type RefKind =
   | 'luaGlobal'
   | 'luaEntryPoint'
   | 'luaLibrary'
-  | 'diagnostic';
+  | 'diagnostic'
+  | 'editorCommand'
+  | 'editorSetting';
 
 export type RefSource = { file: string; line?: number; context: string };
 export type UnresolvedRef = { kind: RefKind; name: string; source: RefSource };
@@ -53,6 +57,7 @@ export type SchemaRefResult = { kind: RefKind; name: string } | { textKey: strin
 const KINDS: RefKind[] = [
   'xmlType', 'xmlTag', 'xmlEnum', 'xmlSet', 'xmlKind', 'xmlFile',
   'luaFunction', 'luaClass', 'luaAlias', 'luaGlobal', 'luaEntryPoint', 'luaLibrary', 'diagnostic',
+  'editorCommand', 'editorSetting',
 ];
 
 /** Catalogue keys describing reference kinds that have no page of their own, keyed lower-case. */
@@ -101,6 +106,14 @@ export function buildRefIndex(model: SiteModel, warn: (message: string) => void 
   }
   for (const e of model.lua.entryPoints) maps.luaEntryPoint.set(e.name, luaEntryPointUrl(e.name));
   for (const r of model.diagnostics) maps.diagnostic.set(r.id, diagnosticUrl(r.id));
+  for (const c of model.extension?.commands ?? []) {
+    const url = editorCommandUrl(c.id);
+    maps.editorCommand.set(c.id, url);
+    // A manual names a command by what the palette shows, with or without its category.
+    maps.editorCommand.set(c.title, url);
+    if (c.category) maps.editorCommand.set(`${c.category}: ${c.title}`, url);
+  }
+  for (const s of model.extension?.settings ?? []) maps.editorSetting.set(s.id, editorSettingUrl(s.id));
 
   const index: RefIndex = { maps, unresolved: [], warn };
   index.unresolved = collectUnresolved(model, index);

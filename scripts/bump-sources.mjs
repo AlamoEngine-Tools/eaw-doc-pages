@@ -1,5 +1,6 @@
-// Moves the schema pin in sources.json to the newest published release.
-// Usage: node scripts/bump-sources.mjs --repo OWNER/NAME [--tag vX.Y.Z] [--sources sources.json]
+// Moves a pin in sources.json (the schema, or with --target extension the VS Code extension) to the
+// newest published release; the extension counts pre-releases while it is pre-1.0.
+// Usage: node scripts/bump-sources.mjs --repo OWNER/NAME [--target schema|extension] [--tag vX.Y.Z] [--sources sources.json]
 // Without --tag the releases are read through `gh api`. Prints `changed <old> -> <new>` or
 // `unchanged <tag>`; exits 2 on errors.
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -18,12 +19,12 @@ function compare(a, b) {
   return 0;
 }
 
-/** Highest `vX.Y.Z` among non-draft, non-prerelease releases, or undefined. */
-export function newestTag(releases) {
+/** Highest `vX.Y.Z` among non-draft releases (pre-releases only with `includePrerelease`), or undefined. */
+export function newestTag(releases, { includePrerelease = false } = {}) {
   let best;
   let bestParts;
   for (const r of releases) {
-    if (r.draft || r.prerelease) continue;
+    if (r.draft || (r.prerelease && !includePrerelease)) continue;
     const p = parts(r.tag_name);
     if (!p) continue;
     if (!bestParts || compare(p, bestParts) > 0) {
@@ -43,6 +44,15 @@ export function bumpSchemaTag(sourcesJson, tag) {
   return JSON.stringify(data, null, 2) + '\n';
 }
 
+/** Rewrites `extension.tag`; every other key stays, 2-space indent, trailing newline. */
+export function bumpExtensionTag(sourcesJson, tag) {
+  if (!parts(tag)) throw new Error(`invalid tag "${tag}", expected vX.Y.Z`);
+  const data = JSON.parse(sourcesJson);
+  if (!data.extension || typeof data.extension !== 'object') throw new Error('sources.json has no "extension" entry');
+  data.extension.tag = tag;
+  return JSON.stringify(data, null, 2) + '\n';
+}
+
 function readReleases(repo) {
   const r = spawnSync('gh', ['api', `repos/${repo}/releases`, '--paginate'], {
     encoding: 'utf8',
@@ -55,31 +65,35 @@ function readReleases(repo) {
   return JSON.parse(r.stdout.trim().replace(/\]\s*\[/g, ','));
 }
 
-function parseArgs(argv) {
-  const out = { sources: 'sources.json' };
+const TARGETS = ['schema', 'extension'];
+
+export function parseArgs(argv) {
+  const out = { sources: 'sources.json', target: 'schema' };
   for (let i = 0; i < argv.length; i += 2) {
     const key = argv[i];
     const value = argv[i + 1];
-    if (!['--repo', '--tag', '--sources'].includes(key) || value === undefined) {
+    if (!['--repo', '--tag', '--sources', '--target'].includes(key) || value === undefined) {
       throw new Error(`unexpected argument "${key}"`);
     }
     out[key.slice(2)] = value;
   }
+  if (!TARGETS.includes(out.target)) throw new Error(`unknown --target "${out.target}", expected schema or extension`);
   return out;
 }
 
 function main() {
   try {
     const args = parseArgs(process.argv.slice(2));
+    const extension = args.target === 'extension';
     let tag = args.tag || undefined;
     if (!tag) {
       if (!args.repo) throw new Error('--repo is required without --tag');
-      tag = newestTag(readReleases(args.repo));
+      tag = newestTag(readReleases(args.repo), { includePrerelease: extension });
       if (!tag) throw new Error(`no published vX.Y.Z release in ${args.repo}`);
     }
     const text = readFileSync(args.sources, 'utf8');
-    const old = JSON.parse(text).schema?.tag;
-    const next = bumpSchemaTag(text, tag);
+    const old = JSON.parse(text)[args.target]?.tag;
+    const next = extension ? bumpExtensionTag(text, tag) : bumpSchemaTag(text, tag);
     if (old === tag) {
       console.log(`unchanged ${tag}`);
       return;

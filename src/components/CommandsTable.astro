@@ -1,0 +1,32 @@
+---
+/** The Commands table: Name (the command title), Id (code) and Where; each row anchors on the command id. */
+import { commandRows } from '../lib/editor-pages';
+import { pageLang, t } from '../lib/i18n';
+import type { ExtensionCommand } from '../loaders/extension';
+import IndexTable from './IndexTable.astro';
+
+interface Props {
+  commands: ExtensionCommand[];
+  lang?: string;
+}
+
+const { commands } = Astro.props;
+const lang = Astro.props.lang ?? pageLang(Astro.currentLocale);
+const locals = Astro.locals;
+const columns = [
+  { key: 'id', label: t('site.table.id', undefined, locals) },
+  { key: 'where', label: t('site.table.where', undefined, locals) },
+];
+---
+<IndexTable rows={commandRows(commands, locals)} columns={columns} tableClass="index-table--commands" lang={lang} />
+
+<style is:global>
+  /* A command title is a phrase: it wraps between words instead of holding one line. */
+  .index-table table.index-table--commands tbody th {
+    width: auto;
+    white-space: normal;
+  }
+  .index-table table.index-table--commands .where-word {
+    white-space: nowrap;
+  }
+</style>

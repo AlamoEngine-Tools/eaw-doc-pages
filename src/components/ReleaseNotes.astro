@@ -1,0 +1,100 @@
+---
+/**
+ * The What's new body: an index of the versions, then one section per release (newest first, as
+ * given) with its changelog sections as subheadings. A section's body is the rendered Markdown;
+ * without it the entries show as escaped text.
+ */
+import { releaseAnchor, type RenderedRelease } from '../lib/editor-pages';
+import { t } from '../lib/i18n';
+import { inlineHtml } from '../lib/inline';
+import SectionHeading from './SectionHeading.astro';
+
+interface Props {
+  releases: RenderedRelease[];
+}
+
+const { releases } = Astro.props;
+const locals = Astro.locals;
+---
+{
+  releases.length > 0 && (
+    <>
+      <nav class="release-index" aria-label={t('site.editor.releases', undefined, locals)}>
+        <ul>
+          {releases.map((r) => (
+            <li>
+              <a href={`#${releaseAnchor(r.version)}`}>{r.version}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      {releases.map((r) => (
+        <section class="release">
+          <SectionHeading level={2} label={r.version} id={releaseAnchor(r.version)} identifier />
+          {r.sections.map((s) => (
+            <>
+              <SectionHeading level={3} label={s.title} />
+              {s.html !== undefined ? (
+                <div class="release__body" set:html={s.html} />
+              ) : (
+                <div class="release__body">
+                  {s.prose && <p set:html={inlineHtml(s.prose)} />}
+                  {s.entries.length > 0 && (
+                    <ul>
+                      {s.entries.map((e) => (
+                        <li set:html={inlineHtml(e)} />
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              )}
+            </>
+          ))}
+        </section>
+      ))}
+    </>
+  )
+}
+
+<style>
+  .release-index ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.1rem 1rem;
+    margin: 0 0 1rem;
+    padding: 0;
+    list-style: none;
+    font-family: var(--font-mono);
+    font-size: var(--sl-text-sm);
+  }
+  .release-index li {
+    margin: 0;
+  }
+  .release-index a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .release-index a:hover {
+    color: var(--accent);
+  }
+  .release {
+    scroll-margin-top: calc(var(--sl-nav-height, 3.5rem) + 1rem);
+  }
+  .release :global(h2[id]) {
+    scroll-margin-top: calc(var(--sl-nav-height, 3.5rem) + 1rem);
+  }
+  .release__body :global(ul) {
+    margin-block: 0.5rem;
+  }
+  .release__body :global(li) {
+    margin-block: 0.4rem;
+  }
+  .release__body :global(h4),
+  .release__body :global(h5) {
+    margin-block: 1rem 0.35rem;
+    font-size: var(--sl-text-base);
+  }
+  .release__body :global(table) {
+    font-size: var(--sl-text-sm);
+  }
+</style>

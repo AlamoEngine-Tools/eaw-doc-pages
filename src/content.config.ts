@@ -4,6 +4,8 @@ import { z } from 'astro/zod';
 import { docsLoader, i18nLoader } from '@astrojs/starlight/loaders';
 import { docsSchema, i18nSchema } from '@astrojs/starlight/schema';
 import catalogue from './content/i18n/en.json';
+import { renderReleases, renderSettings, type MarkdownRenderer } from './lib/editor-pages';
+import type { ExtensionModel } from './loaders/extension';
 import { getSiteModel, warn } from './model/build-context';
 import type { SiteModel } from './model/site-model';
 
@@ -21,6 +23,27 @@ function modelLoader(name: string, entities: (model: SiteModel) => Entity[]): Lo
       const model = await getSiteModel();
       store.clear();
       const list = entities(model);
+      for (const { id, data } of list) {
+        store.set({ id, data: await parseData({ id, data }) });
+      }
+      logger.info(`${list.length} entries`);
+      console.log(`[docs] collection ${name}: ${list.length}`);
+    },
+  };
+}
+
+/**
+ * A collection loader for the extension's entries whose Markdown the build renders: the loader
+ * context's `renderMarkdown` is Astro's own Markdown pipeline. Without a pinned extension the
+ * collection is empty.
+ */
+function extensionLoader(name: string, entities: (ext: ExtensionModel, render: MarkdownRenderer) => Promise<Entity[]>): Loader {
+  return {
+    name,
+    load: async ({ store, parseData, renderMarkdown, logger }) => {
+      const model = await getSiteModel();
+      store.clear();
+      const list = model.extension ? await entities(model.extension, async (md) => (await renderMarkdown(md)).html) : [];
       for (const { id, data } of list) {
         store.set({ id, data: await parseData({ id, data }) });
       }
@@ -90,5 +113,18 @@ export const collections = {
   diagnostics: defineCollection({
     loader: modelLoader('diagnostics', (m) => m.diagnostics.map((r) => ({ id: r.id, data: { ...r } }))),
     schema: z.looseObject({ id: z.string(), name: z.string(), group: z.string().optional() }),
+  }),
+  // `order` keeps the manifest's and the changelog's own order, which the store does not.
+  editorSettings: defineCollection({
+    loader: extensionLoader('editorSettings', async (ext, render) =>
+      (await renderSettings(ext.settings, render)).map((s, order) => ({ id: s.id, data: { ...s, order } })),
+    ),
+    schema: z.looseObject({ id: z.string(), group: z.string(), order: z.number() }),
+  }),
+  editorReleases: defineCollection({
+    loader: extensionLoader('editorReleases', async (ext, render) =>
+      (await renderReleases(ext.releases, render)).map((r, order) => ({ id: r.version, data: { ...r, order } })),
+    ),
+    schema: z.looseObject({ version: z.string(), order: z.number() }),
   }),
 };

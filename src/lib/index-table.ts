@@ -2,6 +2,9 @@
 import type { DiagnosticLevel } from '../loaders/sarif';
 import type { RefKind } from '../model/refs';
 
+/** A cell of a table with its own columns: plain `text` (in code when `mono`), or `html` ready for the page. */
+export type IndexCell = { text?: string; mono?: boolean; html?: string };
+
 /** One row of an index table. The Name cell is a reference chip (`kind`) or a plain link (`href`). */
 export type IndexRow = {
   name: string;
@@ -15,6 +18,14 @@ export type IndexRow = {
   count?: number;
   /** A short muted marker after the name (a retired rule). */
   flag?: string;
+  /** The row's anchor id (a command or setting id); replaces the letter anchor. */
+  id?: string;
+  /** The Name cell is set in code (an identifier that is not a reference chip). */
+  mono?: boolean;
+  /** What the filter matches besides the name (default: the description). */
+  text?: string;
+  /** Cells of a table with its own `columns`, by column key. */
+  cells?: Record<string, IndexCell>;
 };
 
 /** Tables longer than this get letter jump links. */

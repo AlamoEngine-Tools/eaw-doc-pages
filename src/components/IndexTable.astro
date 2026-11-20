@@ -20,6 +20,15 @@ interface Props {
   rows: IndexRow[];
   /** The count column's header (`Tags`, `Values`, ...); no count column without it. */
   countLabel?: string;
+  /**
+   * Own columns after Name instead of Description (and the count column): each row's `cells` holds
+   * one entry per column key (`text`, or `html` the page has already escaped or rendered).
+   */
+  columns?: { key: string; label: string }[];
+  /** The first column's header (default `Name`). */
+  nameLabel?: string;
+  /** An extra class on the table, for a page's own column rules. */
+  tableClass?: string;
   /** The filter box above the table (off when the page places one filter over several tables). */
   filter?: boolean;
   lang?: string;
@@ -27,7 +36,7 @@ interface Props {
   index?: RefIndex;
 }
 
-const { rows, countLabel, filter = true, index } = Astro.props;
+const { rows, countLabel, columns, nameLabel, tableClass, filter = true, index } = Astro.props;
 const lang = Astro.props.lang ?? pageLang(Astro.currentLocale);
 const locals = Astro.locals;
 const sorted = sortRows(rows).map((row) => ({ ...row, description: firstSentence(row.description) }));
@@ -43,29 +52,58 @@ const plain = (text: string | undefined) => (text ?? '').replaceAll('`', '').toL
         </nav>
       )}
       {filter && <IndexFilter total={sorted.length} lang={lang} />}
-      <table class={countLabel ? 'index-table--count' : undefined}>
+      <table class:list={[countLabel && !columns && 'index-table--count', tableClass]}>
         <thead>
           <tr>
-            <th scope="col">{t('site.table.name', undefined, locals)}</th>
-            <th scope="col">{t('site.table.description', undefined, locals)}</th>
-            {countLabel && <th scope="col">{countLabel}</th>}
+            <th scope="col">{nameLabel ?? t('site.table.name', undefined, locals)}</th>
+            {
+              columns ? (
+                columns.map((c) => <th scope="col">{c.label}</th>)
+              ) : (
+                <>
+                  <th scope="col">{t('site.table.description', undefined, locals)}</th>
+                  {countLabel && <th scope="col">{countLabel}</th>}
+                </>
+              )
+            }
           </tr>
         </thead>
         <tbody>
           {sorted.map((row, i) => (
-            <tr id={starts.has(i) ? letterId(starts.get(i)!) : undefined} data-name={row.name.toLowerCase()} data-text={plain(row.description)}>
+            <tr
+              id={row.id ?? (starts.has(i) ? letterId(starts.get(i)!) : undefined)}
+              data-name={row.name.toLowerCase()}
+              data-text={plain(row.text ?? row.description)}
+            >
               <th scope="row">
                 {row.kind ? (
                   <Ref kind={row.kind} name={row.name} level={row.level} strict={false} chip icon={false} index={index} />
                 ) : row.href ? (
                   <a href={row.href}>{row.name}</a>
+                ) : row.mono ? (
+                  <code>{row.name}</code>
                 ) : (
                   row.name
                 )}
                 {row.flag && <span class="index-table__flag">{row.flag}</span>}
               </th>
-              <td set:html={row.description ? inlineHtml(row.description) : ''} />
-              {countLabel && <td>{row.count === undefined ? '' : formatCount(row.count, lang)}</td>}
+              {columns ? (
+                columns.map((c) => {
+                  const cell = row.cells?.[c.key];
+                  return cell?.html !== undefined ? (
+                    <td set:html={cell.html} />
+                  ) : cell?.mono && cell.text ? (
+                    <td><code>{cell.text}</code></td>
+                  ) : (
+                    <td>{cell?.text ?? ''}</td>
+                  );
+                })
+              ) : (
+                <>
+                  <td set:html={row.description ? inlineHtml(row.description) : ''} />
+                  {countLabel && <td>{row.count === undefined ? '' : formatCount(row.count, lang)}</td>}
+                </>
+              )}
             </tr>
           ))}
         </tbody>

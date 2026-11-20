@@ -7,5 +7,10 @@
     "file": "data/diagnostics.sarif.json",
     "repository": "AlamoEngine-Tools/pg-starwarsgame-lsp",
     "generatedFrom": "f2e28ec"
+  },
+  "extension": {
+    "repository": "AlamoEngine-Tools/pg-starwarsgame-lsp",
+    "tag": "v0.5.2",
+    "path": "PG.StarWarsGame.LSP.Client.VSCode/aet-eaw-edit"
   }
 }

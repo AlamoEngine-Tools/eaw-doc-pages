@@ -118,7 +118,9 @@ const title = chip ? t('site.ref.title', { kind: t(`site.kind.${kind}`, undefine
     --chip: var(--kind-note);
   }
   [data-kind='xmlTag'],
-  [data-kind='xmlFile'] {
+  [data-kind='xmlFile'],
+  [data-kind='editorCommand'],
+  [data-kind='editorSetting'] {
     --chip: var(--kind-tag);
   }
 </style>

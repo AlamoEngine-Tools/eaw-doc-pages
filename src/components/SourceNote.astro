@@ -4,7 +4,7 @@ import { Icon } from '@astrojs/starlight/components';
 import { t } from '../lib/i18n';
 
 interface Props {
-  kind: 'schema' | 'diagnostics';
+  kind: 'schema' | 'diagnostics' | 'extension';
   version: string;
   href: string;
   file?: string;
@@ -15,7 +15,9 @@ const { kind, version, href, file, line } = Astro.props;
 const key =
   kind === 'diagnostics'
     ? 'site.source.diagnostics'
-    : file && line
+    : kind === 'extension'
+      ? 'site.source.extension'
+      : file && line
       ? 'site.source.schemaLine'
       : file
         ? 'site.source.schemaFile'

@@ -126,6 +126,9 @@ export default defineConfig({
           items: [
             { label: 'Set-up', translations: {}, link: '/editor/' },
             { label: 'Diagnostics', translations: {}, link: '/editor/diagnostics/' },
+            { label: 'Commands', translations: {}, link: '/editor/commands/' },
+            { label: 'Settings', translations: {}, link: '/editor/settings/' },
+            { label: "What's new", translations: {}, link: '/editor/whats-new/' },
           ],
         },
         { slug: 'contributing' },

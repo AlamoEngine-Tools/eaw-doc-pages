@@ -1,13 +1,19 @@
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { loadDiagnostics, type DiagnosticRule } from '../loaders/sarif';
+import { ensureExtension, loadExtension, type ExtensionModel } from '../loaders/extension';
 import { ensureSchema } from '../loaders/schema-fetch';
 import { loadLuaApi } from '../loaders/lua';
 import type { LuaApi } from '../loaders/lua-types';
 import { groupTagsByName, loadXmlSchema, type TagGroup, type XmlSchema } from '../loaders/xml';
 
+/** The pinned release of the VS Code extension and the folder of its manifest in that repository. */
+export type ExtensionSource = { repository: string; tag: string; path: string };
+
 export type Sources = {
   schema: { repository: string; tag: string };
+  /** Optional: a build without it skips the editor's generated pages with a warning. */
+  extension?: ExtensionSource;
   diagnostics: {
     file: string;
     /** GitHub `owner/name` of the server the bridge read; with `generatedFrom` it names the source link. */
@@ -27,11 +33,16 @@ export type SiteModel = {
   diagnosticsVersion?: string;
   /** GitHub tree of the server commit the catalogue came from, when `sources.json` names both parts. */
   diagnosticsSourceUrl?: string;
+  /** The extension's manifest and changelog at the pinned tag; absent when `sources.json` has no pin. */
+  extension?: ExtensionModel;
+  extensionSource?: ExtensionSource;
 };
 
 export type LoadSiteModelOptions = {
   sources: Sources;
   cacheDir: string;
+  /** Where the extension download is cached (`<dir>/<tag>`); defaults to `<cacheDir>/extension`. */
+  extensionCacheDir?: string;
   warn: (m: string) => void;
   /** Injectable for tests; defaults to the global fetch. */
   fetch?: typeof fetch;
@@ -66,6 +77,14 @@ export async function loadSiteModel(opts: LoadSiteModelOptions): Promise<SiteMod
   const { repository, generatedFrom } = sources.diagnostics;
   const diagnosticsSourceUrl = repository && generatedFrom ? `https://github.com/${repository}/tree/${generatedFrom}` : undefined;
 
+  let extension: ExtensionModel | undefined;
+  if (sources.extension) {
+    const dir = await ensureExtension({ ...sources.extension, cacheDir: opts.extensionCacheDir ?? resolve(cacheDir, 'extension'), fetch: opts.fetch, warn });
+    extension = await loadExtension(dir, warn);
+  } else {
+    warn('extension: no "extension" pin in sources.json; no editor commands, settings or what\'s new pages');
+  }
+
   return {
     schemaTag: paths.tag,
     schemaHashVerified: paths.hashVerified,
@@ -75,6 +94,8 @@ export async function loadSiteModel(opts: LoadSiteModelOptions): Promise<SiteMod
     diagnostics,
     diagnosticsVersion,
     diagnosticsSourceUrl,
+    extension,
+    extensionSource: extension ? sources.extension : undefined,
   };
 }
 
@@ -106,6 +127,13 @@ export const diagnosticUrl = (id: string) => `/editor/diagnostics/${id}/`;
 /** A group's slug: its name slugged, else `group-<number>` for a group the catalogue does not name. */
 export const diagnosticGroupSlug = (g: { group?: string; groupNumber: number }) => (g.group ? slugify(g.group) : `group-${g.groupNumber}`);
 export const diagnosticGroupUrl = (g: { group?: string; groupNumber: number }) => `/editor/diagnostics/${diagnosticGroupSlug(g)}/`;
+
+/** A command or setting anchors on its generated page by its id. */
+export const editorCommandUrl = (id: string) => `/editor/commands/#${id}`;
+export const editorSettingUrl = (id: string) => `/editor/settings/#${id}`;
+/** A file of the extension on GitHub at the pinned tag. */
+export const extensionSourceUrl = (source: ExtensionSource, file: string) =>
+  `https://github.com/${source.repository}/blob/${source.tag}/${source.path}/${file}`;
 
 export const SCHEMA_REPOSITORY = 'AlamoEngine-Tools/eaw-schema';
 /** The schema YAML on GitHub at the pinned tag; `file` is relative to `eaw/`, `line` 1-based (0: no anchor). */

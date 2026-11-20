@@ -1,4 +1,5 @@
 test/fixtures/schema-mini/** -text
 test/fixtures/diagnostics-mini.sarif.json -text
 test/fixtures/lsp-mini/** -text
+test/fixtures/extension-mini/** -text
 data/diagnostics.sarif.json -text

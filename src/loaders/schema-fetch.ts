@@ -88,7 +88,7 @@ const retryable = (status: number) => status === 429 || status >= 500;
  * GETs `url`, retrying on 429, 5xx and network errors (including the per-attempt timeout) after
  * each of `delays`; a 404 or other client error fails at once. Throws `SchemaFetchError` naming `relPath`.
  */
-async function fetchWithRetry(doFetch: typeof fetch, url: string, relPath: string, delays: number[]): Promise<Response> {
+export async function fetchWithRetry(doFetch: typeof fetch, url: string, relPath: string, delays: number[]): Promise<Response> {
   for (let attempt = 0; ; attempt++) {
     let failure: string;
     try {
