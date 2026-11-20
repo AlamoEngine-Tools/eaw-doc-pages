@@ -168,6 +168,85 @@ describe('releases', () => {
   });
 });
 
+describe('pgproj schema', () => {
+  test('keys depth first with nested objects and array items, types, values, defaults and required', async () => {
+    const { model } = await load();
+    expect(model.pgproj?.file).toBe('resources/pgproj.schema.json');
+    const keys = model.pgproj!.keys;
+    expect(keys.map((k) => k.key)).toEqual([
+      '$schema',
+      '_type',
+      'game',
+      'directories',
+      'directories.xml',
+      'localisation',
+      'localisation.type',
+      'localisation.directory',
+      'localisation.credits',
+      'localisation.credits.detection',
+      'projectReferences',
+      'projectReferences[].path',
+      'untyped',
+    ]);
+    const byKey = Object.fromEntries(keys.map((k) => [k.key, k]));
+    expect(byKey._type).toEqual({ key: '_type', type: 'string', description: 'What this document is.', values: ['aetswg.ModProject'], required: false });
+    expect(byKey.game.values).toEqual(['eaw', 'foc']);
+    expect(byKey['directories.xml']).toEqual({ key: 'directories.xml', type: 'string[]', required: false });
+    expect(byKey['localisation.type']).toMatchObject({ type: 'string', required: true });
+    expect(byKey['localisation.type'].values).toBeUndefined();
+    expect(byKey['localisation.directory'].required).toBe(true);
+    expect(byKey['localisation.credits'].required).toBe(false);
+    expect(byKey['localisation.credits.detection']).toEqual({
+      key: 'localisation.credits.detection',
+      type: 'string',
+      description: '`convention`: files whose name begins with `credits` (the default).',
+      values: ['convention', 'explicit', 'none'],
+      default: 'convention',
+      required: false,
+    });
+    expect(byKey.projectReferences.type).toBe('object[]');
+    expect(byKey['projectReferences[].path'].required).toBe(true);
+    expect(byKey.untyped).toEqual({ key: 'untyped', type: '', required: false });
+  });
+
+  test('a manifest without a .pgproj jsonValidation entry gives no schema', async () => {
+    const dir = await variant((pkg) => delete pkg.contributes.jsonValidation);
+    expect((await load(dir)).model.pgproj).toBeUndefined();
+  });
+
+  test('a remote schema URL warns and gives no schema', async () => {
+    const dir = await variant((pkg) => (pkg.contributes.jsonValidation = [{ fileMatch: ['*.pgproj'], url: 'https://example.com/p.json' }]));
+    const { model, warnings } = await load(dir);
+    expect(model.pgproj).toBeUndefined();
+    expect(warnings.some((w) => w.includes('https://example.com/p.json'))).toBe(true);
+  });
+
+  test('a schema path the fetch does not download fails naming it', async () => {
+    const dir = await variant((pkg) => (pkg.contributes.jsonValidation = [{ fileMatch: '*.pgproj', url: './schemas/other.json' }]));
+    await expect(load(dir)).rejects.toThrow(/schemas\/other\.json/);
+  });
+
+  test('a missing schema file fails naming it', async () => {
+    const dir = await variant(() => {});
+    await rm(join(dir, 'resources'), { recursive: true });
+    await expect(load(dir)).rejects.toThrow(/pgproj\.schema\.json is missing/);
+  });
+
+  test('a schema without properties gives no keys', async () => {
+    const dir = await variant(() => {});
+    await writeFile(join(dir, 'resources', 'pgproj.schema.json'), '{"type":"object"}');
+    expect((await load(dir)).model.pgproj).toEqual({ file: 'resources/pgproj.schema.json', keys: [] });
+  });
+});
+
+describe('engines', () => {
+  test('engines.vscode is kept as written; without it the model has none', async () => {
+    expect((await load()).model.vscodeEngine).toBe('^1.107.0');
+    const dir = await variant((pkg) => delete pkg.engines);
+    expect((await load(dir)).model.vscodeEngine).toBeUndefined();
+  });
+});
+
 describe('ensureExtension', () => {
   const prefix = rawUrl(repository, tag, `${path}/`);
   function fakeFetch(override: Record<string, number> = {}) {
@@ -183,17 +262,29 @@ describe('ensureExtension', () => {
     return { impl: impl as unknown as typeof fetch, spy: impl, requested };
   }
 
-  test('downloads the three files into <cache>/<tag> and reuses the cache', async () => {
+  test('downloads the files into <cache>/<tag> and reuses the cache', async () => {
     const f = fakeFetch();
     const dir = await ensureExtension({ repository, tag, path, cacheDir: work, fetch: f.impl, warn: () => {} });
     expect(dir).toBe(join(work, tag));
-    expect(f.requested.sort()).toEqual(['CHANGELOG.md', 'package.json', 'package.nls.json']);
-    expect((await readdir(dir)).sort()).toEqual(['.complete', 'CHANGELOG.md', 'package.json', 'package.nls.json']);
+    expect(f.requested.sort()).toEqual(['CHANGELOG.md', 'package.json', 'package.nls.json', 'resources/pgproj.schema.json']);
+    expect((await readdir(dir)).sort()).toEqual(['.complete', 'CHANGELOG.md', 'package.json', 'package.nls.json', 'resources']);
     expect(await readFile(join(dir, 'package.json'), 'utf8')).toBe(await readFile(join(fixtureRoot, 'package.json'), 'utf8'));
+    expect(await readFile(join(dir, 'resources', 'pgproj.schema.json'), 'utf8')).toBe(
+      await readFile(join(fixtureRoot, 'resources', 'pgproj.schema.json'), 'utf8'),
+    );
 
     const again = fakeFetch();
     await ensureExtension({ repository, tag, path, cacheDir: work, fetch: again.impl, warn: () => {} });
     expect(again.spy).not.toHaveBeenCalled();
+  });
+
+  test('a cache from before a file joined the list is fetched again', async () => {
+    const dir = await ensureExtension({ repository, tag, path, cacheDir: work, fetch: fakeFetch().impl, warn: () => {} });
+    await rm(join(dir, 'resources'), { recursive: true });
+    const again = fakeFetch();
+    await ensureExtension({ repository, tag, path, cacheDir: work, fetch: again.impl, warn: () => {} });
+    expect(again.requested).toContain('resources/pgproj.schema.json');
+    expect((await readdir(dir)).sort()).toContain('resources');
   });
 
   test('a missing file fails the build naming it and leaves no complete cache', async () => {

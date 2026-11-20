@@ -274,6 +274,8 @@
   "site.table.default": "Default",
   "site.table.attribute": "Attribute",
   "site.table.request": "Request",
+  "site.table.key": "Key",
+  "site.pgproj.required": "Required",
   "site.where.palette": "Palette",
   "site.where.editorContext": "Editor menu",
   "site.where.editorTitle": "Editor title",

@@ -1,0 +1,18 @@
+---
+/**
+ * The lowest VS Code version the pinned extension release runs on, inline (`1.107`), from the
+ * manifest's `engines.vscode`. A range `minimumVersion` cannot read shows as written; a build
+ * without the extension pin shows nothing (that build already warns).
+ */
+import { minimumVersion } from '../lib/editor-pages';
+import { getSiteModel } from '../model/build-context';
+
+interface Props {
+  /** Overrides the pinned manifest's `engines.vscode`; for tests. */
+  engine?: string;
+}
+
+const engine = Astro.props.engine ?? (await getSiteModel()).extension?.vscodeEngine;
+const text = minimumVersion(engine) ?? engine?.trim() ?? '';
+---
+{text}

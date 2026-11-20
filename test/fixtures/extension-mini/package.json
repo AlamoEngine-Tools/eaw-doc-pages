@@ -2,7 +2,20 @@
   "name": "aet-eaw-edit",
   "displayName": "Empire at War Edit",
   "version": "0.5.2",
+  "engines": {
+    "vscode": "^1.107.0"
+  },
   "contributes": {
+    "jsonValidation": [
+      {
+        "fileMatch": "*.json",
+        "url": "https://example.com/other.schema.json"
+      },
+      {
+        "fileMatch": "*.pgproj",
+        "url": "./resources/pgproj.schema.json"
+      }
+    ],
     "commands": [
       {
         "command": "aet-eaw-edit.lsp.restartServer",

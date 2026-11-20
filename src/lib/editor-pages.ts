@@ -55,6 +55,17 @@ export function groupSettings<T extends { group: string }>(settings: readonly T[
 /** A default as JSON; empty when the setting has none. */
 export const defaultText = (value: unknown): string => (value === undefined ? '' : JSON.stringify(value));
 
+/**
+ * The lowest version an `engines.vscode` range admits, without a zero patch: `^1.107.0` and
+ * `>=1.107.0` are `1.107`, `~1.107.3` is `1.107.3`. Undefined for a range it cannot read (`*`,
+ * `1.x`, an or-range).
+ */
+export function minimumVersion(range: string | undefined): string | undefined {
+  const m = /^\s*(?:\^|~|>=|=)?\s*v?(\d+)\.(\d+)\.(\d+)\s*$/.exec(range ?? '');
+  if (!m) return undefined;
+  return m[3] === '0' ? `${m[1]}.${m[2]}` : `${m[1]}.${m[2]}.${m[3]}`;
+}
+
 /** The anchor of a release: `0.5.2` is `v0-5-2`. */
 export const releaseAnchor = (version: string): string => `v${version.replace(/[^0-9A-Za-z]+/g, '-')}`;
 

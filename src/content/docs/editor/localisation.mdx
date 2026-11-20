@@ -49,15 +49,15 @@ rows, and order survive editing.
   <Ref kind="editorCommand" name="EaWEdit: Play Credits Crawl Full Screen" /> play the staged rows
   as the game does
 
-Detection: engine naming (`credits*`), or `localisation.credits` in the
-[`.pgproj`](/editor/setup/#project-file):
+Detection: engine naming (`credits*`), or `localisation.credits` in the `.pgproj`. For the
+values, see [`localisation.credits.detection`](/editor/setup/#pgproj-localisation-credits-detection).
+This project treats `rolls.csv` as a credits file next to the `credits*` files:
 
 ```jsonc
 "localisation": {
   "type": "CSV",
   "directory": "data/text",
   "credits": {
-    // "convention" (default), "explicit" (only the files listed), or "none"
     "detection": "convention",
     "files": ["rolls.csv"]
   }

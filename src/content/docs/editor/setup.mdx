@@ -3,6 +3,7 @@ title: "Setup"
 description: "Empire at War Edit setup: the mod folder the language server starts for, the .pgproj project file and its keys, several projects in one window, and upgrading from 0.1.x."
 ---
 
+import PgprojKeys from '../../../components/PgprojKeys.astro';
 import Ref from '../../../components/Ref.astro';
 
 The mod folder and its `.pgproj` project file decide what the language server indexes and which
@@ -49,20 +50,12 @@ To write the `.pgproj` by hand, put it at the root of the mod workspace:
 }
 ```
 
-Paths are relative to the `.pgproj`.
+Paths are relative to the `.pgproj`. The server indexes only the folders listed under
+`directories`. Each `projectReferences` entry names another `.pgproj` whose symbols the mod
+inherits, for example a base game project. A file without `_typeVersion` loads as format 1.0.0.
+For an example of `localisation.credits`, see [Credits files](/editor/localisation/#credits-files).
 
-| Key | Value |
-|---|---|
-| `_type` | `aetswg.ModProject`. The extension writes and maintains it |
-| `_typeVersion` | The file's format, `aetswg-1.1.0`. The extension writes and maintains it. A file without it loads as format 1.0.0. The extension refuses a newer format than it understands |
-| `game` | `eaw` or `foc`: the game the server checks the mod against. Required from format 1.1.0. For an older file, the extension offers an update that writes `foc`. An `eaw` project can't reference a `foc` project |
-| `name` | Name of the mod |
-| `directories` | `xml`, `scripts`, `art`, `audio`: lists of the mod's data folders. The server indexes only the listed directories |
-| `localisation.type` | `CSV`, `DAT`, `XML` or `NLS` |
-| `localisation.directory` | Folder of the text files |
-| `localisation.credits` | Optional. `detection`: `convention` (default; engine naming, `credits*`), `explicit` (only the files listed) or `none`; `files`: the credits files. See [Credits files](/editor/localisation/#credits-files) |
-| `projectReferences` | Other `.pgproj` files whose symbols the mod inherits, for example a base game project |
-| `icons` | Optional. `megaTexture`: the atlas pair without extension, for example `data/art/textures/mt_commandbar`; `sourceRoots`: loose icon folders. Omitted: engine convention |
+<PgprojKeys />
 
 Don't add a `$schema` line. The extension validates every `.pgproj` with the schema it ships,
 which matches the installed version. A `$schema` URL replaces that schema with a copy from

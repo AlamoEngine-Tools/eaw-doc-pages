@@ -3,10 +3,12 @@ import { beforeAll, describe, expect, test } from 'vitest';
 import CommandsTable from '../../src/components/CommandsTable.astro';
 import DebuggerAttributes from '../../src/components/DebuggerAttributes.astro';
 import DebuggerLaunchJson from '../../src/components/DebuggerLaunchJson.astro';
+import PgprojKeys from '../../src/components/PgprojKeys.astro';
 import ReleaseNotes from '../../src/components/ReleaseNotes.astro';
 import SettingsBody from '../../src/components/SettingsBody.astro';
 import SourceNote from '../../src/components/SourceNote.astro';
-import { groupSettings, releaseAnchor, renderInline, renderReleases, renderSettings, whereWords } from '../../src/lib/editor-pages';
+import VscodeMinimum from '../../src/components/VscodeMinimum.astro';
+import { groupSettings, minimumVersion, releaseAnchor, renderInline, renderReleases, renderSettings, whereWords } from '../../src/lib/editor-pages';
 import { loadExtension, type ExtensionModel } from '../../src/loaders/extension';
 import { render } from './helpers';
 
@@ -177,6 +179,69 @@ describe('DebuggerAttributes', () => {
 
   test('no attributes renders nothing', async () => {
     expect(await view(DebuggerAttributes, { attributes: [] })).not.toContain('<table');
+  });
+});
+
+describe('PgprojKeys', () => {
+  test('lists key, type, default and description, sorted, without $schema', async () => {
+    const html = await view(PgprojKeys, { keys: ext.pgproj!.keys });
+    expect(html).toMatch(/<th[^>]*>Key<\/th><th[^>]*>Type<\/th><th[^>]*>Default<\/th><th[^>]*>Description<\/th>/);
+    expect(rows(html)).toEqual([
+      '_type',
+      'directories',
+      'directories.xml',
+      'game',
+      'localisation',
+      'localisation.credits',
+      'localisation.credits.detection',
+      'localisation.directory',
+      'localisation.type',
+      'projectreferences',
+      'projectreferences[].path',
+      'untyped',
+    ]);
+    expect(html).not.toContain('$schema');
+    expect(html).not.toContain('type="search"');
+  });
+
+  test('enum and const values stand in for the type, in code; defaults are JSON', async () => {
+    const html = await view(PgprojKeys, { keys: ext.pgproj!.keys });
+    const row = (id: string) => new RegExp(`<tr id="${id}"[^>]*>(.*?)</tr>`, 's').exec(html)?.[1] ?? '';
+    const detection = row('pgproj-localisation-credits-detection');
+    expect(detection).toContain('<code>convention</code>, <code>explicit</code>, <code>none</code>');
+    expect(detection).toContain('<code>"convention"</code>');
+    expect(detection).toContain('<code>convention</code>: files whose name begins with <code>credits</code> (the default).');
+    expect(row('pgproj-_type')).toContain('<code>aetswg.ModProject</code>');
+    expect(row('pgproj-directories-xml')).toContain('<code>string[]</code>');
+    expect(row('pgproj-projectreferences-path')).toContain('<code>projectReferences[].path</code>');
+  });
+
+  test('a key its parent requires is flagged; one without type or description has empty cells', async () => {
+    const html = await view(PgprojKeys, { keys: ext.pgproj!.keys });
+    const row = (id: string) => new RegExp(`<tr id="${id}"[^>]*>(.*?)</tr>`, 's').exec(html)?.[1] ?? '';
+    expect(row('pgproj-localisation-type')).toContain('>Required</span>');
+    expect(row('pgproj-localisation-credits')).not.toContain('Required');
+    expect(row('pgproj-untyped')).toMatch(/<\/th><td><\/td><td><\/td><td><\/td>$/);
+  });
+
+  test('no keys renders nothing', async () => {
+    expect(await view(PgprojKeys, { keys: [] })).not.toContain('<table');
+  });
+});
+
+describe('VscodeMinimum', () => {
+  test('shows the lowest version of the engine range', async () => {
+    expect((await view(VscodeMinimum, { engine: ext.vscodeEngine })).trim()).toBe('1.107');
+    expect((await view(VscodeMinimum, { engine: '1.x' })).trim()).toBe('1.x');
+  });
+
+  test('minimumVersion reads caret, tilde and >= ranges and drops a zero patch only', () => {
+    expect(minimumVersion('^1.107.0')).toBe('1.107');
+    expect(minimumVersion('>=1.90.0')).toBe('1.90');
+    expect(minimumVersion('~1.107.3')).toBe('1.107.3');
+    expect(minimumVersion('*')).toBeUndefined();
+    expect(minimumVersion('^1.80.0 || ^1.90.0')).toBeUndefined();
+    expect(minimumVersion(undefined)).toBeUndefined();
   });
 });
 
