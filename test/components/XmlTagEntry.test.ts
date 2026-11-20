@@ -37,7 +37,7 @@ test('XmlTagEntry links the referenced type and the validation diagnostic', asyn
     }),
   );
   expect(html).toContain('href="/xml/types/Faction/"');
-  expect(html).toContain('href="/editor/diagnostics/aetswg-003-0069/"');
+  expect(html).toContain('href="/eaw-edit/diagnostics/aetswg-003-0069/"');
   expect(html).toContain('data-level="warning"');
   expect(html).toContain('range-check');
   expect(html).toContain('Repeats: yes');

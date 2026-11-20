@@ -16,7 +16,7 @@ import { getRefIndex, getSiteModel } from '../../../model/build-context';
 /** One path per rule (its id) and one per group (its slug); the page branches on the props. */
 export async function getStaticPaths() {
   const paths = diagnosticPaths(await getSiteModel());
-  assertCaseUnique(paths.map((p) => p.params.id), 'editor/diagnostics');
+  assertCaseUnique(paths.map((p) => p.params.id), 'eaw-edit/diagnostics');
   return paths;
 }
 
@@ -74,7 +74,7 @@ if (isGroupProps(props)) {
             validationTags={props.rule.validationId ? tagsWithValidationId(model.xml, props.rule.validationId) : []}
           />
           {model.diagnosticsVersion && (
-            <SourceNote kind="diagnostics" version={model.diagnosticsVersion} href={model.diagnosticsSourceUrl ?? props.rule.helpUri ?? '/editor/diagnostics/'} />
+            <SourceNote kind="diagnostics" version={model.diagnosticsVersion} href={model.diagnosticsSourceUrl ?? props.rule.helpUri ?? '/eaw-edit/diagnostics/'} />
           )}
         </>
       )

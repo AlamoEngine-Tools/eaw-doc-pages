@@ -7,7 +7,7 @@ import PgprojKeys from '../../../components/PgprojKeys.astro';
 import Ref from '../../../components/Ref.astro';
 
 The mod folder and its `.pgproj` project file decide what the language server indexes and which
-game it checks the mod against. For installation, see [Empire at War Edit](/editor/#installation).
+game it checks the mod against. For installation, see [Empire at War Edit](/eaw-edit/#installation).
 
 ## Reference
 
@@ -53,7 +53,7 @@ To write the `.pgproj` by hand, put it at the root of the mod workspace:
 Paths are relative to the `.pgproj`. The server indexes only the folders listed under
 `directories`. Each `projectReferences` entry names another `.pgproj` whose symbols the mod
 inherits, for example a base game project. A file without `_typeVersion` loads as format 1.0.0.
-For an example of `localisation.credits`, see [Credits files](/editor/localisation/#credits-files).
+For an example of `localisation.credits`, see [Credits files](/eaw-edit/localisation/#credits-files).
 
 <PgprojKeys />
 

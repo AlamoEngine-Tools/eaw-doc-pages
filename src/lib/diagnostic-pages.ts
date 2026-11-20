@@ -1,4 +1,4 @@
-/** What `/editor/diagnostics/[id]` composes: its static paths (rules and groups) and a rule's facts rail. */
+/** What `/eaw-edit/diagnostics/[id]` composes: its static paths (rules and groups) and a rule's facts rail. */
 import type { FactGroup } from '../components/FactsRail.astro';
 import { groupRules, matchElementToType, type DiagnosticRule } from '../loaders/sarif';
 import { diagnosticGroupSlug, type SiteModel } from '../model/site-model';

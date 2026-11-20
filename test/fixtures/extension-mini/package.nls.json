@@ -8,7 +8,7 @@
   "config.section.experimental.title": "Experimental",
   "config.section.development.title": "Development",
   "config.lsp.source.baseGameDirectory.markdownDescription": "Folder of the **base game**, for example `C:\\Games\\EaW`. Read by the `.pgproj` loader.",
-  "config.lsp.source.expansionDirectory.markdownDescription": "Folder of the expansion; see [the set-up page](/editor/setup/).",
+  "config.lsp.source.expansionDirectory.markdownDescription": "Folder of the expansion; see [the set-up page](/eaw-edit/setup/).",
   "config.lsp.localisation.language.markdownDescription": "Which of the game's languages to resolve.",
   "config.lsp.localisation.language.enum.0": "The game's English text.",
   "config.tools.aloViewerExecutable.description": "Path of the ALO viewer.",

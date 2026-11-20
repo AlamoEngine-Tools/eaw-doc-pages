@@ -57,5 +57,5 @@ When the server publishes the catalogue, remove the bridge and everything that e
   line in `.gitattributes`; `diagnostics.file` in `sources.json` then names the server's catalogue.
 - `diagnostics.generatedFrom` and `diagnostics.repository` in `sources.json`, with their handling
   (`Sources.diagnostics`, `diagnosticsSourceUrl` in `src/model/site-model.ts`, its use on
-  `src/pages/editor/diagnostics/[id].astro` and the test in `test/site-model.test.ts`), when the
+  `src/pages/eaw-edit/diagnostics/[id].astro` and the test in `test/site-model.test.ts`), when the
   catalogue's own URL replaces the file as the diagnostic pages' source link.

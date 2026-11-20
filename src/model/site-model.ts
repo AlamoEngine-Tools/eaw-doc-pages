@@ -123,14 +123,14 @@ export const luaGlobalUrl = (name: string) => `/lua/globals/#${name}`;
 /** An entry point anchors on the one entry points page. */
 export const luaEntryPointUrl = (name: string) => `/lua/entry-points/#${name}`;
 export const luaLibraryUrl = (name: string) => `/lua/libraries/${name}/`;
-export const diagnosticUrl = (id: string) => `/editor/diagnostics/${id}/`;
+export const diagnosticUrl = (id: string) => `/eaw-edit/diagnostics/${id}/`;
 /** A group's slug: its name slugged, else `group-<number>` for a group the catalogue does not name. */
 export const diagnosticGroupSlug = (g: { group?: string; groupNumber: number }) => (g.group ? slugify(g.group) : `group-${g.groupNumber}`);
-export const diagnosticGroupUrl = (g: { group?: string; groupNumber: number }) => `/editor/diagnostics/${diagnosticGroupSlug(g)}/`;
+export const diagnosticGroupUrl = (g: { group?: string; groupNumber: number }) => `/eaw-edit/diagnostics/${diagnosticGroupSlug(g)}/`;
 
 /** A command or setting anchors on its generated page by its id. */
-export const editorCommandUrl = (id: string) => `/editor/commands/#${id}`;
-export const editorSettingUrl = (id: string) => `/editor/settings/#${id}`;
+export const editorCommandUrl = (id: string) => `/eaw-edit/commands/#${id}`;
+export const editorSettingUrl = (id: string) => `/eaw-edit/settings/#${id}`;
 /** A file of the extension on GitHub at the pinned tag. */
 export const extensionSourceUrl = (source: ExtensionSource, file: string) =>
   `https://github.com/${source.repository}/blob/${source.tag}/${source.path}/${file}`;

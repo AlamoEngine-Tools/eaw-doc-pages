@@ -12,7 +12,7 @@ Symptoms and fixes for the language server, the project file, and the Lua debugg
 ### Language server
 
 **No diagnostics**: check that the workspace has a `.pgproj` or a mod's `Data` folder
-([Setup](/editor/setup/#mod-folder)). Check that
+([Setup](/eaw-edit/setup/#mod-folder)). Check that
 <Ref kind="editorSetting" name="aet-eaw-edit.lsp.executable" chip icon={false} /> is empty (the
 bundled server) or points to a `PG.StarWarsGame.LSP.Server.exe`. Then run
 <Ref kind="editorCommand" name="EaWEdit: Restart LSP Server" />.
@@ -27,10 +27,10 @@ server always matches. Clear the setting to use it.
 
 **Features in some files only**: the server indexes only the directories listed in the `.pgproj`.
 The paths belong in `directories.xml` or `directories.scripts`
-([Project file](/editor/setup/#project-file)).
+([Project file](/eaw-edit/setup/#project-file)).
 
 **`'directories.text'/'directories.textResourceType' were removed`**: a `.pgproj` from before
-0.2.0. See [Upgrading from 0.1.x](/editor/setup/#upgrading-from-01x).
+0.2.0. See [Upgrading from 0.1.x](/eaw-edit/setup/#upgrading-from-01x).
 
 **Raw server output**: set
 <Ref kind="editorSetting" name="aet-eaw-edit.lsp.debug.trace.server" chip icon={false} /> to
@@ -49,14 +49,14 @@ first workspace folder.
 **`The game did not answer on 127.0.0.1:1234 within 60 s`**: you need a debug build with
 `luadebug` run in its console. Retail builds never answer. A second game instance listens on 1235,
 so set `port`. For a remote machine, allow UDP to that port. For the attributes, see
-[Lua debugger](/editor/lua-debugger/#configuration).
+[Lua debugger](/eaw-edit/lua-debugger/#configuration).
 
 **Breakpoint: `The file is under none of the configured script roots`**: the file is outside
 every project layer's script directories. Move it, or add its root to `sourceRoots`.
 
 **Launch refused: layer not runnable**: each layer needs its declared directories under `Data/`
 and no space in its path. Otherwise, pass the folders with `modPaths`. See
-[Launch and the mod chain](/editor/lua-debugger/#launch-and-the-mod-chain).
+[Launch and the mod chain](/eaw-edit/lua-debugger/#launch-and-the-mod-chain).
 
 ### Bug reports
 

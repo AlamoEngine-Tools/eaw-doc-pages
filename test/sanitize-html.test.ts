@@ -27,7 +27,7 @@ describe('sanitizeHtml', () => {
   });
 
   test('http, https, mailto, fragment and site-relative links stay', () => {
-    for (const href of ['http://a.example/', 'https://a.example/?q=1&amp;r=2', 'mailto:a@b.example', '#top', '/editor/setup/', 'setup/']) {
+    for (const href of ['http://a.example/', 'https://a.example/?q=1&amp;r=2', 'mailto:a@b.example', '#top', '/eaw-edit/setup/', 'setup/']) {
       expect(isSafeHref(href), href).toBe(true);
     }
     expect(sanitizeHtml('<a href="https://x.example/" title="T">x</a>')).toBe('<a href="https://x.example/" title="T">x</a>');

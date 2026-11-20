@@ -44,7 +44,7 @@ test('resolves every kind on the fixture model', () => {
     ['luaClass', 'Player', '/lua/classes/Player/'],
     ['luaAlias', 'AbilityType', '/xml/sets/AbilityType/'],
     ['luaLibrary', 'PGBase', '/lua/libraries/PGBase/'],
-    ['diagnostic', 'aetswg-003-0069', '/editor/diagnostics/aetswg-003-0069/'],
+    ['diagnostic', 'aetswg-003-0069', '/eaw-edit/diagnostics/aetswg-003-0069/'],
   ];
   for (const [kind, name, url] of expected) {
     const got = resolveRef(idx, kind, name);
@@ -55,7 +55,7 @@ test('resolves every kind on the fixture model', () => {
 });
 
 test('a diagnostic group wildcard resolves to the group page', () => {
-  expect(resolveRef(idx, 'diagnostic', 'aetswg-003-*')).toBe('/editor/diagnostics/values/');
+  expect(resolveRef(idx, 'diagnostic', 'aetswg-003-*')).toBe('/eaw-edit/diagnostics/values/');
   expect(resolveRef(idx, 'diagnostic', 'aetswg-099-*')).toBeUndefined();
 });
 

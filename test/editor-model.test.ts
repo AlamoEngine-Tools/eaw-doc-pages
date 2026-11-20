@@ -49,8 +49,8 @@ describe('site model with the extension', () => {
   });
 
   test('url helpers', () => {
-    expect(editorCommandUrl('aet-eaw-edit.lsp.restartServer')).toBe('/editor/commands/#aet-eaw-edit.lsp.restartServer');
-    expect(editorSettingUrl('aet-eaw-edit.lsp.debug.logLevel')).toBe('/editor/settings/#aet-eaw-edit.lsp.debug.logLevel');
+    expect(editorCommandUrl('aet-eaw-edit.lsp.restartServer')).toBe('/eaw-edit/commands/#aet-eaw-edit.lsp.restartServer');
+    expect(editorSettingUrl('aet-eaw-edit.lsp.debug.logLevel')).toBe('/eaw-edit/settings/#aet-eaw-edit.lsp.debug.logLevel');
     expect(extensionSourceUrl(pinned, 'package.json')).toBe(`https://github.com/${extRepo}/blob/v0.5.2/${extPath}/package.json`);
   });
 });
@@ -63,15 +63,15 @@ describe('editor reference kinds', () => {
   });
 
   test('a command and a setting resolve to their anchors', () => {
-    expect(resolveRef(withExtension, 'editorCommand', 'aet-eaw-edit.lsp.restartServer')).toBe('/editor/commands/#aet-eaw-edit.lsp.restartServer');
-    expect(resolveRef(withExtension, 'editorSetting', 'aet-eaw-edit.lsp.debug.logLevel')).toBe('/editor/settings/#aet-eaw-edit.lsp.debug.logLevel');
+    expect(resolveRef(withExtension, 'editorCommand', 'aet-eaw-edit.lsp.restartServer')).toBe('/eaw-edit/commands/#aet-eaw-edit.lsp.restartServer');
+    expect(resolveRef(withExtension, 'editorSetting', 'aet-eaw-edit.lsp.debug.logLevel')).toBe('/eaw-edit/settings/#aet-eaw-edit.lsp.debug.logLevel');
     expect(resolveRef(withExtension, 'editorSetting', 'aet-eaw-edit.nope')).toBeUndefined();
   });
 
   test('a command also resolves by its title, with or without its category', () => {
-    expect(resolveRef(withExtension, 'editorCommand', 'EaWEdit: Restart LSP Server')).toBe('/editor/commands/#aet-eaw-edit.lsp.restartServer');
-    expect(resolveRef(withExtension, 'editorCommand', 'Lua Debug: Refresh Scripts')).toBe('/editor/commands/#aet-eaw-edit.luaDebug.refreshScripts');
-    expect(resolveRef(withExtension, 'editorCommand', 'Refresh Scripts')).toBe('/editor/commands/#aet-eaw-edit.luaDebug.refreshScripts');
+    expect(resolveRef(withExtension, 'editorCommand', 'EaWEdit: Restart LSP Server')).toBe('/eaw-edit/commands/#aet-eaw-edit.lsp.restartServer');
+    expect(resolveRef(withExtension, 'editorCommand', 'Lua Debug: Refresh Scripts')).toBe('/eaw-edit/commands/#aet-eaw-edit.luaDebug.refreshScripts');
+    expect(resolveRef(withExtension, 'editorCommand', 'Refresh Scripts')).toBe('/eaw-edit/commands/#aet-eaw-edit.luaDebug.refreshScripts');
   });
 
   test('an index built without the extension has empty editor maps', () => {

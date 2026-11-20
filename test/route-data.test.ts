@@ -2,12 +2,12 @@ import { describe, expect, test } from 'vitest';
 import { isProductSubpage, productHead } from '../src/route-data';
 
 describe('isProductSubpage', () => {
-  test('pages under /editor/ count, the front page does not', () => {
-    expect(isProductSubpage('/editor/lua-debugger/')).toBe(true);
-    expect(isProductSubpage('/editor/diagnostics/aetswg-003-0069/')).toBe(true);
-    expect(isProductSubpage('/editor/settings')).toBe(true);
-    expect(isProductSubpage('/editor/')).toBe(false);
-    expect(isProductSubpage('/editor')).toBe(false);
+  test('pages under /eaw-edit/ count, the front page does not', () => {
+    expect(isProductSubpage('/eaw-edit/lua-debugger/')).toBe(true);
+    expect(isProductSubpage('/eaw-edit/diagnostics/aetswg-003-0069/')).toBe(true);
+    expect(isProductSubpage('/eaw-edit/settings')).toBe(true);
+    expect(isProductSubpage('/eaw-edit/')).toBe(false);
+    expect(isProductSubpage('/eaw-edit')).toBe(false);
     expect(isProductSubpage('/tools/eaw/map-editor/')).toBe(false);
     expect(isProductSubpage('/')).toBe(false);
   });

@@ -102,7 +102,7 @@ test('output validates: every rule has id, name, helpUri; no defaultConfiguratio
   expect(ids).toEqual(['aetswg-001-0001', 'aetswg-003-0007', 'aetswg-003-0008', 'aetswg-003-0009', 'aetswg-007-0002', 'aetswg-007-0003']);
   for (const r of doc.runs[0].tool.driver.rules) {
     expect(r.name).toBeTruthy();
-    expect(r.helpUri).toBe(`https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/${r.id}/`);
+    expect(r.helpUri).toBe(`https://aet-sweaw-modding.readthedocs.io/eaw-edit/diagnostics/${r.id}/`);
     expect(r).not.toHaveProperty('defaultConfiguration');
   }
   const dur = doc.runs[0].tool.driver.rules[1];

@@ -1,4 +1,4 @@
-/** The editor's generated pages (Commands, Settings, What's new): rows, groups, anchors and the Markdown step. */
+/** EaWEdit's generated pages (Commands, Settings, What's new): rows, groups, anchors and the Markdown step. */
 import { SETTING_GROUPS, type ExtensionCommand, type ExtensionRelease, type ExtensionSetting } from '../loaders/extension';
 import type { FactGroup } from '../components/FactsRail.astro';
 import { t } from './i18n';

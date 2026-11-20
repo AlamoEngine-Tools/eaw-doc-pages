@@ -7,7 +7,7 @@ import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const HELP_BASE = 'https://aet-sweaw-modding.readthedocs.io/editor/diagnostics/';
+const HELP_BASE = 'https://aet-sweaw-modding.readthedocs.io/eaw-edit/diagnostics/';
 const INFORMATION_URI = 'https://github.com/AlamoEngine-Tools/pg-starwarsgame-lsp';
 
 export const formatId = (group, number) =>

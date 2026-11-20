@@ -104,7 +104,7 @@ describe('SettingsBody', () => {
     const rendered = await renderSettings(ext.settings, fakeMarkdown);
     const html = await view(SettingsBody, { settings: rendered });
     expect(html).toContain('Folder of the <strong>base game</strong>');
-    expect(html).toContain('<a href="/editor/setup/">the set-up page</a>');
+    expect(html).toContain('<a href="/eaw-edit/setup/">the set-up page</a>');
     expect(html).toContain('<li><code>GERMAN</code> <span>The game\'s <strong>German</strong> text.</span></li>');
     expect(html).toContain('<li><code>FRENCH</code></li>');
     expect(html).not.toMatch(/<td><p>/);

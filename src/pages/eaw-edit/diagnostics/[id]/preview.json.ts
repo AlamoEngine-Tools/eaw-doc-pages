@@ -1,4 +1,4 @@
-/** The hover preview of a diagnostic rule page (`/editor/diagnostics/<id>/preview.json`); rules only, not groups. */
+/** The hover preview of a diagnostic rule page (`/eaw-edit/diagnostics/<id>/preview.json`); rules only, not groups. */
 import type { APIRoute } from 'astro';
 import { diagnosticPaths, isGroupProps } from '../../../../lib/diagnostic-pages';
 import { pageLang } from '../../../../lib/i18n';

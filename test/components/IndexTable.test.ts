@@ -45,8 +45,8 @@ test('the count column appears only when a count label is given', async () => {
 });
 
 test('a row with an href and no kind is a plain link', async () => {
-  const html = await render(IndexTable, { rows: [{ name: 'Values', href: '/editor/diagnostics/values/', count: 2 }], countLabel: 'Rules' });
-  expect(html).toContain('<a href="/editor/diagnostics/values/"');
+  const html = await render(IndexTable, { rows: [{ name: 'Values', href: '/eaw-edit/diagnostics/values/', count: 2 }], countLabel: 'Rules' });
+  expect(html).toContain('<a href="/eaw-edit/diagnostics/values/"');
   expect(html).toContain('>Values</a>');
 });
 

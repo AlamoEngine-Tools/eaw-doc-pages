@@ -50,7 +50,7 @@ test('a rule preview has the id as header, the level as status and the Group fac
   expect(p.description).toBe('Value is out of range.');
   expect(p.facts).toContainEqual({ key: 'Group', value: 'Values' });
   expect(p.facts).toContainEqual({ key: 'Validation', value: 'range-check' });
-  expect(p.url).toBe('/editor/diagnostics/aetswg-003-0069/');
+  expect(p.url).toBe('/eaw-edit/diagnostics/aetswg-003-0069/');
 });
 
 test('a rule without level or description leaves both out', () => {

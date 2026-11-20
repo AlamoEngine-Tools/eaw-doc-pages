@@ -26,7 +26,7 @@ test('DiagnosticRule renders the full rule with links and the suppression snippe
     typeNames,
     validationTags: [{ typeName: 'GameObjectType', tag: 'Owner_Faction' }],
   });
-  expect(html).toContain('href="/editor/diagnostics/values/"');
+  expect(html).toContain('href="/eaw-edit/diagnostics/values/"');
   expect(html).toContain('outside the range');
   expect(html).toContain('href="/xml/types/Faction/"');
   expect(html).toContain('>Unit<');
