@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { parse } from 'yaml';
@@ -100,15 +101,12 @@ describe('storyAnchor', () => {
 });
 
 describe('the schema story enums', () => {
-  const load = async (name: string) =>
-    parse(await readFile(join(import.meta.dirname, '..', '..', '.cache', 'schema', 'v2.3.1', 'eaw', 'enums', `${name}.yaml`), 'utf8').catch(() => 'values: []')) as {
-      values: { name: string }[];
-    };
+  const dir = join(import.meta.dirname, '..', '..', '.cache', 'schema', 'v2.3.1', 'eaw', 'enums');
+  const load = async (name: string) => (parse(await readFile(join(dir, `${name}.yaml`), 'utf8')) as { values: { name: string }[] }).values.map((v) => v.name);
 
-  test('only STORY_OBJECTIVE_TIMEOUT is in both enums', async () => {
-    const events = (await load('StoryEventType')).values.map((v) => v.name);
-    const rewards = new Set((await load('StoryRewardType')).values.map((v) => v.name));
-    if (!events.length) return; // no schema cache in this checkout
-    expect(events.filter((n) => rewards.has(n))).toEqual(['STORY_OBJECTIVE_TIMEOUT']);
+  // Needs the schema cache a build leaves behind; skipped (and shown as skipped) without it.
+  test.skipIf(!existsSync(join(dir, 'StoryEventType.yaml')))('only STORY_OBJECTIVE_TIMEOUT is in both enums', async () => {
+    const rewards = new Set(await load('StoryRewardType'));
+    expect((await load('StoryEventType')).filter((n) => rewards.has(n))).toEqual(['STORY_OBJECTIVE_TIMEOUT']);
   });
 });

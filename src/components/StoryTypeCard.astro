@@ -16,7 +16,7 @@ import { inlineHtml, textLines } from '../lib/inline';
 import { paramLabel, storyFamily, type StoryCategory } from '../lib/story-family';
 import { resolveText } from '../lib/text';
 import { getRefIndex } from '../model/build-context';
-import { resolveSchemaRef, type RefIndex, type RefKind } from '../model/refs';
+import { resolveRef, resolveSchemaRef, type RefIndex, type RefKind } from '../model/refs';
 import Notes from './Notes.astro';
 import Prose from './Prose.astro';
 import Ref from './Ref.astro';
@@ -51,8 +51,11 @@ const noteGlyphs = NOTE_ICONS.filter(([kind]) => has(kind)).map(([kind, icon]) =
 
 const PLAIN_SHAPES = new Set(['NameReference', 'DynamicEnumValue']);
 type Chip = { kind: RefKind; name: string };
+// A parameter without a position takes the next number after the highest given one, in schema
+// order, so two rows never share a number.
+let nextPosition = Math.max(-1, ...(value.params ?? []).map((p) => p.position ?? -1)) + 1;
 const params = [...(value.params ?? [])]
-  .map((p, i) => ({ p, position: p.position ?? i }))
+  .map((p) => ({ p, position: p.position ?? nextPosition++ }))
   .sort((a, b) => a.position - b.position)
   .map(({ p, position }) => {
     const n = position + 1;
@@ -68,14 +71,21 @@ const params = [...(value.params ?? [])]
       else if ('textKey' in r) refText = t(r.textKey, undefined, locals);
       else refText = r.raw;
     } else if (p.referenceType) {
-      const name = p.referenceType;
-      chip = { kind: !refIndex.maps.xmlType.has(name) && refIndex.maps.xmlKind.has(name) ? 'xmlKind' : 'xmlType', name };
+      // No kind given: an XML object, as the schema means it (a type, else a kind).
+      const r = resolveSchemaRef(refIndex, { referenceKind: 'xmlObject', referenceType: p.referenceType });
+      if ('kind' in r) chip = r;
+    }
+    // A target with no page (StoryFlag, StoryNotification, ...) is a plain word, not a chip that
+    // claims a kind it is not.
+    if (chip && !resolveRef(refIndex, chip.kind, chip.name)) {
+      refText = chip.name;
+      chip = undefined;
     }
     // The value shape beside the chip only when it says more than the chip (a list); alone otherwise.
     const shape = p.type && (!(chip || refText) || !PLAIN_SHAPES.has(p.type)) ? p.type : undefined;
     // A description that only repeats the label adds nothing.
     const same = text && text.replace(/[.\s]+$/, '').toLowerCase() === label.toLowerCase();
-    return { n, generic, label, chip, refText, shape, optional: !!p.optional, text: same ? undefined : text };
+    return { n, generic, label, chip, refText, shape, optional: !!p.optional, text: same ? undefined : text, notes: p.notes ?? [] };
   });
 const section = category === 'event' ? 'site.story.trigger' : category === 'reward' ? 'site.story.reward' : 'site.heading.parameters';
 const optional = t('site.story.optional', undefined, locals);
@@ -120,8 +130,8 @@ const Name = `h${level}` as const;
           <dl class="story-card__params">
             {params.map((r) => (
               <div class="story-card__param">
-                <dt title={r.generic}>
-                  <span class="story-card__pos" aria-hidden="true">{r.n}</span>
+                <dt>
+                  <span class="story-card__pos"><span aria-hidden="true">{r.n}</span><span class="sr-only">{r.generic}</span></span>
                   <span class="story-card__label">{r.label}</span>
                 </dt>
                 <dd>
@@ -132,6 +142,7 @@ const Name = `h${level}` as const;
                     {r.optional && <span class="story-card__optional" role="img" aria-label={optional} title={optional} />}
                   </span>
                   {r.text && <span class="story-card__param-text" set:html={inlineHtml(r.text)} />}
+                  {r.notes.length > 0 && <div class="story-card__notes-body"><Notes notes={r.notes} /></div>}
                 </dd>
               </div>
             ))}
@@ -206,6 +217,12 @@ const Name = `h${level}` as const;
   }
   .story-card__kind[data-kind='event'] {
     --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M1.44 8.855v-.001l3.527-3.516c.34-.344.802-.541 1.285-.548h6.649l.947-.947c3.07-3.07 6.207-3.072 7.62-2.868a1.821 1.821 0 0 1 1.557 1.557c.204 1.413.203 4.55-2.868 7.62l-.946.946v6.649a1.845 1.845 0 0 1-.549 1.286l-3.516 3.528a1.844 1.844 0 0 1-3.11-.944l-.858-4.275-4.52-4.52-2.31-.463-1.964-.394A1.847 1.847 0 0 1 .98 10.693a1.843 1.843 0 0 1 .46-1.838Zm5.379 2.017-3.873-.776L6.32 6.733h4.638l-4.14 4.14Zm8.403-5.655c2.459-2.46 4.856-2.463 5.89-2.33.134 1.035.13 3.432-2.329 5.891l-6.71 6.71-3.561-3.56 6.71-6.711Zm-1.318 15.837-.776-3.873 4.14-4.14v4.639l-3.364 3.374Z'/%3E%3Cpath d='M9.318 18.345a.972.972 0 0 0-1.86-.561c-.482 1.435-1.687 2.204-2.934 2.619a8.22 8.22 0 0 1-1.23.302c.062-.365.157-.79.303-1.229.415-1.247 1.184-2.452 2.62-2.935a.971.971 0 1 0-.62-1.842c-.12.04-.236.084-.35.13-2.02.828-3.012 2.588-3.493 4.033a10.383 10.383 0 0 0-.51 2.845l-.001.016v.063c0 .536.434.972.97.972H2.24a7.21 7.21 0 0 0 .878-.065c.527-.063 1.248-.19 2.02-.447 1.445-.48 3.205-1.472 4.033-3.494a5.828 5.828 0 0 0 .147-.407Z'/%3E%3C/svg%3E");
+  }
+  @media (forced-colors: active) {
+    .story-card__kind {
+      forced-color-adjust: none;
+      background: CanvasText;
+    }
   }
   .story-card__kind[data-kind='reward'] {
     --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M22 9.67a1 1 0 0 0-.86-.67l-5.69-.83L12.9 3a1 1 0 0 0-1.8 0L8.55 8.16 2.86 9a1 1 0 0 0-.81.68 1 1 0 0 0 .25 1l4.13 4-1 5.68a1 1 0 0 0 1.45 1.07L12 18.76l5.1 2.68c.14.08.3.12.46.12a1 1 0 0 0 .99-1.19l-1-5.68 4.13-4A1 1 0 0 0 22 9.67Zm-6.15 4a1 1 0 0 0-.29.89l.72 4.19-3.76-2a1 1 0 0 0-.94 0l-3.76 2 .72-4.19a1 1 0 0 0-.29-.89l-3-3 4.21-.61a1 1 0 0 0 .76-.55L12 5.7l1.88 3.82a1 1 0 0 0 .76.55l4.21.61-3 2.99Z'/%3E%3C/svg%3E");
@@ -338,6 +355,9 @@ const Name = `h${level}` as const;
   }
   .story-card__param-text {
     color: var(--muted);
+  }
+  .story-card__param dd > .story-card__notes-body {
+    margin-top: 0.25rem;
   }
   .story-card__param-text code,
   .story-card__text code {

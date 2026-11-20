@@ -44,6 +44,8 @@ export const REQUIRED = [
   '/editor/whats-new/',
   '/contributing/',
   '/xml/story-events-and-rewards/',
+  '/xml/enums/StoryEventType/',
+  '/xml/enums/StoryRewardType/',
   '/xml/story-mode-2006/',
   '/tools/eaw/mod-tools/',
   '/lua/script-lifecycle/',
@@ -62,43 +64,14 @@ export const REQUIRED_TEXT = [
 ];
 
 /**
- * Anchors that must exist whether or not a page links to them: the hand-written story page's
- * heading slugs, kept by the generated page for links from outside the site. The value anchors
- * are spot checks (the old page had one per value); the auxiliary table anchors are all of them.
+ * Anchors that must exist whether or not a page links to them. `story-anchors.json` is every
+ * heading anchor of the hand-written story page (values, sections, auxiliary tables), which the
+ * generated page keeps for links from outside the site; dropping one is an edit to that list. A
+ * required anchor whose page is missing is reported too.
  */
+const STORY_ANCHORS = JSON.parse(readFileSync(fileURLToPath(new URL('./story-anchors.json', import.meta.url)), 'utf8'));
 export const REQUIRED_FRAGMENTS = [
-  ...[
-    'events',
-    'rewards',
-    'story_flag',
-    'story_objective_timeout',
-    'story_conquer',
-    'story_ai_notification',
-    'link_tactical',
-    'objective_complete',
-    'enable_galactic_corruption_hologram',
-    'buildable_unit',
-    'corruption-types',
-    'galactic-ability-slots',
-    'battle-result-types',
-    'destruction-types',
-    'commandbar-regions',
-    'unit-categories',
-    'contains-filters',
-    'comparison-types',
-    'tutorial-event-types',
-    'flash-types',
-    'statistics-types',
-    'filter-types',
-    'generic-event-types',
-    'planet-visibility-types',
-    // The same tables' heading slugs, where they differ from the explicit anchor.
-    'special-ability-slots',
-    'tactical-battle-result-types',
-    'planet-statistics-types',
-    'filters',
-    'planet-visibility-modifiers',
-  ].map((id) => `/xml/story-events-and-rewards/#${id}`),
+  ...STORY_ANCHORS.map((id) => `/xml/story-events-and-rewards/#${id}`),
   '/xml/enums/StoryEventType/#story_flag',
   '/xml/enums/StoryRewardType/#link_tactical',
 ];
@@ -237,7 +210,10 @@ export function checkDist(dir = 'dist') {
   for (const ref of REQUIRED_FRAGMENTS) {
     const [path, fragment] = ref.split('#');
     const target = pageFile(dist, path);
-    if (!target || !existsSync(target)) continue; // a missing page is reported as a missing path
+    if (!target || !existsSync(target)) {
+      missingFragments.push(ref);
+      continue;
+    }
     if (!idCache.has(target)) idCache.set(target, idsOf(target));
     if (!idCache.get(target).has(fragment)) missingFragments.push(ref);
   }

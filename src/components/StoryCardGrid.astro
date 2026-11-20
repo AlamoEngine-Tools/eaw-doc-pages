@@ -1,8 +1,9 @@
 ---
 /**
  * Story value cards in a dense responsive grid, one grid per colour family in the editor's family
- * order. A family carries no visible name (the colour key names it); its group's accessible name
- * is the family word. Without a category the values form one neutral grid in schema order.
+ * order. Each family grid opens with a caption (the key's swatch and the family word), so the
+ * colour is never the only signal; the caption names the group. Without a category the values
+ * form one neutral grid in schema order, without a caption.
  */
 import type { EnumValue } from '../loaders/xml-types';
 import { t } from '../lib/i18n';
@@ -23,21 +24,29 @@ interface Props {
 const { values, ids, category, level = 3, index } = Astro.props;
 const locals = Astro.locals;
 const groups: { family?: StoryFamily; values: EnumValue[] }[] = category ? groupByFamily(category, values) : [{ values }];
+const idOf = (name: string) => {
+  const id = ids.get(name);
+  if (!id) throw new Error(`StoryCardGrid: no anchor for value ${name}`);
+  return id;
+};
 ---
 {
-  groups.map((g) => (
-    <div
-      class="story-family"
-      role={g.family ? 'group' : undefined}
-      aria-label={g.family ? t(`site.story.family.${g.family}`, undefined, locals) : undefined}
-      data-family-group={g.family}
-      data-filter-group
-    >
-      {g.values.map((v) => (
-        <StoryTypeCard value={v} id={ids.get(v.name) ?? v.name.toLowerCase()} category={category} level={level} index={index} />
-      ))}
-    </div>
-  ))
+  groups.map((g) => {
+    const caption = g.family && `story-family-${category}-${g.family}`;
+    return (
+      <div class="story-family" role={caption ? 'group' : undefined} aria-labelledby={caption} data-family-group={g.family} data-filter-group>
+        {caption && (
+          <p class="story-family__caption" id={caption}>
+            <span class="story-family__swatch" data-family={g.family} aria-hidden="true" />
+            {t(`site.story.family.${g.family}`, undefined, locals)}
+          </p>
+        )}
+        {g.values.map((v) => (
+          <StoryTypeCard value={v} id={idOf(v.name)} category={category} level={level} index={index} />
+        ))}
+      </div>
+    );
+  })
 }
 
 <style>
@@ -52,6 +61,31 @@ const groups: { family?: StoryFamily; values: EnumValue[] }[] = category ? group
     display: none;
   }
   .story-family + .story-family {
-    margin-top: 1rem;
+    margin-top: 1.1rem;
+  }
+  .story-family__caption {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    margin: 0 0 -0.2rem;
+    color: var(--muted);
+    font-size: var(--text-chip);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .story-family__swatch {
+    flex: none;
+    width: 0.8rem;
+    height: 0.8rem;
+    border: 1px solid var(--family);
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--family) 20%, var(--panel));
+  }
+  /* Forced colours: the swatch keeps its hue (the word beside it carries the family anyway). */
+  @media (forced-colors: active) {
+    .story-family__swatch {
+      forced-color-adjust: none;
+    }
   }
 </style>

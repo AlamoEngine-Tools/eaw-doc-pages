@@ -100,6 +100,23 @@ describe('checkDist', () => {
     expect(r.missingFragments).not.toContain('/xml/story-events-and-rewards/#events');
   });
 
+  it('reports a required anchor whose page is missing', async () => {
+    const root = await fakeDist();
+    await rm(join(root, 'xml', 'enums', 'StoryEventType'), { recursive: true });
+    const r = checkDist(root);
+    expect(r.ok).toBe(false);
+    expect(r.missing).toContain('/xml/enums/StoryEventType/');
+    expect(r.missingFragments).toEqual(['/xml/enums/StoryEventType/#story_flag']);
+  });
+
+  it('guards every anchor of the hand-written story page', () => {
+    const story = (REQUIRED_FRAGMENTS as string[]).filter((f) => f.startsWith('/xml/story-events-and-rewards/#'));
+    expect(story).toHaveLength(222);
+    for (const id of ['events', 'rewards', 'story_destroy_base', 'story_objective_timeout', 'corruption-types', 'filters']) {
+      expect(story).toContain(`/xml/story-events-and-rewards/#${id}`);
+    }
+  });
+
   it('detects names that differ only by case', () => {
     expect(findCollisions(['Foo', 'bar', 'foo'])).toEqual([['Foo', 'foo']]);
     expect(findCollisions(['Foo', 'bar'])).toEqual([]);
