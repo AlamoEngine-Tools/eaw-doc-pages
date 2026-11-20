@@ -1,0 +1,133 @@
+---
+title: "Map Editor"
+description: "The official Empire at War terrain editor: where to get it, how to install it, known issues, and the walkthrough for a first skirmish map."
+---
+
+import { Aside, CardGrid, FileTree, LinkCard, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+The Map Editor (`EAW Terrain Editor.exe`) is the terrain editor Petroglyph built the game's maps
+with. You use it to make land and space skirmish maps, and to edit the tactical maps of a mod.
+The walkthrough on these pages builds a land skirmish map; space maps use the same tools, but the
+original documentation doesn't cover them.
+
+Source: based on the Star Wars: Empire at War Map Editor Walkthrough, LucasArts and Petroglyph
+Games, May 2006, which shipped with the editor.
+
+## Installation
+
+### Where to get it
+
+Petroglyph hosts the editor on its
+[mod support page](https://www.petroglyphgames.com/eawmodtool/), in the terrain editor section:
+
+- **The latest version of the terrain editor**: `EAW_Terrain_Editor_b.zip`.
+- **Patch for the older version**: `FOCMapEditor.msi`, which Petroglyph labels as being for the
+  32-bit editor. A 2023 Steam patch made the older editor incompatible with the game; this file
+  fixes that.
+- **The original installer**: Petroglyph links the 2006 installer on
+  [ModDB](https://www.moddb.com/games/star-wars-empire-at-war/downloads/star-wars-empire-at-war-map-editor-installer)
+  and suggests installing it before the patch, because it brings content that helps when you're
+  new to modding: this walkthrough, the [2006 mod tools](/tools/eaw/mod-tools/), and the sample
+  mod.
+
+The Steam release of the game doesn't include the editor: neither its `GameData` (Empire at War)
+nor its `corruption` (Forces of Corruption) folder has an `EAW Terrain Editor.exe`.
+
+### Supported versions
+
+- The current Steam release of Star Wars Empire at War: Gold Pack: use the latest editor, or the
+  original editor with Petroglyph's patch.
+- A disc release: the original installer requires the game patched to 1.04 or later.
+
+### Install steps
+
+<Tabs>
+<TabItem label="Original installer and patch">
+
+<Steps>
+
+1. Download the original installer from the ModDB page that Petroglyph links, and run it. It
+   installs into the `GameData` folder of the disc release of Empire at War,
+   `C:\Program Files\LucasArts\Star Wars Empire at War\GameData` by default.
+
+2. Download `FOCMapEditor.msi` from Petroglyph's mod support page. Petroglyph's instruction is
+   to put it in the folder that holds the old editor, next to `EAW Terrain Editor.exe`.
+
+</Steps>
+
+The installer adds these files to the game folder:
+
+<FileTree>
+- `Star Wars Empire at War/`
+  - EditorDocs/ the three 2006 documents: this walkthrough, the mod tools sheet, and the story mode document
+  - MapEditorEULA.rtf
+  - GameData/
+    - `EAW Terrain Editor.exe`
+    - Data/
+      - EnvironmentSets/ default lighting sets (.tee)
+      - MaterialSets/ default terrain material sets (.tem)
+    - MaxPlugin/ see the 2006 mod tools
+    - Mods/ see the 2006 mod tools
+    - PlayStevesEwokMod.bat
+</FileTree>
+
+The [2006 mod tools](/tools/eaw/mod-tools/) page covers `MaxPlugin`, `Mods`, and the batch file.
+The story mode document is on [Story mode (2006 document)](/xml/story-mode-2006/).
+
+</TabItem>
+<TabItem label="Latest editor">
+
+<Steps>
+
+1. Download `EAW_Terrain_Editor_b.zip` from Petroglyph's mod support page.
+
+2. Extract the archive.
+
+</Steps>
+
+<Aside type="caution" title="Location not documented">
+Petroglyph's page doesn't say which folder the archive belongs in. Players on the Steam forums
+report putting the editor's files in the game's `corruption` folder. Treat that as a community
+report until Petroglyph documents it.
+</Aside>
+
+</TabItem>
+</Tabs>
+
+### Check that it works
+
+<Steps>
+
+1. Start `EAW Terrain Editor.exe`.
+
+2. Select **File** > **New Land**. The **Map Context Information** window opens.
+
+3. Select **OK**. The new map appears in the view, with the **Texture** panel on the left.
+
+</Steps>
+
+## Known issues
+
+- An exception error occurs when the editor is the active program and a screen saver or power
+  saving starts, if the screen saver asks for the password on resume (in 2006, the setting **On
+  resume, password protect**).
+- The editor can crash when you place an object while you hold Shift, Ctrl and Delete at the same
+  time.
+- Some toolbar buttons are unavailable. See [Interface](/tools/eaw/map-editor/interface/#toolbar).
+
+## Support
+
+LucasArts and Petroglyph provide the editor without end-user support. Petroglyph treats mod
+compatibility as permanently beta and officially unsupported, and points to the
+[Steam forums](https://steamcommunity.com/app/32470/discussions/) and ModDB for help. The license
+agreement that governs the editor, `MapEditorEULA.rtf`, installs with it.
+
+## Pages
+
+<CardGrid>
+  <LinkCard title="Interface" href="/tools/eaw/map-editor/interface/" description="The window, the toolbar panels, the menus, and the camera controls." />
+  <LinkCard title="Build a skirmish map" href="/tools/eaw/map-editor/skirmish-map/" description="A two-player land skirmish map, from a new file to a map you load in the game." />
+  <LinkCard title="Markers and structures" href="/tools/eaw/map-editor/markers-and-structures/" description="Spawn markers, reinforcement points, build pads, and the starting state of structures." />
+  <LinkCard title="Passability and AI zones" href="/tools/eaw/map-editor/passability-and-ai-zones/" description="Where units can go, and the zones the AI plans with." />
+  <LinkCard title="Land map checklist" href="/tools/eaw/map-editor/land-map-checklist/" description="The markers, structures, and layout rules a galactic-mode land map needs." />
+</CardGrid>

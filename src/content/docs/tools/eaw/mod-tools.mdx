@@ -1,0 +1,97 @@
+---
+title: "2006 mod tools"
+description: "What the 2006 Empire at War mod tools release contained (the Max2Alamo exporter, the shader files, the reference XML and Lua sources, and the Ewok sample mod) and how to install them."
+---
+
+import { FileTree, LinkCard, Steps } from '@astrojs/starlight/components';
+
+In May 2006, LucasArts and Petroglyph released the Map Editor together with a set of mod tools
+for Empire at War. They come with the same installer as the editor.
+
+Source: based on the Star Wars: Empire at War Mod Information sheet (`Mod Tools.doc`), LucasArts
+and Petroglyph Games, May 2006, which shipped with the editor.
+
+![The Map Editor with a map open: the Add Object list with AT-AT walker entries and a preview on the left, and a forest map with an Imperial structure and walkers in the view.](../../../../assets/tools/mod-tools/terrain-editor-funtown-map.jpg)
+
+## Installation
+
+The mod tools install with the original Map Editor installer. Follow
+[Map Editor installation](/tools/eaw/map-editor/#install-steps), tab **Original installer and
+patch**. On a disc release, the components need the game patched to 1.04 or later.
+
+The installer puts them in the game's `GameData` folder:
+
+<FileTree>
+- GameData/
+  - MaxPlugin/
+    - `max2alamo.dle` the 3ds Max 6 exporter
+  - Mods/
+    - Source/
+      - Data/
+        - Art/
+          - Shaders/ the game's .fx files
+        - Scripts/ the game's Lua scripts
+        - XML/ the game's XML
+    - StevesEwokMod/
+      - Data/
+        - XML/
+          - GroundIndigenous.xml
+  - PlayStevesEwokMod.bat
+</FileTree>
+
+To check the installation, open `GameData\Mods\Source\Data\XML`. It holds the game's XML files,
+for example `GameObjectFiles.xml` and `Markers.xml`.
+
+## Contents
+
+### Max2Alamo exporter
+
+`max2alamo.dle` exports models from 3ds Max 6 to the Alamo formats the game reads. To use it,
+copy it into the `plugins` folder of 3ds Max. Setup and the supported Max versions:
+[3ds Max](/tools/modelling/autodesk/).
+
+### Shaders
+
+`Mods\Source\Data\Art\Shaders` holds the `.fx` files the game uses. You apply them to models you
+export with Max2Alamo. Petroglyph later published the shader sources of Forces of Corruption
+(`foc_shaders.zip`) on its [mod support page](https://www.petroglyphgames.com/eawmodtool/);
+the Empire at War shaders are a subset of them.
+
+### Reference XML and Lua files
+
+`Mods\Source\Data\XML` and `Mods\Source\Data\Scripts` hold the game's XML and Lua files. Create
+your mod from new files or from copies, and keep these intact as a reference. The site's
+[XML](/xml/) and [Lua](/lua/) reference pages describe the same files.
+
+### Sample mod
+
+`Mods\StevesEwokMod` makes Ewoks huge and gives them a thousand times their health. It's a
+copy of the game's `GroundIndigenous.xml` with two values changed on `Ewok_Hunter`:
+
+| Tag | Game | Sample mod |
+| --- | --- | --- |
+| [`Scale_Factor`](/xml/tags/Scale_Factor/) | 1.5 | 4.0 |
+| [`Tactical_Health`](/xml/tags/Tactical_Health/) | 15 | 15000 |
+
+To start the game with a mod, pass `MODPATH=` with the mod's folder, relative to `GameData`.
+`PlayStevesEwokMod.bat` does that:
+
+```bat
+sweaw MODPATH=Mods\StevesEwokMod
+```
+
+<Steps>
+
+1. Open a command prompt in the game's `GameData` folder.
+
+2. Run `PlayStevesEwokMod.bat`, or `sweaw.exe MODPATH=Mods\StevesEwokMod`.
+
+</Steps>
+
+The sample mod is the base of this site's showcase mod, which the [editor manual](/editor/) uses
+in its tutorials. It's in the site's repository as `showcase/StevesEwokMod`.
+
+## Tools
+
+<LinkCard title="Map Editor" href="/tools/eaw/map-editor/" description="The terrain editor that came with the mod tools: installation and the walkthrough." />
+<LinkCard title="3ds Max" href="/tools/modelling/autodesk/" description="The Max2Alamo exporter and the Max versions it works with." />

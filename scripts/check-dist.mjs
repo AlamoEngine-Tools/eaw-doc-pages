@@ -48,6 +48,10 @@ export const REQUIRED = [
   '/xml/enums/StoryRewardType/',
   '/xml/story-mode-2006/',
   '/tools/eaw/mod-tools/',
+  '/tools/eaw/map-editor/',
+  '/tools/eaw/map-editor/land-map-checklist/',
+  // The old single-page walkthrough URL redirects to the map editor section.
+  '/tools/eaw/map_editor/',
   '/lua/script-lifecycle/',
   '/techdoc/reference/lua/libraries/pgbase/',
   '/sitemap-index.xml',

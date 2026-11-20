@@ -1,0 +1,72 @@
+---
+title: "3ds Max 6, 8, and 9"
+description: "Autodesk 3ds Max with the original Alamo exporters, for Max 6, 8, and 9 only: where the exporter comes from, installation, service packs, and known issues."
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+:::caution[Outdated]
+The exporters work only with 3ds Max 6, 8, and 9, which Autodesk no longer sells. Use
+[Blender](/tools/modelling/blender/) instead.
+:::
+
+Autodesk 3ds Max is the 3D suite Petroglyph made the game's assets with. Its Alamo exporter,
+Max2Alamo, writes the game's model and animation formats. It works with 3ds Max 6, 8, and 9 only.
+
+## Installation
+
+### Where to get it
+
+- **3ds Max 6, 8, or 9**: Autodesk no longer sells these versions. The only sources are
+  third-party vendors and second-hand copies; 3ds Max 8 and 9 often came with course books. Make
+  sure you can trust the vendor of a disc or a key.
+- **Max2Alamo for 3ds Max 6**: `max2alamo.dle`, from the original Map Editor installer, which
+  puts it in `GameData\MaxPlugin`. See [2006 mod tools](/tools/eaw/mod-tools/) and
+  [Map Editor installation](/tools/eaw/map-editor/#install-steps).
+- **Exporters for 3ds Max 8 and 9, and the ALO importer**: community builds exist, among them an
+  ALO importer for 3ds Max 6, 8, 9, and 2013. Their original download site no longer hosts them,
+  and this page doesn't link a copy it can't vouch for.
+
+### Supported versions
+
+Install the service pack for your version before you install the exporter. The window title of
+3ds Max shows the installed service pack.
+
+| 3ds Max | Service pack |
+| --- | --- |
+| 6 | SP1 |
+| 8 | SP3 |
+| 9 | SP2 |
+
+### Install steps
+
+<Steps>
+
+1. Install 3ds Max and its service pack.
+
+2. Copy `max2alamo.dle` from `GameData\MaxPlugin` into the `plugins` folder of 3ds Max.
+
+3. Start 3ds Max.
+
+</Steps>
+
+The `.fx` shader files to apply to the models you export are in
+`GameData\Mods\Source\Data\Art\Shaders`, from the same installer.
+
+## Known issues
+
+### Activation code not accepted
+
+After a Windows update, 3ds Max can ask for a new activation code and then refuse it. In
+`C:\ProgramData\Autodesk\Software Licenses`, find the `.dat` file that holds the license for
+3ds Max 8 or 9 and delete it. You can then enter the activation code again.
+
+### Menus leave shadows on the viewport
+
+The right-click menu can leave its outline stuck on the viewport. The more you use the menu, the
+less of the viewport you see.
+
+- **Workaround**: select the far right end of the taskbar to show the desktop, then select it
+  again to bring 3ds Max back. This removes the outlines until they build up again.
+- **Possible fix**: copy the 3ds Max executable next to the original and start 3ds Max from the
+  copy. This doesn't work for everyone, but where it works, it's permanent.

@@ -1,0 +1,71 @@
+---
+title: "ALO Viewer"
+description: "AloViewer, the community viewer for the game's models and animations: where to get it, how to install it, and how it finds the game and its mods."
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+AloViewer shows the game's models (`.alo`) and plays their animations (`.ala`), with the game's
+own textures and shaders. It lists a model's meshes, bones, proxies, and dazzles, and shows
+details such as vertex and face counts and materials. It's part of the community GlyphX tools,
+released under the MIT license.
+
+## Installation
+
+### Where to get it
+
+The [`GlyphXTools/alo-viewer`](https://github.com/GlyphXTools/alo-viewer) repository on GitHub. The
+current release, [AloViewer 1.2](https://github.com/GlyphXTools/alo-viewer/releases/tag/v1.2), is
+the 2008 version, published on GitHub in October 2026.
+
+### Supported versions
+
+- Windows 7 or later
+- Empire at War and Forces of Corruption, disc or Steam release; also Universe at War: Earth
+  Assault
+
+### Install steps
+
+<Steps>
+
+1. Download `AloViewer.exe` from the release page. The release is the program file alone, with
+   no installer.
+
+2. Put it in a folder of your choice.
+
+3. If it reports a missing `d3dx9_` DLL when it starts, install the
+   [DirectX End-User Runtime](https://www.microsoft.com/en-us/download/details.aspx?id=35) from
+   Microsoft.
+
+</Steps>
+
+### How it finds the game
+
+AloViewer looks for each game in this order:
+
+1. The install path the disc release writes to the registry.
+2. The Steam release, app 32470, in any Steam library: `GameData` for Empire at War,
+   `corruption` for Forces of Corruption.
+3. The default disc folder under `Program Files\LucasArts`.
+
+The **Game** menu lists each game it found, without mods, and every mod in that game's `Mods`
+folder. Pick one to read textures and shaders from it. For a Forces of Corruption mod, it also
+reads the files of Empire at War. Mods from the Steam Workshop aren't in a `Mods` folder, so the
+menu doesn't list them.
+
+### Check that it works
+
+Start AloViewer, select **File** > **Open Model**, and open an `.alo` model file. The model
+appears with its textures.
+
+## Basic use
+
+- **File** > **Open Model** (Ctrl+O) opens a model; **File** > **Open Animation** (Ctrl+Shift+O)
+  plays an animation on it.
+- **File** > **Details** lists the model's structure: meshes with their materials, vertices, and
+  faces, the skeleton, lights, proxies, and dazzles.
+- **View** sets the rendering: **Shader LOD** (the shader level of detail), **Shadows**, **Heat
+  Distortions**, **Bloom**, and **Anti Aliasing**.
+
+To see a model as the unit the game assembles, with hardpoints and turrets, use the
+[model preview](/editor/model-preview/) of Empire at War Edit.

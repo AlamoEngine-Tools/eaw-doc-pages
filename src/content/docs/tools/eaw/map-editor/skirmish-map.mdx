@@ -1,0 +1,115 @@
+---
+title: "Build a skirmish map"
+description: "A two-player land skirmish map in the Map Editor: new map, ground texture, terrain height, spawn markers, structures, passability, saving, and loading it in the game."
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+This walkthrough builds a two-player land skirmish map, Rebellion against Empire, and loads it in
+the game. You need the [Map Editor installed](/tools/eaw/map-editor/#installation).
+
+## Create the map
+
+<Steps>
+
+1. Start `EAW Terrain Editor.exe` and select **File** > **New Land**.
+
+   ![The File menu with New Land at the top, followed by New Space, Open, Save, Save As, Revert, Map Properties, a recently opened map, and Exit.](../../../../../assets/tools/map-editor/file-menu-new-land.jpg)
+
+2. In the **Map Context Information** window, set these fields, then select **OK**:
+
+   - **Faction Owner**: Rebel or Empire
+   - **Player Mode**: Multiplayer
+   - **Number Players**: 2
+   - **Map Levels**: 5
+   - **Map Name**: the name of your map
+
+   ![The Map Context Information window with Map Type, Faction Owner, Player Mode, Number Players, Map Levels and Map Name fields.](../../../../../assets/tools/map-editor/new-map-dialog.jpg)
+
+</Steps>
+
+## Shape the terrain
+
+<Steps>
+
+1. Change the ground texture. In the **Texture** panel, under **Material Settings**, select the
+   button next to **Texture Path**. In **Available Resources**, select a texture and then
+   **OK**. The editor applies it to the terrain.
+
+   ![The Material Settings section of the Texture panel with the Texture Path button, showing W_512TemperateDirt00, circled.](../../../../../assets/tools/map-editor/texture-path-button.jpg)
+
+2. Change the height. Select **Height** on the toolbar. In the view, select the terrain to raise
+   it; hold Ctrl and select it to lower it.
+
+   ![The toolbar with the Height button circled between Texture and Water.](../../../../../assets/tools/map-editor/height-toolbar-button.jpg)
+
+</Steps>
+
+## Place the spawn markers
+
+The map needs a spawn marker and a position marker for each player.
+
+<Steps>
+
+1. Select **Objects** on the toolbar, then the **MARKER** category under **Add Object**.
+
+   ![The toolbar with the Objects button circled between Nature and AI Data.](../../../../../assets/tools/map-editor/objects-toolbar-button.jpg)
+
+   ![The Add Object list with the MARKER category expanded, listing AI_HINT_ZONE_CENTER, ATTACKER_ENTRY_POSITION, ATTACKER_SETUP_PHASE_REVEAL and further marker names.](../../../../../assets/tools/map-editor/marker-add-object-list.jpg)
+
+2. At one end of the map, place `PLAYER_0_SPAWN_POINT_MARKER` and `PLAYER_0_POSITION_MARKER`
+   near each other. To place an object, select its name, then hold Shift and select a point on
+   the map. Markers show as red flags.
+
+3. At the other end, place `PLAYER_1_SPAWN_POINT_MARKER` and `PLAYER_1_POSITION_MARKER`.
+
+4. Set the owner of each marker. Select the marker on the map and set **Player Owner**, at the
+   bottom of the **Objects** panel: Rebellion for one pair, Empire for the other.
+
+   ![The Player Owner field at the bottom of the Objects panel, set to Rebellion, above Marker Hint and Starting Object.](../../../../../assets/tools/map-editor/marker-player-owner.jpg)
+
+</Steps>
+
+Each player starts with free infantry squads of their faction at their spawn point. Don't place
+infantry such as Rebel troopers or stormtroopers on the map yourself; the units can behave
+incorrectly.
+
+## Place the structures
+
+<Steps>
+
+1. Place the build pads and structures for each faction: a command center, mining facilities, a
+   power generator, the factories, and a base shield. The names are in
+   [Skirmish structures](/tools/eaw/map-editor/markers-and-structures/#skirmish-structures).
+
+2. Place a reinforcement point for each faction, `REINFORCEMENT_POINT_REBEL` and
+   `REINFORCEMENT_POINT_EMPIRE`, from the **MARKER** category. Without them, players can't bring
+   in reinforcements.
+
+3. Set **Starting Object** on each structure to the option other than **None**. See
+   [Starting object](/tools/eaw/map-editor/markers-and-structures/#starting-object).
+
+</Steps>
+
+## Paint passability
+
+This step is optional, but it helps units find their way. See
+[Passability](/tools/eaw/map-editor/passability-and-ai-zones/#passability).
+
+## Save and play the map
+
+<Steps>
+
+1. Select **File** > **Save** or **Save As**. The editor saves the map as a `.ted` file in the
+   `Data\CustomMaps` folder of the game it's installed in, for example
+   `C:\Program Files\LucasArts\Star Wars Empire at War\GameData\Data\CustomMaps` for the disc
+   release.
+
+2. In the game, go to **Single Player** > **Skirmish Battles**, select **Custom Maps**, select
+   your map, and then select **Load**.
+
+</Steps>
+
+<Aside>
+You can share a custom map file like any other file.
+</Aside>

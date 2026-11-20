@@ -6,6 +6,18 @@ description: "Visual Studio Code with Empire at War Edit, the extension for the 
 Visual Studio Code is the source-code editor by Microsoft for Windows, Linux and macOS that
 Empire at War Edit runs in. Download: [code.visualstudio.com](https://code.visualstudio.com).
 
+## Installation
+
+1. Download VS Code from [code.visualstudio.com](https://code.visualstudio.com/download) and run
+   the installer. The VS Code version and the Windows version that Empire at War Edit needs are
+   in [Editor requirements](/editor/#requirements).
+2. Install Empire at War Edit, as [Editor installation](/editor/#installation) describes: from the
+   Marketplace in the Extensions view, or from a `.vsix` on the Releases page.
+3. Check that it works: open a mod folder. The extension offers a `.pgproj` project file, or
+   starts its language server for the folder's project file.
+
+## Telemetry
+
 VS Code sends telemetry by default. Off with this line in `settings.json`:
 
 ```json

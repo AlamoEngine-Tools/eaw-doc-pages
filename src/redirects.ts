@@ -34,4 +34,6 @@ export const redirects: Record<string, string> = {
   '/techdoc/reference/lua/foc-lua-scripts/': '/lua/script-categories/',
   '/techdoc/reference/lua/eaw-lua-tips/': '/lua/tips/',
   '/techdoc/issues/lua/issues/': '/lua/known-issues/',
+  // The 2006 map editor walkthrough was one page; its rewrite is a section of subpages.
+  '/tools/eaw/map_editor/': '/tools/eaw/map-editor/',
 };

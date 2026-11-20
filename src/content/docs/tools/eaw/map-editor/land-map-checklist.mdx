@@ -1,0 +1,58 @@
+---
+title: "Land map checklist"
+description: "What a land map for galactic-mode battles needs: the standard markers with their object names and minimum counts, faction elements, and layout rules for bases, paths, and map edges."
+---
+
+The checklist Petroglyph used for the land maps of galactic-mode battles. Each marker has the
+minimum number a map needs. The object names are the **MARKER** entries in the **Add Object** list.
+
+## Standard markers
+
+| Marker | Object | Minimum | Placement |
+| --- | --- | --- | --- |
+| Attacker entry | `ATTACKER_ENTRY_POSITION` | 1 | Where the attacker starts, facing the main path. Near the bottom of the map, preferably |
+| Defending forces | `DEFENDING_FORCES_POSITION` | Varies | From the base center outward, toward the power generator marker. Place at least 3 inside the base, so most starting units start there |
+| In-base structures | `IN_BASE_SPECIAL_STRUCTURE_POSITION` | 7 | Keep the base in one piece, near the top of the map, preferably, and under the base shield marker's coverage |
+| Out-base structures | `OUT_BASE_SPECIAL_STRUCTURE_POSITION` | 4 | Outside the base |
+| Base shield | `BASE_SHIELD_STRUCTURE_POSITION` | 1 | Covers the main base as centrally as possible, with the power generator marker outside |
+| Power generator | `POWER_GENERATOR_STRUCTURE_POSITION` | 1 | Outside the base shield, about as far from the base as from the attacker start, and off the main path of assault |
+| Attacker bombing run | `IN_GAME_BOMBING_RUN_MARKER` | 1 | At the attacker entry marker, facing the main base, so the bombing run starts with a good heading |
+| Defender retreat | `LAND_DEFENDER_RETREAT_MARKER` | 1 | On the far side of the attacker entry marker from the main base, where possible, so the retreat looks like one |
+| Attacker reinforcement point | a [reinforcement point](/tools/eaw/map-editor/markers-and-structures/#reinforcement-points) | 1 | Near the attacker's start |
+| Defender reinforcement point | a reinforcement point | 1 | Inside the main base |
+| Uncontrolled reinforcement points | `REINFORCEMENT_POINT` | 0 to 2 | At least one recommended, as a contested point about as far from both starts, often off the main paths |
+
+## Faction elements
+
+- **Skirmish build pads**: place them at height 0, about 3 cells from walls and from each other,
+  so objects don't overlap. Face offensive pads toward the attacker's path and defensive pads
+  toward where the action is. The number depends on the map's size and layout.
+- **Pirate base**: one, at `PIRATE_COMMAND_CENTER_POSITION` in the main base location, because
+  the pirate defenses face that location.
+- **Pirate turrets**: pirates can't upgrade their base, so place their turrets by hand.
+  Anti-tank or anti-infantry turrets go around the base, and perhaps where the Empire or the
+  Rebellion would build offensive emplacements.
+- **Pirate base shield**: one, at `PIRATE_SHIELD_STRUCTURE_POSITION`, with the pirate base inside
+  its radius and the pirate power generator marker outside.
+
+## Layout rules
+
+- **Base entrances**: at least 2 per main base, so attacks can surprise or flank. Walls must
+  never close one.
+- **Base approaches**: at least 2 main routes from the attacker's start to the base. More add
+  tactical options.
+- **Narrow passages**: make passages, canyons, and fords at least 12 cells wide, for pathfinding.
+- **Map edges**: keep markers, buildings, reinforcement points, and every other interactive
+  object about 6 cells from the edge, so units garrisoned in a structure don't spawn outside the
+  play area and every camera angle shows the object whole. Keep walls and build pads at least 3
+  cells from the edge.
+- **Special objects**: some planets need invisible objects or special structures on the surface
+  for their planetary abilities. Include them, with room around them for pathfinding.
+- **Branched maps**: on a sandbox map, set the map properties to branched, so any faction can
+  own the surface as defender.
+- **Indigenous units and spawners**: place them away from the base and the attacker entry; they're
+  discoveries over time, not the first encounter.
+- **Horizon**: the cinematic and close camera can look at the horizon. Leave enough space
+  outside the playable area in all four directions, avoid high mountains that let the camera see
+  the map's edge, and hide the hard edge of the terrain, for example by raising it into hills. A
+  flat water plane mustn't run visibly off the edge.

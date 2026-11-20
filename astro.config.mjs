@@ -50,7 +50,18 @@ export default defineConfig({
               translations: {},
               items: [
                 { slug: 'tools/eaw', label: 'Overview', translations: {} },
-                { slug: 'tools/eaw/map_editor' },
+                {
+                  label: 'Map Editor',
+                  translations: {},
+                  items: [
+                    { slug: 'tools/eaw/map-editor', label: 'Overview', translations: {} },
+                    { slug: 'tools/eaw/map-editor/interface', label: 'Interface', translations: {} },
+                    { slug: 'tools/eaw/map-editor/skirmish-map' },
+                    { slug: 'tools/eaw/map-editor/markers-and-structures' },
+                    { slug: 'tools/eaw/map-editor/passability-and-ai-zones' },
+                    { slug: 'tools/eaw/map-editor/land-map-checklist' },
+                  ],
+                },
                 { slug: 'tools/eaw/mod-tools' },
                 { slug: 'tools/eaw/particle_editor' },
                 { slug: 'tools/eaw/alo_viewer' },

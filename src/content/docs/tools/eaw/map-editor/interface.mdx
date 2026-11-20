@@ -1,0 +1,56 @@
+---
+title: "Map Editor interface"
+description: "The Map Editor window: menus, the toolbar panels and the unavailable buttons, the object panel, the status bar, and the camera controls."
+---
+
+The editor window has a menu bar and a toolbar across the top, a panel on the left that changes
+with the toolbar button you select, the 3D view of the map, and a status bar.
+
+![The Map Editor with a map open: the menu bar and toolbar across the top, the Add Object list, preview and Object Add Tools on the left, a forest map with Imperial structures and AT-AT walkers in the view, and the status bar along the bottom.](../../../../../assets/tools/map-editor/editor-overview.jpg)
+
+## Menus
+
+- **File**: **New Land**, **New Space**, **Open**, **Save**, **Save As**, **Revert**, **Map
+  Properties**, the recent maps, and **Exit**. Maps are `.ted` files.
+- **Edit**: among others, **Reset Passability**, which sets passability from the terrain height.
+  See [Passability](/tools/eaw/map-editor/passability-and-ai-zones/#passability).
+- **View**, **Tools**, and **Help**.
+
+## Toolbar
+
+Each toolbar button opens its panel on the left.
+
+| Button | Panel |
+| --- | --- |
+| **Texture** | Ground textures. The default panel of a new map |
+| **Height** | Raises and lowers the terrain, and paints passability with the **Passability Code Brush** |
+| **Water**, **Nature** | Not described in the 2006 walkthrough |
+| **Objects** | Places markers, structures, and units. The **Add Object** list, the preview, and the properties of the selected object |
+| **AI Data** | Paints [AI zones](/tools/eaw/map-editor/passability-and-ai-zones/#ai-zones) |
+
+**Decal**, **Tracks**, **Animation**, **Cinematic**, and the **Help** button are unavailable.
+
+## Objects panel
+
+- **Add Object**: the object types by category, for example **MARKER**, **GROUNDBUILDABLE**, and
+  **SPECIALSTRUCTURE**. Select one, then hold Shift and select a point on the map to place it.
+- **Add List** and **Clear Object List**: the list of objects to place.
+- **Preview**: the selected object.
+- **Object Add Tools**: **Scatter Radius**, **Scatter Intensity**, and **Multiple Object
+  Spacing**, for placing several objects at once.
+- The properties of the selected object on the map, among them **Initial Health**, **Player
+  Owner**, **Marker Hint**, and **Starting Object**. See
+  [Markers and structures](/tools/eaw/map-editor/markers-and-structures/).
+
+## Status bar
+
+The vertex and draw-call counts, the mouse position, the 3D point under the cursor, the name of
+the object under the cursor, and the number of objects on the map.
+
+## Camera controls
+
+| Action | Control |
+| --- | --- |
+| Rotate | Ctrl + right mouse button |
+| Pan | Right mouse button |
+| Zoom | Mouse wheel |
