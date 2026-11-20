@@ -92,6 +92,6 @@ committed. The XML editing tutorial makes each one and fixes it.
 
 - **Starts from:** `finished` without `Data/Text`.
 - **Edits:** create `MasterTextFile.csv` with the unit keys (`TEXT_UNIT_EWOK_EVEN_HUGER`: "Ewok, Even Huger"); add
-  German; **Fill language** from the game for the keys the game has; create `Credits_Ewoks.csv` from the tiles and
-  **Open Credits Preview to the Side**.
+  German and type it: **Fill language** copies the game's translations for keys the game has, and none of the mod's
+  keys are the game's; create `Credits_Ewoks.csv` from the tiles and **Open Credits Preview to the Side**.
 - **Ends at:** `finished`.

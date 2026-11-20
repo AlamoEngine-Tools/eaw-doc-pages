@@ -3,6 +3,7 @@ title: "Suppressions"
 description: "Suppressing Empire at War Edit diagnostics: ids, quick fixes, directives in XML, Lua, and dialog files, group wildcards, and project-wide suppressions."
 ---
 
+import Capture from '../../../components/Capture.astro';
 import Ref from '../../../components/Ref.astro';
 import HoverPreview from '../../../components/HoverPreview.astro';
 import { Diagnostic } from '../../../components/embed';
@@ -29,6 +30,8 @@ Press `Ctrl+.` on a problem to get four scopes, narrowest first, with none prese
 - **Suppress `<id>` for this `<Unit>` / function / chapter**: only with an enclosing declaration
 - **Suppress `<id>` in this file**
 - **Suppress `<id>` across the project**
+
+<Capture id="suppressions/quick-fix" alt="Ctrl+. on a diagnostic offering the four suppression scopes, then the directive inserted above the element" caption="Suppression quick fix" />
 
 ### Directives
 

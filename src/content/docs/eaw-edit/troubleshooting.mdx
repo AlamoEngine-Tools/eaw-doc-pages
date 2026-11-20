@@ -3,6 +3,7 @@ title: "Troubleshooting"
 description: "Empire at War Edit troubleshooting: no diagnostics, server start failures, version mismatch, unindexed files, debugger connection, and bug reports."
 ---
 
+import Capture from '../../../components/Capture.astro';
 import Ref from '../../../components/Ref.astro';
 
 Symptoms and fixes for the language server, the project file, and the Lua debugger.
@@ -63,3 +64,5 @@ and no space in its path. Otherwise, pass the folders with `modPaths`. See
 <Ref kind="editorCommand" name="EaWEdit: Copy Bug Report Info" /> copies the client and server
 status for a public issue, without paths. Report issues at
 [AlamoEngine-Tools/pg-starwarsgame-lsp/issues](https://github.com/AlamoEngine-Tools/pg-starwarsgame-lsp/issues).
+
+<Capture id="troubleshooting/output" alt="The language server's output channel, and the client and server status that Copy Bug Report Info puts on the clipboard" caption="Server output and bug report info" />

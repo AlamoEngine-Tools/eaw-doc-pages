@@ -1,0 +1,73 @@
+---
+/**
+ * One capture of Empire at War Edit in a tutorial: a screenshot, a screenshot per theme, or a
+ * looped muted recording with its still (shown alone under reduced motion). `alt` states what is
+ * shown; `caption` names it. Until the capture's files exist the component renders nothing, so a
+ * page never shows a placeholder. Naming: `src/lib/captures.ts`.
+ */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import { resolveCapture } from '../lib/captures';
+
+interface Props {
+  id: string;
+  alt: string;
+  caption: string;
+}
+
+const { id, alt, caption } = Astro.props;
+const images = import.meta.glob<ImageMetadata>('/src/assets/editor/**/*.png', { eager: true, import: 'default' });
+const videos = import.meta.glob<string>('/src/assets/editor/**/*.webm', { eager: true, query: '?url', import: 'default' });
+const files = resolveCapture(id, images, videos);
+---
+{
+  files && (
+    <figure class="capture">
+      {files.kind === 'image' && <Image src={files.image} alt={alt} />}
+      {files.kind === 'themed' && (
+        <>
+          <Image class="light:sl-hidden" src={files.dark} alt={alt} />
+          <Image class="dark:sl-hidden" src={files.light} alt={alt} />
+        </>
+      )}
+      {files.kind === 'recording' && (
+        <>
+          <video class="capture-motion" autoplay muted loop playsinline poster={files.poster?.src} aria-label={alt}>
+            <source src={files.video} type="video/webm" />
+          </video>
+          {files.poster && <Image class="capture-still" src={files.poster} alt={alt} />}
+        </>
+      )}
+      <figcaption>{caption}</figcaption>
+    </figure>
+  )
+}
+
+<style>
+  .capture {
+    margin-block: 1.25rem;
+  }
+  .capture :is(img, video) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+  }
+  .capture figcaption {
+    margin-top: 0.4rem;
+    color: var(--muted);
+    font-size: var(--sl-text-sm);
+  }
+  .capture-still {
+    display: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .capture-motion {
+      display: none;
+    }
+    .capture-still {
+      display: block;
+    }
+  }
+</style>

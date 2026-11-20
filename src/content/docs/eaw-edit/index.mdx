@@ -4,11 +4,14 @@ description: "Empire at War Edit for VS Code: requirements, installation, and th
 ---
 
 import { CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
+import Capture from '../../../components/Capture.astro';
 import Ref from '../../../components/Ref.astro';
 import VscodeMinimum from '../../../components/VscodeMinimum.astro';
 
 Empire at War Edit is the Alamo Engine Tools extension for VS Code. It runs a language server for
 the XML and Lua files of Empire at War and Forces of Corruption mods.
+
+<Capture id="overview/hero" alt="A unit's XML with a hover card open on Max_Speed, the Problems panel with three diagnostics and their ids, and the Empire at War Edit icon in the activity bar" caption="Empire at War Edit in VS Code" />
 
 ## Requirements
 
@@ -41,6 +44,23 @@ install a .NET runtime. The extension ships for Windows x64 only.
    every key.
 
 </Steps>
+
+## Tutorials
+
+Most sections end in a tutorial on Steve's Ewok Mod, the sample mod that shipped with the Map
+Editor in 2006. Steve Tall made the Ewoks huge (`Scale_Factor` 4.0) and virtually indestructible
+(`Tactical_Health` 15000). The tutorials add bigger Ewoks, an Ewok-crewed walker, a company, a small
+campaign with a battle script, and the mod's text and credits. The mod holds new files only, and
+reaches everything else in the game through the baseline.
+
+- [`StevesEwokMod-start.zip`](/downloads/StevesEwokMod-start.zip): Steve's override of
+  `Ewok_Hunter` and the project file
+- [`StevesEwokMod-finished.zip`](/downloads/StevesEwokMod-finished.zip): everything the tutorials
+  add
+
+Each tutorial names the state it starts from. To play the mod, copy the folder into the game's
+`Mods` folder and start Empire at War with `sweaw.exe MODPATH=Mods\StevesEwokMod`. It's for
+Empire at War only.
 
 ## Sections
 

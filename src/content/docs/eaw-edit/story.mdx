@@ -3,6 +3,8 @@ title: "Story Mode"
 description: "Empire at War Edit story mode: the Campaign Editor view, the story graph, edit and simulation modes, campaign diagnostics, and dialog scripts."
 ---
 
+import { Steps } from '@astrojs/starlight/components';
+import Capture from '../../../components/Capture.astro';
 import Ref from '../../../components/Ref.astro';
 import HoverPreview from '../../../components/HoverPreview.astro';
 
@@ -56,6 +58,8 @@ the battles after their faction.
   and a missing-param warning quotes the same name after the slot.
 - **Colour key**: a flyout keying node, border, and edge styles, including per-branch hues on
   zoomed-out nodes
+
+  <Capture id="story/colour-key" alt="The colour key flyout over a story graph: node lifecycle colours, border styles, and edge styles" caption="Colour key" />
 - **Large campaigns**: a lightweight overview when zoomed out, and real nodes only for the visible
   part. Campaigns with 1,000 or more events stay responsive.
 
@@ -170,5 +174,56 @@ The `.txt` scripts that the `.pgproj` declares.
 
 Dependency and base-game files are read-only. Node positions (events and junctions, portals and
 script states alike) persist per campaign faction in `.aetswg/story-layout.json`.
+
+## Tutorial
+
+Follow the Ewok mod's campaign, `Campaign_Endor_Bigger`, through its graph, play it to the battle
+and lose it, then win it, and add an event in Edit mode. Start from
+[`StevesEwokMod-finished.zip`](/downloads/StevesEwokMod-finished.zip).
+
+<Steps>
+
+1. Turn on <Ref kind="editorSetting" name="aet-eaw-edit.experimental.storySimulator" chip icon={false} />
+   and <Ref kind="editorSetting" name="aet-eaw-edit.experimental.storyEditing" chip icon={false} />.
+
+2. Open the Campaign Editor view. Under `Campaign_Endor_Bigger`, the Rebel faction holds the
+   galactic thread `Story_Endor_Bigger.xml` and the land battle at Endor, with the battle's plot
+   file and script beneath it.
+
+   <Capture id="story/campaign-view" alt="The Campaign Editor view with Campaign_Endor_Bigger, the Rebel faction, its galactic thread, and the battle with its plot and script" caption="Campaign Editor view" />
+
+3. Open the Rebel graph. The events run `Rebels_Arrive_Endor`, `Ewoks_Notice`,
+   `Endor_Scoreboard_Zeroed`, and `Battle_Of_Endor_Again`, whose `LINK_TACTICAL` is a portal into
+   the battle. `Battle_Of_Endor_Again_Lost` and `Battle_Of_Endor_Again_Won` listen for the
+   outcome.
+
+   <Capture id="story/graph" alt="The Rebel story graph of Campaign_Endor_Bigger: the event chain, the battle portal, and the two outcome listeners" caption="Story graph" />
+
+4. Zoom in on `Battle_Of_Endor_Again`. Each slot of its `LINK_TACTICAL` reward carries its name,
+   and the tooltip describes it.
+
+   <Capture id="story/event" alt="The Battle_Of_Endor_Again event zoomed in, with its reward slots by name and a slot's tooltip" caption="An event's params by name" />
+
+5. Switch to Simulation and play. The first decision is `Rebels_Arrive_Endor`: answer it as met.
+   The chain runs to `Battle_Of_Endor_Again`, and the battle is pending on its portal.
+
+6. Select **Auto-resolve** and pick lost. `Battle_Of_Endor_Again_Lost` fires, then
+   `Ewoks_Grow_Further`, which brings two more Enlargement Parties.
+
+   <Capture id="story/simulation" alt="The simulation playing the Ewok campaign to the battle decision, with the flow along the edges and the trace panel" caption="Simulation to a decision" />
+
+7. Rewind to the battle and select **Fight** instead. The battle's panel opens on its own clock.
+   Answer the Rebel victory: `Endor_Bigger_Victory` raises `ENDOR_BIGGER_WON` to 1, the flag
+   crosses into the galaxy, and `Battle_Of_Endor_Again_Won` fires.
+
+8. Switch to Edit mode. From the palette, drop a new event, drag a prerequisite to it from
+   `Battle_Of_Endor_Again_Won`, and give it a name. Save: the event lands in
+   `Story_Endor_Bigger.xml` with its tags in the engine's order.
+
+   <Capture id="story/edit-mode" alt="Edit mode: a new event dropped from the palette and a prerequisite dragged to it from Battle_Of_Endor_Again_Won" caption="Edit mode" />
+
+9. Undo the change to return to the finished state.
+
+</Steps>
 
 <HoverPreview />

@@ -3,6 +3,8 @@ title: "Localisation Editor"
 description: "Empire at War Edit localisation editor: text and credits files as a grid, with staged edits, validation, languages, inherited rows, and the credits crawl."
 ---
 
+import { Steps } from '@astrojs/starlight/components';
+import Capture from '../../../components/Capture.astro';
 import Ref from '../../../components/Ref.astro';
 
 The **Localisation Editor** activity bar view groups the project's files into **Text files** and
@@ -70,3 +72,40 @@ One format per project: a CSV project's credits file is a `.csv`. `"type": "DAT"
 compiled `.dat` files directly (language from the file name, sort order preserved).
 <Ref kind="editorCommand" name="EaWEdit: Set Localisation Project Format" /> changes the format
 from inside EaWEdit.
+
+## Tutorial
+
+Give the Ewok mod its text in English and German, and its credits. Start from
+[`StevesEwokMod-finished.zip`](/downloads/StevesEwokMod-finished.zip) and delete `Data/Text`. The
+`.pgproj` still declares `Data/Text` as a CSV localisation directory.
+
+<Steps>
+
+1. Create `Data/Text/MasterTextFile.csv` with one line, `key,ENGLISH`. It appears under **Text
+   files** in the Localisation Editor view. Open it.
+
+2. Add a row per key the mod's XML names, from the right-click menu. Start with
+   `TEXT_UNIT_EWOK_EVEN_HUGER`, `Ewok, Even Huger`, and `TEXT_TOOLTIP_EWOK_EVEN_HUGER`,
+   `Now 433% Ewok.`. **Save** counts the staged edits.
+
+3. Add German from **Add language** and type the German text: `Ewok, noch riesiger` and
+   `Jetzt 433% Ewok.`. **Fill language** copies the game's own translations, but only for keys the
+   game has. The mod's keys are new, so their German is yours to write.
+
+   <Capture id="localisation/grid" alt="MasterTextFile.csv in the grid with English and German columns, the filter, and the Inherited toggle on" caption="Text file in the grid" />
+
+   <Capture id="localisation/fill" alt="Add language German, the German text typed in, and Save with the count of staged edits" caption="A second language" />
+
+4. Create `Data/Text/Credits_Ewoks.csv` with the line `key,ENGLISH`. Its name starts with
+   `credits`, so it appears under **Credits files**. Open it and drag in the tiles: a `HEADER`
+   `Ewok Enlargement Programme`, then a `CENTER` per name.
+
+5. Run <Ref kind="editorCommand" name="EaWEdit: Open Credits Preview to the Side" />. The crawl
+   plays the staged rows as the game does.
+
+   <Capture id="localisation/credits" alt="The credits crawl preview beside Credits_Ewoks.csv, playing the Ewok Enlargement Programme header and its names" caption="Credits crawl preview" />
+
+</Steps>
+
+The game reads compiled `.dat` files. To play the mod with this text, use **Export to DAT** from
+the file's context menu.
