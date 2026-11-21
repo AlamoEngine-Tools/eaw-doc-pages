@@ -20,6 +20,10 @@
   --selection: #e8e8e8;
   --focus: #005fb8;
   --widget-border: #c8c8c8;
+  /* VS Code's primary button, light */
+  --button: #005fb8;
+  --button-hover: #0258a8;
+  --button-ink: #ffffff;
   /* VS Code's keybinding label, light */
   --key-bg: rgb(221 221 221 / 0.4);
   --key-border: rgb(204 204 204 / 0.4);
@@ -90,6 +94,10 @@
   --selection: #37373d;
   --focus: #0078d4;
   --widget-border: #454545;
+  /* VS Code's primary button, dark */
+  --button: #0078d4;
+  --button-hover: #026ec1;
+  --button-ink: #ffffff;
   /* VS Code's keybinding label, dark */
   --key-bg: rgb(128 128 128 / 0.17);
   --key-border: rgb(51 51 51 / 0.6);
