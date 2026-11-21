@@ -3,7 +3,7 @@ title: "Contributing"
 description: "How to edit these pages, where the generated content comes from, and how to run the site locally."
 ---
 
-## Where to Edit
+## Page Sources
 
 - Hand-written pages (tools, XML and Lua concepts, editor setup): edit or add a Markdown file
   under `src/content/docs/` in the
@@ -28,7 +28,7 @@ Alamo Engine Tools and contributors maintain this site under the MIT licence. Th
 | [eaw-emmyluadoc](https://github.com/AlamoEngine-Tools/eaw-emmyluadoc) | The EmmyLua documentation conventions for the engine's Lua |
 | [ModVerify](https://github.com/AlamoEngine-Tools/ModVerify) | The mod verification tool |
 
-## Running the Site Locally
+## Local Preview
 
 You need Node 24 or later:
 
@@ -54,7 +54,7 @@ style in `styles/AET/`. Install it with `winget install errata-ai.Vale` (Windows
 npm run lint:prose
 ```
 
-## Where Generated Content Comes From
+## Generated Content
 
 - `sources.json` pins the schema release by tag (`schema.tag`). The build downloads that release
   of the schema repository and caches it.
