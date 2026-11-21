@@ -107,6 +107,27 @@ export async function fetchWithRetry(doFetch: typeof fetch, url: string, relPath
   }
 }
 
+/** Waits between attempts to move a finished download into place: about 4 s in all. */
+export const RENAME_DELAYS = [100, 250, 500, 1000, 2000];
+
+/** Errors Windows raises while another process (a virus scanner, the indexer) holds a new file. */
+const LOCKED = new Set(['EPERM', 'EBUSY', 'EACCES']);
+
+/**
+ * Renames `from` to `to`, trying again after each of `delays` while the rename fails with
+ * `LOCKED`; any other error, or the last attempt's, is thrown as it is.
+ */
+export async function renameIntoPlace(from: string, to: string, delays = RENAME_DELAYS, doRename = rename): Promise<void> {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      return await doRename(from, to);
+    } catch (e) {
+      if (!LOCKED.has((e as NodeJS.ErrnoException).code ?? '') || attempt >= delays.length) throw e;
+    }
+    await new Promise((done) => setTimeout(done, delays[attempt]));
+  }
+}
+
 async function exists(path: string): Promise<boolean> {
   try {
     await access(path);
@@ -194,6 +215,6 @@ export async function ensureSchema(opts: {
   const verdict = hashVerified ? 'verified\n' : `unverified\n${index.baselineHash}\n${actual}\n`;
   await writeFile(join(workDir, '.complete'), `${repository}@${tag}\n${verdict}`);
   await rm(finalDir, { recursive: true, force: true });
-  await rename(workDir, finalDir);
+  await renameIntoPlace(workDir, finalDir);
   return paths(finalDir, hashVerified);
 }

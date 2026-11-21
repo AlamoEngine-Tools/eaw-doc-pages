@@ -1,6 +1,6 @@
-import { access, mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import { access, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { basename, dirname, join } from 'node:path';
-import { fetchWithRetry, rawUrl, RETRY_DELAYS, SchemaFetchError } from './schema-fetch';
+import { fetchWithRetry, rawUrl, renameIntoPlace, RETRY_DELAYS, SchemaFetchError } from './schema-fetch';
 
 /**
  * The extension's files this site reads, relative to the extension folder. The `.pgproj` schema is
@@ -129,7 +129,7 @@ export async function ensureExtension(opts: {
   }
   await writeFile(join(workDir, '.complete'), `${repository}@${tag}\n`);
   await rm(finalDir, { recursive: true, force: true });
-  await rename(workDir, finalDir);
+  await renameIntoPlace(workDir, finalDir);
   return finalDir;
 }
 
