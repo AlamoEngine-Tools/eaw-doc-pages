@@ -5,14 +5,18 @@
  */
 import Default from '@astrojs/starlight/components/Footer.astro';
 import { t } from '../../lib/i18n';
+import type { CodiconName } from '../../lib/codicons';
+import Codicon from '../Codicon.astro';
 
 const locals = Astro.locals;
+/** Each link names what it leads to; the icon after the name names the host. */
+const hosts: Record<string, CodiconName> = { github: 'github', marketplace: 'extensions' };
 const links = [
-  { key: 'organisation', href: 'https://github.com/AlamoEngine-Tools' },
-  { key: 'repository', href: 'https://github.com/AlamoEngine-Tools/eaw-doc-pages' },
-  { key: 'schema', href: 'https://github.com/AlamoEngine-Tools/eaw-schema' },
-  { key: 'server', href: 'https://github.com/AlamoEngine-Tools/pg-starwarsgame-lsp' },
-  { key: 'marketplace', href: 'https://marketplace.visualstudio.com/items?itemName=AlamoEngineTools.aet-eaw-edit' },
+  { key: 'organisation', host: 'github', href: 'https://github.com/AlamoEngine-Tools' },
+  { key: 'repository', host: 'github', href: 'https://github.com/AlamoEngine-Tools/eaw-doc-pages' },
+  { key: 'schema', host: 'github', href: 'https://github.com/AlamoEngine-Tools/eaw-schema' },
+  { key: 'server', host: 'github', href: 'https://github.com/AlamoEngine-Tools/pg-starwarsgame-lsp' },
+  { key: 'marketplace', host: 'marketplace', href: 'https://marketplace.visualstudio.com/items?itemName=AlamoEngineTools.aet-eaw-edit' },
 ];
 ---
 <Default><slot /></Default>
@@ -23,7 +27,14 @@ const links = [
   </p>
   <nav aria-label={t('site.footer.links', undefined, locals)}>
     <ul class="site-footer__links">
-      {links.map((l) => <li><a href={l.href}>{t(`site.footer.${l.key}`, undefined, locals)}</a></li>)}
+      {links.map((l) => (
+        <li>
+          <a href={l.href}>
+            {t(`site.footer.${l.key}`, undefined, locals)}
+            <Codicon name={hosts[l.host]} label={t(`site.footer.host.${l.host}`, undefined, locals)} />
+          </a>
+        </li>
+      ))}
     </ul>
   </nav>
 </div>
@@ -57,7 +68,18 @@ const links = [
     margin: 0;
   }
   .site-footer__links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
     color: var(--ink);
+    white-space: nowrap;
+  }
+  .site-footer__links a :global(.codicon) {
+    flex: none;
+    color: var(--muted);
+  }
+  .site-footer__links a:hover :global(.codicon) {
+    color: inherit;
   }
   .site-footer__links a:hover {
     color: var(--accent);
