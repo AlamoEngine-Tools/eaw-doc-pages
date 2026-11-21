@@ -45,6 +45,8 @@ export default defineConfig({
         MarkdownContent: './src/components/overrides/MarkdownContent.astro',
         // Adds the identity line and the repository links under Starlight's footer.
         Footer: './src/components/overrides/Footer.astro',
+        // Adds the back-to-top button outside the content column, above the "On this page" sidebar.
+        PageFrame: './src/components/overrides/PageFrame.astro',
       },
       // Sidebar labels: `label` is the English (root locale) text; a further locale adds its
       // label under `translations` keyed by its language tag (Starlight's own mechanism).
