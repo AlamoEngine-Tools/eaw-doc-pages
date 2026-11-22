@@ -1,7 +1,7 @@
 {
-  "$comment": "Every capture the manual places, by the id its page's <Capture> names. kind: png, themed (light and dark PNG), or webm (with a poster). state: the showcase state the workspace opens at. scripts/capture.mjs takes them; docs: specs/2026-11-19-editor-docs-design.md, Media.",
+  "$comment": "Every capture the manual places, by the id its page's <Capture> names. kind: png or webm (with a poster), each taken in VS Code's Light Modern and Dark Modern. state: the showcase state the workspace opens at. setup: the one-line reminder; scripts/capture-briefs.md has the full brief. scripts/capture.mjs takes them; docs: specs/2026-11-19-editor-docs-design.md, Media.",
   "captures": [
-    { "id": "overview/hero", "kind": "themed", "state": "finished", "setup": "GroundIndigenous_Ewoks.xml open, hover card on Max_Speed of Ewok_Hunter, Problems panel open with three diagnostics (make them: misspell a tag, an unknown sound event, a value that isn't a number), Empire at War Edit activity icon visible" },
+    { "id": "overview/hero", "kind": "png", "state": "finished", "setup": "GroundIndigenous_Ewoks.xml open, hover card on Max_Speed of Ewok_Hunter, Problems panel open with three diagnostics (make them: misspell a tag, an unknown sound event, a value that isn't a number), Empire at War Edit activity icon visible" },
     { "id": "setup/project-offer", "kind": "png", "state": "start", "setup": "Delete StevesEwokMod.pgproj, reopen the folder, wait for the Create project file notification" },
     { "id": "xml/completion", "kind": "webm", "seconds": 6, "state": "start", "setup": "New Ewok_Hunter_Even_Huger unit with an empty Variant_Of_Existing_Type; type Ewok_ and pick Ewok_Hunter" },
     { "id": "xml/hover", "kind": "png", "state": "start", "setup": "Hover on the Scale_Factor tag name in the new variant" },

@@ -1,13 +1,15 @@
 ---
 /**
- * One capture of Empire at War Edit in a tutorial: a screenshot, a screenshot per theme, or a
- * looped muted recording with its still (shown alone under reduced motion). `alt` states what is
- * shown; `caption` names it. Until the capture's files exist the component renders nothing, so a
- * page never shows a placeholder. Naming: `src/lib/captures.ts`.
+ * One capture of Empire at War Edit in a tutorial, in the reader's site theme: a screenshot, or a
+ * looped muted recording with its still (shown alone under reduced motion). Each theme's files sit
+ * in their own wrapper that Starlight's `light:` / `dark:` classes hide, so the reduced-motion rule
+ * and the theme rule never compete for one element. `alt` states what is shown; `caption` names
+ * it. Until both themes' files exist the component renders nothing, so a page never shows a
+ * placeholder. Naming: `src/lib/captures.ts`.
  */
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
-import { resolveCapture } from '../lib/captures';
+import { resolveCapture, THEMES } from '../lib/captures';
 
 interface Props {
   id: string;
@@ -19,25 +21,25 @@ const { id, alt, caption } = Astro.props;
 const images = import.meta.glob<ImageMetadata>('/src/assets/editor/**/*.png', { eager: true, import: 'default' });
 const videos = import.meta.glob<string>('/src/assets/editor/**/*.webm', { eager: true, query: '?url', import: 'default' });
 const files = resolveCapture(id, images, videos);
+/** The wrapper of a theme's files is hidden in the other theme. */
+const hiddenIn = { light: 'dark:sl-hidden', dark: 'light:sl-hidden' } as const;
 ---
 {
   files && (
     <figure class="capture">
-      {files.kind === 'image' && <Image src={files.image} alt={alt} />}
-      {files.kind === 'themed' && (
-        <>
-          <Image class="light:sl-hidden" src={files.dark} alt={alt} />
-          <Image class="dark:sl-hidden" src={files.light} alt={alt} />
-        </>
-      )}
-      {files.kind === 'recording' && (
-        <>
-          <video class="capture-motion" autoplay muted loop playsinline poster={files.poster?.src} aria-label={alt}>
-            <source src={files.video} type="video/webm" />
-          </video>
-          {files.poster && <Image class="capture-still" src={files.poster} alt={alt} />}
-        </>
-      )}
+      {THEMES.map((theme) => (
+        <div class={hiddenIn[theme]} data-theme-capture={theme}>
+          {files.kind === 'image' && <Image src={files[theme]} alt={alt} />}
+          {files.kind === 'recording' && (
+            <>
+              <video class="capture-motion" autoplay muted loop playsinline preload="metadata" poster={files[theme].poster.src} aria-label={alt}>
+                <source src={files[theme].video} type="video/webm" />
+              </video>
+              <Image class="capture-still" src={files[theme].poster} alt={alt} />
+            </>
+          )}
+        </div>
+      ))}
       <figcaption>{caption}</figcaption>
     </figure>
   )
@@ -59,14 +61,15 @@ const files = resolveCapture(id, images, videos);
     color: var(--muted);
     font-size: var(--sl-text-sm);
   }
-  .capture-still {
+  /* As specific as the rule above, which would otherwise show the still beside the recording. */
+  .capture :is(.capture-still) {
     display: none;
   }
   @media (prefers-reduced-motion: reduce) {
-    .capture-motion {
+    .capture :is(.capture-motion) {
       display: none;
     }
-    .capture-still {
+    .capture :is(.capture-still) {
       display: block;
     }
   }

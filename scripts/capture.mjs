@@ -3,18 +3,20 @@
 //
 //   node scripts/capture.mjs list
 //       every capture, taken or missing, with its setup
-//   node scripts/capture.mjs workspace <start|finished> [--vsix <file>]
+//   node scripts/capture.mjs workspace <start|finished> [--theme light|dark] [--vsix <file>]
 //       unpacks that showcase state into .superpowers/capture/StevesEwokMod and opens it in a
-//       VS Code with its own profile: Dark Modern, font 14, no minimap, no other extensions,
-//       telemetry off. --vsix installs the Empire at War Edit build to capture into that profile.
-//   node scripts/capture.mjs shot <id> [--theme light|dark]
-//       sizes the window to 1600x1000, counts down 3 s, and saves the PNG (a themed capture
-//       needs one shot per theme; switch VS Code's theme in between)
-//   node scripts/capture.mjs record <id>
-//       sizes the window, counts down 3 s, records for the capture's seconds, and saves a
-//       1200x750 WebM (VP9) with its last frame as the poster. Needs ffmpeg (PATH or FFMPEG).
+//       VS Code with its own profile: Dark Modern (Light Modern with --theme light), font 14, no
+//       minimap, no secondary side bar or chat, no other extensions, telemetry off. --vsix
+//       installs the Empire at War Edit build to capture into that profile.
+//   node scripts/capture.mjs shot <id> --theme light|dark
+//       sizes the window to 1600x1000, counts down 3 s, and saves the theme's PNG
+//   node scripts/capture.mjs record <id> --theme light|dark
+//       sizes the window, counts down 3 s, records for the capture's seconds, and saves the
+//       theme's 1200x750 WebM (VP9) with its last frame as the poster. Needs ffmpeg (PATH or FFMPEG).
 //
-// The countdown is the time to switch to VS Code and get the mouse in place.
+// Every capture is taken once per theme, so the site shows the one matching the reader's theme.
+// The countdown is the time to switch to VS Code and get the mouse in place. Each capture's full
+// brief: scripts/capture-briefs.md.
 import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -37,9 +39,15 @@ const capture = (id) => {
   if (!c) throw new Error(`no capture '${id}' in scripts/captures.json`);
   return c;
 };
-const files = (c) =>
-  c.kind === 'themed' ? [`${c.id}.light.png`, `${c.id}.dark.png`] : c.kind === 'webm' ? [`${c.id}.webm`, `${c.id}.poster.png`] : [`${c.id}.png`];
+const THEMES = ['light', 'dark'];
+// The naming of src/lib/captures.ts: every capture in both themes.
+const files = (c) => THEMES.flatMap((t) => (c.kind === 'webm' ? [`${c.id}.${t}.webm`, `${c.id}.${t}.poster.png`] : [`${c.id}.${t}.png`]));
 const taken = (c) => files(c).every((f) => existsSync(join(assets, f)));
+const theme = () => {
+  const t = option('theme');
+  if (!THEMES.includes(t)) throw new Error('add --theme light or --theme dark: every capture is taken once per theme');
+  return t;
+};
 
 async function countdown(seconds = 3) {
   for (let s = seconds; s > 0; s--) {
@@ -78,9 +86,12 @@ function workspace(state) {
     settings,
     JSON.stringify(
       {
-        'workbench.colorTheme': 'Default Dark Modern',
+        'workbench.colorTheme': option('theme') === 'light' ? 'Default Light Modern' : 'Default Dark Modern',
         'workbench.startupEditor': 'none',
         'workbench.tips.enabled': false,
+        'workbench.secondarySideBar.defaultVisibility': 'hidden',
+        'workbench.layoutControl.enabled': false,
+        'chat.disableAIFeatures': true,
         'editor.fontSize': 14,
         'editor.minimap.enabled': false,
         'breadcrumbs.enabled': true,
@@ -107,9 +118,7 @@ function workspace(state) {
 async function shot(id) {
   const c = capture(id);
   if (c.kind === 'webm') throw new Error(`${id} is a recording: use record`);
-  const theme = option('theme');
-  if (c.kind === 'themed' && !['light', 'dark'].includes(theme)) throw new Error(`${id} is themed: add --theme light or --theme dark`);
-  const out = join(assets, c.kind === 'themed' ? `${id}.${theme}.png` : `${id}.png`);
+  const out = join(assets, `${id}.${theme()}.png`);
   mkdirSync(dirname(out), { recursive: true });
   console.log(`Setup: ${c.setup}`);
   await countdown();
@@ -120,8 +129,9 @@ async function shot(id) {
 async function record(id) {
   const c = capture(id);
   if (c.kind !== 'webm') throw new Error(`${id} is a screenshot: use shot`);
-  const out = join(assets, `${id}.webm`);
-  const poster = join(assets, `${id}.poster.png`);
+  const t = theme();
+  const out = join(assets, `${id}.${t}.webm`);
+  const poster = join(assets, `${id}.${t}.poster.png`);
   const raw = join(work, 'raw.mkv');
   mkdirSync(dirname(out), { recursive: true });
   mkdirSync(work, { recursive: true });
@@ -154,6 +164,6 @@ switch (command) {
     await record(arg);
     break;
   default:
-    console.log('Usage: node scripts/capture.mjs list | workspace <start|finished> [--vsix <file>] | shot <id> [--theme light|dark] | record <id>');
+    console.log('Usage: node scripts/capture.mjs list | workspace <start|finished> [--theme light|dark] [--vsix <file>] | shot <id> --theme light|dark | record <id> --theme light|dark');
     process.exitCode = command ? 1 : 0;
 }
