@@ -1,12 +1,18 @@
 # Empire at War Modding Documentation
 
 Documentation for modding Star Wars: Empire at War and Star Wars: Empire at War: Forces of
-Corruption, published at <https://aet-sweaw-modding.readthedocs.io>. An Astro and Starlight site:
-the hand-written pages (tools, Lua concepts, story events and rewards, the editor set-up guide)
-live under `src/content/docs/`; the XML tag, type, enum, set and kind pages, the Lua function,
-class and library pages and the editor diagnostics pages are generated from the
-[eaw-schema](https://github.com/AlamoEngine-Tools/eaw-schema) release and the diagnostics
-catalogue named in `sources.json`.
+Corruption, published at <https://aet-sweaw-modding.readthedocs.io>. An Astro and Starlight site.
+
+- Hand-written pages, under `src/content/docs/`: the tools, the Lua concepts, the XML and story
+  mode guides, and the Empire at War Edit manual.
+- Generated from the [eaw-schema](https://github.com/AlamoEngine-Tools/eaw-schema) release: the
+  XML tag, type, enum, set, and kind pages, the story events and rewards page, and the Lua
+  function, class, and library pages.
+- Generated from the [language server](https://github.com/AlamoEngine-Tools/pg-starwarsgame-lsp):
+  the EaWEdit diagnostics pages, from its diagnostics catalogue, and the commands, settings, and
+  What's New pages, from the extension's manifest and changelog.
+
+`sources.json` names the release or commit each generated page comes from.
 
 ## Commands
 
@@ -29,8 +35,16 @@ the Microsoft package in `styles/Microsoft/`, the house style and vocabulary in 
 
 ## Sources
 
-`sources.json` pins the inputs: `schema` names the eaw-schema repository and release tag,
-`diagnostics` the SARIF catalogue of the editor's rules. A workflow bumps the schema tag when a
+`sources.json` pins the inputs:
+
+- `schema`: the eaw-schema repository and release tag.
+- `diagnostics`: the SARIF catalogue of EaWEdit's rules, and the language server commit it was
+  generated from.
+- `extension`: the language server release tag and the extension's folder in that repository.
+  The build reads `package.json`, `package.nls.json`, `CHANGELOG.md`, and the `.pgproj` schema
+  from it.
+
+A workflow bumps the schema tag when a
 new eaw-schema release appears and opens a pull request (`.github/workflows/bump-sources.yml`).
 The diagnostics catalogue, `data/diagnostics.sarif.json`, is written by a throwaway bridge script
 in `tools/diagnostics-bridge/` from a checkout of the language server repository, until the
@@ -59,7 +73,9 @@ npm run build && npm run check
 - `/lua/`: overview; `/lua/functions/<Name>/`, `/lua/classes/<Class>/`,
   `/lua/libraries/<PGLibrary>/`, `/lua/entry-points/`, and the concept pages
   `/lua/script-lifecycle/`, `/lua/script-categories/`, `/lua/tips/`, `/lua/known-issues/`.
-- `/editor/`: set-up guide; `/editor/diagnostics/` and `/editor/diagnostics/<id>/`.
+- `/eaw-edit/`: the Empire at War Edit manual, with `/eaw-edit/tutorials/`, `/eaw-edit/commands/`,
+  `/eaw-edit/settings/`, `/eaw-edit/whats-new/`, `/eaw-edit/diagnostics/`, and
+  `/eaw-edit/diagnostics/<id>/`.
 - `/tools/...`: the tool pages.
 
 Schema names keep their casing in the URL; tag pages use the spelling most owning types use. The

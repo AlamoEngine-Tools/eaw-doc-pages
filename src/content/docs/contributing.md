@@ -5,15 +5,16 @@ description: "How to edit these pages, where the generated content comes from, a
 
 ## Page Sources
 
-- Hand-written pages (tools, XML and Lua concepts, editor setup): edit or add a Markdown file
+- Hand-written pages (tools, XML and Lua concepts, the Empire at War Edit manual): edit or add a Markdown file
   under `src/content/docs/` in the
   [documentation repository](https://github.com/AlamoEngine-Tools/eaw-doc-pages), and open a pull
   request. Each such page carries an edit link in its footer that opens its source file.
 - XML tag, type, enum, and set pages, and the Lua reference and library pages: generated. Edit
   the YAML and the stubs in the [schema repository](https://github.com/AlamoEngine-Tools/eaw-schema).
   Each generated page links to its source.
-- Diagnostics text: edit it in the
-  [language server repository](https://github.com/AlamoEngine-Tools/pg-starwarsgame-lsp).
+- Diagnostics text, and the EaWEdit commands, settings, and What's New pages: edit them in the
+  [language server repository](https://github.com/AlamoEngine-Tools/pg-starwarsgame-lsp), which
+  holds the extension's manifest and changelog.
 
 ## Project
 
@@ -60,7 +61,10 @@ npm run lint:prose
   of the schema repository and caches it.
 - The diagnostics catalogue is a SARIF file, `data/diagnostics.sarif.json`, generated from the
   language server at the commit named in `sources.json` (`diagnostics.generatedFrom`).
-- To bring a change in either source to the site, bump that entry in `sources.json`.
+- The commands, settings, and What's New pages come from the extension release named in
+  `sources.json` (`extension.tag`). The build downloads the extension's manifest, its strings, and
+  its changelog from that tag.
+- To bring a change in any of these sources to the site, bump its entry in `sources.json`.
 
 ## Text Rules
 

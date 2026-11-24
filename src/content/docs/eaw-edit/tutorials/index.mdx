@@ -6,8 +6,10 @@ description: "Empire at War Edit tutorials on Steve's Ewok Mod, the Map Editor's
 Each tutorial walks through one task on Steve's Ewok Mod, the sample mod that shipped with the Map
 Editor in 2006. Steve Tall made the Ewoks huge (`Scale_Factor` 4.0) and virtually indestructible
 (`Tactical_Health` 15000). The tutorials add bigger Ewoks, an Ewok-crewed walker, a company, a small
-campaign with a battle script, and the mod's text and credits. The mod holds new files only, and
-reaches everything else in the game through the baseline.
+campaign with a battle script, and the mod's text and credits. The mod adds its own files and
+copies none of the game's. Only its two registries, `GameObjectFiles.xml` and `CampaignFiles.xml`,
+replace the game's, and they list the game's files as well as the mod's. Everything else comes
+from the game, through the baseline.
 
 ## Mod
 
