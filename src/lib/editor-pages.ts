@@ -1,6 +1,5 @@
 /** EaWEdit's generated pages (Commands, Settings, What's new): rows, groups, anchors and the Markdown step. */
 import { SETTING_GROUPS, type ExtensionCommand, type ExtensionRelease, type ExtensionSetting } from '../loaders/extension';
-import type { FactGroup } from '../components/FactsRail.astro';
 import { t } from './i18n';
 import { escapeHtml, inlineHtml } from './inline';
 import type { IndexRow } from './index-table';
@@ -132,14 +131,6 @@ export function enumListHtml(setting: RenderedSetting): string {
     return `<li><code>${escapeHtml(v.value)}</code>${text ? ` <span>${text}</span>` : ''}</li>`;
   });
   return `<ul class="setting-enums">${items.join('')}</ul>`;
-}
-
-/** The rail of an extension page: its own count row, then the pinned extension version. */
-export function extensionRail(version: string, count: { key: string; value: string }, locals?: App.Locals): FactGroup[] {
-  return [
-    { title: t('site.rail.counts', undefined, locals), icon: 'extensions', rows: [count] },
-    { title: t('site.rail.source', undefined, locals), icon: 'github', rows: [{ key: t('site.rail.extension', undefined, locals), value: `v${version}` }] },
-  ];
 }
 
 /** The Description cell: the rendered (or escaped) description, then the enum list. */

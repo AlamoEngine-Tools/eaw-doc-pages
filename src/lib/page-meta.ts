@@ -53,7 +53,7 @@ export function truncate(text: string, max = MAX_DESCRIPTION): string {
 const count = (n: number, lang: string) => new Intl.NumberFormat(lang).format(n);
 
 /** A stub doc line that only says the function has no documentation; it describes nothing. */
-const UNDOCUMENTED = /^Not documented on the site\b/;
+export const UNDOCUMENTED = /^Not documented on the site\b/;
 
 /** The first doc line that says something about the function. */
 export function luaDocLine(doc: string[]): string | undefined {

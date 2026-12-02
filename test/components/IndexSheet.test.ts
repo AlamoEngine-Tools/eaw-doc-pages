@@ -7,11 +7,11 @@ let fx: Fixture;
 beforeAll(async () => (fx = await loadFixture()));
 afterAll(() => fx.dispose());
 
-test('an index sheet shows the count, the filter, one sorted table and the source note', async () => {
+test('an index sheet shows the filter with its count, no rail, one sorted table and the source note', async () => {
   const rows = luaIndexRows(fx.model, 'functions');
-  const html = await render(IndexSheet, { title: 'Lua functions', count: String(rows.length), icon: 'symbol-method', rows, schemaTag: 'v2.3.1', index: fx.index });
-  expect(html).toContain('Count');
-  expect(html).toContain(`>${rows.length}<`);
+  const html = await render(IndexSheet, { title: 'Lua functions', rows, schemaTag: 'v2.3.1', index: fx.index });
+  expect(html).not.toContain('datasheet__rail"');
+  expect(html).toContain('data-single');
   expect(html).toContain(`Rows: ${rows.length}`);
   expect(html).toContain('type="search"');
   expect(html.match(/<table/g)).toHaveLength(1);
@@ -23,7 +23,7 @@ test('an index sheet shows the count, the filter, one sorted table and the sourc
 
 test('an index sheet passes the count label to its table', async () => {
   const rows = [{ name: 'Faction', kind: 'xmlType' as const, count: 3 }];
-  const html = await render(IndexSheet, { title: 'XML types', count: '1', icon: 'symbol-class', rows, countLabel: 'Tags', schemaTag: 'v2.3.1', index: fx.index });
+  const html = await render(IndexSheet, { title: 'XML types', rows, countLabel: 'Tags', schemaTag: 'v2.3.1', index: fx.index });
   expect(html).toContain('href="/xml/types/Faction/"');
   expect(html).toMatch(/<th[^>]*>Tags<\/th>/);
   expect(html).toContain('<td>3</td></tr>');
@@ -43,7 +43,7 @@ test('luaIndexRows: functions carry their doc summary, classes their member coun
 
 test('index chips carry no inline icons', async () => {
   const rows = luaIndexRows(fx.model, 'functions');
-  const html = await render(IndexSheet, { title: 'Lua functions', count: '1', icon: 'symbol-method', rows, schemaTag: 'v2.3.1', index: fx.index });
+  const html = await render(IndexSheet, { title: 'Lua functions', rows, schemaTag: 'v2.3.1', index: fx.index });
   const chips = html.match(/<a class="ref-chip"[\s\S]*?<\/a>/g) ?? [];
   expect(chips.length).toBeGreaterThan(0);
   for (const chip of chips) expect(chip).not.toContain('<svg');

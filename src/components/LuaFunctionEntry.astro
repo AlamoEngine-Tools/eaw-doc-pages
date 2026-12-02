@@ -5,6 +5,7 @@
  * `card` frames them as the function's hover card, for an embed in a hand-written page.
  */
 import AnchorHeading from '@astrojs/starlight/components/AnchorHeading.astro';
+import { docLines } from '../lib/lua-pages';
 import type { LuaFunction } from '../loaders/lua-types';
 import type { RefIndex } from '../model/refs';
 import HoverCard from './HoverCard.astro';
@@ -31,13 +32,13 @@ const subLevel = (headingLevel + 1) as 3 | 4 | 5;
     card ? (
       <HoverCard>
         <LuaSignature slot="header" fn={fn} index={index} />
-        <Prose lines={fn.doc} />
+        <Prose lines={docLines(fn.doc)} />
         <ParamTable fn={fn} index={index} headingLevel={subLevel} />
       </HoverCard>
     ) : (
       <>
         <LuaSignature fn={fn} index={index} block />
-        <Prose lines={fn.doc} />
+        <Prose lines={docLines(fn.doc)} />
         <ParamTable fn={fn} index={index} headingLevel={subLevel} />
       </>
     )

@@ -28,12 +28,14 @@ interface Props {
 
 const { rail, title, subtitle, outline = [], identifier = true, wide = true, index } = Astro.props;
 const locals = Astro.locals;
+// A page with no facts and no outline has no rail; its content takes the full column.
+const hasRail = rail.some((g) => g.rows.length > 0) || outline.length > 1;
 const railLabel = t('site.rail.facts', { title }, locals);
 ---
 <div class="datasheet" data-identifier={identifier ? '' : undefined} data-wide={wide ? '' : undefined}>
   {subtitle && <p class="datasheet__subtitle">{subtitle}</p>}
-  <div class="datasheet__grid">
-    <div class="datasheet__rail" role="complementary" aria-label={railLabel}>
+  <div class="datasheet__grid" data-single={hasRail ? undefined : ''}>
+    {hasRail && <div class="datasheet__rail" role="complementary" aria-label={railLabel}>
       <FactsRail groups={rail} index={index} />
       {
         outline.length > 1 && (
@@ -49,7 +51,7 @@ const railLabel = t('site.rail.facts', { title }, locals);
           </nav>
         )
       }
-    </div>
+    </div>}
     <div class="datasheet__content">
       <slot />
     </div>
@@ -83,6 +85,9 @@ const railLabel = t('site.rail.facts', { title }, locals);
     grid-template-columns: 18rem minmax(0, 1fr);
     gap: 2rem;
     align-items: start;
+  }
+  .datasheet__grid[data-single] {
+    grid-template-columns: minmax(0, 1fr);
   }
   .datasheet__rail {
     position: sticky;

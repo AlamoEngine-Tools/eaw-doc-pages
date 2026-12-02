@@ -24,7 +24,6 @@ const countKey = COUNT_KEYS[list];
 <IndexPage
   titleKey={`site.title.${list}`}
   describeKey={`site.describe.${list}`}
-  icon="list-unordered"
   rows={xmlIndexRows(model, list, pageLang(Astro.currentLocale))}
   countLabel={countKey && t(countKey, undefined, locals)}
 />

@@ -23,9 +23,10 @@ test('each global gets a row anchored by its name, a linked type and its descrip
   expect(html).toContain('>Description<');
 });
 
-test('a global without doc renders an empty description cell, not placeholder text', async () => {
+test('globals without any doc have no description column', async () => {
   const html = await render(LuaGlobalsTable, { globals: [globals[1]], index: fx.index });
   expect(html).not.toMatch(/undefined|null/);
+  expect(html).not.toContain('>Description<');
 });
 
 test('no globals render no table and no heading', async () => {

@@ -7,7 +7,6 @@ import { getSiteModel } from '../../../model/build-context';
 <IndexPage
   titleKey="site.title.tags"
   describeKey="site.describe.tags"
-  icon="symbol-property"
   rows={tagIndexRows(await getSiteModel(), pageLang(Astro.currentLocale))}
   countLabel={t('site.heading.types', undefined, Astro.locals)}
 />

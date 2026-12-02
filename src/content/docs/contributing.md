@@ -66,6 +66,8 @@ npm run lint:prose
   its changelog from that tag.
 - The display names and families of the story events and rewards come from
   `data/story-types.json`, a snapshot of the maintainers' review, until the schema carries them.
+- A name in the sources that leads to no page is listed on
+  [Unresolved references](/xml/unresolved-references/), with its file and line.
 - To bring a change in any of these sources to the site, bump its entry in `sources.json`.
 
 ## Text Rules

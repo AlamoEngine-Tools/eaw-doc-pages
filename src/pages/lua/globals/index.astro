@@ -22,15 +22,16 @@ const files = hostGlobals(model);
 const total = files.reduce((n, f) => n + f.globals.length, 0);
 const count = formatCount(total, lang);
 const slugOf = (file: string) => slugify(file);
-const headings = files.map((f) => ({ depth: 2, slug: slugOf(f.file), text: f.file }));
+// A section is named for what its globals are; a stub file the catalogue does not know keeps its name.
+const labelOf = (file: string) => {
+  const key = `site.globals.${file.replace(/\.d\.lua$/, '')}`;
+  const label = t(key, undefined, locals);
+  return label === key ? file : label;
+};
+const headings = files.map((f) => ({ depth: 2, slug: slugOf(f.file), text: labelOf(f.file) }));
 const title = t('site.title.luaGlobals', undefined, locals);
 const description = truncate(toAscii(t('site.describe.luaGlobals', { count }, locals)));
 const rail = [
-  {
-    title: t('site.rail.counts', undefined, locals),
-    icon: 'symbol-variable' as const,
-    rows: [{ key: t('site.engine.globals', undefined, locals), value: count }],
-  },
   sourceGroup(model.schemaTag, locals, files.map((f) => ({ file: f.file }))),
 ];
 ---
@@ -40,7 +41,7 @@ const rail = [
     {
       files.map((f) => (
         <section>
-          <SectionHeading level={2} label={f.file} id={slugOf(f.file)} identifier />
+          <SectionHeading level={2} icon="symbol-variable" label={labelOf(f.file)} id={slugOf(f.file)} />
           <Prose lines={f.intro} />
           <LuaGlobalsTable globals={f.globals} index={index} />
         </section>

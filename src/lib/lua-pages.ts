@@ -1,6 +1,6 @@
 /** Queries the generated Lua pages share: which functions get a page, what a class or library lists. */
 import { allFunctions, classIndex } from '../loaders/lua';
-import type { EntryPoint, LuaFunction, LuaGlobal, LuaStub, LuaTextBlock } from '../loaders/lua-types';
+import type { EntryPoint, LuaFunction, LuaGlobal, LuaTextBlock } from '../loaders/lua-types';
 import type { RefKind } from '../model/refs';
 import type { SiteModel } from '../model/site-model';
 import { docSummary, type IndexRow } from './index-table';
@@ -21,24 +21,115 @@ export function classMembers(model: SiteModel, className: string): LuaFunction[]
   return [...byName.values()];
 }
 
-export type LibraryItem = Extract<LuaStub['items'][number], { kind: 'text' | 'function' }>;
+/**
+ * One part of a library page, in stub order: prose, a section heading, a run of globals the
+ * library assigns, or a function.
+ */
+export type LibraryItem =
+  | { kind: 'text'; lines: string[] }
+  | { kind: 'heading'; text: string }
+  | { kind: 'globals'; globals: LuaGlobal[] }
+  | { kind: 'function'; fn: LuaFunction };
 
-/** A library's text blocks and functions in stub order (classes, globals and aliases are left out). */
-export function libraryContent(model: SiteModel, name: string): { file: string; items: LibraryItem[] } | undefined {
+/** A library's text blocks, globals and functions in stub order (classes and aliases are left out). */
+export function libraryContent(model: SiteModel, name: string): { file: string; items: LibraryItem[]; requires: string[] } | undefined {
   const lib = model.lua.libraries.find((l) => l.name === name);
   if (!lib) return undefined;
-  return { file: lib.file, items: lib.stub.items.filter((i): i is LibraryItem => i.kind === 'text' || i.kind === 'function') };
+  const items: LibraryItem[] = [];
+  for (const item of lib.stub.items) {
+    if (item.kind === 'function') items.push(item);
+    else if (item.kind === 'text') items.push(...textItems(item.lines));
+    else if (item.kind === 'global') {
+      const last = items.at(-1);
+      if (last?.kind === 'globals') last.globals.push(item.g);
+      else items.push({ kind: 'globals', globals: [item.g] });
+    }
+  }
+  const blocks = lib.stub.items.flatMap((i) => (i.kind === 'text' ? [i] : []));
+  return { file: lib.file, items, requires: libraryRequires(blocks, model.lua.libraries.map((l) => l.name)) };
 }
 
-/** Library names from a `Requires: A, B.` line in the stub's text blocks. */
-export function libraryRequires(blocks: LuaTextBlock[]): string[] {
+/** A maintainer's note in a stub's head: how the prose got there, how the stubs are organised. */
+const MAINTAINER_NOTES = [
+  /Hand-maintained;[\s\S]*?does not settle\.\s*/,
+  /Declared together because one meta file[\s\S]*?the server's own classification\.\s*/,
+];
+/** The `Requires:` line; the page's rail says it. */
+const REQUIRES = /^\s*Requires:\s*(.+?)\.?\s*$/;
+
+/** Stub text without the notes that address the stub's maintainers. */
+export function readerLines(lines: readonly string[]): string[] {
+  let text = lines.join('\n');
+  for (const note of MAINTAINER_NOTES) text = text.replace(note, '');
+  return text.split('\n').filter((l, i, all) => l.trim() !== '' || (i > 0 && i < all.length - 1));
+}
+
+/**
+ * The parts of one text block: a `## Heading` line or a block of one unpunctuated line
+ * (`Globals the library assigns (...)`) is a heading, the rest prose. The `Functions` divider is
+ * left out: each function has its own heading.
+ */
+function textItems(block: string[]): LibraryItem[] {
+  const lines = readerLines(block.filter((l) => !REQUIRES.test(l)));
+  if (lines.length === 1 && !/[.:!?]$/.test(lines[0].trim())) {
+    const text = lines[0].trim();
+    return text === 'Functions' ? [] : [{ kind: 'heading', text: text.replace(/^#+\s*/, '') }];
+  }
+  const items: LibraryItem[] = [];
+  let prose: string[] = [];
+  const flush = () => {
+    if (prose.some((l) => l.trim())) items.push({ kind: 'text', lines: prose });
+    prose = [];
+  };
+  for (const line of lines) {
+    const heading = /^#+\s+(.+?)\s*$/.exec(line.trim());
+    if (heading) {
+      flush();
+      items.push({ kind: 'heading', text: heading[1] });
+    } else prose.push(line);
+  }
+  flush();
+  return items;
+}
+
+/** Library names from a `Requires: A, B.` line in the stub's text blocks, spelled as `names` spells them; none for `nothing`. */
+export function libraryRequires(blocks: LuaTextBlock[], names: string[] = []): string[] {
   for (const block of blocks) {
     for (const line of block.lines) {
-      const m = /^\s*Requires:\s*(.+?)\.?\s*$/.exec(line);
-      if (m) return m[1].split(/\s*,\s*/).filter(Boolean);
+      const m = REQUIRES.exec(line);
+      if (!m) continue;
+      const listed = m[1].split(/\s*,\s*/).filter((n) => n && n.toLowerCase() !== 'nothing');
+      return listed.map((n) => names.find((x) => x.toLowerCase() === n.toLowerCase()) ?? n);
     }
   }
   return [];
+}
+
+/** A stub's stand-in for missing documentation; it tells a reader nothing. */
+const UNDOCUMENTED = /^Not documented on the site\b/;
+
+/**
+ * A function's or global's doc as the page shows it: without the stand-in for missing
+ * documentation, and an edition marker (`=== "Forces of Corruption"`) as a paragraph that opens
+ * with the edition.
+ */
+export function docLines(doc: readonly string[]): string[] {
+  const out: string[] = [];
+  let edition: string | undefined;
+  for (const line of doc) {
+    const text = line.trim();
+    if (UNDOCUMENTED.test(text)) continue;
+    const marker = /^===\s+"(.+)"$/.exec(text);
+    if (marker) {
+      // A marker with nothing under it is replaced by the next one, or dropped at the end.
+      edition = marker[1];
+    } else if (edition !== undefined && text) {
+      if (out.length > 0) out.push('');
+      out.push(`${edition}: ${text}`);
+      edition = undefined;
+    } else out.push(line);
+  }
+  return out;
 }
 
 export type LuaIndexList = 'functions' | 'classes' | 'libraries';
@@ -50,7 +141,7 @@ export type LuaIndexList = 'functions' | 'classes' | 'libraries';
 export function luaIndexRows(model: SiteModel, list: LuaIndexList): IndexRow[] {
   switch (list) {
     case 'functions':
-      return standaloneFunctions(model).map((fn) => ({ name: fn.name, kind: 'luaFunction', description: docSummary(fn.doc) }));
+      return standaloneFunctions(model).map((fn) => ({ name: fn.name, kind: 'luaFunction', description: docSummary(docLines(fn.doc)) }));
     case 'classes':
       return [...classIndex(model.lua).values()].map((c) => ({
         name: c.name,
@@ -91,7 +182,7 @@ export function hostGlobals(model: SiteModel): { file: string; intro: string[]; 
     for (const item of stub.items) {
       if (item.kind !== 'text') break;
       if (lead.length === 0 && isGeneratorNotice(item.lines)) continue;
-      lead.push(item.lines);
+      lead.push(readerLines(item.lines));
     }
     files.push({ file: stub.file, intro: lead.flatMap((lines, n) => (n > 0 ? ['', ...lines] : lines)), globals });
   }

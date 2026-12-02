@@ -118,7 +118,6 @@ export default defineConfig({
                 { slug: 'xml/story-mode/lua-and-multiplayer' },
               ],
             },
-            { label: 'Unresolved References', translations: {}, link: '/xml/unresolved-references/' },
           ],
         },
         {

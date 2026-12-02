@@ -22,7 +22,7 @@ import {
 } from '../model/site-model';
 import { groupName } from './diagnostic-pages';
 import { t } from './i18n';
-import { classMembers, libraryContent, libraryRequires } from './lua-pages';
+import { classMembers, docLines, libraryContent } from './lua-pages';
 import { formatCount } from './rail';
 import { paramLabel, positionedParams, storyLabel, storyTypeUrl } from './story-types';
 import { resolveText } from './text';
@@ -171,7 +171,7 @@ export function previewFor<K extends PreviewKind>(
         fact('site.rail.library', library ? library.name : l('site.caller.engine')),
         ...(fn.returns.length > 0 ? [fact('site.heading.returns', fn.returns.map((r) => r.type.text).join(list))] : []),
         ...(entry ? [fact('site.rail.entryPoint', entry)] : []),
-      ], fn.deprecated ? l('site.lua.deprecated') : undefined, firstParagraph(fn.doc));
+      ], fn.deprecated ? l('site.lua.deprecated') : undefined, firstParagraph(docLines(fn.doc)));
     }
     case 'luaClass': {
       const c = entity as LuaClass;
@@ -187,8 +187,7 @@ export function previewFor<K extends PreviewKind>(
       const content = libraryContent(model, name);
       const items = content?.items ?? [];
       const functions = items.filter((i) => i.kind === 'function').length;
-      const texts = items.flatMap((i) => (i.kind === 'text' ? [i] : []));
-      const requires = libraryRequires(texts);
+      const requires = content?.requires ?? [];
       return data(name, luaLibraryUrl(name), [
         fact('site.rail.functions', count(functions)),
         ...(requires.length > 0 ? [fact('site.rail.requires', requires.join(list))] : []),

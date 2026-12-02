@@ -1,13 +1,10 @@
 ---
 /**
- * The datasheet of a generated index page: a count rail (and source), the sorted, filterable
- * index table, then the source note. `IndexPage` wraps it in the Starlight page; it is separate
+ * The datasheet of a generated index page: the sorted, filterable index table (which counts its
+ * rows), then the source note; no rail. `IndexPage` wraps it in the Starlight page; it is separate
  * so container tests can render it.
  */
-import type { CodiconName } from '../lib/codicons';
-import { t } from '../lib/i18n';
 import type { IndexRow } from '../lib/index-table';
-import { sourceGroup } from '../lib/rail';
 import { schemaTreeUrl } from '../lib/xml-pages';
 import type { RefIndex } from '../model/refs';
 import Datasheet from './Datasheet.astro';
@@ -16,9 +13,6 @@ import SourceNote from './SourceNote.astro';
 
 interface Props {
   title: string;
-  /** The formatted count shown in the rail. */
-  count: string;
-  icon: CodiconName;
   rows: IndexRow[];
   /** The count column's header; no count column without it. */
   countLabel?: string;
@@ -26,14 +20,9 @@ interface Props {
   index?: RefIndex;
 }
 
-const { title, count, icon, rows, countLabel, schemaTag, index } = Astro.props;
-const locals = Astro.locals;
-const rail = [
-  { title: t('site.rail.counts', undefined, locals), icon, rows: [{ key: t('site.rail.count', undefined, locals), value: count }] },
-  sourceGroup(schemaTag, locals),
-];
+const { title, rows, countLabel, schemaTag, index } = Astro.props;
 ---
-<Datasheet rail={rail} title={title} identifier={false} index={index}>
+<Datasheet rail={[]} title={title} identifier={false} index={index}>
   <IndexTable rows={rows} countLabel={countLabel} index={index} />
   <SourceNote kind="schema" version={schemaTag} href={schemaTreeUrl(schemaTag)} />
 </Datasheet>

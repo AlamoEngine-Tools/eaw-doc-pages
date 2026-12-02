@@ -7,7 +7,6 @@ import { getSiteModel } from '../../../model/build-context';
 <IndexPage
   titleKey="site.title.luaClasses"
   describeKey="site.describe.luaClasses"
-  icon="symbol-class"
   rows={luaIndexRows(await getSiteModel(), 'classes')}
   countLabel={t('site.rail.members', undefined, Astro.locals)}
 />

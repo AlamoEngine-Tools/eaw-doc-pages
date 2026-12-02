@@ -6,7 +6,7 @@ import type { FactGroup } from '../../../components/FactsRail.astro';
 import LuaLibraryBody from '../../../components/LuaLibraryBody.astro';
 import SourceNote from '../../../components/SourceNote.astro';
 import { pageLang, t } from '../../../lib/i18n';
-import { libraryContent, libraryRequires } from '../../../lib/lua-pages';
+import { libraryContent } from '../../../lib/lua-pages';
 import { pageDescription, searchTitle } from '../../../lib/page-meta';
 import { formatCount, sourceGroup } from '../../../lib/rail';
 import { assertCaseUnique, sourceHref } from '../../../lib/xml-pages';
@@ -23,9 +23,8 @@ const model = await getSiteModel();
 const index = await getRefIndex();
 const locals = Astro.locals;
 const lang = pageLang(Astro.currentLocale);
-const { file, items } = libraryContent(model, name)!;
+const { file, items, requires } = libraryContent(model, name)!;
 const functions = items.filter((i) => i.kind === 'function');
-const requires = libraryRequires(items.flatMap((i) => (i.kind === 'text' ? [i] : [])));
 
 const rail: FactGroup[] = [
   {

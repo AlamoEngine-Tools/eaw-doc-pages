@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, expect, test } from 'vitest';
-import { classMembers, engineOverview, groupEntryPoints, hostGlobals, libraryContent, libraryRequires, standaloneFunctions } from '../../src/lib/lua-pages';
+import { classMembers, docLines, engineOverview, groupEntryPoints, hostGlobals, libraryContent, libraryRequires, standaloneFunctions } from '../../src/lib/lua-pages';
 import { buildRefIndex, resolveRef } from '../../src/model/refs';
 import { loadFixture, type Fixture } from '../components/helpers';
 
@@ -25,17 +25,50 @@ test('classMembers lists Class.Member functions of that class only', () => {
   expect(classMembers(model, 'NoSuchClass')).toEqual([]);
 });
 
-test('libraryContent keeps stub order of text blocks and functions', () => {
-  const lib = fx.model.lua.libraries[0];
-  expect(lib).toBeDefined();
-  const content = libraryContent(fx.model, lib.name)!;
-  expect(content.items.length).toBe(lib.stub.items.filter((i) => i.kind === 'text' || i.kind === 'function').length);
+const g = (name: string, file: string) => ({ kind: 'global' as const, g: { name, file, line: 1, type: { text: 'table', members: ['table'] }, doc: [`${name} doc`] } });
+const text = (file: string, ...lines: string[]) => ({ kind: 'text' as const, file, line: 1, lines });
+
+const lib = (...items: unknown[]) => {
+  const model = structuredClone(fx.model);
+  model.lua.libraries = [{ name: 'PGX', file: 'pgx.d.lua', stub: { file: 'pgx.d.lua', items: items as never } }, ...model.lua.libraries];
+  return libraryContent(model, 'PGX')!;
+};
+
+test('libraryContent drops the maintainer note, the Requires line and the Functions divider', () => {
+  const content = lib(
+    text('pgx.d.lua', 'PGX.lua, the vanilla library. Hand-maintained; the prose was', 'migrated on a date, and `any` is one the source does not settle. Every name here is a', 'global.', 'Requires: pgbase.'),
+    text('pgx.d.lua', 'Functions'),
+  );
+  expect(content.items).toEqual([{ kind: 'text', lines: ['PGX.lua, the vanilla library. Every name here is a', 'global.'] }]);
+  // Spelled as the library is named.
+  expect(content.requires).toEqual(['PGBase']);
+});
+
+test('libraryContent turns a one-line divider and a ## line into headings and groups globals', () => {
+  const content = lib(
+    text('pgx.d.lua', 'Used by every script.', '## Defined globals', 'Leave them alone.'),
+    text('pgx.d.lua', 'Globals the library assigns (at load time)'),
+    g('A', 'pgx.d.lua'),
+    g('B', 'pgx.d.lua'),
+  );
+  expect(content.items.map((i) => i.kind)).toEqual(['text', 'heading', 'text', 'heading', 'globals']);
+  expect(content.items[1]).toEqual({ kind: 'heading', text: 'Defined globals' });
+  expect(content.items[4]).toMatchObject({ globals: [{ name: 'A' }, { name: 'B' }] });
+});
+
+test('libraryContent is undefined for an unknown library', () => {
   expect(libraryContent(fx.model, 'Nope')).toBeUndefined();
+});
+
+test('docLines drops the stand-in for missing documentation and opens an edition paragraph', () => {
+  expect(docLines(['Not documented on the site; see the library source.'])).toEqual([]);
+  expect(docLines(['Returns a time.', '=== "Forces of Corruption"', 'In seconds.', '=== "Empire at War"'])).toEqual(['Returns a time.', '', 'Forces of Corruption: In seconds.']);
 });
 
 test('libraryRequires reads the Requires line of the stub text', () => {
   expect(libraryRequires([{ file: 'a', line: 1, lines: ['x', 'Requires: PGBase, PGDebug.'] }])).toEqual(['PGBase', 'PGDebug']);
   expect(libraryRequires([{ file: 'a', line: 1, lines: ['Requires an integer seed.'] }])).toEqual([]);
+  expect(libraryRequires([{ file: 'a', line: 1, lines: ['Requires: nothing.'] }])).toEqual([]);
 });
 
 test('groupEntryPoints groups by caller, engine first', () => {
@@ -46,8 +79,6 @@ test('groupEntryPoints groups by caller, engine first', () => {
   expect(groups.map((g) => g.caller)).toEqual(['engine', 'library']);
 });
 
-const g = (name: string, file: string) => ({ kind: 'global' as const, g: { name, file, line: 1, type: { text: 'table', members: ['table'] }, doc: [`${name} doc`] } });
-const text = (file: string, ...lines: string[]) => ({ kind: 'text' as const, file, line: 1, lines });
 
 test('hostGlobals groups globals by stub file in file order, with the leading text as intro', () => {
   const model = structuredClone(fx.model);
