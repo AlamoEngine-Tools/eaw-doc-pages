@@ -4,6 +4,7 @@ import type { EntryPoint, LuaFunction, LuaGlobal, LuaTextBlock } from '../loader
 import type { RefKind } from '../model/refs';
 import type { SiteModel } from '../model/site-model';
 import { docSummary, type IndexRow } from './index-table';
+import { UNDOCUMENTED } from './page-meta';
 
 /** Every function of the API once (the last definition wins, as in the `luaFunctions` collection) without a dot in its name. */
 export function standaloneFunctions(model: SiteModel): LuaFunction[] {
@@ -104,9 +105,6 @@ export function libraryRequires(blocks: LuaTextBlock[], names: string[] = []): s
   }
   return [];
 }
-
-/** A stub's stand-in for missing documentation; it tells a reader nothing. */
-const UNDOCUMENTED = /^Not documented on the site\b/;
 
 /**
  * A function's or global's doc as the page shows it: without the stand-in for missing
