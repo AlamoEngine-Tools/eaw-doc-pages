@@ -41,15 +41,15 @@ again. Rewards that change the entry name it by this tag.
 
 - With `Story_Dialog_Popup` set to `false`, the dialog doesn't open by itself. The player gets a
   notice on the radar screen and reads the briefing in the story log.
-- [`STORY_GOAL_COMPLETED`](/xml/story-events-and-rewards/#story_goal_completed) marks the entry of
+- [`STORY_GOAL_COMPLETED`](/xml/story-rewards/STORY_GOAL_COMPLETED/) marks the entry of
   a tag as completed: it stays readable, greyed out.
-- [`REMOVE_STORY_GOAL`](/xml/story-events-and-rewards/#remove_story_goal) removes the entry.
+- [`REMOVE_STORY_GOAL`](/xml/story-rewards/REMOVE_STORY_GOAL/) removes the entry.
 
 ## Planets in the Dialog Text
 
-[`PICK_PLANET`](/xml/story-events-and-rewards/#pick_planet) stores a planet name under a variable
+[`PICK_PLANET`](/xml/story-rewards/PICK_PLANET/) stores a planet name under a variable
 name. A dialog shows it through `Story_Var`; tutorial text, such as
-[`SCREEN_TEXT`](/xml/story-events-and-rewards/#screen_text), inserts it where the text line has
+[`SCREEN_TEXT`](/xml/story-rewards/SCREEN_TEXT/), inserts it where the text line has
 `%s`.
 
 `PICK_PLANET` doesn't pick at random: it takes the first planet, in the game's object order, that

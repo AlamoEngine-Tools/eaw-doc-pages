@@ -56,8 +56,8 @@ if (isGroupProps(props)) {
   else if (message) seoTitle = t('site.seo.diagnostic', { id: rule.id, message: truncate(message, 50) }, locals);
   const name = groupName(rule, locals);
   description = pageDescription('diagnostic', { id: rule.id, group: name, description: rule.shortDescription, retired: rule.retired, name: rule.name }, locals, lang);
-  subtitle = t('site.subtitle.diagnostic', { group: name }, locals);
-  rail = [ruleRail(rule, model, locals)];
+  subtitle = t('site.subtitle.diagnostic', { name: rule.name }, locals);
+  rail = [ruleRail(rule, locals)];
 }
 ---
 <StarlightPage

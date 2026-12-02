@@ -35,14 +35,17 @@ const rules = distinct(owners.flatMap((o) => {
 })).map((id) => model.diagnostics.find((d) => d.id === id)!);
 const completes = owners.some((o) => tagTarget(index, o.entry).completes);
 
+const spellings = distinct(owners.map((o) => o.spelling));
 const rail: FactGroup[] = [
   {
     title: t('site.rail.value', undefined, locals),
     icon: 'symbol-field',
     rows: [
-      ...distinct(owners.map((o) => o.entry.type)).map((value) => ({ key: t('site.rail.shape', undefined, locals), value })),
-      { key: t('site.rail.names', undefined, locals), value: distinct(owners.map((o) => o.spelling)).join(list) },
-      ...(owners.some((o) => o.entry.multipleAllowed)
+      // Several owners: each section states its own value and repeats.
+      ...(several ? [] : [{ key: t('site.rail.shape', undefined, locals), value: owners[0].entry.type }]),
+      // The names only when one is spelled unlike the title.
+      ...(spellings.length > 1 ? [{ key: t('site.rail.names', undefined, locals), value: spellings.join(list) }] : []),
+      ...(!several && owners[0].entry.multipleAllowed
         ? [{ key: t('site.rail.repeats', undefined, locals), value: t('site.value.yes', undefined, locals) }]
         : []),
     ],

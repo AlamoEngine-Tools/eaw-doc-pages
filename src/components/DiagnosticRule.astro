@@ -1,7 +1,9 @@
 ---
 /**
- * A diagnostic rule as its hover card: Id, Name, Group, Level, Description, Tags, Elements and
- * Validation (each only when present), a Retired callout, then the suppression snippet.
+ * A diagnostic rule: Description, Tags, Elements and Validation (each only when present), a Retired
+ * callout, then the suppression snippet. `card` frames it as the rule's hover card with Id, Name,
+ * Group and Level, for an embed in a hand-written page; the rule's own page says those in its title
+ * and rail.
  */
 import { Aside } from '@astrojs/starlight/components';
 import suppression from '../content/snippets/suppression.md?raw';
@@ -15,6 +17,7 @@ import { diagnosticGroupUrl } from '../model/site-model';
 import type { RefIndex } from '../model/refs';
 import HoverCard from './HoverCard.astro';
 import KindIcon from './KindIcon.astro';
+import PlainEntry from './PlainEntry.astro';
 import Prose from './Prose.astro';
 import Ref from './Ref.astro';
 import SectionHeading from './SectionHeading.astro';
@@ -25,19 +28,23 @@ interface Props {
   typeNames: string[];
   /** Tags whose `validationOverride.validationId` is the rule's (from `tagsWithValidationId`). */
   validationTags?: TagRef[];
+  /** Frames the rule as a hover card (embeds). */
+  card?: boolean;
 }
 
-const { rule, index, typeNames, validationTags = [] } = Astro.props;
+const { rule, index, typeNames, validationTags = [], card = false } = Astro.props;
+const Frame = card ? HoverCard : PlainEntry;
 const locals = Astro.locals;
 const label = (key: string) => t(`site.diagnostic.${key}`, undefined, locals);
 const source = { file: 'diagnostics', context: `rule ${rule.id}` };
 const level = rule.level && rule.level !== 'none' ? rule.level : undefined;
 const elements = rule.elements.map((e) => ({ element: e, type: matchElementToType(e, typeNames) }));
+const hasFacts = card || rule.tags.length > 0 || elements.length > 0 || validationTags.length > 0;
 const snippet = textLines(suppression)
   .filter((l) => l.startsWith('- '))
   .map((l) => inlineHtml(l.slice(2).replaceAll('<id>', rule.id)));
 ---
-<HoverCard id={rule.id}>
+<Frame {...(card ? { id: rule.id } : {})}>
   <code slot="header">{rule.id}</code>
   {
     level && (
@@ -47,15 +54,22 @@ const snippet = textLines(suppression)
       </span>
     )
   }
-  <dl class="rule-facts">
-    <dt>{label('id')}</dt>
-    <dd><code>{rule.id}</code></dd>
-    <dt>{label('name')}</dt>
-    <dd><code>{rule.name}</code></dd>
-    <dt>{label('group')}</dt>
-    <dd><a href={diagnosticGroupUrl(rule)}>{groupName(rule, locals)}</a></dd>
+  {!card && rule.fullDescription && <div class="lead"><Prose lines={textLines(rule.fullDescription)} /></div>}
+  {hasFacts && <dl class="rule-facts">
     {
-      level && (
+      card && (
+        <>
+          <dt>{label('id')}</dt>
+          <dd><code>{rule.id}</code></dd>
+          <dt>{label('name')}</dt>
+          <dd><code>{rule.name}</code></dd>
+          <dt>{label('group')}</dt>
+          <dd><a href={diagnosticGroupUrl(rule)}>{groupName(rule, locals)}</a></dd>
+        </>
+      )
+    }
+    {
+      card && level && (
         <>
           <dt>{label('level')}</dt>
           <dd>{t(`site.severity.${level}`, undefined, locals)}</dd>
@@ -63,7 +77,7 @@ const snippet = textLines(suppression)
       )
     }
     {
-      rule.fullDescription && (
+      card && rule.fullDescription && (
         <>
           <dt>{label('description')}</dt>
           <dd><Prose lines={textLines(rule.fullDescription)} /></dd>
@@ -89,31 +103,34 @@ const snippet = textLines(suppression)
       )
     }
     {
-      rule.validationId && (
+      rule.validationId && (card || validationTags.length > 0) && (
         <>
           <dt>{label('validation')}</dt>
           <dd class="chips">
-            <code>{rule.validationId}</code>
+            {card && <code>{rule.validationId}</code>}
             {validationTags.map((tag) => <Ref kind="xmlTag" name={tag.tag} strict={false} chip source={source} index={index} />)}
           </dd>
         </>
       )
     }
-  </dl>
+  </dl>}
   {rule.retired && <Aside type="caution" title={label('retired')} />}
-  <SectionHeading level={3} icon="comment" label={t('site.heading.suppression', undefined, locals)} />
+  <SectionHeading level={card ? 3 : 2} icon="comment" label={t('site.heading.suppression', undefined, locals)} />
   <ul class="suppression">
     {snippet.map((line) => <li set:html={line} />)}
   </ul>
-</HoverCard>
+</Frame>
 
 <style>
   .rule-facts {
     display: grid;
     grid-template-columns: max-content 1fr;
     gap: 0.35rem 1rem;
-    margin: 0;
+    margin: 0.75rem 0 0;
     font-size: var(--sl-text-sm);
+  }
+  .rule-facts:first-child {
+    margin-top: 0;
   }
   .rule-facts dt {
     margin: 0;

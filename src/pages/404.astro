@@ -54,7 +54,7 @@ const headings = [
   frontmatter={{ title, description: t('site.error.lead', undefined, locals), tableOfContents: false, pagefind: false, editUrl: false, lastUpdated: false }}
   headings={headings}
 >
-  <Datasheet rail={rail} title={title} subtitle={t('site.error.subtitle', undefined, locals)} identifier={false} colourKey={false}>
+  <Datasheet rail={rail} title={title} subtitle={t('site.error.subtitle', undefined, locals)} identifier={false}>
     <p class="lead">{t('site.error.lead', undefined, locals)}</p>
     <section>
       <SectionHeading level={2} icon="book" label={t('site.error.sections', undefined, locals)} id="sections" />

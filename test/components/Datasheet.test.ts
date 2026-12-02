@@ -1,5 +1,4 @@
 import { afterAll, beforeAll, expect, test } from 'vitest';
-import ColourKey from '../../src/components/ColourKey.astro';
 import Datasheet from '../../src/components/Datasheet.astro';
 import XmlIndexLists from '../../src/components/XmlIndexLists.astro';
 import { loadFixture, render, type Fixture } from './helpers';
@@ -26,7 +25,6 @@ test('Datasheet puts the rail before the content and names it', async () => {
   expect(rail).toBeGreaterThan(-1);
   expect(rail).toBeLessThan(content);
   expect(html.indexOf('Shape')).toBeLessThan(html.indexOf('id="body"'));
-  expect(html).toContain('colour-key');
   expect(html).toContain('data-identifier');
 });
 
@@ -46,14 +44,6 @@ test('Datasheet lists an outline only when there are several sections', async ()
   expect(two).toContain('href="#GameObjectType"');
   expect(two).toContain('Contents');
   expect(two).not.toContain('data-identifier');
-});
-
-test('ColourKey names every kind with a localised word and a glyph', async () => {
-  const html = await render(ColourKey, {});
-  for (const word of ['Type', 'Enum', 'Set', 'Kind', 'Tag', 'Lua', 'Warning', 'Error']) expect(html).toContain(`${word}</li>`);
-  for (const c of ['type', 'enum', 'set', 'kind', 'tag', 'lua', 'warning', 'error']) expect(html).toContain(`data-colour="${c}"`);
-  expect(html).toContain('<svg');
-  expect(html).toContain('aria-label="Key"');
 });
 
 test('XmlIndexLists links each index page with its entry count, no chips', async () => {

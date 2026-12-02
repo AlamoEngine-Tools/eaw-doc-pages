@@ -40,14 +40,7 @@
   --kind-error: #e51400;
   --kind-note: #1a85ff;
   --kind-tag: #007acc;
-
-  /* Data hues (VS Code chart colours), light: the story value families */
-  --data-blue: #1a85ff;
-  --data-green: #388a34;
-  --data-orange: #d18616;
-  --data-purple: #652d90;
-  --data-red: #e51400;
-  --data-yellow: #bf8803;
+  --kind-story: #388a34;
 
   /* Cards on the page are flat, as VS Code's inline widgets; only floating ones cast a shadow. */
   --shadow-card: none;
@@ -114,14 +107,7 @@
   --kind-error: #f14c4c;
   --kind-note: #3794ff;
   --kind-tag: #75beff;
-
-  /* Data hues (VS Code chart colours), dark: the story value families */
-  --data-blue: #3794ff;
-  --data-green: #89d185;
-  --data-orange: #d18616;
-  --data-purple: #b180d7;
-  --data-red: #f14c4c;
-  --data-yellow: #cca700;
+  --kind-story: #89d185;
 
   --shadow-card: none;
   --shadow-widget: 0 0 8px 2px rgb(0 0 0 / 0.36);
@@ -164,15 +150,6 @@
   --text-chip: 0.75rem;
   --text-group: var(--sl-text-sm);
 }
-
-/* Story value families (the story graph editor's palette): each sets --family to its data hue. */
-[data-family='flag'] { --family: var(--data-orange); }
-[data-family='battle'] { --family: var(--data-red); }
-[data-family='media'] { --family: var(--data-purple); }
-[data-family='timing'] { --family: var(--data-yellow); }
-[data-family='control'],
-[data-family='event'] { --family: var(--data-blue); }
-[data-family='reward'] { --family: var(--data-green); }
 
 /* Keyboard focus is always visible: VS Code's 1px focus border. */
 :where(a, button, summary, input, select, [tabindex]):focus-visible {

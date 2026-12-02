@@ -24,6 +24,8 @@ const ICONS: Record<IconKind, CodiconName> = {
   xmlSet: 'symbol-constant',
   xmlKind: 'symbol-namespace',
   xmlFile: 'file-code',
+  storyEvent: 'rocket',
+  storyReward: 'star-full',
   luaFunction: 'symbol-method',
   luaClass: 'symbol-class',
   luaAlias: 'symbol-interface',
@@ -71,6 +73,10 @@ const label = t(severity ? `site.severity.${kind}` : `site.kind.${kind}`, undefi
   [data-icon-kind='xmlTag'],
   [data-icon-kind='luaGlobal'] {
     color: var(--kind-tag);
+  }
+  [data-icon-kind='storyEvent'],
+  [data-icon-kind='storyReward'] {
+    color: var(--kind-story);
   }
   [data-icon-kind='luaFunction'],
   [data-icon-kind='luaAlias'],

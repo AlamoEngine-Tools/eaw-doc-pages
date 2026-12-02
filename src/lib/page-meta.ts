@@ -10,6 +10,7 @@ export type Described = {
   enum: { name: string; count: number; description?: LocalisedText };
   set: { name: string; count: number; description?: LocalisedText };
   kind: { name: string; description?: LocalisedText };
+  storyType: { name: string; kind: string; label?: string; description?: LocalisedText };
   diagnostic: { id: string; group: string; description?: string; retired?: boolean; name?: string };
   /** `library` is a vanilla library's name, or `engine` for an engine function. */
   luaFunction: { name: string; library?: string; description?: string };
@@ -66,6 +67,8 @@ export type Titled = {
   enum: { name: string };
   set: { name: string };
   kind: { name: string };
+  storyEvent: { name: string };
+  storyReward: { name: string };
   luaFunction: { name: string };
   luaClass: { name: string };
   luaLibrary: { name: string };
@@ -134,6 +137,11 @@ function compose<K extends keyof Described>(kind: K, entity: Described[K], local
     case 'luaLibrary': {
       const e = entity as Described['luaClass'];
       return t(`site.describe.${kind}`, { name: e.name, game }, locals);
+    }
+    case 'storyType': {
+      const s = entity as Described['storyType'];
+      const head = t('site.story.named', { kind: s.kind, label: s.label ?? s.name }, locals);
+      return named(s.label ? `${s.name} (${head})` : s.name, resolveText(s.description, lang), t('site.describe.storyType', { name: s.name, head, game }, locals));
     }
     case 'kind': {
       const k = entity as Described['kind'];

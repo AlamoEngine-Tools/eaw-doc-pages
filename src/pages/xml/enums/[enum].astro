@@ -1,6 +1,7 @@
 ---
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import { getCollection } from 'astro:content';
+import IndexTable from '../../../components/IndexTable.astro';
 import Datasheet from '../../../components/Datasheet.astro';
 import EnumValues from '../../../components/EnumValues.astro';
 import type { FactGroup } from '../../../components/FactsRail.astro';
@@ -9,13 +10,12 @@ import Prose from '../../../components/Prose.astro';
 import ReferencedBy from '../../../components/ReferencedBy.astro';
 import SectionHeading from '../../../components/SectionHeading.astro';
 import SourceNote from '../../../components/SourceNote.astro';
-import StoryCardGrid from '../../../components/StoryCardGrid.astro';
-import StoryFamilyKey from '../../../components/StoryFamilyKey.astro';
+import StoryParamTable from '../../../components/StoryParamTable.astro';
 import { pageLang, t } from '../../../lib/i18n';
 import { textLines } from '../../../lib/inline';
 import { pageDescription, searchTitle } from '../../../lib/page-meta';
 import { formatCount, sourceGroup } from '../../../lib/rail';
-import { storyAnchor, storyCategory, storyFamily } from '../../../lib/story-family';
+import { STORY_REF_KIND, storyAnchor, storyCategory, storyTypesUsing } from '../../../lib/story-types';
 import { resolveText } from '../../../lib/text';
 import { luaFunctionsTargeting, luaFunctionsTypedWith, mergeNames } from '../../../lib/xml-pages';
 import { tagsUsingEnum } from '../../../loaders/xml';
@@ -39,13 +39,14 @@ const tags = tagsUsingEnum(model.xml, name);
 const lua = mergeNames(luaFunctionsTargeting(model, 'Enum', name), luaFunctionsTypedWith(model, name));
 const text = resolveText(entry.description, lang);
 const yes = t('site.value.yes', undefined, locals);
-// An enum whose values carry parameters (the story events and rewards, the dialog commands)
-// renders its values as cards, like the story graph editor's nodes; the others as a list.
-const cards = values.some((v) => (v.params ?? []).length > 0);
+// The story events and rewards have a page each, listed in a table; another enum whose values
+// carry parameters (the dialog commands) shows each value's parameters; the others are a list.
 const category = storyCategory(name);
-const taken = new Set(['values', 'referenced-by', 'lua-references']);
-const cardIds = new Map(values.map((v) => [v.name, storyAnchor(v.name, taken, category)]));
-const families = category ? [...new Set(values.map((v) => storyFamily(category, v.name)))] : [];
+const withParams = !category && values.some((v) => (v.params ?? []).length > 0);
+const story = storyTypesUsing(model, name);
+const references = tags.length + lua.length + story.event.length + story.reward.length;
+const taken = new Set(['values', 'referenced-by', 'lua-references', 'story-references']);
+const ids = new Map(values.map((v) => [v.name, storyAnchor(v.name, taken, category)]));
 
 const rail: FactGroup[] = [
   {
@@ -56,7 +57,7 @@ const rail: FactGroup[] = [
       ...(entry.isBitfield ? [{ key: t('site.rail.bitfield', undefined, locals), value: yes }] : []),
       ...(entry.kind ? [{ key: t('site.rail.enumKind', undefined, locals), value: entry.kind }] : []),
       ...(entry.sourceFile ? [{ key: t('site.rail.gameFile', undefined, locals), value: entry.sourceFile }] : []),
-      { key: t('site.rail.references', undefined, locals), value: formatCount(tags.length + lua.length, lang) },
+      ...(references > 0 ? [{ key: t('site.rail.references', undefined, locals), value: formatCount(references, lang) }] : []),
     ],
   },
   sourceGroup(model.schemaTag, locals, [{ file }]),
@@ -65,6 +66,7 @@ const rail: FactGroup[] = [
 const headings = [
   values.length && { depth: 2, slug: 'values', text: t('site.heading.values', undefined, locals) },
   tags.length && { depth: 2, slug: 'referenced-by', text: t('site.heading.referencedBy', undefined, locals) },
+  story.event.length + story.reward.length > 0 && { depth: 2, slug: 'story-references', text: t('site.heading.storyReferences', undefined, locals) },
   lua.length && { depth: 2, slug: 'lua-references', text: t('site.heading.luaReferences', undefined, locals) },
 ].filter((h) => !!h);
 const description = pageDescription('enum', { name, count: values.length, description: entry.description }, locals, lang);
@@ -72,18 +74,36 @@ const subtitle = t(entry.isBitfield ? 'site.subtitle.bitfield' : 'site.subtitle.
 ---
 <StarlightPage frontmatter={{ title: name, description, tableOfContents: false, head: [{ tag: 'title', content: searchTitle('enum', { name }, locals) }] }} headings={headings}>
   <Datasheet rail={rail} title={name} subtitle={subtitle} outline={headings}>
-    {families.length > 0 && <StoryFamilyKey slot="rail" families={families} />}
     {text && <div class="lead"><Prose lines={textLines(text)} /></div>}
     <Notes notes={entry.notes} />
     {
       values.length > 0 && (
         <section>
           <SectionHeading level={2} icon="list-unordered" label={t('site.heading.values', undefined, locals)} id="values" />
-          {cards ? <StoryCardGrid values={values} ids={cardIds} category={category} /> : <EnumValues enum={entry} collapsedAfter={Infinity} />}
+          {category ? (
+            <IndexTable
+              rows={values.map((v) => ({ name: v.name, kind: STORY_REF_KIND[category], id: ids.get(v.name), description: resolveText(v.description, lang) }))}
+              lang={lang}
+            />
+          ) : withParams ? (
+            values.map((v) => {
+              const valueText = resolveText(v.description, lang);
+              return (
+                <section class="enum-value">
+                  <SectionHeading level={3} label={v.name} id={ids.get(v.name)} identifier />
+                  {valueText && <Prose lines={textLines(valueText)} />}
+                  <Notes notes={v.notes} />
+                  <StoryParamTable value={v} index={index} />
+                </section>
+              );
+            })
+          ) : (
+            <EnumValues enum={entry} collapsedAfter={Infinity} />
+          )}
         </section>
       )
     }
-    <ReferencedBy tags={tags} lua={lua} index={index} />
+    <ReferencedBy tags={tags} lua={lua} story={story} index={index} />
     <SourceNote kind="schema" version={model.schemaTag} href={schemaSourceUrl(model.schemaTag, file)} file={file} />
   </Datasheet>
 </StarlightPage>

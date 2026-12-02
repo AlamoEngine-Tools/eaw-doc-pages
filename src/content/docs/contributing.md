@@ -9,7 +9,7 @@ description: "How to edit these pages, where the generated content comes from, a
   under `src/content/docs/` in the
   [documentation repository](https://github.com/AlamoEngine-Tools/eaw-doc-pages), and open a pull
   request. Each such page carries an edit link in its footer that opens its source file.
-- XML tag, type, enum, and set pages, and the Lua reference and library pages: generated. Edit
+- XML tag, type, enum, set, story event, and story reward pages, and the Lua reference and library pages: generated. Edit
   the YAML and the stubs in the [schema repository](https://github.com/AlamoEngine-Tools/eaw-schema).
   Each generated page links to its source.
 - Diagnostics text, and the EaWEdit commands, settings, and What's New pages: edit them in the
@@ -64,6 +64,8 @@ npm run lint:prose
 - The commands, settings, and What's New pages come from the extension release named in
   `sources.json` (`extension.tag`). The build downloads the extension's manifest, its strings, and
   its changelog from that tag.
+- The display names and families of the story events and rewards come from
+  `data/story-types.json`, a snapshot of the maintainers' review, until the schema carries them.
 - To bring a change in any of these sources to the site, bump its entry in `sources.json`.
 
 ## Text Rules

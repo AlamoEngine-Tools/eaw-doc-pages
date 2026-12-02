@@ -23,5 +23,5 @@ const index = Astro.props.index ?? (await getRefIndex());
 const fn = allFunctions(model.lua).findLast((f) => f.name === name);
 if (!fn) throw new Error(`Unknown luaFunction ${name} in MDX embed`);
 ---
-<LuaFunctionEntry fn={fn} index={index} headingLevel={3} />
+<LuaFunctionEntry fn={fn} index={index} headingLevel={3} card />
 <HoverPreview />

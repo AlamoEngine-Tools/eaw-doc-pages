@@ -3,16 +3,21 @@
  * Starlight's MarkdownContent, followed by the Giscus thread on every hand-written page unless
  * its front matter sets `comments: false`. Generated pages (StarlightPage routes) get a stand-in
  * entry that is not in the docs collection, so they never carry comments. Inline code that is a
- * key combination becomes a keybinding label (src/lib/keys.ts).
+ * key combination becomes a keybinding label (src/lib/keys.ts); a link to a story event or reward
+ * page shows its hover preview, as a chip does.
  */
 import Default from '@astrojs/starlight/components/MarkdownContent.astro';
 import { isHandWritten } from '../../lib/hand-written';
 import { keybindingsInHtml } from '../../lib/keys';
+import { previewsInHtml } from '../../lib/story-links';
 import Giscus from '../Giscus.astro';
+import HoverPreview from '../HoverPreview.astro';
 
 const entry = Astro.locals.starlightRoute?.entry as { id?: string; data?: { comments?: boolean } } | undefined;
 const comments = entry?.id !== undefined && entry.data?.comments !== false && (await isHandWritten(entry.id));
-const html = keybindingsInHtml(await Astro.slots.render('default'));
+const html = previewsInHtml(keybindingsInHtml(await Astro.slots.render('default')));
+const previews = html.includes('data-preview=');
 ---
 <Default><Fragment set:html={html} /></Default>
+{previews && <HoverPreview />}
 {comments && <Giscus />}

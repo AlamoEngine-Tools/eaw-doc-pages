@@ -29,7 +29,7 @@ plot scripts build on.
 ## Raising an Event from Lua
 
 <Ref kind="luaFunction" name="Story_Event" chip icon={false} /> raises an identifier, and every
-armed [`STORY_AI_NOTIFICATION`](/xml/story-events-and-rewards/#story_ai_notification) event that
+armed [`STORY_AI_NOTIFICATION`](/xml/story-events/STORY_AI_NOTIFICATION/) event that
 lists the identifier triggers:
 
 - Param 2 holds the identifiers. The game compares them case-insensitively, and several
@@ -75,7 +75,7 @@ watches the battle from the start, in its first state.
 
 ## AI Story Triggers
 
-[`TRIGGER_AI`](/xml/story-events-and-rewards/#trigger_ai) sets a named trigger on a faction's AI
+[`TRIGGER_AI`](/xml/story-rewards/TRIGGER_AI/) sets a named trigger on a faction's AI
 player, and Lua reads it with
 <Ref kind="luaFunction" name="Check_Story_Flag" chip icon={false} />. These triggers are separate
 from the [story flags](/xml/story-mode/flags-and-branches/#story-flags) that `SET_FLAG` creates:

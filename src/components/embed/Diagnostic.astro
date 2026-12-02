@@ -26,5 +26,5 @@ if (!rule) throw new Error(`Unknown diagnostic ${id} in MDX embed`);
 const typeNames = model.xml.types.map((x) => x.typeName);
 const validationTags = rule.validationId ? tagsWithValidationId(model.xml, rule.validationId) : [];
 ---
-<DiagnosticRule rule={rule} index={index} typeNames={typeNames} validationTags={validationTags} />
+<DiagnosticRule rule={rule} index={index} typeNames={typeNames} validationTags={validationTags} card />
 <HoverPreview />

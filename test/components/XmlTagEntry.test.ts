@@ -13,8 +13,8 @@ const group = (entry: TagGroup['owners'][number]['entry'], line = 42): TagGroup 
   owners: [{ typeName: 'GameObjectType', spelling: entry.tag, entry, file: 'tags/GameObjectType.yaml', line }],
 });
 
-const renderEntry = (g: TagGroup, showHeading = false) =>
-  render(XmlTagEntry, { owner: g.owners[0], group: g, model: fx.model, index: fx.index, showHeading });
+const renderEntry = (g: TagGroup, showHeading = false, card = !showHeading) =>
+  render(XmlTagEntry, { owner: g.owners[0], group: g, model: fx.model, index: fx.index, showHeading, card });
 
 test('XmlTagEntry shows Describe this tag link for a tag without description', async () => {
   const html = await renderEntry(group({ tag: 'Bare_Tag', type: 'Float' }, 112));
@@ -75,4 +75,20 @@ test('XmlTagEntry heading takes the given anchor', async () => {
   const html = await render(XmlTagEntry, { owner: g.owners[0], group: g, model: fx.model, index: fx.index, showHeading: true, anchor: 'GameObjectType-2' });
   expect(html).toContain('id="GameObjectType-2"');
   expect(html).not.toContain('id="GameObjectType"');
+});
+
+test('the only owner on its page has no card and leaves out what the rail says', async () => {
+  const html = await renderEntry(group({ tag: 'Range', type: 'Float', multipleAllowed: true, description: { en: 'A range.' } }), false, false);
+  expect(html).not.toContain('hover-card');
+  expect(html).not.toContain('GameObjectType::Range');
+  expect(html).not.toContain('Float');
+  expect(html).not.toContain('Repeats');
+  expect(html).not.toContain('<ul');
+  expect(html).toContain('A range.');
+});
+
+test('one of several owners keeps its own value, without a card', async () => {
+  const html = await renderEntry(group({ tag: 'Range', type: 'Float' }), true);
+  expect(html).not.toContain('hover-card');
+  expect(html).toContain('Float');
 });

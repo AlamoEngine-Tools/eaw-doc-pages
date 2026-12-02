@@ -1,9 +1,11 @@
 ---
 /**
  * Who points at an entity: tags grouped by their owning type (`Referenced by`) and Lua functions
- * whose parameters carry an `@aetref` to it (`Lua references`). Each section only when non-empty.
+ * whose parameters carry an `@aetref` to it (`Lua references`), and story events and rewards with
+ * a parameter that names it. Each section only when non-empty.
  */
 import { t } from '../lib/i18n';
+import { STORY_CATEGORIES, STORY_REF_KIND, type StoryCategory } from '../lib/story-types';
 import { groupByOwner } from '../lib/xml-pages';
 import type { TagRef } from '../loaders/xml';
 import type { RefIndex } from '../model/refs';
@@ -14,13 +16,15 @@ import SectionHeading from './SectionHeading.astro';
 interface Props {
   tags: TagRef[];
   lua: string[];
+  story?: Record<StoryCategory, string[]>;
   /** Overrides the build-wide index; for tests. */
   index?: RefIndex;
 }
 
-const { tags, lua, index } = Astro.props;
+const { tags, lua, story, index } = Astro.props;
 const locals = Astro.locals;
 const owners = groupByOwner(tags);
+const storyGroups = STORY_CATEGORIES.filter((c) => (story?.[c].length ?? 0) > 0);
 ---
 {
   owners.length > 0 && (
@@ -38,6 +42,14 @@ const owners = groupByOwner(tags);
           </div>
         ))}
       </dl>
+    </section>
+  )
+}
+{
+  story && storyGroups.length > 0 && (
+    <section class="story-references">
+      <SectionHeading level={2} icon="rocket" label={t('site.heading.storyReferences', undefined, locals)} id="story-references" />
+      {storyGroups.map((c) => <ChipList kind={STORY_REF_KIND[c]} names={story[c]} index={index} />)}
     </section>
   )
 }

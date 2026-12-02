@@ -36,6 +36,9 @@ function targetOf(p: LuaParam): Target | undefined {
 
 const rows = fn.params.map((p) => ({ p, target: targetOf(p) }));
 const hasTarget = rows.some((r) => r.target);
+// A column nothing fills is left out.
+const hasDoc = fn.params.some((p) => p.doc);
+const hasReturnDoc = fn.returns.some((r) => r.doc);
 const hasParams = rows.length > 0 || !!fn.vararg;
 const source = (p: { name: string }) => ({ file: fn.file, line: fn.line, context: `${fn.name} parameter ${p.name}` });
 ---
@@ -49,7 +52,7 @@ const source = (p: { name: string }) => ({ file: fn.file, line: fn.line, context
             <th scope="col">{t('site.table.name', undefined, locals)}</th>
             <th scope="col">{t('site.table.type', undefined, locals)}</th>
             {hasTarget && <th scope="col">{t('site.table.target', undefined, locals)}</th>}
-            <th scope="col">{t('site.table.description', undefined, locals)}</th>
+            {hasDoc && <th scope="col">{t('site.table.description', undefined, locals)}</th>}
           </tr>
         </thead>
         <tbody>
@@ -69,7 +72,7 @@ const source = (p: { name: string }) => ({ file: fn.file, line: fn.line, context
                     ))}
                 </td>
               )}
-              <td set:html={inlineHtml(p.doc)} />
+              {hasDoc && <td set:html={inlineHtml(p.doc)} />}
             </tr>
           ))}
           {fn.vararg && (
@@ -77,7 +80,7 @@ const source = (p: { name: string }) => ({ file: fn.file, line: fn.line, context
               <td class="mono">...</td>
               <td><LuaTypeLinks type={luaType(fn.vararg)} index={index} /></td>
               {hasTarget && <td />}
-              <td />
+              {hasDoc && <td />}
             </tr>
           )}
         </tbody>
@@ -93,14 +96,14 @@ const source = (p: { name: string }) => ({ file: fn.file, line: fn.line, context
         <thead>
           <tr>
             <th scope="col">{t('site.table.type', undefined, locals)}</th>
-            <th scope="col">{t('site.table.description', undefined, locals)}</th>
+            {hasReturnDoc && <th scope="col">{t('site.table.description', undefined, locals)}</th>}
           </tr>
         </thead>
         <tbody>
           {fn.returns.map((r) => (
             <tr>
               <td><LuaTypeLinks type={r.type} index={index} /></td>
-              <td set:html={inlineHtml(r.doc)} />
+              {hasReturnDoc && <td set:html={inlineHtml(r.doc)} />}
             </tr>
           ))}
         </tbody>

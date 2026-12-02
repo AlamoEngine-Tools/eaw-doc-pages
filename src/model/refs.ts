@@ -15,6 +15,8 @@ import {
   luaGlobalUrl,
   luaLibraryUrl,
   setUrl,
+  storyEventUrl,
+  storyRewardUrl,
   tagUrl,
   typeUrl,
   type SiteModel,
@@ -27,6 +29,8 @@ export type RefKind =
   | 'xmlSet'
   | 'xmlKind'
   | 'xmlFile'
+  | 'storyEvent'
+  | 'storyReward'
   | 'luaFunction'
   | 'luaClass'
   | 'luaAlias'
@@ -57,6 +61,7 @@ export type SchemaRefResult = { kind: RefKind; name: string } | { textKey: strin
 
 const KINDS: RefKind[] = [
   'xmlType', 'xmlTag', 'xmlEnum', 'xmlSet', 'xmlKind', 'xmlFile',
+  'storyEvent', 'storyReward',
   'luaFunction', 'luaClass', 'luaAlias', 'luaGlobal', 'luaEntryPoint', 'luaLibrary', 'diagnostic',
   'editorCommand', 'editorSetting',
 ];
@@ -90,6 +95,10 @@ export function buildRefIndex(model: SiteModel, warn: (message: string) => void 
   for (const t of model.xml.types) maps.xmlType.set(t.typeName, typeUrl(t.typeName));
   for (const g of model.tagGroups) maps.xmlTag.set(g.key, tagUrl(g));
   for (const e of model.xml.enums) maps.xmlEnum.set(e.name, enumUrl(e.name));
+  // The types of a story plot's events and rewards have a page each.
+  const valuesOf = (name: string) => model.xml.enums.find((e) => e.name === name)?.values ?? [];
+  for (const v of valuesOf('StoryEventType')) maps.storyEvent.set(v.name, storyEventUrl(v.name));
+  for (const v of valuesOf('StoryRewardType')) maps.storyReward.set(v.name, storyRewardUrl(v.name));
   for (const s of model.xml.sets) maps.xmlSet.set(s.name, setUrl(s.name));
   for (const k of model.xml.kinds) maps.xmlKind.set(k.kind, kindUrl(k.kind));
   for (const m of model.xml.metafiles) maps.xmlFile.set(m.path, fileAnchor(m.path));

@@ -67,3 +67,25 @@ test('a tag without description has no description key', () => {
   expect(Object.keys(p)).not.toContain('description');
   expect(p.header).toBe('Faction::Bare');
 });
+
+test('a story type preview has its display name as status and its parameters as facts', () => {
+  const value = {
+    name: 'STORY_FLAG',
+    description: { en: 'Checks a flag.' },
+    params: [
+      { position: 1, type: 'Int', label: { en: 'Value' } },
+      { position: 0, type: 'NameReference', referenceType: 'StoryFlag', label: { en: 'Flag' } },
+      { position: 2, type: 'DynamicEnumValue', enumName: 'StoryFlagCompareMethod', optional: true, label: { en: 'Operator' } },
+    ],
+  };
+  const p = previewFor('storyEvent', value, fx.model, undefined, 'en');
+  expect(p.header).toBe('STORY_FLAG');
+  expect(p.status).toBe('Evaluate Flag');
+  expect(p.facts).toEqual([
+    { key: 'Flag', value: 'StoryFlag' },
+    { key: 'Value', value: 'Int' },
+    { key: 'Operator', value: 'StoryFlagCompareMethod, optional' },
+  ]);
+  expect(p.url).toBe('/xml/story-events/STORY_FLAG/');
+  expect(previewFor('storyReward', { name: 'NEW_REWARD' }, fx.model, undefined, 'en').status).toBe('Story reward');
+});

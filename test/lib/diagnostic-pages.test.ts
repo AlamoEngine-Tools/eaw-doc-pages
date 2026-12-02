@@ -8,18 +8,14 @@ beforeAll(async () => (fx = await loadFixture()));
 afterAll(() => fx.dispose());
 
 const rule = (id: string) => fx.model.diagnostics.find((r) => r.id === id)!;
-const rows = (id: string) => ruleRail(rule(id), fx.model).rows;
+const rows = (id: string) => ruleRail(rule(id)).rows;
 
-test('a full rule yields Group, Level, Rule, Tag and Owner rows', () => {
-  const r = rows('aetswg-003-0069');
-  expect(r).toContainEqual({ key: 'Group', value: 'Values' });
-  expect(r).toContainEqual({ key: 'Level', value: 'Warning' });
-  expect(r).toContainEqual({ key: 'Rule', value: 'range-check' });
-  expect(r.filter((x) => x.key === 'Tag').map((x) => x.value)).toEqual([
-    { kind: 'xmlTag', name: 'values' },
-    { kind: 'xmlTag', name: 'range' },
+test('a full rule yields Group, Level and Rule rows; tags and elements stay in the body', () => {
+  expect(rows('aetswg-003-0069')).toEqual([
+    { key: 'Group', value: { kind: 'diagnostic', name: 'aetswg-003-*', label: 'Values' } },
+    { key: 'Level', value: 'Warning' },
+    { key: 'Rule', value: 'range-check' },
   ]);
-  expect(r.filter((x) => x.key === 'Owner').map((x) => x.value)).toEqual([{ kind: 'xmlType', name: 'Faction' }]);
 });
 
 test('a rule without level or validation id yields neither row', () => {
@@ -49,5 +45,5 @@ test('a group without a name is named and slugged from its number', () => {
   expect(diagnosticGroupUrl({ group: 'Values', groupNumber: 3 })).toBe('/eaw-edit/diagnostics/values/');
   const model = { ...fx.model, diagnostics: [{ ...rule('aetswg-001-0001'), id: 'aetswg-099-0001', group: undefined, groupNumber: 99 }] };
   expect(diagnosticPaths(model).map((p) => p.params.id)).toEqual(['aetswg-099-0001', 'group-99']);
-  expect(ruleRail(model.diagnostics[0], model).rows).toContainEqual({ key: 'Group', value: 'Group 99' });
+  expect(ruleRail(model.diagnostics[0]).rows).toContainEqual({ key: 'Group', value: { kind: 'diagnostic', name: 'aetswg-099-*', label: 'Group 99' } });
 });

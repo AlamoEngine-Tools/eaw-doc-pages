@@ -26,5 +26,5 @@ if (!group) throw new Error(`Unknown xmlTag ${name} in MDX embed`);
 const owners = type ? group.owners.filter((o) => o.typeName === type) : group.owners;
 if (owners.length === 0) throw new Error(`Unknown xmlTag ${type}::${name} in MDX embed`);
 ---
-{owners.map((owner) => <XmlTagEntry owner={owner} group={group} model={model} index={index} showHeading={false} />)}
+{owners.map((owner) => <XmlTagEntry owner={owner} group={group} model={model} index={index} showHeading={false} card />)}
 <HoverPreview />

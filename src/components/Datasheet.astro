@@ -1,14 +1,12 @@
 ---
 /**
  * The generated pages' layout inside StarlightPage: a sticky facts rail on the left (facts,
- * optional outline, colour key), the content on the right. Below 50rem of viewport, or when the
+ * optional outline), the content on the right. Below 50rem of viewport, or when the
  * page column itself is too narrow for two columns, the rail folds above the content as a short
- * list. Hand-written pages do not use it. A `rail` slot adds a block to the rail after the facts
- * (the story pages' family key).
+ * list. Hand-written pages do not use it.
  */
 import { t } from '../lib/i18n';
 import type { RefIndex } from '../model/refs';
-import ColourKey from './ColourKey.astro';
 import FactsRail, { type FactGroup } from './FactsRail.astro';
 import HoverPreview from './HoverPreview.astro';
 
@@ -24,13 +22,11 @@ interface Props {
   identifier?: boolean;
   /** Takes the full main column (up to 96rem) instead of the 60rem prose measure (default on). */
   wide?: boolean;
-  /** Shows the reference colour key in the rail (default on); off for pages without references. */
-  colourKey?: boolean;
   /** Overrides the build-wide index; for tests. */
   index?: RefIndex;
 }
 
-const { rail, title, subtitle, outline = [], identifier = true, wide = true, colourKey = true, index } = Astro.props;
+const { rail, title, subtitle, outline = [], identifier = true, wide = true, index } = Astro.props;
 const locals = Astro.locals;
 const railLabel = t('site.rail.facts', { title }, locals);
 ---
@@ -39,7 +35,6 @@ const railLabel = t('site.rail.facts', { title }, locals);
   <div class="datasheet__grid">
     <div class="datasheet__rail" role="complementary" aria-label={railLabel}>
       <FactsRail groups={rail} index={index} />
-      <slot name="rail" />
       {
         outline.length > 1 && (
           <nav class="datasheet__outline" aria-label={t('site.rail.contents', undefined, locals)}>
@@ -54,7 +49,6 @@ const railLabel = t('site.rail.facts', { title }, locals);
           </nav>
         )
       }
-      {colourKey && <ColourKey />}
     </div>
     <div class="datasheet__content">
       <slot />

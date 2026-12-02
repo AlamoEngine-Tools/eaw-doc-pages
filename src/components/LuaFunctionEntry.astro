@@ -1,7 +1,8 @@
 ---
 /**
  * One Lua function as an anchored entry: heading (id = the function name, or the member name of
- * a `Class.Member`), then its hover card with the signature, the doc text and the parameters.
+ * a `Class.Member`), then the signature, the doc text and the parameters;
+ * `card` frames them as the function's hover card, for an embed in a hand-written page.
  */
 import AnchorHeading from '@astrojs/starlight/components/AnchorHeading.astro';
 import type { LuaFunction } from '../loaders/lua-types';
@@ -15,20 +16,32 @@ interface Props {
   fn: LuaFunction;
   index: RefIndex;
   headingLevel: 2 | 3 | 4;
+  /** Frames the entry as a hover card (embeds). */
+  card?: boolean;
 }
 
-const { fn, index, headingLevel } = Astro.props;
+const { fn, index, headingLevel, card = false } = Astro.props;
 const dot = fn.name.indexOf('.');
 const id = dot > 0 ? fn.name.slice(dot + 1) : fn.name;
 const subLevel = (headingLevel + 1) as 3 | 4 | 5;
 ---
 <section class="lua-function-entry">
   <AnchorHeading level={headingLevel} id={id}>{fn.name}</AnchorHeading>
-  <HoverCard>
-    <LuaSignature slot="header" fn={fn} index={index} />
-    <Prose lines={fn.doc} />
-    <ParamTable fn={fn} index={index} headingLevel={subLevel} />
-  </HoverCard>
+  {
+    card ? (
+      <HoverCard>
+        <LuaSignature slot="header" fn={fn} index={index} />
+        <Prose lines={fn.doc} />
+        <ParamTable fn={fn} index={index} headingLevel={subLevel} />
+      </HoverCard>
+    ) : (
+      <>
+        <LuaSignature fn={fn} index={index} block />
+        <Prose lines={fn.doc} />
+        <ParamTable fn={fn} index={index} headingLevel={subLevel} />
+      </>
+    )
+  }
 </section>
 
 <style>

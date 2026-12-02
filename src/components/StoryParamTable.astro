@@ -1,0 +1,157 @@
+---
+/**
+ * The parameters of a story event or reward (or of any enum value that takes some): the tag that
+ * holds each one (`Event_Param1`; a plain number without a category), its name, its value (the
+ * type, kind or enum it names, with the value shape when that says more), whether it is required,
+ * and its description with any notes.
+ */
+import type { EnumValue } from '../loaders/xml-types';
+import { pageLang, t } from '../lib/i18n';
+import { inlineHtml } from '../lib/inline';
+import { paramLabel, positionedParams, type StoryCategory } from '../lib/story-types';
+import { resolveText } from '../lib/text';
+import { getRefIndex } from '../model/build-context';
+import { resolveRef, resolveSchemaRef, type RefIndex, type RefKind } from '../model/refs';
+import Notes from './Notes.astro';
+import Ref from './Ref.astro';
+
+interface Props {
+  value: EnumValue;
+  category?: StoryCategory;
+  /** Overrides the build-wide index; for tests. */
+  index?: RefIndex;
+}
+
+const { value, category } = Astro.props;
+const index = Astro.props.index ?? (await getRefIndex());
+const locals = Astro.locals;
+const lang = pageLang(Astro.currentLocale);
+const PREFIX = { event: 'Event_Param', reward: 'Reward_Param' } as const;
+// The shapes a chip already says (one name of the thing it links).
+const PLAIN_SHAPES = new Set(['NameReference', 'DynamicEnumValue']);
+
+const rows = positionedParams(value).map(({ param: p, position }) => {
+  const n = position + 1;
+  const tag = category && `${PREFIX[category]}${n}`;
+  const text = resolveText(p.description, lang);
+  const label = paramLabel({ label: resolveText(p.label, lang), description: text, type: p.type }, t('site.story.param', { n }, locals));
+  let chip: { kind: RefKind; name: string } | undefined;
+  let refText: string | undefined;
+  if (p.enumName) chip = { kind: 'xmlEnum', name: p.enumName };
+  else if (p.referenceKind || p.referenceType) {
+    // Without a kind it is an XML object, as the schema means it (a type, else a kind).
+    const r = resolveSchemaRef(index, p.referenceKind ? p : { referenceKind: 'xmlObject', referenceType: p.referenceType });
+    if ('kind' in r) chip = r;
+    else refText = 'textKey' in r ? t(r.textKey, undefined, locals) : r.raw;
+  }
+  // A target with no page (StoryFlag, StoryNotification, ...) is a plain word, not a chip that
+  // claims a kind it is not.
+  if (chip && !resolveRef(index, chip.kind, chip.name)) {
+    refText = chip.name;
+    chip = undefined;
+  }
+  const shape = p.type && (!(chip || refText) || !PLAIN_SHAPES.has(p.type)) ? p.type : undefined;
+  // A description that only repeats the label adds nothing.
+  const same = text && text.replace(/[.\s]+$/, '').toLowerCase() === label.toLowerCase();
+  return { n, tag, label, chip, refText, shape, optional: !!p.optional, text: same ? undefined : text, notes: p.notes ?? [] };
+});
+// A column nothing fills is left out.
+const hasDescription = rows.some((r) => r.text || r.notes.length > 0);
+const th = (key: string) => t(`site.story.table.${key}`, undefined, locals);
+---
+{
+  rows.length > 0 && (
+    <div class="story-params">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">{category ? th('tag') : th('number')}</th>
+            <th scope="col">{th('name')}</th>
+            <th scope="col">{th('value')}</th>
+            <th scope="col">{th('required')}</th>
+            {hasDescription && <th scope="col">{th('description')}</th>}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr>
+              <td>{r.tag && resolveRef(index, 'xmlTag', r.tag) ? <Ref kind="xmlTag" name={r.tag} strict={false} chip icon={false} index={index} /> : r.tag ? <code>{r.tag}</code> : r.n}</td>
+              <th scope="row">{r.label}</th>
+              <td>
+                <span class="story-params__value">
+                  {r.chip && <Ref kind={r.chip.kind} name={r.chip.name} strict={false} chip icon={false} index={index} />}
+                  {r.refText && <span class="story-params__text">{r.refText}</span>}
+                  {r.shape && <code>{r.shape}</code>}
+                </span>
+              </td>
+              <td>{r.optional ? t('site.value.no', undefined, locals) : t('site.value.yes', undefined, locals)}</td>
+              {hasDescription && (
+                <td class="story-params__description">
+                  {r.text && <Fragment set:html={inlineHtml(r.text)} />}
+                  <Notes notes={r.notes} />
+                </td>
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+<style>
+  .story-params {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  table {
+    display: table;
+    width: 100%;
+    margin: 0;
+    border-collapse: collapse;
+    font-size: var(--sl-text-sm);
+  }
+  th,
+  td {
+    padding: 0.35rem 0.5rem;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    text-align: start;
+    vertical-align: baseline;
+  }
+  thead th {
+    color: var(--muted);
+    font-size: var(--text-group);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  tbody th {
+    min-width: 8rem;
+    font-weight: 500;
+  }
+  td:first-child,
+  td:nth-child(4) {
+    width: 1%;
+    white-space: nowrap;
+  }
+  .story-params__description {
+    min-width: 14rem;
+  }
+  .story-params__value {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.4rem;
+  }
+  td code {
+    white-space: nowrap;
+  }
+  .story-params__text {
+    color: var(--muted);
+  }
+  td :global(.starlight-aside) {
+    margin: 0.35rem 0 0;
+    padding: 0.4rem 0.6rem;
+    font-size: var(--sl-text-sm);
+  }
+</style>

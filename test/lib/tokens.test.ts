@@ -7,7 +7,7 @@ const css = () => readFile(join(import.meta.dirname, '..', '..', 'src', 'styles'
 test('tokens define both themes and the kind colours', async () => {
   const text = await css();
   expect(text).toContain(":root[data-theme='dark']");
-  for (const k of ['type', 'enum', 'set', 'kind', 'lua', 'warning', 'error', 'tag']) expect(text).toContain(`--kind-${k}:`);
+  for (const k of ['type', 'enum', 'set', 'kind', 'story', 'lua', 'warning', 'error', 'tag']) expect(text).toContain(`--kind-${k}:`);
   expect(text).toContain('--sl-font:');
   expect(text).toContain('--sl-font-mono:');
 });
@@ -39,16 +39,10 @@ const contrast = (a: number[], b: number[]) => {
   return (hi + 0.05) / (lo + 0.05);
 };
 
-test('story card headers keep AA contrast for the name in both themes', async () => {
+test('the story swatch keeps 3:1 against the panel in both themes', async () => {
   const text = (await css()).replaceAll('\r\n', '\n');
   for (const selector of [":root[data-theme='light']", ":root[data-theme='dark']"]) {
     const tokens = themeTokens(text, selector);
-    const panel = rgb(tokens.panel);
-    for (const hue of ['blue', 'green', 'orange', 'purple', 'red', 'yellow']) {
-      expect(tokens[`data-${hue}`], `${selector} --data-${hue}`).toBeDefined();
-      // color-mix(in srgb, hue 20%, panel): a straight mix of the sRGB channels.
-      const wash = rgb(tokens[`data-${hue}`]).map((v, i) => 0.2 * v + 0.8 * panel[i]);
-      expect(contrast(rgb(tokens.ink), wash), `${selector} ink on ${hue}`).toBeGreaterThanOrEqual(4.5);
-    }
+    expect(contrast(rgb(tokens['kind-story']), rgb(tokens.panel)), selector).toBeGreaterThanOrEqual(3);
   }
 });

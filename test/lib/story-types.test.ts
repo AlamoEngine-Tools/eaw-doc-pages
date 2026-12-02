@@ -3,45 +3,23 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { parse } from 'yaml';
 import { describe, expect, test } from 'vitest';
-import {
-  FAMILY_ORDER,
-  booleanParamLabel,
-  groupByFamily,
-  paramLabel,
-  shortParamLabel,
-  storyAnchor,
-  storyCategory,
-  storyFamily,
-} from '../../src/lib/story-family';
+import { booleanParamLabel, paramLabel, positionedParams, shortParamLabel, storyAnchor, storyCategory, storyFamily, storyLabel } from '../../src/lib/story-types';
 
-describe('storyFamily', () => {
-  test('names map to the editor families', () => {
-    expect(storyFamily('event', 'STORY_FLAG')).toBe('flag');
-    expect(storyFamily('reward', 'SET_FLAG')).toBe('flag');
-    expect(storyFamily('event', 'STORY_LAND_TACTICAL')).toBe('battle');
-    expect(storyFamily('reward', 'BOMBARD_DELAY')).toBe('battle');
-    expect(storyFamily('reward', 'SPEECH')).toBe('media');
-    expect(storyFamily('reward', 'SCREEN_TEXT')).toBe('media');
-    expect(storyFamily('event', 'STORY_ELAPSED')).toBe('timing');
-    expect(storyFamily('reward', 'TRIGGER_EVENT')).toBe('control');
+describe('names and families', () => {
+  test('a type has its reviewed name and family', () => {
+    expect(storyLabel('event', 'STORY_FLAG')).toBe('Evaluate Flag');
+    expect(storyFamily('reward', 'SET_FLAG')?.label).toBe('Flags and event flow');
+    expect(storyFamily('reward', 'MULTIMEDIA')?.id).toBe(storyFamily('reward', 'SPEECH')?.id);
   });
 
-  test('precedence follows the editor: flag before battle, battle before media, media before control', () => {
-    // FLAG and VICTORY: flag wins.
-    expect(storyFamily('reward', 'VICTORY_FLAG')).toBe('flag');
-    // MOVIE and VICTORY: battle wins.
-    expect(storyFamily('reward', 'ENABLE_CAMPAIGN_VICTORY_MOVIE')).toBe('battle');
-    // DIALOG and ACTIVATE: media wins.
-    expect(storyFamily('reward', 'ACTIVATE_RETRY_DIALOG')).toBe('media');
-    // TIME and EVENT: timing wins.
-    expect(storyFamily('event', 'STORY_OBJECTIVE_TIMEOUT')).toBe('timing');
+  test('an event and a reward of one name keep their own', () => {
+    expect(storyLabel('event', 'STORY_OBJECTIVE_TIMEOUT')).toBe('Objective Timed Out');
+    expect(storyLabel('reward', 'STORY_OBJECTIVE_TIMEOUT')).toBe('Objective Timeout');
   });
 
-  test('an unknown name falls back to the category family', () => {
-    expect(storyFamily('reward', 'CREDITS')).toBe('reward');
-    expect(storyFamily('event', 'STORY_ACCUMULATE')).toBe('event');
-    expect(storyFamily('event', '')).toBe('event');
-    expect(storyFamily('reward', 'set_flag')).toBe('flag');
+  test('a type the snapshot does not know has neither', () => {
+    expect(storyLabel('event', 'STORY_NEW')).toBeUndefined();
+    expect(storyFamily('reward', 'STORY_NEW')).toBeUndefined();
   });
 
   test('storyCategory knows the two story enums only', () => {
@@ -50,12 +28,22 @@ describe('storyFamily', () => {
     expect(storyCategory('StoryDialogCommand')).toBeUndefined();
   });
 
-  test('groupByFamily keeps the family order and sorts by name', () => {
-    const groups = groupByFamily('reward', [{ name: 'SPEECH' }, { name: 'CREDITS' }, { name: 'SET_FLAG' }, { name: 'INCREMENT_FLAG' }, { name: 'ADD' }]);
-    expect(groups.map((g) => g.family)).toEqual(['flag', 'media', 'reward']);
-    expect(groups[0].values.map((v) => v.name)).toEqual(['INCREMENT_FLAG', 'SET_FLAG']);
-    expect(groups[2].values.map((v) => v.name)).toEqual(['ADD', 'CREDITS']);
-    expect(FAMILY_ORDER).toHaveLength(7);
+  test('every type of the snapshot names a family it lists, and no display name repeats', async () => {
+    const data = JSON.parse(await readFile(join(import.meta.dirname, '..', '..', 'data', 'story-types.json'), 'utf8'));
+    const ids = new Set(data.families.map((f: { id: string }) => f.id));
+    for (const category of ['event', 'reward']) {
+      const entries = Object.values(data[category]) as { label: string; family: string }[];
+      expect(entries.filter((e) => !ids.has(e.family) || !e.label)).toEqual([]);
+      expect(new Set(entries.map((e) => e.label)).size).toBe(entries.length);
+    }
+  });
+});
+
+describe('positionedParams', () => {
+  test('a parameter without a position numbers after the highest given one', () => {
+    const params = [{ type: 'Int' }, { position: 1, type: 'Float' }, { position: 0, type: 'Boolean' }];
+    expect(positionedParams({ params }).map((r) => [r.position, r.param.type])).toEqual([[0, 'Boolean'], [1, 'Float'], [2, 'Int']]);
+    expect(positionedParams({})).toEqual([]);
   });
 });
 
@@ -92,7 +80,7 @@ describe('storyAnchor', () => {
     expect(storyAnchor('FLASH_PLANET_GUI', taken)).toBe('flash_planet_gui');
   });
 
-  test('a second card with a taken slug gets the category prefix', () => {
+  test('a second row with a taken slug gets the category prefix', () => {
     const taken = new Set<string>();
     expect(storyAnchor('STORY_OBJECTIVE_TIMEOUT', taken, 'event')).toBe('story_objective_timeout');
     expect(storyAnchor('STORY_OBJECTIVE_TIMEOUT', taken, 'reward')).toBe('reward-story_objective_timeout');

@@ -109,6 +109,9 @@ export const tagUrl = (group: Pick<TagGroup, 'canonical'>) => `/xml/tags/${group
 export const enumUrl = (name: string) => `/xml/enums/${name}/`;
 export const setUrl = (name: string) => `/xml/sets/${name}/`;
 export const kindUrl = (name: string) => `/xml/kinds/${name}/`;
+/** A story event or reward type; separate folders, since one name is both (`STORY_OBJECTIVE_TIMEOUT`). */
+export const storyEventUrl = (name: string) => `/xml/story-events/${name}/`;
+export const storyRewardUrl = (name: string) => `/xml/story-rewards/${name}/`;
 export const filesUrl = '/xml/files/';
 export const fileAnchor = (path: string) => `${filesUrl}#${slugify(path)}`;
 export const luaClassUrl = (name: string) => `/lua/classes/${name}/`;

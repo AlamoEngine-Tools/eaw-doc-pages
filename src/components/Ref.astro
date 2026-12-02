@@ -102,6 +102,10 @@ const title = chip ? t('site.ref.title', { kind: t(`site.kind.${kind}`, undefine
   [data-kind='xmlSet'] {
     --chip: var(--kind-set);
   }
+  [data-kind='storyEvent'],
+  [data-kind='storyReward'] {
+    --chip: var(--kind-story);
+  }
   [data-kind='luaFunction'],
   [data-kind='luaClass'],
   [data-kind='luaAlias'],

@@ -1,9 +1,10 @@
 ---
 /**
- * One owner's section of a tag page, as the tag's hover card: `<Type>::<Tag>` with the value
- * shape as status; then the description (or a `Describe this tag` link), the facts (value,
- * slots, target, repeats, repeat and variant mode, validation), the enum inline, the notes;
- * then the editor fact.
+ * One owner's section of a tag page: the description (or a `Describe this tag` link), the facts
+ * (value, slots, target, repeats, repeat and variant mode, validation), the enum inline, the notes,
+ * the editor fact. `card` frames it as the tag's hover card (`<Type>::<Tag>` with the value shape
+ * as status), for an embed in a hand-written page. A tag with one owner leaves out what the facts
+ * rail of its page already says.
  */
 import type { TagGroup } from '../loaders/xml';
 import { pageLang, t } from '../lib/i18n';
@@ -15,6 +16,7 @@ import { schemaSourceUrl, type SiteModel } from '../model/site-model';
 import EditorFact from './EditorFact.astro';
 import EnumValues from './EnumValues.astro';
 import HoverCard from './HoverCard.astro';
+import PlainEntry from './PlainEntry.astro';
 import Notes from './Notes.astro';
 import Prose from './Prose.astro';
 import Ref from './Ref.astro';
@@ -29,10 +31,15 @@ interface Props {
   showHeading: boolean;
   /** The section's id; defaults to the owner's type name. */
   anchor?: string;
+  /** Frames the entry as a hover card (embeds). */
+  card?: boolean;
 }
 
-const { owner, group, model, index, showHeading, anchor = owner.typeName } = Astro.props;
+const { owner, group, model, index, showHeading, anchor = owner.typeName, card = false } = Astro.props;
 const { entry } = owner;
+const Frame = card ? HoverCard : PlainEntry;
+// The page of a tag with one owner says value, repeats and checks in its rail.
+const full = card || showHeading;
 const locals = Astro.locals;
 const lang = pageLang(Astro.currentLocale);
 const pair = t('site.sep.pair', undefined, locals);
@@ -51,12 +58,15 @@ const levels = Object.fromEntries([...validating, ...crossTag].map((d) => [d.id,
 const { input: targetInput, target, completes } = tagTarget(index, entry);
 const facts = completes ? [t('site.editor.completion', undefined, locals)] : [];
 
+const hasFacts = full || (entry.slots?.length ?? 0) > 0 || !!target || !!entry.repeatMode || !!entry.variantMode || !!validationId;
+
 const since = entry.notes?.find((n) => n.kind === 'Since')?.value;
-const otherNotes = entry.notes?.filter((n) => n.kind !== 'Since');
+// The card shows `Since` in its status.
+const otherNotes = card ? entry.notes?.filter((n) => n.kind !== 'Since') : entry.notes;
 ---
 <section class="xml-tag-entry" data-owner={owner.typeName}>
   {showHeading && <SectionHeading level={2} icon="symbol-class" label={owner.typeName} id={anchor} identifier />}
-  <HoverCard>
+  <Frame>
     <code slot="header">{owner.typeName}::{owner.spelling}</code>
     <span slot="status" class="status">
       <code>{entry.type}</code>
@@ -64,13 +74,13 @@ const otherNotes = entry.notes?.filter((n) => n.kind !== 'Since');
     </span>
     {
       description ? (
-        <Prose lines={textLines(description)} />
+        card ? <Prose lines={textLines(description)} /> : <div class="lead"><Prose lines={textLines(description)} /></div>
       ) : (
         <p class="describe"><a href={describeHref}>{t('site.tag.describe', undefined, locals)}</a></p>
       )
     }
-    <ul class="fact-grid">
-      <li>{t('site.tag.value', undefined, locals)}{pair}<code>{entry.type}</code></li>
+    {hasFacts && <ul class="fact-grid">
+      {full && <li>{t('site.tag.value', undefined, locals)}{pair}<code>{entry.type}</code></li>}
       {
         entry.slots && entry.slots.length > 0 && (
           <li>
@@ -101,7 +111,7 @@ const otherNotes = entry.notes?.filter((n) => n.kind !== 'Since');
           </li>
         )
       }
-      {entry.multipleAllowed && <li>{t('site.tag.repeats', { value: t('site.value.yes', undefined, locals) }, locals)}</li>}
+      {full && entry.multipleAllowed && <li>{t('site.tag.repeats', { value: t('site.value.yes', undefined, locals) }, locals)}</li>}
       {entry.repeatMode && <li>{t('site.tag.repeatMode', { value: entry.repeatMode }, locals)}</li>}
       {entry.variantMode && <li>{t('site.tag.variantMode', { value: entry.variantMode }, locals)}</li>}
       {
@@ -119,11 +129,11 @@ const otherNotes = entry.notes?.filter((n) => n.kind !== 'Since');
           </li>
         )
       }
-    </ul>
+    </ul>}
     {enumFile && <EnumValues enum={enumFile} />}
     <Notes notes={otherNotes} />
-  </HoverCard>
-  <EditorFact facts={facts} diagnosticIds={diagnosticIds} levels={levels} index={index} />
+  </Frame>
+  {full && <EditorFact facts={facts} diagnosticIds={diagnosticIds} levels={levels} index={index} />}
 </section>
 
 <style>

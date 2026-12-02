@@ -20,6 +20,9 @@ export const luaLibraries = [
 ] as const;
 
 export const redirects: Record<string, string> = {
+  // The parents of the story type pages; the types are listed on one page.
+  '/xml/story-events/': '/xml/story-events-and-rewards/',
+  '/xml/story-rewards/': '/xml/story-events-and-rewards/',
   '/techdoc/': '/xml/',
   '/techdoc/reference/xml/': '/xml/',
   '/techdoc/reference/xml/xml-tag-overview/': '/xml/',

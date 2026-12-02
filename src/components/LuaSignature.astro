@@ -11,9 +11,11 @@ import LuaTypeLinks from './LuaTypeLinks.astro';
 interface Props {
   fn: LuaFunction;
   index: RefIndex;
+  /** Set as a code block, where no card header frames it. */
+  block?: boolean;
 }
 
-const { fn, index } = Astro.props;
+const { fn, index, block = false } = Astro.props;
 const locals = Astro.locals;
 const list = t('site.sep.list', undefined, locals);
 const entry = fn.isEntryPoint
@@ -22,7 +24,7 @@ const entry = fn.isEntryPoint
     : t('site.lua.entryPoint', undefined, locals)
   : undefined;
 ---
-<div class="lua-signature">
+<div class:list={['lua-signature', block && 'lua-signature--block']}>
   <code class="lua-signature__line"
     ><span class="kw">function</span> <span class="name">{fn.name}</span>({
       fn.params.map((p, i) => (
@@ -61,6 +63,13 @@ const entry = fn.isEntryPoint
     display: flex;
     flex-direction: column;
     gap: 0.2rem;
+  }
+  .lua-signature--block {
+    margin-block: 0.75rem 1rem;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    background: var(--panel);
   }
   .lua-signature__line {
     display: block;

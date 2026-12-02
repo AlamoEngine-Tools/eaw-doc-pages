@@ -1,10 +1,9 @@
 ---
 /**
  * Story events and rewards, generated from the `StoryEventType` and `StoryRewardType` enums: one
- * card per value, shaped like the story graph editor's node, grouped by colour family. Replaces
- * the hand-written page at the same URL and keeps its anchors: every value's heading slug
- * (`#story_flag`), `#events` and `#rewards`, and the anchors of its auxiliary tables on the list
- * of parameter enums (those tables are generated enum pages now).
+ * filterable table per category, each row linking the type's own page. The rows keep the anchors
+ * of the hand-written page this one replaced (`#story_flag`), as do `#events`, `#rewards` and its
+ * auxiliary tables, which are generated enum pages now.
  */
 import Codicon from '../../components/Codicon.astro';
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
@@ -12,19 +11,19 @@ import { getCollection } from 'astro:content';
 import Datasheet from '../../components/Datasheet.astro';
 import type { FactGroup } from '../../components/FactsRail.astro';
 import IndexFilter from '../../components/IndexFilter.astro';
+import IndexTable from '../../components/IndexTable.astro';
 import Prose from '../../components/Prose.astro';
 import Ref from '../../components/Ref.astro';
 import SectionHeading from '../../components/SectionHeading.astro';
 import SourceNote from '../../components/SourceNote.astro';
-import StoryCardGrid from '../../components/StoryCardGrid.astro';
-import StoryFamilyKey from '../../components/StoryFamilyKey.astro';
 import { pageLang, t } from '../../lib/i18n';
-import { textLines } from '../../lib/inline';
+import { firstSentence, sortRows, type IndexRow } from '../../lib/index-table';
+import { inlineHtml, textLines } from '../../lib/inline';
 import { toAscii, truncate } from '../../lib/page-meta';
 import { formatCount, sourceGroup } from '../../lib/rail';
-import { groupByFamily, storyAnchor } from '../../lib/story-family';
+import { STORY_REF_KIND, storyAnchor, storyFamily, storyLabel, type StoryCategory } from '../../lib/story-types';
 import { resolveText } from '../../lib/text';
-import type { EnumFile } from '../../loaders/xml-types';
+import type { EnumFile, EnumValue } from '../../loaders/xml-types';
 import { getSiteModel } from '../../model/build-context';
 import { schemaSourceUrl } from '../../model/site-model';
 
@@ -59,12 +58,28 @@ const events = eventEnum.values ?? [];
 const rewards = rewardEnum.values ?? [];
 
 // Anchors in page order: events first, so an event keeps a slug a reward shares
-// (`#story_objective_timeout` is the event; the reward card is `#reward-story_objective_timeout`).
+// (`#story_objective_timeout` is the event; the reward row is `#reward-story_objective_timeout`).
 const taken = new Set(['events', 'rewards', 'parameter-enums', ...Object.values(OLD_TABLE_ANCHORS).flat()]);
-const anchorsOf = (category: 'event' | 'reward', values: { name: string }[]) =>
-  new Map(groupByFamily(category, values).flatMap((g) => g.values).map((v) => [v.name, storyAnchor(v.name, taken, category)]));
-const eventIds = anchorsOf('event', events);
-const rewardIds = anchorsOf('reward', rewards);
+const columns = [
+  { key: 'label', label: t('site.story.label', undefined, locals) },
+  { key: 'family', label: t('site.story.family', undefined, locals) },
+  { key: 'description', label: t('site.table.description', undefined, locals) },
+];
+const rowsOf = (category: StoryCategory, values: EnumValue[]): IndexRow[] =>
+  sortRows(values).map((v) => {
+    const label = storyLabel(category, v.name) ?? '';
+    const family = storyFamily(category, v.name)?.label ?? '';
+    const text = resolveText(v.description, lang) ?? '';
+    return {
+      name: v.name,
+      kind: STORY_REF_KIND[category],
+      id: storyAnchor(v.name, taken, category),
+      text: [label, family, text].join(' '),
+      cells: { label: { text: label }, family: { text: family }, description: { html: inlineHtml(firstSentence(text) ?? '') } },
+    };
+  });
+const eventRows = rowsOf('event', events);
+const rewardRows = rowsOf('reward', rewards);
 
 const paramEnums = [...new Set([...events, ...rewards].flatMap((v) => (v.params ?? []).map((p) => p.enumName).filter((n): n is string => !!n)))].sort(
   (a, b) => a.localeCompare(b, 'en'),
@@ -73,14 +88,6 @@ const paramEnums = [...new Set([...events, ...rewards].flatMap((v) => (v.params 
 const files = ['enums/StoryEventType.yaml', 'enums/StoryRewardType.yaml'];
 const title = t('site.story.title', undefined, locals);
 const rail: FactGroup[] = [
-  {
-    title: t('site.rail.counts', undefined, locals),
-    icon: 'symbol-event',
-    rows: [
-      { key: t('site.story.events', undefined, locals), value: formatCount(events.length, lang) },
-      { key: t('site.story.rewards', undefined, locals), value: formatCount(rewards.length, lang) },
-    ],
-  },
   {
     title: t('site.heading.enums', undefined, locals),
     icon: 'star-full',
@@ -102,7 +109,6 @@ const description = truncate(toAscii(t('site.story.describe', { events: formatCo
 ---
 <StarlightPage frontmatter={{ title, description, tableOfContents: false }} headings={headings}>
   <Datasheet rail={rail} title={title} subtitle={t('site.story.subtitle', undefined, locals)} outline={headings} identifier={false}>
-    <StoryFamilyKey slot="rail" />
     {lead.length > 0 && <div class="lead"><Prose lines={lead.flatMap((l, i) => (i ? ['', ...textLines(l)] : textLines(l)))} /></div>}
     <p class="story-background">
       <Codicon name="book" /><a href="/xml/story-mode/">{t('site.story.background', undefined, locals)}</a>
@@ -110,11 +116,11 @@ const description = truncate(toAscii(t('site.story.describe', { events: formatCo
     <IndexFilter total={events.length + rewards.length} countKey="site.enum.values" lang={lang} />
     <section data-filter-group>
       <SectionHeading level={2} icon="rocket" label={t('site.story.events', undefined, locals)} id="events" />
-      <StoryCardGrid values={events} ids={eventIds} category="event" />
+      <IndexTable rows={eventRows} columns={columns} filter={false} tableClass="story-table" lang={lang} />
     </section>
     <section data-filter-group>
       <SectionHeading level={2} icon="star-full" label={t('site.story.rewards', undefined, locals)} id="rewards" />
-      <StoryCardGrid values={rewards} ids={rewardIds} category="reward" />
+      <IndexTable rows={rewardRows} columns={columns} filter={false} tableClass="story-table" lang={lang} />
     </section>
     <section>
       <SectionHeading level={2} icon="symbol-enum" label={t('site.story.enums', undefined, locals)} id="parameter-enums" />
@@ -143,6 +149,7 @@ const description = truncate(toAscii(t('site.story.describe', { events: formatCo
     display: flex;
     align-items: center;
     gap: 0.4rem;
+    margin-bottom: 1rem;
     font-size: var(--sl-text-sm);
   }
   .story-background :global(svg) {
@@ -156,6 +163,15 @@ const description = truncate(toAscii(t('site.story.describe', { events: formatCo
   }
   section[hidden] {
     display: none;
+  }
+  /* The display name and the family wrap between words; the description takes the rest. */
+  :global(.index-table .story-table td:nth-child(2)),
+  :global(.index-table .story-table td:nth-child(3)) {
+    width: 10rem;
+  }
+  :global(.index-table .story-table td:nth-child(4)) {
+    width: auto;
+    min-width: 16rem;
   }
   .story-enums {
     display: flex;

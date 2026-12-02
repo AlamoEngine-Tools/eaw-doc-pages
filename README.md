@@ -6,7 +6,7 @@ Corruption, published at <https://aet-sweaw-modding.readthedocs.io>. An Astro an
 - Hand-written pages, under `src/content/docs/`: the tools, the Lua concepts, the XML and story
   mode guides, and the Empire at War Edit manual.
 - Generated from the [eaw-schema](https://github.com/AlamoEngine-Tools/eaw-schema) release: the
-  XML tag, type, enum, set, and kind pages, the story events and rewards page, and the Lua
+  XML tag, type, enum, set, and kind pages, the story event and reward pages, and the Lua
   function, class, and library pages.
 - Generated from the [language server](https://github.com/AlamoEngine-Tools/pg-starwarsgame-lsp):
   the EaWEdit diagnostics pages, from its diagnostics catalogue, and the commands, settings, and
@@ -50,6 +50,10 @@ The diagnostics catalogue, `data/diagnostics.sarif.json`, is written by a throwa
 in `tools/diagnostics-bridge/` from a checkout of the language server repository, until the
 server publishes the catalogue with its releases.
 
+`data/story-types.json` holds the display names and families of the story events and rewards, until
+the schema carries them. `tools/story-types/snapshot.mjs` writes it from the maintainers' review
+page; don't edit it by hand.
+
 ## Following schema releases
 
 The `schema.tag` pin in `sources.json` is the only schema version the build reads.
@@ -69,7 +73,8 @@ npm run build && npm run check
 ## URL scheme
 
 - `/xml/`: overview; `/xml/types/<TypeName>/`, `/xml/tags/<Tag_Name>/`, `/xml/enums/<Name>/`,
-  `/xml/sets/<Name>/`, `/xml/kinds/<Kind>/`, `/xml/files/`, `/xml/story-events-and-rewards/`.
+  `/xml/sets/<Name>/`, `/xml/kinds/<Kind>/`, `/xml/files/`, `/xml/story-events-and-rewards/`,
+  `/xml/story-events/<NAME>/`, `/xml/story-rewards/<NAME>/`.
 - `/lua/`: overview; `/lua/functions/<Name>/`, `/lua/classes/<Class>/`,
   `/lua/libraries/<PGLibrary>/`, `/lua/entry-points/`, and the concept pages
   `/lua/script-lifecycle/`, `/lua/script-categories/`, `/lua/tips/`, `/lua/known-issues/`.

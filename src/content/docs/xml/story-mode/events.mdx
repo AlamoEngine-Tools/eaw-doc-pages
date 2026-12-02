@@ -46,18 +46,19 @@ parameters, `Event_Filter`, `Reward_Type`, the reward parameters, `Prereq`, `Sto
 
 `Event_Type` names the trigger, one of the
 <Ref kind="xmlEnum" name="StoryEventType" chip icon={false} /> values. Its parameters go in
-`Event_Param1` to `Event_Param7`. On the cards of
-[Story events and rewards](/xml/story-events-and-rewards/), **Param 1** is `Event_Param1`,
-**Param 2** is `Event_Param2`, and so on; rewards number their parameters the same way.
+`Event_Param1` to `Event_Param7`. Each type in
+[Story events and rewards](/xml/story-events-and-rewards/) has a page that lists them. In this
+guide, **Param 1** is `Event_Param1`, **Param 2** is `Event_Param2`, and so on; rewards number
+their parameters the same way.
 
-- A parameter you leave out is empty. The card's parameter description says what empty means:
+- A parameter you leave out is empty. The parameter's description says what empty means:
   often any planet, any count, or the default comparison.
 - A list puts several values in one parameter, separated by spaces; some parameters also accept
   commas.
 - Whether a list means any of the values or all of them depends on the parameter. Most lists mean
   any (an OR condition). The required unit types of
-  [`STORY_ENTER`](/xml/story-events-and-rewards/#story_enter) must all be in the arriving fleet (an
-  AND condition). The card says which.
+  [`STORY_ENTER`](/xml/story-events/STORY_ENTER/) must all be in the arriving fleet (an
+  AND condition). The event's page says which.
 
 ## Arming and Triggering
 
@@ -73,13 +74,13 @@ second time; see [Flags and branches](/xml/story-mode/flags-and-branches/).
 
 Arming is the moment events count from:
 
-- [`STORY_TRIGGER`](/xml/story-events-and-rewards/#story_trigger) has no parameters. It triggers as
+- [`STORY_TRIGGER`](/xml/story-events/STORY_TRIGGER/) has no parameters. It triggers as
   soon as it's armed, so it's the way to run a reward right after its prerequisites.
-- [`STORY_ELAPSED`](/xml/story-events-and-rewards/#story_elapsed) counts its seconds from the
+- [`STORY_ELAPSED`](/xml/story-events/STORY_ELAPSED/) counts its seconds from the
   moment it's armed, not from the start of the campaign. Time during which the galactic game is
   paused doesn't count.
 - Events that wait for a change, such as
-  [`STORY_BEGIN_ERA`](/xml/story-events-and-rewards/#story_begin_era) with `-1`, wait for the next
+  [`STORY_BEGIN_ERA`](/xml/story-events/STORY_BEGIN_ERA/) with `-1`, wait for the next
   change after arming.
 
 The StoryParser type also has <Ref kind="xmlTag" name="Inactive_Delay" /> and
@@ -105,7 +106,7 @@ C-style notation: `(Event_A && Event_B) || Event_C`.
 Name events of the same plot file. Empire at War Edit reports a prerequisite that names an event
 in another file; how the game treats such a prerequisite hasn't been measured. To make events of
 two plots depend on each other, use a [story flag](/xml/story-mode/flags-and-branches/#story-flags)
-or [`TRIGGER_EVENT`](/xml/story-events-and-rewards/#trigger_event), which reaches every plot of
+or [`TRIGGER_EVENT`](/xml/story-rewards/TRIGGER_EVENT/), which reaches every plot of
 the current game mode.
 
 ## Filters
@@ -114,9 +115,9 @@ A filter limits whose action trips an event: the player's own, an enemy's, a neu
 anyone's. The values are the <Ref kind="xmlEnum" name="StoryEventFilter" chip icon={false} />
 enum.
 
-- A filter is an event parameter at a fixed position, which the event's card names. It's Param 2
-  of [`STORY_ENTER`](/xml/story-events-and-rewards/#story_enter) and Param 3 of
-  [`STORY_CONQUER`](/xml/story-events-and-rewards/#story_conquer), for example.
+- A filter is an event parameter at a fixed position, which the event's page names. It's Param 2
+  of [`STORY_ENTER`](/xml/story-events/STORY_ENTER/) and Param 3 of
+  [`STORY_CONQUER`](/xml/story-events/STORY_CONQUER/), for example.
 - An empty filter means `FILTER_FRIENDLY_ONLY`: only the plot's local player trips the event.
 - Only an explicit `FILTER_NONE` accepts any owner.
 
@@ -132,19 +133,19 @@ The showcase's first event writes the filter out, although empty would mean the 
 
 Some parameters look like filters but are their own kind:
 
-- **Battle mode**: [`STORY_WIN_BATTLES`](/xml/story-events-and-rewards/#story_win_battles) and
-  [`STORY_LOSE_BATTLES`](/xml/story-events-and-rewards/#story_lose_battles) take `SPACE`,
+- **Battle mode**: [`STORY_WIN_BATTLES`](/xml/story-events/STORY_WIN_BATTLES/) and
+  [`STORY_LOSE_BATTLES`](/xml/story-events/STORY_LOSE_BATTLES/) take `SPACE`,
   `GROUND`, or `EITHER` as Param 2 (<Ref kind="xmlEnum" name="StoryBattleMode" chip icon={false} />).
 - **Containment filter**: their Param 3 is a
   <Ref kind="xmlEnum" name="StoryContainmentFilter" chip icon={false} /> value followed by unit
   categories. The game reads it only when it holds at least two entries; a single
   `FILTER_FRIENDLY_ONLY` there is ignored.
 - **Destruction type**:
-  [`STORY_CHECK_DESTROYED`](/xml/story-events-and-rewards/#story_check_destroyed) takes one of the
+  [`STORY_CHECK_DESTROYED`](/xml/story-events/STORY_CHECK_DESTROYED/) takes one of the
   `DESTROY_*` values, such as `DESTROY_ALL_UNITS`.
 
 The StoryParser type also has an <Ref kind="xmlTag" name="Event_Filter" /> tag. The game reads it
-and never uses it, so put the filter in the parameter the card names instead.
+and never uses it, so put the filter in the parameter the event's page names instead.
 
 ## The Plot's Local Player
 
@@ -153,46 +154,46 @@ Each plot belongs to one player: the player the campaign definition assigns the 
 - A galactic plot belongs to the player of the faction whose story tag in the campaign names its
   manifest; see [From the campaign to the manifest](/xml/story-mode/plots/#from-the-campaign-to-the-manifest).
 - A battle's plot belongs to the same player as the galactic plot that started the battle, with
-  [`LINK_TACTICAL`](/xml/story-events-and-rewards/#link_tactical),
-  [`STORY_LAND_TACTICAL`](/xml/story-events-and-rewards/#story_land_tactical), or
-  [`STORY_SPACE_TACTICAL`](/xml/story-events-and-rewards/#story_space_tactical).
+  [`LINK_TACTICAL`](/xml/story-rewards/LINK_TACTICAL/),
+  [`STORY_LAND_TACTICAL`](/xml/story-events/STORY_LAND_TACTICAL/), or
+  [`STORY_SPACE_TACTICAL`](/xml/story-events/STORY_SPACE_TACTICAL/).
 
-"Friendly" in a filter means this player, and so does "the local player" on the cards. A few events and
+"Friendly" in a filter means this player, and so does "the local player" on the event and reward pages. A few events and
 rewards act for this player only, whatever their names suggest:
 
-- [`STORY_SELECT_UNIT`](/xml/story-events-and-rewards/#story_select_unit) triggers only when the
+- [`STORY_SELECT_UNIT`](/xml/story-events/STORY_SELECT_UNIT/) triggers only when the
   local player selects a unit.
-- [`STORY_UNIT_PROXIMITY`](/xml/story-events-and-rewards/#story_unit_proximity) without Param 1
+- [`STORY_UNIT_PROXIMITY`](/xml/story-events/STORY_UNIT_PROXIMITY/) without Param 1
   checks every unit of the local player. Units of other players never trigger it.
-- [`NEW_POWER_FOR_ALL`](/xml/story-events-and-rewards/#new_power_for_all) and
-  [`REMOVE_POWER_FROM_ALL`](/xml/story-events-and-rewards/#remove_power_from_all) change the local
+- [`NEW_POWER_FOR_ALL`](/xml/story-rewards/NEW_POWER_FOR_ALL/) and
+  [`REMOVE_POWER_FROM_ALL`](/xml/story-rewards/REMOVE_POWER_FROM_ALL/) change the local
   player's units only.
-- [`REVEAL_ALL_PLANETS`](/xml/story-events-and-rewards/#reveal_all_planets) reveals the map for the
+- [`REVEAL_ALL_PLANETS`](/xml/story-rewards/REVEAL_ALL_PLANETS/) reveals the map for the
   local player.
 
 ## Events That Share the Parameters of STORY_ENTER
 
-[`STORY_FLEET_BOUNCED`](/xml/story-events-and-rewards/#story_fleet_bounced),
-[`STORY_INVASION_BOUNCED`](/xml/story-events-and-rewards/#story_invasion_bounced),
-[`STORY_LAND_ON`](/xml/story-events-and-rewards/#story_land_on), and
-[`STORY_PLANET_DESTROYED`](/xml/story-events-and-rewards/#story_planet_destroyed) read their
-parameters the way [`STORY_ENTER`](/xml/story-events-and-rewards/#story_enter) does. Param 1 is the
+[`STORY_FLEET_BOUNCED`](/xml/story-events/STORY_FLEET_BOUNCED/),
+[`STORY_INVASION_BOUNCED`](/xml/story-events/STORY_INVASION_BOUNCED/),
+[`STORY_LAND_ON`](/xml/story-events/STORY_LAND_ON/), and
+[`STORY_PLANET_DESTROYED`](/xml/story-events/STORY_PLANET_DESTROYED/) read their
+parameters the way [`STORY_ENTER`](/xml/story-events/STORY_ENTER/) does. Param 1 is the
 planet, Param 2 the filter, Param 3 the unit types that must all arrive, Param 4 unit types already
 in orbit, and Params 5 to 7 the stealth, count, and raid switches. A planet name in Param 2 is read
 as a filter name, so with Param 1 empty such an event triggers for any planet.
 
 ## Generic Events
 
-[`STORY_GENERIC`](/xml/story-events-and-rewards/#story_generic) waits for a named interface or game
+[`STORY_GENERIC`](/xml/story-events/STORY_GENERIC/) waits for a named interface or game
 moment, such as `END_SETUP` at the end of a battle's setup phase or `CLOSE_STORY_DIALOG`. The
 names are the <Ref kind="xmlEnum" name="StoryGenericTriggerType" chip icon={false} /> values.
 
 - Param 1 can list several names, separated by spaces. Any one of them triggers the event.
 - The game compares the names case-insensitively.
 - The game raises these names by itself. A `STORY_GENERIC` event naming anything else triggers
-  only through the [`TRIGGER_EVENT`](/xml/story-events-and-rewards/#trigger_event) reward or from
+  only through the [`TRIGGER_EVENT`](/xml/story-rewards/TRIGGER_EVENT/) reward or from
   Lua.
-- The Continue button of the [`TUTORIAL_DIALOG`](/xml/story-events-and-rewards/#tutorial_dialog)
+- The Continue button of the [`TUTORIAL_DIALOG`](/xml/story-rewards/TUTORIAL_DIALOG/)
   reward raises `Continue_Tutorial`.
 
 ## Event Names to Check
@@ -201,10 +202,10 @@ Two event names you may meet in older scripts aren't in the game's event table, 
 easily taken for a reward:
 
 - The base destruction event is
-  [`STORY_DESTROY_BASE`](/xml/story-events-and-rewards/#story_destroy_base), not
+  [`STORY_DESTROY_BASE`](/xml/story-events/STORY_DESTROY_BASE/), not
   `STORY_BASE_DESTROYED`.
 - A lost tactical mission is
-  [`STORY_MISSION_LOST`](/xml/story-events-and-rewards/#story_mission_lost), not
+  [`STORY_MISSION_LOST`](/xml/story-events/STORY_MISSION_LOST/), not
   `STORY_MISSION_FAILED`.
-- [`STORY_OBJECTIVE_TIMEOUT`](/xml/story-events-and-rewards/#story_objective_timeout) is an event,
+- [`STORY_OBJECTIVE_TIMEOUT`](/xml/story-events/STORY_OBJECTIVE_TIMEOUT/) is an event,
   not a reward. The shipped game never uses it.

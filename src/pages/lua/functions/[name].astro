@@ -3,7 +3,6 @@ import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import { getCollection } from 'astro:content';
 import Datasheet from '../../../components/Datasheet.astro';
 import type { FactGroup } from '../../../components/FactsRail.astro';
-import HoverCard from '../../../components/HoverCard.astro';
 import LuaSignature from '../../../components/LuaSignature.astro';
 import ParamTable from '../../../components/ParamTable.astro';
 import Prose from '../../../components/Prose.astro';
@@ -53,11 +52,9 @@ const subtitle = t('site.subtitle.luaFunction', undefined, locals);
 ---
 <StarlightPage frontmatter={{ title, description, tableOfContents: false, head: [{ tag: 'title', content: searchTitle('luaFunction', { name: title }, locals) }] }}>
   <Datasheet rail={rail} title={title} subtitle={subtitle}>
-    <HoverCard>
-      <LuaSignature slot="header" fn={fn} index={index} />
-      <Prose lines={fn.doc} />
-      <ParamTable fn={fn} index={index} headingLevel={2} />
-    </HoverCard>
+    <LuaSignature fn={fn} index={index} block />
+    <Prose lines={fn.doc} />
+    <ParamTable fn={fn} index={index} headingLevel={2} />
     <SourceNote
       kind="schema"
       version={model.schemaTag}

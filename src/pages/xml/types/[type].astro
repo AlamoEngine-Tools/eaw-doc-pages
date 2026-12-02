@@ -15,6 +15,7 @@ import { pageLang, t } from '../../../lib/i18n';
 import { textLines } from '../../../lib/inline';
 import { pageDescription, searchTitle } from '../../../lib/page-meta';
 import { editorGroup, formatCount, sourceGroup } from '../../../lib/rail';
+import { storyTypesUsing } from '../../../lib/story-types';
 import { resolveText } from '../../../lib/text';
 import {
   baseName,
@@ -49,6 +50,9 @@ const kinds = kindsForType(model, name).map((k) => k.kind);
 const referencing = referencedBy(model.xml, name);
 const lua = luaFunctionsTargeting(model, 'XmlObject', name);
 const rules = diagnosticsForType(model, name);
+const story = storyTypesUsing(model, name);
+const storyCount = story.event.length + story.reward.length;
+const references = referencing.length + lua.length + storyCount;
 const text = resolveText(type.description, lang);
 
 const rail: FactGroup[] = [
@@ -57,7 +61,7 @@ const rail: FactGroup[] = [
     icon: 'symbol-class',
     rows: [
       { key: t('site.rail.tags', undefined, locals), value: formatCount(tags.length, lang) },
-      { key: t('site.rail.references', undefined, locals), value: formatCount(referencing.length + lua.length, lang) },
+      ...(references > 0 ? [{ key: t('site.rail.references', undefined, locals), value: formatCount(references, lang) }] : []),
     ],
   },
   editorGroup(rules, false, locals),
@@ -68,6 +72,7 @@ const headings = [
   kinds.length && { depth: 2, slug: 'kinds', text: t('site.heading.kinds', undefined, locals) },
   tags.length && { depth: 2, slug: 'tags', text: t('site.heading.tags', undefined, locals) },
   referencing.length && { depth: 2, slug: 'referenced-by', text: t('site.heading.referencedBy', undefined, locals) },
+  storyCount > 0 && { depth: 2, slug: 'story-references', text: t('site.heading.storyReferences', undefined, locals) },
   lua.length && { depth: 2, slug: 'lua-references', text: t('site.heading.luaReferences', undefined, locals) },
   rules.length && { depth: 2, slug: 'diagnostics', text: t('site.heading.diagnostics', undefined, locals) },
 ].filter((h) => !!h);
@@ -118,7 +123,7 @@ const description = pageDescription('type', { name, count: tags.length, descript
         </section>
       )
     }
-    <ReferencedBy tags={referencing} lua={lua} index={index} />
+    <ReferencedBy tags={referencing} lua={lua} story={story} index={index} />
     {
       rules.length > 0 && (
         <section>

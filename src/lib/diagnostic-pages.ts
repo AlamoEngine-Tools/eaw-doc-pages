@@ -1,6 +1,7 @@
 /** What `/eaw-edit/diagnostics/[id]` composes: its static paths (rules and groups) and a rule's facts rail. */
 import type { FactGroup } from '../components/FactsRail.astro';
-import { groupRules, matchElementToType, type DiagnosticRule } from '../loaders/sarif';
+import { groupRules, type DiagnosticRule } from '../loaders/sarif';
+import { groupWildcard } from '../model/refs';
 import { diagnosticGroupSlug, type SiteModel } from '../model/site-model';
 import { t } from './i18n';
 
@@ -22,20 +23,16 @@ export function diagnosticPaths(model: SiteModel): { params: { id: string }; pro
   ];
 }
 
-/** `Diagnostic`: Group, Level (when known), Rule (the validation id, when present), then Tag and Owner rows. */
-export function ruleRail(rule: DiagnosticRule, model: SiteModel, locals?: App.Locals): FactGroup {
-  const typeNames = model.xml.types.map((x) => x.typeName);
-  const owners = [...new Set(rule.elements.map((e) => matchElementToType(e, typeNames)).filter((x): x is string => !!x))];
+/** `Diagnostic`: Group (a chip to its page), Level (when known), Rule (the validation id, when present). */
+export function ruleRail(rule: DiagnosticRule, locals?: App.Locals): FactGroup {
   const level = rule.level && rule.level !== 'none' ? rule.level : undefined;
   return {
     title: t('site.rail.diagnostic', undefined, locals),
     icon: 'issues',
     rows: [
-      { key: t('site.rail.group', undefined, locals), value: groupName(rule, locals) },
+      { key: t('site.rail.group', undefined, locals), value: { kind: 'diagnostic', name: groupWildcard(rule.groupNumber), label: groupName(rule, locals) } },
       ...(level ? [{ key: t('site.rail.level', undefined, locals), value: t(`site.severity.${level}`, undefined, locals) }] : []),
       ...(rule.validationId ? [{ key: t('site.rail.rule', undefined, locals), value: rule.validationId }] : []),
-      ...rule.tags.map((tag) => ({ key: t('site.rail.tag', undefined, locals), value: { kind: 'xmlTag' as const, name: tag } })),
-      ...owners.map((name) => ({ key: t('site.rail.owner', undefined, locals), value: { kind: 'xmlType' as const, name } })),
     ],
   };
 }

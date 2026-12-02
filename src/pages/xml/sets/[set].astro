@@ -13,6 +13,7 @@ import { pageLang, t } from '../../../lib/i18n';
 import { textLines } from '../../../lib/inline';
 import { pageDescription, searchTitle } from '../../../lib/page-meta';
 import { formatCount, sourceGroup } from '../../../lib/rail';
+import { storyTypesUsing } from '../../../lib/story-types';
 import { resolveText } from '../../../lib/text';
 import { luaFunctionsTypedWith } from '../../../lib/xml-pages';
 import { tagsUsingSet } from '../../../loaders/xml';
@@ -33,6 +34,9 @@ const name = entry.name;
 const file = `hardcoded/${name}.yaml`;
 const tags = tagsUsingSet(model.xml, name);
 const lua = luaFunctionsTypedWith(model, name);
+const story = storyTypesUsing(model, name);
+const storyCount = story.event.length + story.reward.length;
+const references = tags.length + lua.length + storyCount;
 const text = resolveText(entry.description, lang);
 
 const rail: FactGroup[] = [
@@ -41,7 +45,7 @@ const rail: FactGroup[] = [
     icon: 'symbol-constant',
     rows: [
       { key: t('site.rail.values', undefined, locals), value: formatCount(entry.values.length, lang) },
-      { key: t('site.rail.references', undefined, locals), value: formatCount(tags.length + lua.length, lang) },
+      ...(references > 0 ? [{ key: t('site.rail.references', undefined, locals), value: formatCount(references, lang) }] : []),
     ],
   },
   sourceGroup(model.schemaTag, locals, [{ file }]),
@@ -50,6 +54,7 @@ const rail: FactGroup[] = [
 const headings = [
   entry.values.length && { depth: 2, slug: 'values', text: t('site.heading.values', undefined, locals) },
   tags.length && { depth: 2, slug: 'referenced-by', text: t('site.heading.referencedBy', undefined, locals) },
+  storyCount > 0 && { depth: 2, slug: 'story-references', text: t('site.heading.storyReferences', undefined, locals) },
   lua.length && { depth: 2, slug: 'lua-references', text: t('site.heading.luaReferences', undefined, locals) },
 ].filter((h) => !!h);
 const title = t('site.title.set', { name }, locals);
@@ -67,7 +72,7 @@ const description = pageDescription('set', { name, count: entry.values.length, d
         </section>
       )
     }
-    <ReferencedBy tags={tags} lua={lua} index={index} />
+    <ReferencedBy tags={tags} lua={lua} story={story} index={index} />
     <SourceNote kind="schema" version={model.schemaTag} href={schemaSourceUrl(model.schemaTag, file)} file={file} />
   </Datasheet>
 </StarlightPage>

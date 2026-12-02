@@ -44,6 +44,12 @@ export const REQUIRED = [
   '/eaw-edit/whats-new/',
   '/contributing/',
   '/xml/story-events-and-rewards/',
+  '/xml/story-events/STORY_FLAG/',
+  '/xml/story-events/STORY_FLAG/preview.json',
+  '/xml/story-rewards/LINK_TACTICAL/',
+  // One name that is both an event and a reward.
+  '/xml/story-events/STORY_OBJECTIVE_TIMEOUT/',
+  '/xml/story-rewards/STORY_OBJECTIVE_TIMEOUT/',
   '/xml/enums/StoryEventType/',
   '/xml/enums/StoryRewardType/',
   '/xml/story-mode/',
@@ -70,7 +76,7 @@ export const REQUIRED_TEXT = [
   { path: '/xml/kinds/Planet/', key: 'site.kind.predicateNote' },
   // The error page is the site's own datasheet, not Starlight's default page.
   { path: '/404.html', key: 'site.error.subtitle' },
-  // Story events and rewards is generated from the schema (cards), not the old hand-written page.
+  // Story events and rewards is generated from the schema, not the old hand-written page.
   { path: '/xml/story-events-and-rewards/', key: 'site.story.subtitle' },
 ];
 
@@ -88,7 +94,7 @@ export const REQUIRED_FRAGMENTS = [
 ];
 const CATALOGUE = JSON.parse(readFileSync(fileURLToPath(new URL('../src/content/i18n/en.json', import.meta.url)), 'utf8'));
 
-const CASE_DIRS = ['xml/tags', 'lua/classes', 'lua/functions'];
+const CASE_DIRS = ['xml/tags', 'xml/story-events', 'xml/story-rewards', 'lua/classes', 'lua/functions'];
 // `undefined` only counts when it is a whole text node (`<td>undefined</td>`):
 // documentation prose legitimately says "an undefined flag".
 const LEAK = /\bsite\.[a-z][A-Za-z0-9.]*|\bNaN\b|\[object Object\]/;

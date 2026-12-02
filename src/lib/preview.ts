@@ -6,7 +6,7 @@
 import type { DiagnosticRule } from '../loaders/sarif';
 import type { LuaClass, LuaFunction } from '../loaders/lua-types';
 import type { TagGroup } from '../loaders/xml';
-import type { EnumFile, KindEntry, SetFile, TypeEntry } from '../loaders/xml-types';
+import type { EnumFile, EnumValue, KindEntry, SetFile, TypeEntry } from '../loaders/xml-types';
 import { refTextKey } from '../model/refs';
 import {
   diagnosticUrl,
@@ -24,6 +24,7 @@ import { groupName } from './diagnostic-pages';
 import { t } from './i18n';
 import { classMembers, libraryContent, libraryRequires } from './lua-pages';
 import { formatCount } from './rail';
+import { paramLabel, positionedParams, storyLabel, storyTypeUrl } from './story-types';
 import { resolveText } from './text';
 import { tagsOfType } from './xml-pages';
 
@@ -36,6 +37,8 @@ export type PreviewEntities = {
   xmlEnum: EnumFile;
   xmlSet: SetFile;
   xmlKind: KindEntry;
+  storyEvent: EnumValue;
+  storyReward: EnumValue;
   luaFunction: LuaFunction;
   luaClass: LuaClass;
   /** A library by name. */
@@ -46,7 +49,7 @@ export type PreviewKind = keyof PreviewEntities;
 
 /** The reference kinds whose chips carry a preview (a Lua alias links to its set or enum page). */
 export const PREVIEW_KINDS: ReadonlySet<string> = new Set<string>([
-  'xmlTag', 'xmlType', 'xmlEnum', 'xmlSet', 'xmlKind', 'luaFunction', 'luaClass', 'luaAlias', 'luaLibrary', 'diagnostic',
+  'xmlTag', 'xmlType', 'xmlEnum', 'xmlSet', 'xmlKind', 'storyEvent', 'storyReward', 'luaFunction', 'luaClass', 'luaAlias', 'luaLibrary', 'diagnostic',
 ]);
 
 /** The preview's URL next to a page URL, or undefined for an anchor (no page of its own). */
@@ -142,6 +145,22 @@ export function previewFor<K extends PreviewKind>(
         ] as const
       ).flatMap(([key, items]) => (items && items.length > 0 ? [fact(key, items.join(list))] : []));
       return data(k.kind, kindUrl(k.kind), rows, l('site.subtitle.kind'), resolveText(k.description, lang));
+    }
+    case 'storyEvent':
+    case 'storyReward': {
+      const category = kind === 'storyEvent' ? 'event' : 'reward';
+      const v = entity as EnumValue;
+      // The story graph's node: the parameters in order, each with what its value names.
+      const params = positionedParams(v).map(({ param: p, position }) => {
+        const label = paramLabel(
+          { label: resolveText(p.label, lang), description: resolveText(p.description, lang), type: p.type },
+          l('site.story.param', { n: position + 1 }),
+        );
+        const textKey = refTextKey(p.referenceKind);
+        const value = p.enumName ?? p.referenceType ?? (textKey ? l(textKey) : p.type) ?? '';
+        return { key: label, value: p.optional ? l('site.story.optional', { value }) : value };
+      });
+      return data(v.name, storyTypeUrl(category, v.name), params, storyLabel(category, v.name) ?? l(`site.story.kind.${category}`), resolveText(v.description, lang));
     }
     case 'luaFunction': {
       const fn = entity as LuaFunction;
