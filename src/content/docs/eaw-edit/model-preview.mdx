@@ -21,7 +21,7 @@ from its XML.
   - Movable turrets
   - Firing arcs
   - Team colour
-- **Diagnostics**: group <Ref kind="diagnostic" name="aetswg-014-*" chip />, what assembling a
+- **Diagnostics**: group <Ref kind="diagnostic" name="aetswg-014-*" code />, what assembling a
   unit or reading a particle file found
 
 ### Lenses
@@ -52,18 +52,18 @@ from its XML.
 ### Sources and Tools
 
 - **Handoff**: *Open in AloViewer* and *Open in Particle Editor*,
-  through <Ref kind="editorSetting" name="aet-eaw-edit.tools.aloViewerExecutable" chip icon={false} />
-  and <Ref kind="editorSetting" name="aet-eaw-edit.tools.particleEditorExecutable" chip icon={false} />
+  through <Ref kind="editorSetting" name="aet-eaw-edit.tools.aloViewerExecutable" code />
+  and <Ref kind="editorSetting" name="aet-eaw-edit.tools.particleEditorExecutable" code />
   ([AloViewer](/tools/eaw/alo_viewer/), [Particle Editor](/tools/eaw/particle_editor/))
 - **Shaders**: <Ref kind="editorCommand" name="EaWEdit: Set Up Base Shader Sources" /> fetches
   Petroglyph's published shader sources into
-  <Ref kind="editorSetting" name="aet-eaw-edit.shaders.directory" chip icon={false} />. The
+  <Ref kind="editorSetting" name="aet-eaw-edit.shaders.directory" code />. The
   extension never redistributes them ([Downloads](/eaw-edit/downloads/))
 - **Game models**: from the game install, found in the Steam library or the Windows registry, or
-  set in <Ref kind="editorSetting" name="aet-eaw-edit.lsp.source.baseGameDirectory" chip icon={false} />
+  set in <Ref kind="editorSetting" name="aet-eaw-edit.lsp.source.baseGameDirectory" code />
   and, for Forces of
-  Corruption, <Ref kind="editorSetting" name="aet-eaw-edit.lsp.source.expansionDirectory" chip icon={false} />
+  Corruption, <Ref kind="editorSetting" name="aet-eaw-edit.lsp.source.expansionDirectory" code />
 - **Energy pool**: behind
-  <Ref kind="editorSetting" name="aet-eaw-edit.features.preview.energyPool" chip icon={false} />,
+  <Ref kind="editorSetting" name="aet-eaw-edit.features.preview.energyPool" code />,
   a development setting, off on purpose. The engine implements it, but the shipped game disables it
 - **Not covered**: sounds and animation SFX maps. AloViewer remains the tool for those

@@ -18,7 +18,7 @@ test('EditorFact joins ids and facts in the nominal form', async () => {
   expect(html).not.toContain('Checked by the editor');
 });
 
-test('EditorFact colours chips by rule level', async () => {
+test('EditorFact shows the severity icon of each rule', async () => {
   const html = await render(EditorFact, { facts: [], diagnosticIds: ['aetswg-003-0069'], levels: { 'aetswg-003-0069': 'error' }, index: fx.index });
-  expect(html).toContain('data-level="error"');
+  expect(html).toContain('data-icon-kind="error"');
 });

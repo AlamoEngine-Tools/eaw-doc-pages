@@ -24,10 +24,10 @@ test('an empty catalogue renders the Catalogue: none line and nothing else', asy
   expect(html).not.toContain('<table');
 });
 
-test('a group page is a rule table: id chip, short description else name', async () => {
+test('a group page is a rule table: id link, short description else name', async () => {
   const values = groupRules(fx.model.diagnostics).find((g) => g.group === 'Values')!;
   const html = await render(DiagnosticsBody, { group: values, index: fx.index });
-  expect(html).toMatch(/<a class="ref-chip" href="\/eaw-edit\/diagnostics\/aetswg-003-0069\/" data-kind="diagnostic"/);
+  expect(html).toMatch(/<a class="ref-name" href="\/eaw-edit\/diagnostics\/aetswg-003-0069\/" data-kind="diagnostic"/);
   expect(html).toContain('data-name="aetswg-003-0069"');
   expect(html).not.toContain('index-table--count');
   expect(html).toContain('>Value is out of range.<');

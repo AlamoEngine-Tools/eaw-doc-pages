@@ -66,7 +66,7 @@ const source = (p: { name: string }) => ({ file: fn.file, line: fn.line, context
                     ('schema' in target ? (
                       <SchemaTarget of={target.schema} index={index} source={source(p)} />
                     ) : 'enumName' in target ? (
-                      <Ref kind="xmlEnum" name={target.enumName} strict={false} chip source={source(p)} index={index} />
+                      <Ref kind="xmlEnum" name={target.enumName} strict={false} code source={source(p)} index={index} />
                     ) : (
                       <code>{target.text}</code>
                     ))}

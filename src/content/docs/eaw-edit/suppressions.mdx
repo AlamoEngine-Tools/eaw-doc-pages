@@ -17,7 +17,7 @@ a file, or the project.
 
 Every diagnostic carries a stable id of the form `aetswg-<group>-<number>`, shown in the Problems
 panel's Code column. The id holds the group in three digits and the rule within the group in
-four. The following example shows <Ref kind="diagnostic" name="aetswg-003-0069" chip />. Each rule
+four. The following example shows <Ref kind="diagnostic" name="aetswg-003-0069" code />. Each rule
 has a page under [Diagnostics](/eaw-edit/diagnostics/) at `/eaw-edit/diagnostics/<id>/`.
 
 <Diagnostic id="aetswg-003-0069" />
@@ -52,37 +52,37 @@ A directive takes several ids, comma-separated, and a note after `reason::`:
 ```
 
 `*` in place of the number silences a group, for example
-<Ref kind="diagnostic" name="aetswg-004-*" chip /> for every asset-file check:
+<Ref kind="diagnostic" name="aetswg-004-*" code /> for every asset-file check:
 
 | Group | Covers |
 |---|---|
-| <Ref kind="diagnostic" name="aetswg-001-*" chip icon={false} /> | References that don't resolve |
-| <Ref kind="diagnostic" name="aetswg-002-*" chip icon={false} /> | Enum values |
-| <Ref kind="diagnostic" name="aetswg-003-*" chip icon={false} /> | Value format: numbers, booleans, tuples, arity |
-| <Ref kind="diagnostic" name="aetswg-004-*" chip icon={false} /> | Asset files: models, textures, audio, maps |
-| <Ref kind="diagnostic" name="aetswg-005-*" chip icon={false} /> | Localisation keys |
-| <Ref kind="diagnostic" name="aetswg-006-*" chip icon={false} /> | Document structure |
-| <Ref kind="diagnostic" name="aetswg-007-*" chip icon={false} /> | Cross-tag rules within one object |
-| <Ref kind="diagnostic" name="aetswg-008-*" chip icon={false} /> | Variant inheritance |
-| <Ref kind="diagnostic" name="aetswg-009-*" chip icon={false} /> | Story and campaigns |
-| <Ref kind="diagnostic" name="aetswg-010-*" chip icon={false} /> | Symbols and layers: duplicates, shadowing |
-| <Ref kind="diagnostic" name="aetswg-011-*" chip icon={false} /> | Engine constraints |
-| <Ref kind="diagnostic" name="aetswg-012-*" chip icon={false} /> | Syntax errors, and XML files the game drops |
-| <Ref kind="diagnostic" name="aetswg-013-*" chip icon={false} /> | Suppression comments themselves |
-| <Ref kind="diagnostic" name="aetswg-014-*" chip icon={false} /> | Model preview: what assembling a unit or reading a particle file found |
-| <Ref kind="diagnostic" name="aetswg-015-*" chip icon={false} /> | XML strictness: XML the game reads that standard tools reject, or reads differently |
-| <Ref kind="diagnostic" name="aetswg-016-*" chip icon={false} /> | Lua analyzer: findings that hold for any Lua (unused or redefined locals, unreachable code, annotation errors) |
+| <Ref kind="diagnostic" name="aetswg-001-*" code /> | References that don't resolve |
+| <Ref kind="diagnostic" name="aetswg-002-*" code /> | Enum values |
+| <Ref kind="diagnostic" name="aetswg-003-*" code /> | Value format: numbers, booleans, tuples, arity |
+| <Ref kind="diagnostic" name="aetswg-004-*" code /> | Asset files: models, textures, audio, maps |
+| <Ref kind="diagnostic" name="aetswg-005-*" code /> | Localisation keys |
+| <Ref kind="diagnostic" name="aetswg-006-*" code /> | Document structure |
+| <Ref kind="diagnostic" name="aetswg-007-*" code /> | Cross-tag rules within one object |
+| <Ref kind="diagnostic" name="aetswg-008-*" code /> | Variant inheritance |
+| <Ref kind="diagnostic" name="aetswg-009-*" code /> | Story and campaigns |
+| <Ref kind="diagnostic" name="aetswg-010-*" code /> | Symbols and layers: duplicates, shadowing |
+| <Ref kind="diagnostic" name="aetswg-011-*" code /> | Engine constraints |
+| <Ref kind="diagnostic" name="aetswg-012-*" code /> | Syntax errors, and XML files the game drops |
+| <Ref kind="diagnostic" name="aetswg-013-*" code /> | Suppression comments themselves |
+| <Ref kind="diagnostic" name="aetswg-014-*" code /> | Model preview: what assembling a unit or reading a particle file found |
+| <Ref kind="diagnostic" name="aetswg-015-*" code /> | XML strictness: XML the game reads that standard tools reject, or reads differently |
+| <Ref kind="diagnostic" name="aetswg-016-*" code /> | Lua analyzer: findings that hold for any Lua (unused or redefined locals, unreachable code, annotation errors) |
 
-Groups classify the problem, not the language: <Ref kind="diagnostic" name="aetswg-001-*" chip />
+Groups classify the problem, not the language: <Ref kind="diagnostic" name="aetswg-001-*" code />
 covers XML and Lua alike.
 
 ### Invalid Directives
 
-- <Ref kind="diagnostic" name="aetswg-013-0001" chip />: an entry that isn't an id or wildcard
+- <Ref kind="diagnostic" name="aetswg-013-0001" code />: an entry that isn't an id or wildcard
   (a typo, or missing leading zeros: `aetswg-4-1` for `aetswg-004-0001`)
-- <Ref kind="diagnostic" name="aetswg-013-0002" chip />: a directive naming no diagnostic
+- <Ref kind="diagnostic" name="aetswg-013-0002" code />: a directive naming no diagnostic
 
 The server rejects only the bad entry, and the rest of the list applies. To silence these
-diagnostics, use <Ref kind="diagnostic" name="aetswg-013-*" chip />.
+diagnostics, use <Ref kind="diagnostic" name="aetswg-013-*" code />.
 
 <HoverPreview />

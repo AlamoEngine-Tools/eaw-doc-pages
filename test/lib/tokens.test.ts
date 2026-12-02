@@ -7,7 +7,7 @@ const css = () => readFile(join(import.meta.dirname, '..', '..', 'src', 'styles'
 test('tokens define both themes and the kind colours', async () => {
   const text = await css();
   expect(text).toContain(":root[data-theme='dark']");
-  for (const k of ['type', 'enum', 'set', 'kind', 'story', 'lua', 'warning', 'error', 'tag']) expect(text).toContain(`--kind-${k}:`);
+  for (const k of ['type', 'enum', 'set', 'story', 'lua', 'warning', 'error', 'tag']) expect(text).toContain(`--kind-${k}:`);
   expect(text).toContain('--sl-font:');
   expect(text).toContain('--sl-font-mono:');
 });
@@ -39,7 +39,7 @@ const contrast = (a: number[], b: number[]) => {
   return (hi + 0.05) / (lo + 0.05);
 };
 
-test('the story swatch keeps 3:1 against the panel in both themes', async () => {
+test('the story icon colour keeps 3:1 against the panel in both themes', async () => {
   const text = (await css()).replaceAll('\r\n', '\n');
   for (const selector of [":root[data-theme='light']", ":root[data-theme='dark']"]) {
     const tokens = themeTokens(text, selector);

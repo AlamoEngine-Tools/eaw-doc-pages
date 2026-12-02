@@ -17,7 +17,7 @@ test('an index sheet shows the filter with its count, no rail, one sorted table 
   expect(html.match(/<table/g)).toHaveLength(1);
   expect(html).toContain('>Dirty_Floor<');
   expect(html).not.toContain('section-heading');
-  expect(html).not.toContain('chip-list');
+  expect(html).not.toContain('ref-list');
   expect(html).toContain('Source: eaw-schema v2.3.1');
 });
 
@@ -41,10 +41,10 @@ test('luaIndexRows: functions carry their doc summary, classes their member coun
   for (const c of luaIndexRows(fx.model, 'classes')) expect(typeof c.count).toBe('number');
 });
 
-test('index chips carry no inline icons', async () => {
+test('index names carry no inline icons', async () => {
   const rows = luaIndexRows(fx.model, 'functions');
   const html = await render(IndexSheet, { title: 'Lua functions', rows, schemaTag: 'v2.3.1', index: fx.index });
-  const chips = html.match(/<a class="ref-chip"[\s\S]*?<\/a>/g) ?? [];
-  expect(chips.length).toBeGreaterThan(0);
-  for (const chip of chips) expect(chip).not.toContain('<svg');
+  const names = html.match(/<a class="ref-name"[\s\S]*?<\/a>/g) ?? [];
+  expect(names.length).toBeGreaterThan(0);
+  for (const name of names) expect(name).not.toContain('<svg');
 });

@@ -36,11 +36,11 @@ test('rows by position with the tag, label, value, requirement and description',
   expect(html).toContain('>Event_Param2</code>');
   expect(html).toContain('href="/xml/types/Planet/"');
   expect(html).toContain('href="/xml/enums/StoryEventFilter/"');
-  // A list shape is shown beside its chip; a plain reference shape is not.
+  // A list shape is shown beside its link; a plain reference shape is not.
   expect(html).toContain('>NameReferenceList</code>');
   expect(html).not.toContain('>DynamicEnumValue</code>');
-  // A target with no page is a plain word: no chip, no "Type:" title.
-  expect(html).not.toContain('ref-chip--unresolved');
+  // A target with no page is a plain word: no link, no "Type:" title.
+  expect(html).not.toContain('ref-name--unresolved');
   expect(html).toContain('>NoSuchType</span>');
   expect(html.match(/<td[^>]*>no<\/td>/g)).toHaveLength(2);
   expect(html.match(/<td[^>]*>yes<\/td>/g)).toHaveLength(2);

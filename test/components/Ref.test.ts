@@ -51,51 +51,49 @@ test('strict Ref throws with the source file', async () => {
   await expect(render({ kind: 'xmlType', name: 'Nope', source: { file: 'x.mdx', context: '' } })).rejects.toThrow('x.mdx');
 });
 
-test('Ref chip form carries data-kind, icon and label', async () => {
-  const html = await render({ kind: 'xmlEnum', name: 'AbilityFlagType', chip: true });
+test('the code form carries data-kind, icon and label', async () => {
+  const html = await render({ kind: 'xmlEnum', name: 'AbilityFlagType', code: true, icon: true });
   expect(html).toContain('href="/xml/enums/AbilityFlagType/"');
   expect(html).toContain('data-kind="xmlEnum"');
-  expect(html).toContain('ref-chip');
+  expect(html).toContain('ref-name');
   expect(html).toContain('<svg');
   expect(html).toContain('aria-label="Enum"');
   expect(html).toContain('>AbilityFlagType<');
 });
 
-test('Ref chip for an error-level diagnostic carries data-level="error"', async () => {
-  const html = await render({ kind: 'diagnostic', name: 'aetswg-003-0069', chip: true, level: 'error' });
+test('a diagnostic with a level shows its severity icon', async () => {
+  const html = await render({ kind: 'diagnostic', name: 'aetswg-003-0069', code: true, icon: true, level: 'error' });
   expect(html).toContain('data-kind="diagnostic"');
-  expect(html).toContain('data-level="error"');
   expect(html).toContain('data-icon-kind="error"');
   expect(html).toContain('aria-label="Error"');
 });
 
-test('a diagnostic chip without level keeps the warning default', async () => {
-  const html = await render({ kind: 'diagnostic', name: 'aetswg-003-0069', chip: true });
-  expect(html).not.toContain('data-level');
+test('a diagnostic without a level shows the kind icon', async () => {
+  const html = await render({ kind: 'diagnostic', name: 'aetswg-003-0069', code: true, icon: true });
   expect(html).toContain('data-icon-kind="diagnostic"');
 });
 
-test('unresolved lenient chip renders text, no link', async () => {
-  const html = await render({ kind: 'xmlType', name: 'Nope', strict: false, chip: true });
-  expect(html).toContain('ref-chip');
+test('an unresolved lenient name renders text, no link', async () => {
+  const html = await render({ kind: 'xmlType', name: 'Nope', strict: false, code: true });
+  expect(html).toContain('ref-name');
   expect(html).toContain('>Nope<');
   expect(html).not.toContain('href');
 });
 
-test('a tag chip carries its preview URL and a kind-and-name title', async () => {
-  const html = await render({ kind: 'xmlTag', name: 'Owner_Faction', chip: true });
+test('a tag name carries its preview URL and a kind-and-name title', async () => {
+  const html = await render({ kind: 'xmlTag', name: 'Owner_Faction', code: true });
   expect(html).toContain('data-preview="/xml/tags/Owner_Faction/preview.json"');
   expect(html).toContain('title="Tag: Owner_Faction"');
 });
 
-test('a chip of a kind without a preview endpoint has no data-preview', async () => {
-  const html = await render({ kind: 'xmlFile', name: 'data/xml/factionfiles.xml', chip: true });
+test('a name of a kind without a preview endpoint has no data-preview', async () => {
+  const html = await render({ kind: 'xmlFile', name: 'data/xml/factionfiles.xml', code: true });
   expect(html).toContain('href="/xml/files/#data-xml-factionfiles-xml"');
   expect(html).not.toContain('data-preview');
 });
 
-test('an unresolved chip and a plain link have no data-preview', async () => {
-  expect(await render({ kind: 'xmlType', name: 'Nope', strict: false, chip: true })).not.toContain('data-preview');
+test('an unresolved name and a plain link have no data-preview', async () => {
+  expect(await render({ kind: 'xmlType', name: 'Nope', strict: false, code: true })).not.toContain('data-preview');
   expect(await render({ kind: 'xmlType', name: 'Faction' })).not.toContain('data-preview');
 });
 
@@ -106,9 +104,9 @@ test('lenient Ref renders the name as text', async () => {
   expect(html).not.toContain('href');
 });
 
-test('a chip with icon off keeps swatch, data-kind and title but renders no svg', async () => {
-  const html = await render({ kind: 'xmlEnum', name: 'AbilityFlagType', chip: true, icon: false });
-  expect(html).toContain('ref-chip__swatch');
+test('without icon the code form keeps data-kind and title and renders no svg', async () => {
+  const html = await render({ kind: 'xmlEnum', name: 'AbilityFlagType', code: true });
+  expect(html).not.toContain('swatch');
   expect(html).toContain('data-kind="xmlEnum"');
   expect(html).not.toContain('<svg');
   expect(html).toContain('title="Enum: AbilityFlagType"');

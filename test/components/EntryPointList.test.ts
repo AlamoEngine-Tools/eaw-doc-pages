@@ -11,7 +11,7 @@ const entries = [
   { name: 'main', caller: 'engine' as const, kinds: ['object', 'story'], description: 'The script thread.' },
 ];
 
-test('entry points group by caller with the engine first and show kinds, library chips and description', async () => {
+test('entry points group by caller with the engine first and show kinds, library links and description', async () => {
   const html = await render(EntryPointList, { entries, index: fx.index });
   expect(html.indexOf('data-caller="engine"')).toBeGreaterThan(-1);
   expect(html.indexOf('data-caller="engine"')).toBeLessThan(html.indexOf('data-caller="library"'));

@@ -1,5 +1,5 @@
 ---
-/** A type's tag table: Tag (link), Value, Target, Repeats, Notes (count as a badge). Its chips carry no kind icon. */
+/** A type's tag table: Tag (link), Value, Target, Repeats, Notes (count as a badge). */
 import type { TagEntry } from '../loaders/xml-types';
 import { t } from '../lib/i18n';
 import type { RefIndex } from '../model/refs';
@@ -35,9 +35,9 @@ const rows = tags.map((tag) => ({
     {
       rows.map(({ tag, notes, source }) => (
         <tr>
-          <td class="mono"><Ref kind="xmlTag" name={tag.tag} strict={false} chip icon={false} source={source} index={index} /></td>
+          <td class="mono"><Ref kind="xmlTag" name={tag.tag} strict={false} code source={source} index={index} /></td>
           <td class="mono">{tag.type}</td>
-          <td>{tag.referenceKind && <SchemaTarget of={tag} index={index} source={source} icon={false} />}</td>
+          <td>{tag.referenceKind && <SchemaTarget of={tag} index={index} source={source} />}</td>
           <td>{tag.multipleAllowed && yes}</td>
           <td>
             {notes > 0 && (
@@ -86,9 +86,9 @@ const rows = tags.map((tag) => ({
     min-width: 1.5em;
     padding: 0 0.4em;
     border: 1px solid var(--line-strong);
-    border-radius: var(--radius-chip);
+    border-radius: var(--radius-pill);
     color: var(--muted);
-    font-size: var(--text-chip);
+    font-size: var(--text-badge);
     text-align: center;
   }
 </style>

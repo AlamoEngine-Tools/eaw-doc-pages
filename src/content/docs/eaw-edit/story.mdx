@@ -8,14 +8,14 @@ import Ref from '../../../components/Ref.astro';
 import HoverPreview from '../../../components/HoverPreview.astro';
 
 The extension follows campaigns
-from <Ref kind="xmlFile" name="data/xml/campaignfiles.xml" label="CampaignFiles.xml" chip icon={false} />
+from <Ref kind="xmlFile" name="data/xml/campaignfiles.xml" label="CampaignFiles.xml" code />
 through the plot manifests to the `Story_*.xml` thread files, and understands them as one graph.
 
 ## Reference
 
 Edit and Simulation modes are experimental, each behind its own setting:
-<Ref kind="editorSetting" name="aet-eaw-edit.experimental.storyEditing" chip icon={false} /> and
-<Ref kind="editorSetting" name="aet-eaw-edit.experimental.storySimulator" chip icon={false} />.
+<Ref kind="editorSetting" name="aet-eaw-edit.experimental.storyEditing" code /> and
+<Ref kind="editorSetting" name="aet-eaw-edit.experimental.storySimulator" code />.
 For the events and rewards, see [Story events and rewards](/xml/story-events-and-rewards/).
 
 ### Campaign Editor View
@@ -64,7 +64,7 @@ the battles after their faction.
 
 ### Edit Mode
 
-Setting: <Ref kind="editorSetting" name="aet-eaw-edit.experimental.storyEditing" chip icon={false} />.
+Setting: <Ref kind="editorSetting" name="aet-eaw-edit.experimental.storyEditing" code />.
 
 - Drag a prerequisite between events
 - Drop event and reward types from the palette
@@ -74,7 +74,7 @@ Setting: <Ref kind="editorSetting" name="aet-eaw-edit.experimental.storyEditing"
 
 ### Simulation Mode
 
-Setting: <Ref kind="editorSetting" name="aet-eaw-edit.experimental.storySimulator" chip icon={false} />.
+Setting: <Ref kind="editorSetting" name="aet-eaw-edit.experimental.storySimulator" code />.
 
 - **Clock**: the campaign runs forward in 1 s ticks and follows the engine's own event rules.
   These cover push-based arming, campaign-wide trigger rewards, resets, disables, timers from
@@ -115,9 +115,9 @@ Setting: <Ref kind="editorSetting" name="aet-eaw-edit.experimental.storySimulato
     raise, not a decision.
   - A loss that links the same mission again is a new attempt.
 - **Campaign scripts** run as their
-  <Ref kind="luaLibrary" name="PGStateMachine" chip icon={false} />: a fired event enters the
+  <Ref kind="luaLibrary" name="PGStateMachine" code />: a fired event enters the
   state, and its `OnEnter` thread sleeps and sends
-  <Ref kind="luaFunction" name="Story_Event" chip icon={false} /> ids back into the graph, drawn
+  <Ref kind="luaFunction" name="Story_Event" code /> ids back into the graph, drawn
   as state nodes and links
 - **Dock**:
   - Header: the tick and what stopped the clock
@@ -142,7 +142,7 @@ Setting: <Ref kind="editorSetting" name="aet-eaw-edit.experimental.storySimulato
 
 ### Campaign Diagnostics
 
-Group <Ref kind="diagnostic" name="aetswg-009-*" chip />.
+Group <Ref kind="diagnostic" name="aetswg-009-*" code />.
 
 - Dangling or cyclic prerequisites
 - Duplicate event names

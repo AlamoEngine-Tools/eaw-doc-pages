@@ -1,6 +1,6 @@
 ---
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
-import ChipList from '../../../components/ChipList.astro';
+import RefList from '../../../components/RefList.astro';
 import Datasheet from '../../../components/Datasheet.astro';
 import SectionHeading from '../../../components/SectionHeading.astro';
 import SourceNote from '../../../components/SourceNote.astro';
@@ -36,7 +36,7 @@ const rail = [
       sections.filter((s) => s.total > 0).map((s) => (
         <section>
           <SectionHeading level={2} icon="symbol-method" label={t(`site.engine.${s.list}`, undefined, locals)} id={s.list} />
-          <ChipList kind={s.kind} names={s.names} index={index} />
+          <RefList kind={s.kind} names={s.names} index={index} />
           <p><a href={s.href}>{t(`site.engine.all.${s.list}`, undefined, locals)}</a></p>
         </section>
       ))

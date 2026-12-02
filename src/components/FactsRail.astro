@@ -1,7 +1,7 @@
 ---
 /**
  * The datasheet's facts rail: groups of key/value rows (muted key, right-aligned value, dotted
- * hairline between rows). A value is text or a reference, rendered as a lenient chip.
+ * hairline between rows). A value is text or a reference, rendered as a lenient link with its kind icon.
  */
 import Codicon from './Codicon.astro';
 import type { CodiconName } from '../lib/codicons';
@@ -31,7 +31,7 @@ const shown = groups.filter((g) => g.rows.length > 0);
             {g.rows.map((r) => (
               <div class="facts-rail__row">
                 <dt>{r.key}</dt>
-                <dd>{typeof r.value === 'string' ? r.value : <Ref kind={r.value.kind} name={r.value.name} label={r.value.label} level={r.value.level} strict={false} chip index={index} />}</dd>
+                <dd>{typeof r.value === 'string' ? r.value : <Ref kind={r.value.kind} name={r.value.name} label={r.value.label} level={r.value.level} strict={false} code icon index={index} />}</dd>
               </div>
             ))}
           </dl>

@@ -1,7 +1,7 @@
 ---
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import { getCollection } from 'astro:content';
-import ChipList from '../../../components/ChipList.astro';
+import RefList from '../../../components/RefList.astro';
 import Datasheet from '../../../components/Datasheet.astro';
 import type { FactGroup } from '../../../components/FactsRail.astro';
 import Notes from '../../../components/Notes.astro';
@@ -88,7 +88,7 @@ const description = pageDescription('type', { name, count: tags.length, descript
             <>
               {t('site.type.nameTag', undefined, locals)}
               {pair}
-              <Ref kind="xmlTag" name={type.nameTag} strict={false} chip index={index} />
+              <Ref kind="xmlTag" name={type.nameTag} strict={false} code index={index} />
             </>
           ) : (
             t('site.type.singleton', undefined, locals)
@@ -100,7 +100,7 @@ const description = pageDescription('type', { name, count: tags.length, descript
           <li>
             {t('site.type.registry', undefined, locals)}
             {pair}
-            <Ref kind="xmlFile" name={m.path} label={baseName(m.path)} strict={false} chip index={index} />
+            <Ref kind="xmlFile" name={m.path} label={baseName(m.path)} strict={false} code index={index} />
             {m.duplicateNames && <>{sep}{t('site.type.duplicates', { mode: m.duplicateNames }, locals)}</>}
           </li>
         ))
@@ -111,7 +111,7 @@ const description = pageDescription('type', { name, count: tags.length, descript
       kinds.length > 0 && (
         <section>
           <SectionHeading level={2} icon="symbol-namespace" label={t('site.heading.kinds', undefined, locals)} id="kinds" />
-          <ChipList kind="xmlKind" names={kinds} index={index} />
+          <RefList kind="xmlKind" names={kinds} index={index} />
         </section>
       )
     }
@@ -128,7 +128,7 @@ const description = pageDescription('type', { name, count: tags.length, descript
       rules.length > 0 && (
         <section>
           <SectionHeading level={2} icon="issues" label={t('site.heading.diagnostics', undefined, locals)} id="diagnostics" />
-          <ChipList kind="diagnostic" names={rules.map((d) => d.id)} levels={Object.fromEntries(rules.map((d) => [d.id, d.level]))} index={index} />
+          <RefList kind="diagnostic" names={rules.map((d) => d.id)} levels={Object.fromEntries(rules.map((d) => [d.id, d.level]))} index={index} />
         </section>
       )
     }

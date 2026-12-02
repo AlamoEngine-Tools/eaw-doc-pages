@@ -85,12 +85,12 @@ header.header {
 
 /* Prose in `.sl-markdown-content` (hand-written pages and the upstream Markdown rendered into
    generated pages: release notes, setting and enum descriptions): an identifier in inline code or
-   a chip never breaks inside the word (density); the line breaks around it. One longer than the
+   a reference never breaks inside the word (density); the line breaks around it. One longer than the
    column (a setting id at phone width) scrolls inside its own box rather than widening the page;
    a table scrolls in its container. Block code (`pre code`) is never matched: it keeps
    `white-space: pre` and scrolls in its `pre`, below. */
 .sl-markdown-content :is(p, li, td, th) code:not(pre code),
-.sl-markdown-content :is(p, li, td, th) .ref-chip {
+.sl-markdown-content :is(p, li, td, th) .ref-name {
   white-space: nowrap;
   overflow-wrap: normal;
   max-width: 100%;
@@ -100,9 +100,18 @@ header.header {
   overflow-x: auto;
   vertical-align: bottom;
 }
-.sl-markdown-content :is(p, li) .ref-chip {
-  overflow-x: auto;
-  vertical-align: bottom;
+/* Inline, so punctuation stays with the name; its own box only where a long id can outgrow the column. */
+@media (max-width: 40rem) {
+  .sl-markdown-content :is(p, li) .ref-name {
+    display: inline-block;
+    overflow-x: auto;
+    vertical-align: bottom;
+  }
+}
+/* A column, list, or rail of names needs no underline to read as links; running text keeps it. */
+:is(table, dl, .ref-list) a.ref-name:not(:hover),
+.index-table tbody th a:not(:hover) {
+  text-decoration: none;
 }
 /* A plain `pre` (rendered upstream Markdown; Expressive Code blocks have their own frame) scrolls
    inside itself instead of widening the page. */

@@ -32,7 +32,6 @@
 
   /* Kind colours, light: VS Code's symbol icon colours (class, enum, constant, method, field) */
   --kind-type: #d67e00;
-  --kind-kind: #d67e00;
   --kind-enum: #d67e00;
   --kind-set: #007acc;
   --kind-lua: #652d90;
@@ -99,7 +98,6 @@
 
   /* Kind colours, dark: VS Code's symbol icon colours (class, enum, constant, method, field) */
   --kind-type: #ee9d28;
-  --kind-kind: #ee9d28;
   --kind-enum: #ee9d28;
   --kind-set: #75beff;
   --kind-lua: #b180d7;
@@ -145,9 +143,8 @@
 
   /* Geometry */
   --radius-card: 4px;
-  --radius-chip: 999px;
-  --swatch: 7px;
-  --text-chip: 0.75rem;
+  --radius-pill: 999px;
+  --text-badge: 0.75rem;
   --text-group: var(--sl-text-sm);
 }
 

@@ -17,10 +17,10 @@ test('rows are sorted by code point: Width before width, Texture_Name before Zoo
   expect([...order].sort((a, b) => a - b)).toEqual(order);
 });
 
-test('the Name cell is a chip link with kind and preview; the description is its first sentence', async () => {
+test('the Name cell is a link with kind and preview; the description is its first sentence', async () => {
   const rows = [{ name: 'Faction', kind: 'xmlType' as const, description: 'A playable side. It owns units.' }];
   const html = await render(IndexTable, { rows, index: fx.index });
-  expect(html).toMatch(/<a class="ref-chip" href="\/xml\/types\/Faction\/" data-kind="xmlType"[^>]*data-preview="\/xml\/types\/Faction\/preview.json"/);
+  expect(html).toMatch(/<a class="ref-name" href="\/xml\/types\/Faction\/" data-kind="xmlType"[^>]*data-preview="\/xml\/types\/Faction\/preview.json"/);
   expect(html).not.toContain('<svg');
   expect(html).toContain('A playable side.');
   expect(html).not.toContain('It owns units.');

@@ -31,7 +31,7 @@ const lists = [
           <dd>
             <ul>
               {l.items.map((item) => (
-                <li>{l.tags ? <Ref kind="xmlTag" name={item} strict={false} chip index={index} /> : <code>{item}</code>}</li>
+                <li>{l.tags ? <Ref kind="xmlTag" name={item} strict={false} code index={index} /> : <code>{item}</code>}</li>
               ))}
             </ul>
           </dd>
@@ -57,7 +57,7 @@ const lists = [
   ul {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.35rem;
+    gap: 0.2rem 1.1rem;
     margin: 0;
     padding: 0;
     list-style: none;

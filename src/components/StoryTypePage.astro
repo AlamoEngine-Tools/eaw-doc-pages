@@ -14,7 +14,7 @@ import { STORY_CATEGORIES, STORY_ENUMS, STORY_REF_KIND, storyFamily, storyLabel,
 import { resolveText } from '../lib/text';
 import { getRefIndex, getSiteModel } from '../model/build-context';
 import { schemaSourceUrl } from '../model/site-model';
-import ChipList from './ChipList.astro';
+import RefList from './RefList.astro';
 import Datasheet from './Datasheet.astro';
 import type { FactGroup } from './FactsRail.astro';
 import Notes from './Notes.astro';
@@ -91,7 +91,7 @@ const seoTitle = searchTitle(category === 'event' ? 'storyEvent' : 'storyReward'
         <section>
           <SectionHeading level={2} icon="references" label={t('site.story.related', undefined, locals)} id="related" />
           <p class="story-related">{family?.description}</p>
-          {related.map((c) => <ChipList kind={STORY_REF_KIND[c]} names={siblings[c]} index={index} />)}
+          {related.map((c) => <RefList kind={STORY_REF_KIND[c]} names={siblings[c]} index={index} />)}
         </section>
       )
     }

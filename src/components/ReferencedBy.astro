@@ -9,7 +9,7 @@ import { STORY_CATEGORIES, STORY_REF_KIND, type StoryCategory } from '../lib/sto
 import { groupByOwner } from '../lib/xml-pages';
 import type { TagRef } from '../loaders/xml';
 import type { RefIndex } from '../model/refs';
-import ChipList from './ChipList.astro';
+import RefList from './RefList.astro';
 import Ref from './Ref.astro';
 import SectionHeading from './SectionHeading.astro';
 
@@ -34,10 +34,10 @@ const storyGroups = STORY_CATEGORIES.filter((c) => (story?.[c].length ?? 0) > 0)
         {owners.map((o) => (
           <div class="referenced-by__owner">
             <dt>
-              <Ref kind="xmlType" name={o.typeName} strict={false} chip index={index} />
+              <Ref kind="xmlType" name={o.typeName} strict={false} code index={index} />
             </dt>
             <dd>
-              <ChipList kind="xmlTag" names={o.tags} index={index} />
+              <RefList kind="xmlTag" names={o.tags} index={index} />
             </dd>
           </div>
         ))}
@@ -49,7 +49,7 @@ const storyGroups = STORY_CATEGORIES.filter((c) => (story?.[c].length ?? 0) > 0)
   story && storyGroups.length > 0 && (
     <section class="story-references">
       <SectionHeading level={2} icon="rocket" label={t('site.heading.storyReferences', undefined, locals)} id="story-references" />
-      {storyGroups.map((c) => <ChipList kind={STORY_REF_KIND[c]} names={story[c]} index={index} />)}
+      {storyGroups.map((c) => <RefList kind={STORY_REF_KIND[c]} names={story[c]} index={index} />)}
     </section>
   )
 }
@@ -57,7 +57,7 @@ const storyGroups = STORY_CATEGORIES.filter((c) => (story?.[c].length ?? 0) > 0)
   lua.length > 0 && (
     <section class="lua-references">
       <SectionHeading level={2} icon="symbol-method" label={t('site.heading.luaReferences', undefined, locals)} id="lua-references" />
-      <ChipList kind="luaFunction" names={lua} index={index} />
+      <RefList kind="luaFunction" names={lua} index={index} />
     </section>
   )
 }
@@ -78,7 +78,7 @@ const storyGroups = STORY_CATEGORIES.filter((c) => (story?.[c].length ?? 0) > 0)
   dd {
     margin: 0;
   }
-  dd :global(.chip-list) {
+  dd :global(.ref-list) {
     margin: 0;
   }
   @media (max-width: 40rem) {

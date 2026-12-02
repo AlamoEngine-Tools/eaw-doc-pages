@@ -23,7 +23,7 @@ export function diagnosticPaths(model: SiteModel): { params: { id: string }; pro
   ];
 }
 
-/** `Diagnostic`: Group (a chip to its page), Level (when known), Rule (the validation id, when present). */
+/** `Diagnostic`: Group (a link to its page), Level (when known), Rule (the validation id, when present). */
 export function ruleRail(rule: DiagnosticRule, locals?: App.Locals): FactGroup {
   const level = rule.level && rule.level !== 'none' ? rule.level : undefined;
   return {

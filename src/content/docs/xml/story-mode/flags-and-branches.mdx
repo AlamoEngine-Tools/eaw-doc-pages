@@ -26,14 +26,14 @@ The rules for flags:
   the 31st character are the same flag.
 - Create a flag with `SET_FLAG` before you increment it. The game reports `INCREMENT_FLAG` on a
   flag that doesn't exist as an error.
-- Lua's <Ref kind="luaFunction" name="Check_Story_Flag" chip icon={false} /> doesn't see these
+- Lua's <Ref kind="luaFunction" name="Check_Story_Flag" code /> doesn't see these
   flags. It reads the separate triggers that
   [`TRIGGER_AI`](/xml/story-rewards/TRIGGER_AI/) sets; see [Lua and multiplayer](/xml/story-mode/lua-and-multiplayer/#ai-story-triggers).
 
 ### Comparing a Flag
 
 `STORY_FLAG` takes the flag name in Param 1, the number in Param 2, and the comparison in Param 3,
-one of the <Ref kind="xmlEnum" name="StoryFlagCompareMethod" chip icon={false} /> values:
+one of the <Ref kind="xmlEnum" name="StoryFlagCompareMethod" code /> values:
 
 - An empty comparison means `EQUAL_TO`.
 - `NOT_EQUAL_TO` is accepted but never triggers the event.

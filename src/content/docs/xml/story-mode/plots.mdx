@@ -10,7 +10,7 @@ manifest names the plots, the files that hold the events.
 
 ## From the Campaign to the Manifest
 
-A <Ref kind="xmlType" name="Campaign" chip icon={false} /> names the manifest of each playable
+A <Ref kind="xmlType" name="Campaign" code /> names the manifest of each playable
 faction in a story tag:
 
 | Tag | Value |
@@ -72,14 +72,14 @@ don't respond to the game until an event in an active plot activates it with the
 file name without its extension.
 
 Use suspended plots for story arcs that start later, so that their events can't trigger early.
-From Lua, <Ref kind="luaFunction" name="Get_Story_Plot" chip icon={false} /> returns a plot as a
-<Ref kind="luaClass" name="StoryPlot" chip icon={false} />, which can activate, suspend, and reset
+From Lua, <Ref kind="luaFunction" name="Get_Story_Plot" code /> returns a plot as a
+<Ref kind="luaClass" name="StoryPlot" code />, which can activate, suspend, and reset
 it.
 
 ## The Plot File
 
 A plot's root element is `Story`, and each `Event` element in it is one event of the
-<Ref kind="xmlType" name="StoryParser" chip icon={false} /> type:
+<Ref kind="xmlType" name="StoryParser" code /> type:
 
 ```xml
 <Story>
@@ -117,4 +117,4 @@ loads the battle's script and plot:
 
 Empire at War Edit follows a campaign through its manifests to the plot files and reports
 problems such as duplicate event names and suspended plots that no event activates:
-<Ref kind="diagnostic" name="aetswg-009-*" chip />.
+<Ref kind="diagnostic" name="aetswg-009-*" code />.

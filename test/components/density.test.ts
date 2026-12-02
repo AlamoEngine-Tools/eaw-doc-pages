@@ -15,17 +15,17 @@ const source = (name: string) => readFileSync(join(import.meta.dirname, '..', '.
 const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const rule = (css: string, selector: string) => new RegExp(`(?:^|\\n)\\s*${escape(selector)}\\s*\\{([^}]*)\\}`).exec(css)?.[1] ?? '';
 
-test('a Ref chip carries the class and the style keeps the identifier whole', async () => {
-  const html = await render(Ref, { kind: 'xmlEnum', name: 'AbilityFlagType', chip: true, index: fx.index });
-  expect(html).toContain('class="ref-chip"');
-  const block = rule(source('Ref.astro'), '.ref-chip');
+test('a Ref name carries the class and the style keeps the identifier whole', async () => {
+  const html = await render(Ref, { kind: 'xmlEnum', name: 'AbilityFlagType', code: true, index: fx.index });
+  expect(html).toContain('class="ref-name"');
+  const block = rule(source('Ref.astro'), '.ref-name');
   expect(block).toContain('white-space: nowrap');
 });
 
-test('an IndexTable name cell holds the chip and its rule is nowrap', async () => {
+test('an IndexTable name cell holds the link and its rule is nowrap', async () => {
   const rows = [{ name: 'Faction', kind: 'xmlType' as const, description: 'A side.' }];
   const html = await render(IndexTable, { rows, index: fx.index });
-  expect(html).toMatch(/<th scope="row">\s*<a class="ref-chip"/);
+  expect(html).toMatch(/<th scope="row">\s*<a class="ref-name"/);
   const block = rule(source('IndexTable.astro'), '.index-table tbody th');
   expect(block).toContain('white-space: nowrap');
   expect(block).toContain('overflow-wrap: normal');

@@ -1,5 +1,5 @@
 /**
- * The chip hover preview: the target's hover card as plain data, written next to each page as
+ * The hover preview of a reference: the target's hover card as plain data, written next to each page as
  * `preview.json` and rendered by `src/scripts/hover-preview.ts`. Every string is localised here,
  * at build time; the client script only sets text.
  */
@@ -47,7 +47,7 @@ export type PreviewEntities = {
 };
 export type PreviewKind = keyof PreviewEntities;
 
-/** The reference kinds whose chips carry a preview (a Lua alias links to its set or enum page). */
+/** The reference kinds whose links carry a preview (a Lua alias links to its set or enum page). */
 export const PREVIEW_KINDS: ReadonlySet<string> = new Set<string>([
   'xmlTag', 'xmlType', 'xmlEnum', 'xmlSet', 'xmlKind', 'storyEvent', 'storyReward', 'luaFunction', 'luaClass', 'luaAlias', 'luaLibrary', 'diagnostic',
 ]);

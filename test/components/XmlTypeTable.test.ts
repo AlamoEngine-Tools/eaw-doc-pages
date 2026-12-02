@@ -18,10 +18,11 @@ test('XmlTypeTable lists tags with value, target, repeats and note count', async
   expect(html).toContain('aria-label="Notes: 5"');
 });
 
-test('XmlTypeTable chips carry no inline icons', async () => {
+test('XmlTypeTable: only targets, which differ in kind, carry an icon', async () => {
   const tags = fx.model.xml.tagFiles.find((f) => f.typeName === 'GameObjectType')!.tags;
   const html = await render(XmlTypeTable, { typeName: 'GameObjectType', tags, index: fx.index });
   expect(html).toContain('data-kind="xmlTag"');
   expect(html).toContain('data-kind="xmlType"');
-  expect(html).not.toContain('<svg');
+  expect(html).toContain('data-icon-kind="xmlType"');
+  expect(html).not.toContain('data-icon-kind="xmlTag"');
 });

@@ -14,7 +14,7 @@ Symptoms and fixes for the language server, the project file, and the Lua debugg
 
 **No diagnostics**: check that the workspace has a `.pgproj` or a mod's `Data` folder
 ([Setup](/eaw-edit/setup/#mod-folder)). Check that
-<Ref kind="editorSetting" name="aet-eaw-edit.lsp.executable" chip icon={false} /> is empty (the
+<Ref kind="editorSetting" name="aet-eaw-edit.lsp.executable" code /> is empty (the
 bundled server) or points to a `PG.StarWarsGame.LSP.Server.exe`. Then run
 <Ref kind="editorCommand" name="EaWEdit: Restart LSP Server" />.
 
@@ -23,7 +23,7 @@ Properties for `PG.StarWarsGame.LSP.Server.exe`, select **Unblock**, and restart
 Otherwise, select **Show Output** in the notification.
 
 **Version mismatch**: the extension reports it only for a server set in
-<Ref kind="editorSetting" name="aet-eaw-edit.lsp.executable" chip icon={false} />. The bundled
+<Ref kind="editorSetting" name="aet-eaw-edit.lsp.executable" code />. The bundled
 server always matches. Clear the setting to use it.
 
 **Features in some files only**: the server indexes only the directories listed in the `.pgproj`.
@@ -34,12 +34,12 @@ The paths belong in `directories.xml` or `directories.scripts`
 0.2.0. See [Upgrading from 0.1.x](/eaw-edit/setup/#upgrading-from-01x).
 
 **Raw server output**: set
-<Ref kind="editorSetting" name="aet-eaw-edit.lsp.debug.trace.server" chip icon={false} /> to
+<Ref kind="editorSetting" name="aet-eaw-edit.lsp.debug.trace.server" code /> to
 `messages` and open the **EaWEdit LSP Trace** output channel. With several projects open, each
 project has its own, with the project name in parentheses.
 
 **No diagnostics at all, for any file**: set
-<Ref kind="editorSetting" name="aet-eaw-edit.lsp.debug.logLevel" chip icon={false} /> to `Debug`
+<Ref kind="editorSetting" name="aet-eaw-edit.lsp.debug.logLevel" code /> to `Debug`
 and restart the server. The setting names the output channel and the log file. With several
 projects open, each project has its own output channel, with the project name in parentheses. A
 Debug build of the server then writes its `aetswg-*.log` in each project's folder instead of the

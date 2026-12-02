@@ -88,7 +88,7 @@ const snippet = textLines(suppression)
       rule.tags.length > 0 && (
         <>
           <dt>{label('tags')}</dt>
-          <dd class="chips">{rule.tags.map((tag) => <Ref kind="xmlTag" name={tag} strict={false} chip source={source} index={index} />)}</dd>
+          <dd class="refs">{rule.tags.map((tag) => <Ref kind="xmlTag" name={tag} strict={false} code source={source} index={index} />)}</dd>
         </>
       )
     }
@@ -96,8 +96,8 @@ const snippet = textLines(suppression)
       elements.length > 0 && (
         <>
           <dt>{label('elements')}</dt>
-          <dd class="chips">
-            {elements.map((e) => (e.type ? <Ref kind="xmlType" name={e.type} label={e.element} strict={false} chip source={source} index={index} /> : <code>{e.element}</code>))}
+          <dd class="refs">
+            {elements.map((e) => (e.type ? <Ref kind="xmlType" name={e.type} label={e.element} strict={false} code source={source} index={index} /> : <code>{e.element}</code>))}
           </dd>
         </>
       )
@@ -106,9 +106,9 @@ const snippet = textLines(suppression)
       rule.validationId && (card || validationTags.length > 0) && (
         <>
           <dt>{label('validation')}</dt>
-          <dd class="chips">
+          <dd class="refs">
             {card && <code>{rule.validationId}</code>}
-            {validationTags.map((tag) => <Ref kind="xmlTag" name={tag.tag} strict={false} chip source={source} index={index} />)}
+            {validationTags.map((tag) => <Ref kind="xmlTag" name={tag.tag} strict={false} code source={source} index={index} />)}
           </dd>
         </>
       )
@@ -143,10 +143,10 @@ const snippet = textLines(suppression)
   .rule-facts dd :global(p) {
     margin: 0;
   }
-  .chips {
+  .refs {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.35rem;
+    gap: 0.2rem 1.1rem;
   }
   .severity {
     display: inline-flex;

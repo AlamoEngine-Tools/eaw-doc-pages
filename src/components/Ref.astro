@@ -1,7 +1,7 @@
 ---
 /**
- * The one way a generated page links to another. `chip` renders the kind-coloured pill used on
- * generated pages (swatch, kind icon, monospace name); without it, a plain link.
+ * The one way a generated page links to another. `code` sets an entry's name as code and gives it
+ * the hover preview; without it, a plain link.
  */
 import type { DiagnosticLevel } from '../loaders/sarif';
 import { t } from '../lib/i18n';
@@ -16,16 +16,16 @@ interface Props {
   strict?: boolean;
   source?: RefSource;
   label?: string;
-  chip?: boolean;
-  /** The kind icon inside the chip (default on). Dense chip lists and tables leave it out; swatch and title stay. */
+  code?: boolean;
+  /** The kind icon before the name: where entries of different kinds (or levels) sit together. */
   icon?: boolean;
-  /** A diagnostic's level: colours the chip and picks the severity glyph (default: warning colour). */
+  /** A diagnostic's level: the icon is its severity. */
   level?: DiagnosticLevel;
   /** Overrides the build-wide index; for tests. */
   index?: RefIndex;
 }
 
-const { kind, name, strict = true, source, label, chip = false, icon = true, level, index } = Astro.props;
+const { kind, name, strict = true, source, label, code = false, icon = false, level, index } = Astro.props;
 const severity = kind === 'diagnostic' && level && level !== 'none' ? level : undefined;
 const url = resolveRef(index ?? (await getRefIndex()), kind, name);
 if (!url && strict) throw new Error(`Unresolved reference ${kind}:${name} in ${source?.file ?? 'page'}`);
@@ -33,20 +33,20 @@ const text = label ?? name;
 // The hover preview's JSON next to the target page, for kinds that have one (not anchors, not a
 // diagnostic group's wildcard: group pages have no preview).
 const group = kind === 'diagnostic' && name.endsWith('-*');
-const preview = chip && url && !group && PREVIEW_KINDS.has(kind) ? previewUrl(url) : undefined;
+const preview = code && url && !group && PREVIEW_KINDS.has(kind) ? previewUrl(url) : undefined;
 // The CSS-only fallback: the kind word and the name as the native tooltip.
-const title = chip ? t('site.ref.title', { kind: t(`site.kind.${kind}`, undefined, Astro.locals), name }, Astro.locals) : undefined;
+const title = code ? t('site.ref.title', { kind: t(`site.kind.${kind}`, undefined, Astro.locals), name }, Astro.locals) : undefined;
 ---
 {
-  chip ? (
+  code ? (
     url ? (
-      <a class="ref-chip" href={url} data-kind={kind} data-level={severity} data-preview={preview} title={title}>
-        <span class="ref-chip__swatch" aria-hidden="true" />{icon && <KindIcon kind={severity ?? kind} />}<span class="ref-chip__label">{text}</span>
-      </a>
+      <a class="ref-name" href={url} data-kind={kind} data-preview={preview} title={title}
+        >{icon && <KindIcon kind={severity ?? kind} />}{text}</a
+      >
     ) : (
-      <span class="ref-chip ref-chip--unresolved" data-kind={kind} data-level={severity} title={title}>
-        <span class="ref-chip__swatch" aria-hidden="true" />{icon && <KindIcon kind={severity ?? kind} />}<span class="ref-chip__label">{text}</span>
-      </span>
+      <span class="ref-name ref-name--unresolved" data-kind={kind} title={title}
+        >{icon && <KindIcon kind={severity ?? kind} />}{text}</span
+      >
     )
   ) : url ? (
     <a href={url} data-kind={kind}>{text}</a>
@@ -56,77 +56,19 @@ const title = chip ? t('site.ref.title', { kind: t(`site.kind.${kind}`, undefine
 }
 
 <style>
-  .ref-chip {
-    --chip: var(--kind-tag);
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35em;
-    padding: 0.05em 0.6em 0.05em 0.5em;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-chip);
-    background: var(--panel);
-    color: var(--ink);
+  .ref-name {
     font-family: var(--font-mono);
-    font-size: var(--text-chip);
-    line-height: 1.6;
-    text-decoration: none;
+    font-size: 0.9375em;
     white-space: nowrap;
-    vertical-align: baseline;
   }
-  a.ref-chip:hover {
-    border-color: var(--chip);
+  a.ref-name {
+    color: var(--accent);
   }
-  .ref-chip--unresolved {
-    border-style: dashed;
+  .ref-name--unresolved {
     color: var(--muted);
   }
-  .ref-chip__swatch {
-    width: var(--swatch);
-    height: var(--swatch);
-    border-radius: 1px;
-    background: var(--chip);
-    flex: none;
-  }
-  .ref-chip :global(.kind-icon) {
-    color: var(--chip);
-  }
-  [data-kind='xmlType'] {
-    --chip: var(--kind-type);
-  }
-  [data-kind='xmlKind'] {
-    --chip: var(--kind-kind);
-  }
-  [data-kind='xmlEnum'] {
-    --chip: var(--kind-enum);
-  }
-  [data-kind='xmlSet'] {
-    --chip: var(--kind-set);
-  }
-  [data-kind='storyEvent'],
-  [data-kind='storyReward'] {
-    --chip: var(--kind-story);
-  }
-  [data-kind='luaFunction'],
-  [data-kind='luaClass'],
-  [data-kind='luaAlias'],
-  [data-kind='luaGlobal'],
-  [data-kind='luaEntryPoint'],
-  [data-kind='luaLibrary'] {
-    --chip: var(--kind-lua);
-  }
-  [data-kind='diagnostic'] {
-    --chip: var(--kind-warning);
-  }
-  [data-kind='diagnostic'][data-level='error'] {
-    --chip: var(--kind-error);
-  }
-  [data-kind='diagnostic'][data-level='note'] {
-    --chip: var(--kind-note);
-  }
-  [data-kind='xmlTag'],
-  [data-kind='xmlFile'],
-  [data-kind='editorCommand'],
-  [data-kind='editorSetting'] {
-    --chip: var(--kind-tag);
+  .ref-name :global(.kind-icon) {
+    margin-inline-end: 0.35em;
+    vertical-align: -0.125em;
   }
 </style>

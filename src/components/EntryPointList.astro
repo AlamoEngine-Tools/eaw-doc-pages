@@ -4,7 +4,7 @@ import { t } from '../lib/i18n';
 import { groupEntryPoints } from '../lib/lua-pages';
 import type { EntryPoint } from '../loaders/lua-types';
 import type { RefIndex } from '../model/refs';
-import ChipList from './ChipList.astro';
+import RefList from './RefList.astro';
 import Prose from './Prose.astro';
 import SectionHeading from './SectionHeading.astro';
 
@@ -37,7 +37,7 @@ const groups = groupEntryPoints(entries);
               (e.libraries?.length ?? 0) > 0 && (
                 <>
                   <dt>{t('site.table.libraries', undefined, locals)}</dt>
-                  <dd><ChipList kind="luaLibrary" names={e.libraries ?? []} index={index} /></dd>
+                  <dd><RefList kind="luaLibrary" names={e.libraries ?? []} index={index} /></dd>
                 </>
               )
             }
@@ -77,7 +77,7 @@ const groups = groupEntryPoints(entries);
     margin: 0;
     min-width: 0;
   }
-  .entry-point__facts :global(.chip-list) {
+  .entry-point__facts :global(.ref-list) {
     margin: 0;
   }
 </style>

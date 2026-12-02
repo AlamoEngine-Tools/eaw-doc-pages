@@ -5,12 +5,12 @@ import type { RefKind } from '../model/refs';
 /** A cell of a table with its own columns: plain `text` (in code when `mono`), or `html` ready for the page. */
 export type IndexCell = { text?: string; mono?: boolean; html?: string };
 
-/** One row of an index table. The Name cell is a reference chip (`kind`) or a plain link (`href`). */
+/** One row of an index table. The Name cell is a reference link (`kind`) or a plain link (`href`). */
 export type IndexRow = {
   name: string;
   kind?: RefKind;
   href?: string;
-  /** A diagnostic's level; colours its chip. */
+  /** A diagnostic's level; the severity icon before its name. */
   level?: DiagnosticLevel;
   /** The table shows its first sentence (`firstSentence`); an absent description leaves the cell empty. */
   description?: string;
@@ -20,7 +20,7 @@ export type IndexRow = {
   flag?: string;
   /** The row's anchor id (a command or setting id); replaces the letter anchor. */
   id?: string;
-  /** The Name cell is set in code (an identifier that is not a reference chip). */
+  /** The Name cell is set in code (an identifier that is not a reference). */
   mono?: boolean;
   /** What the filter matches besides the name (default: the description). */
   text?: string;

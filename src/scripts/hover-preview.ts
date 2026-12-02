@@ -1,9 +1,9 @@
 /**
- * Chip hover previews. Hovering or focusing an element with `data-preview` shows the target's
+ * Hover previews. Hovering or focusing an element with `data-preview` shows the target's
  * hover card after a short delay: the JSON next to the target page (`preview.json`, written at
  * build time by `src/lib/preview.ts`) fills a clone of the `HoverCard` template that
  * `HoverPreview.astro` puts in the page. Text only ever goes in through `textContent`.
- * No popover on touch-only devices; the chip's `title` is the fallback there.
+ * No popover on touch-only devices; the link's `title` is the fallback there.
  */
 type Preview = { header: string; status?: string; description?: string; facts: { key: string; value: string }[]; url: string };
 
@@ -64,9 +64,9 @@ function build(data: Preview): HTMLElement | undefined {
   return wrap;
 }
 
-/** Below the chip, or above it when the card would run past the bottom of the viewport. */
-function place(el: HTMLElement, chip: Element): void {
-  const r = chip.getBoundingClientRect();
+/** Below the link, or above it when the card would run past the bottom of the viewport. */
+function place(el: HTMLElement, link: Element): void {
+  const r = link.getBoundingClientRect();
   const { offsetWidth: w, offsetHeight: h } = el;
   const below = r.bottom + GAP + h + MARGIN <= window.innerHeight || r.top - GAP - h < MARGIN;
   const top = below ? r.bottom + GAP : r.top - GAP - h;
@@ -89,28 +89,28 @@ function scheduleHide(): void {
   hideTimer = window.setTimeout(hide, 100);
 }
 
-function show(chip: Element): void {
-  const url = chip.getAttribute('data-preview');
-  if (!url || owner === chip) {
+function show(link: Element): void {
+  const url = link.getAttribute('data-preview');
+  if (!url || owner === link) {
     window.clearTimeout(hideTimer);
     return;
   }
   hide();
-  owner = chip;
+  owner = link;
   showTimer = window.setTimeout(async () => {
     const data = await load(url);
-    if (!data || owner !== chip) return;
+    if (!data || owner !== link) return;
     const el = build(data);
     if (!el) return;
     el.style.visibility = 'hidden';
     document.body.append(el);
-    place(el, chip);
+    place(el, link);
     el.style.visibility = '';
     popover = el;
   }, DELAY);
 }
 
-const chipOf = (target: EventTarget | null): Element | null =>
+const linkOf = (target: EventTarget | null): Element | null =>
   target instanceof Element ? target.closest('[data-preview]') : null;
 
 if (!window.matchMedia('(hover: none)').matches) {
@@ -129,11 +129,11 @@ if (!window.matchMedia('(hover: none)').matches) {
     true,
   );
   document.addEventListener('focusin', (e) => {
-    const chip = chipOf(e.target);
-    if (chip) show(chip);
+    const link = linkOf(e.target);
+    if (link) show(link);
   });
   document.addEventListener('focusout', (e) => {
-    if (chipOf(e.target) === owner) hide();
+    if (linkOf(e.target) === owner) hide();
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && owner) hide();

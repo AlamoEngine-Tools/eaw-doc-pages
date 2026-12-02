@@ -18,7 +18,7 @@ test('FactsRail renders group titles with icons and key/value rows', async () =>
   expect(html).toContain('<svg');
   expect(html).toMatch(/<dt[^>]*>Shape<\/dt>\s*<dd[^>]*>Float<\/dd>/);
   expect(html).toContain('href="/xml/types/Faction/"');
-  expect(html).toContain('ref-chip');
+  expect(html).toContain('ref-name');
 });
 
 test('FactsRail skips empty groups', async () => {

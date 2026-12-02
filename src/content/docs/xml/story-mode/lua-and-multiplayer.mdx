@@ -23,12 +23,12 @@ A manifest can also load AI scripts, to force a specific AI behaviour in one mis
 script runs for as long as its plot exists.
 [Story plot scripts](/lua/script-lifecycle/#32-story-plot-scripts-lua_script-on-a-story-plot)
 describes its lifecycle, and the
-<Ref kind="luaLibrary" name="PGStoryMode" chip icon={false} /> library is the base the shipped
+<Ref kind="luaLibrary" name="PGStoryMode" code /> library is the base the shipped
 plot scripts build on.
 
 ## Raising an Event from Lua
 
-<Ref kind="luaFunction" name="Story_Event" chip icon={false} /> raises an identifier, and every
+<Ref kind="luaFunction" name="Story_Event" code /> raises an identifier, and every
 armed [`STORY_AI_NOTIFICATION`](/xml/story-events/STORY_AI_NOTIFICATION/) event that
 lists the identifier triggers:
 
@@ -64,9 +64,9 @@ The battle's plot listens with Param 1 empty, because the call passes no object:
 ## Story Events in the Script
 
 The other direction runs through the script's state machine
-(<Ref kind="luaLibrary" name="PGStateMachine" chip icon={false} />). When an event of the plot
+(<Ref kind="luaLibrary" name="PGStateMachine" code />). When an event of the plot
 triggers, the game calls
-<Ref kind="luaFunction" name="Story_Event_Trigger" chip icon={false} /> in the script with the
+<Ref kind="luaFunction" name="Story_Event_Trigger" code /> in the script with the
 event's name. With `PGStoryMode`, you define a `StoryModeEvents` table in `Definitions()` that maps
 event names to state functions; the event's name then becomes the script's next state.
 
@@ -77,14 +77,14 @@ watches the battle from the start, in its first state.
 
 [`TRIGGER_AI`](/xml/story-rewards/TRIGGER_AI/) sets a named trigger on a faction's AI
 player, and Lua reads it with
-<Ref kind="luaFunction" name="Check_Story_Flag" chip icon={false} />. These triggers are separate
+<Ref kind="luaFunction" name="Check_Story_Flag" code />. These triggers are separate
 from the [story flags](/xml/story-mode/flags-and-branches/#story-flags) that `SET_FLAG` creates:
 `Check_Story_Flag` doesn't see story flags, and `STORY_FLAG` doesn't see AI triggers.
 
 ## Plots from Lua
 
-<Ref kind="luaFunction" name="Get_Story_Plot" chip icon={false} /> returns a plot by its file name
-as a <Ref kind="luaClass" name="StoryPlot" chip icon={false} />, which can activate, suspend, and
+<Ref kind="luaFunction" name="Get_Story_Plot" code /> returns a plot by its file name
+as a <Ref kind="luaClass" name="StoryPlot" code />, which can activate, suspend, and
 reset the plot, and look up its events.
 
 ## Multiplayer

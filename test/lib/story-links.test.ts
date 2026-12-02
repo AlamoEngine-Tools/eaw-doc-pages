@@ -7,6 +7,6 @@ test('a link to a story page gets its preview; other links and the list page do 
   );
   const other = '<a href="/xml/story-events-and-rewards/">x</a><a href="/xml/tags/A/">y</a>';
   expect(previewsInHtml(other)).toBe(other);
-  const chip = '<a class="ref-chip" href="/xml/story-rewards/SET_FLAG/" data-preview="/xml/story-rewards/SET_FLAG/preview.json">z</a>';
-  expect(previewsInHtml(chip)).toBe(chip);
+  const link = '<a class="ref-name" href="/xml/story-rewards/SET_FLAG/" data-preview="/xml/story-rewards/SET_FLAG/preview.json">z</a>';
+  expect(previewsInHtml(link)).toBe(link);
 });

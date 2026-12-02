@@ -178,7 +178,7 @@ function collectUnresolved(model: SiteModel, index: RefIndex): UnresolvedRef[] {
     if ('kind' in r) check(r.kind, r.name, source);
   };
 
-  // A tag file whose stem is not a type (`StoryPlotManifest`): its tags' Owner chip resolves to nothing.
+  // A tag file whose stem is not a type (`StoryPlotManifest`): its tags' Owner link resolves to nothing.
   for (const f of model.xml.tagFiles) check('xmlType', f.typeName, { file: f.file, context: f.typeName });
 
   for (const g of model.tagGroups) {

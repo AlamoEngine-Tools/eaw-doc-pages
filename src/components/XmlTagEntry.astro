@@ -123,7 +123,7 @@ const otherNotes = card ? entry.notes?.filter((n) => n.kind !== 'Since') : entry
             {validating.map((d) => (
               <>
                 {sep}
-                <Ref kind="diagnostic" name={d.id} level={d.level} strict={false} chip source={source} index={index} />
+                <Ref kind="diagnostic" name={d.id} level={d.level} strict={false} code icon source={source} index={index} />
               </>
             ))}
           </li>

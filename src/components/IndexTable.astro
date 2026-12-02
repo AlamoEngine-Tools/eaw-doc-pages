@@ -1,6 +1,6 @@
 ---
 /**
- * The table of a generated index page: Name (a reference chip with swatch and hover preview, or a
+ * The table of a generated index page: Name (a reference link with hover preview, or a
  * plain link), Description (its first sentence; empty when the entity has none) and an optional count
  * column. Rows are sorted by name in code-point order and carry `data-name` and `data-text`
  * (lower-cased) for the filter above the table. A table over `LETTER_THRESHOLD` rows gets letter
@@ -80,7 +80,7 @@ const plain = (text: string | undefined) => (text ?? '').replaceAll('`', '').toL
                 {/* A rule's severity leads its row, as in VS Code's Problems panel. */}
                 {row.level && row.level !== 'none' && <KindIcon kind={row.level} />}
                 {row.kind ? (
-                  <Ref kind={row.kind} name={row.name} level={row.level} strict={false} chip icon={false} index={index} />
+                  <Ref kind={row.kind} name={row.name} strict={false} code index={index} />
                 ) : row.href ? (
                   <a href={row.href}>{row.name}</a>
                 ) : row.mono ? (
