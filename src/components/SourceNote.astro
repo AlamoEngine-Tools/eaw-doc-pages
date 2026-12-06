@@ -2,6 +2,7 @@
 /** The last line of a generated page: `Source: eaw-schema <version>[, <file>[:<line>]]`, linked. */
 import Codicon from './Codicon.astro';
 import { t } from '../lib/i18n';
+import { shortRef } from '../loaders/schema-fetch';
 
 interface Props {
   kind: 'schema' | 'diagnostics' | 'extension';
@@ -22,7 +23,7 @@ const key =
       : file
         ? 'site.source.schemaFile'
         : 'site.source.schema';
-const text = t(key, { version, file: file ?? '', line: line ?? '' }, Astro.locals);
+const text = t(key, { version: shortRef(version), file: file ?? '', line: line ?? '' }, Astro.locals);
 ---
 <p class="source-note"><Codicon name="github" /><a href={href}>{text}</a></p>
 

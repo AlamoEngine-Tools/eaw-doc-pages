@@ -9,7 +9,7 @@ description: "How to edit these pages, where the generated content comes from, a
   under `src/content/docs/` in the
   [documentation repository](https://github.com/AlamoEngine-Tools/eaw-doc-pages), and open a pull
   request. Each such page carries an edit link in its footer that opens its source file.
-- XML tag, type, enum, set, story event, and story reward pages, and the Lua reference and library pages: generated. Edit
+- XML tag, type, enum, story event, and story reward pages, and the Lua reference and library pages: generated. Edit
   the YAML and the stubs in the [schema repository](https://github.com/AlamoEngine-Tools/eaw-schema).
   Each generated page links to its source.
 - Diagnostics text, and the EaWEdit commands, settings, and What's New pages: edit them in the
@@ -57,8 +57,8 @@ npm run lint:prose
 
 ## Generated Content
 
-- `sources.json` pins the schema release by tag (`schema.tag`). The build downloads that release
-  of the schema repository and caches it.
+- `sources.json` pins the schema release by tag (`schema.tag`), or by a full commit id before the
+  release is tagged. The build downloads that version of the schema repository and caches it.
 - The diagnostics catalogue is a SARIF file, `data/diagnostics.sarif.json`, generated from the
   language server at the commit named in `sources.json` (`diagnostics.generatedFrom`).
 - The commands, settings, and What's New pages come from the extension release named in

@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { access, mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import { access, cp, mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 
 export type SchemaIndex = {
@@ -8,10 +8,13 @@ export type SchemaIndex = {
   kinds: string[];
   tags: string[];
   enums: string[];
-  hardcoded: string[];
   meta: string[];
+  references: string[];
   baselineHash: string;
 };
+
+/** The schema major version the site reads; a schema of another major is refused. */
+export const SCHEMA_MAJOR = 3;
 
 export type SchemaPaths = { eawDir: string; luaDir: string; tag: string; hashVerified: boolean };
 
@@ -24,12 +27,19 @@ export class SchemaFetchError extends Error {
   }
 }
 
+/** A full commit id: a pin to a commit before its release is tagged. */
+export const isCommit = (ref: string) => /^[0-9a-f]{40}$/.test(ref);
+
+/** A pin as a page shows it: a tag as it is, a commit by its first seven characters. */
+export const shortRef = (ref: string) => (isCommit(ref) ? ref.slice(0, 7) : ref);
+
+/** A file at a tag, or at a commit when the pin is a full commit id. */
 export function rawUrl(repository: string, tag: string, relPath: string): string {
-  return `https://raw.githubusercontent.com/${repository}/refs/tags/${tag}/${relPath}`;
+  return `https://raw.githubusercontent.com/${repository}/${isCommit(tag) ? tag : `refs/tags/${tag}`}/${relPath}`;
 }
 
 /** Order in which the schema repository concatenates the index lists when hashing. */
-const HASH_ORDER = ['tags', 'types', 'kinds', 'enums', 'hardcoded', 'meta'] as const;
+const HASH_ORDER = ['tags', 'types', 'kinds', 'enums', 'meta', 'references'] as const;
 
 function parseJson(rel: string, text: string): unknown {
   try {
@@ -42,10 +52,15 @@ function parseJson(rel: string, text: string): unknown {
 function checkIndex(value: unknown, rel: string): SchemaIndex {
   if (typeof value !== 'object' || value === null) throw new SchemaFetchError(`${rel} is not a JSON object`);
   const obj = value as Record<string, unknown>;
+  const major = typeof obj.schemaVersion === 'string' ? Number(obj.schemaVersion.split('.')[0]) : NaN;
+  if (major !== SCHEMA_MAJOR) {
+    throw new SchemaFetchError(`${rel}: schemaVersion '${String(obj.schemaVersion)}' is not ${SCHEMA_MAJOR}.x, the version the site reads`);
+  }
   for (const list of HASH_ORDER) {
-    const v = obj[list];
+    // A list the index leaves out is empty.
+    const v = (obj[list] ??= []);
     if (!Array.isArray(v) || !v.every((x) => typeof x === 'string')) {
-      throw new SchemaFetchError(`${rel}: list '${list}' is missing or not an array of strings`);
+      throw new SchemaFetchError(`${rel}: list '${list}' is not an array of strings`);
     }
   }
   if (typeof obj.baselineHash !== 'string') {
@@ -113,16 +128,25 @@ export const RENAME_DELAYS = [100, 250, 500, 1000, 2000];
 /** Errors Windows raises while another process (a virus scanner, the indexer) holds a new file. */
 const LOCKED = new Set(['EPERM', 'EBUSY', 'EACCES']);
 
+const copyTree = (from: string, to: string) => cp(from, to, { recursive: true });
+
 /**
  * Renames `from` to `to`, trying again after each of `delays` while the rename fails with
- * `LOCKED`; any other error, or the last attempt's, is thrown as it is.
+ * `LOCKED`. When the last attempt is still refused (a dev server's file watcher holds the new
+ * directory open), it copies `from` to `to` instead and removes `from` if it can. Any other
+ * error is thrown as it is.
  */
-export async function renameIntoPlace(from: string, to: string, delays = RENAME_DELAYS, doRename = rename): Promise<void> {
+export async function renameIntoPlace(from: string, to: string, delays = RENAME_DELAYS, doRename = rename, doCopy = copyTree): Promise<void> {
   for (let attempt = 0; ; attempt++) {
     try {
       return await doRename(from, to);
     } catch (e) {
-      if (!LOCKED.has((e as NodeJS.ErrnoException).code ?? '') || attempt >= delays.length) throw e;
+      if (!LOCKED.has((e as NodeJS.ErrnoException).code ?? '')) throw e;
+      if (attempt >= delays.length) {
+        await doCopy(from, to);
+        await rm(from, { recursive: true, force: true }).catch(() => {});
+        return;
+      }
     }
     await new Promise((done) => setTimeout(done, delays[attempt]));
   }
@@ -158,7 +182,7 @@ export async function ensureSchema(opts: {
   });
 
   const mismatch = (expected: string, actual: string) =>
-    `baselineHash mismatch for ${repository}@${tag}: index says ${expected}, files hash to ${actual} (the upstream hook hashes a CRLF working copy); continuing`;
+    `baselineHash mismatch for ${repository}@${tag}: index says ${expected}, files hash to ${actual}; continuing`;
 
   if (await exists(join(finalDir, '.complete'))) {
     // `.complete`: `<repository>@<tag>`, `verified` or `unverified`, then for an unverified

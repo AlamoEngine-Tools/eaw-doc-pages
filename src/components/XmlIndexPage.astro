@@ -12,11 +12,10 @@ interface Props {
 const { list } = Astro.props;
 const model = await getSiteModel();
 const locals = Astro.locals;
-// The count column per list: tags of a type, values of an enum or set; kinds have none.
+// The count column per list: tags of a type, values of an enum; kinds have none.
 const COUNT_KEYS: Record<XmlIndexList, string | undefined> = {
   types: 'site.rail.tags',
   enums: 'site.rail.values',
-  sets: 'site.rail.values',
   kinds: undefined,
 };
 const countKey = COUNT_KEYS[list];

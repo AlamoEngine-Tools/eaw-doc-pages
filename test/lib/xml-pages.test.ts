@@ -55,7 +55,6 @@ test('xmlIndexRows gives each entity its kind, schema description and count', ()
   expect(faction.count).toBe(fx.model.xml.tagFiles.find((f) => f.typeName === 'Faction')?.tags.length ?? 0);
   const enumRow = xmlIndexRows(fx.model, 'enums', 'en')[0];
   expect(enumRow.count).toBe(fx.model.xml.enums[0].values?.length ?? 0);
-  expect(xmlIndexRows(fx.model, 'sets', 'en')[0].count).toBe(fx.model.xml.sets[0].values.length);
   expect(xmlIndexRows(fx.model, 'kinds', 'en').every((r) => r.count === undefined && r.kind === 'xmlKind')).toBe(true);
 });
 

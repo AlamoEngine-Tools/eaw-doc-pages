@@ -33,7 +33,6 @@
   /* Kind colours, light: VS Code's symbol icon colours (class, enum, constant, method, field) */
   --kind-type: #d67e00;
   --kind-enum: #d67e00;
-  --kind-set: #007acc;
   --kind-lua: #652d90;
   --kind-warning: #bf8803;
   --kind-error: #e51400;
@@ -99,7 +98,6 @@
   /* Kind colours, dark: VS Code's symbol icon colours (class, enum, constant, method, field) */
   --kind-type: #ee9d28;
   --kind-enum: #ee9d28;
-  --kind-set: #75beff;
   --kind-lua: #b180d7;
   --kind-warning: #cca700;
   --kind-error: #f14c4c;

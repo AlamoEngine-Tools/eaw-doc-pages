@@ -112,6 +112,7 @@ const otherNotes = card ? entry.notes?.filter((n) => n.kind !== 'Since') : entry
         )
       }
       {full && entry.multipleAllowed && <li>{t('site.tag.repeats', { value: t('site.value.yes', undefined, locals) }, locals)}</li>}
+      {entry.caseSensitive && <li>{t('site.tag.caseExact', undefined, locals)}</li>}
       {entry.repeatMode && <li>{t('site.tag.repeatMode', { value: entry.repeatMode }, locals)}</li>}
       {entry.variantMode && <li>{t('site.tag.variantMode', { value: entry.variantMode }, locals)}</li>}
       {

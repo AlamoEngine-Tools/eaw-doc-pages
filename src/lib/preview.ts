@@ -6,7 +6,7 @@
 import type { DiagnosticRule } from '../loaders/sarif';
 import type { LuaClass, LuaFunction } from '../loaders/lua-types';
 import type { TagGroup } from '../loaders/xml';
-import type { EnumFile, EnumValue, KindEntry, SetFile, TypeEntry } from '../loaders/xml-types';
+import type { EnumFile, EnumValue, KindEntry, TypeEntry } from '../loaders/xml-types';
 import { refTextKey } from '../model/refs';
 import {
   diagnosticUrl,
@@ -15,7 +15,6 @@ import {
   luaClassUrl,
   luaFunctionUrl,
   luaLibraryUrl,
-  setUrl,
   tagUrl,
   typeUrl,
   type SiteModel,
@@ -35,7 +34,6 @@ export type PreviewEntities = {
   xmlTag: TagGroup;
   xmlType: TypeEntry;
   xmlEnum: EnumFile;
-  xmlSet: SetFile;
   xmlKind: KindEntry;
   storyEvent: EnumValue;
   storyReward: EnumValue;
@@ -47,9 +45,9 @@ export type PreviewEntities = {
 };
 export type PreviewKind = keyof PreviewEntities;
 
-/** The reference kinds whose links carry a preview (a Lua alias links to its set or enum page). */
+/** The reference kinds whose links carry a preview (a Lua alias links to its enum page). */
 export const PREVIEW_KINDS: ReadonlySet<string> = new Set<string>([
-  'xmlTag', 'xmlType', 'xmlEnum', 'xmlSet', 'xmlKind', 'storyEvent', 'storyReward', 'luaFunction', 'luaClass', 'luaAlias', 'luaLibrary', 'diagnostic',
+  'xmlTag', 'xmlType', 'xmlEnum', 'xmlKind', 'storyEvent', 'storyReward', 'luaFunction', 'luaClass', 'luaAlias', 'luaLibrary', 'diagnostic',
 ]);
 
 /** The preview's URL next to a page URL, or undefined for an anchor (no page of its own). */
@@ -130,10 +128,6 @@ export function previewFor<K extends PreviewKind>(
         fact('site.rail.values', count(e.values?.length ?? 0)),
         ...(e.isBitfield ? [fact('site.rail.bitfield', yes)] : []),
       ], l(e.isBitfield ? 'site.subtitle.bitfield' : 'site.subtitle.enum'), resolveText(e.description, lang));
-    }
-    case 'xmlSet': {
-      const s = entity as SetFile;
-      return data(s.name, setUrl(s.name), [fact('site.rail.values', count(s.values.length))], l('site.subtitle.set'), resolveText(s.description, lang));
     }
     case 'xmlKind': {
       const k = entity as KindEntry;

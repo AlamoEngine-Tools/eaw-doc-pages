@@ -48,7 +48,7 @@ test('Datasheet lists an outline only when there are several sections', async ()
 
 test('XmlIndexLists links each index page with its entry count, no references', async () => {
   const html = await render(XmlIndexLists, { model: fx.model });
-  for (const [list, n] of [['types', fx.model.xml.types.length], ['enums', fx.model.xml.enums.length], ['sets', fx.model.xml.sets.length], ['kinds', fx.model.xml.kinds.length]] as const) {
+  for (const [list, n] of [['types', fx.model.xml.types.length], ['enums', fx.model.xml.enums.length], ['kinds', fx.model.xml.kinds.length]] as const) {
     expect(html).toMatch(new RegExp(`<tr data-list="${list}"[^>]*>[\\s\\S]*?href="/xml/${list}/"[\\s\\S]*?>${n}</td>`));
   }
   expect(html).toContain('>Index Pages<');
@@ -57,8 +57,8 @@ test('XmlIndexLists links each index page with its entry count, no references', 
 
 test('XmlIndexLists leaves out a list without entries', async () => {
   const model = structuredClone(fx.model);
-  model.xml.sets = [];
+  model.xml.kinds = [];
   const html = await render(XmlIndexLists, { model });
-  expect(html).not.toContain('/xml/sets/');
+  expect(html).not.toContain('/xml/kinds/');
   expect(html).toContain('/xml/types/');
 });

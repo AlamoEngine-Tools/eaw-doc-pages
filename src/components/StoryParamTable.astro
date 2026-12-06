@@ -44,7 +44,7 @@ const rows = positionedParams(value).map(({ param: p, position }) => {
     if ('kind' in r) link = r;
     else refText = 'textKey' in r ? t(r.textKey, undefined, locals) : r.raw;
   }
-  // A target with no page (StoryFlag, StoryNotification, ...) is a plain word, not a link that
+  // A target with no page (a story name the schema does not declare) is a plain word, not a link that
   // claims a kind it is not.
   if (link && !resolveRef(index, link.kind, link.name)) {
     refText = link.name;

@@ -123,7 +123,7 @@ export function ownerAnchors(owners: { typeName: string }[]): string[] {
   });
 }
 
-const COMPLETES: RefKind[] = ['xmlEnum', 'xmlSet', 'xmlType', 'xmlKind'];
+const COMPLETES: RefKind[] = ['xmlEnum', 'xmlType', 'xmlKind'];
 
 /** A tag entry's value target: the input `SchemaTarget` renders, its resolution, and whether the editor completes it. */
 export function tagTarget(index: RefIndex, entry: TagEntry) {
@@ -153,7 +153,7 @@ export function tagDiagnostics(
   return { validating, crossTag };
 }
 
-export type XmlIndexList = 'types' | 'enums' | 'sets' | 'kinds';
+export type XmlIndexList = 'types' | 'enums' | 'kinds';
 
 /** The rows of an XML index table: name, schema description and the list's count (tags or values; none for kinds). */
 export function xmlIndexRows(model: SiteModel, list: XmlIndexList, lang: string): IndexRow[] {
@@ -167,8 +167,6 @@ export function xmlIndexRows(model: SiteModel, list: XmlIndexList, lang: string)
       }));
     case 'enums':
       return model.xml.enums.map((x) => ({ name: x.name, kind: 'xmlEnum', description: resolveText(x.description, lang), count: x.values?.length ?? 0 }));
-    case 'sets':
-      return model.xml.sets.map((x) => ({ name: x.name, kind: 'xmlSet', description: resolveText(x.description, lang), count: x.values.length }));
     case 'kinds':
       return model.xml.kinds.map((x) => ({ name: x.kind, kind: 'xmlKind', description: resolveText(x.description, lang) }));
   }

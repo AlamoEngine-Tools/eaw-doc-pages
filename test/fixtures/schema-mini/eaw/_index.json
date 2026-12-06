@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "2.3.1",
+  "schemaVersion": "3.0.0",
   "types": [
     "types.yaml"
   ],
@@ -12,13 +12,14 @@
     "tags/StoryPlotManifest.yaml"
   ],
   "enums": [
-    "enums/AbilityFlagType.yaml"
-  ],
-  "hardcoded": [
-    "hardcoded/AbilityType.yaml"
+    "enums/AbilityFlagType.yaml",
+    "enums/AbilityType.yaml"
   ],
   "meta": [
     "meta/metafiles.yaml"
   ],
-  "baselineHash": "fbe3c747ee2d6da521ad2d33f3f4e388ebfa3cc467fba8a543b35b3d110c13de"
+  "references": [
+    "references.yaml"
+  ],
+  "baselineHash": "4860733570c2abba363278200fa922a542cbd142bff46bb0ffa1638c9449ab98"
 }

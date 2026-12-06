@@ -57,10 +57,9 @@ test('a described tag leads with its name and owner', () => {
   expect(pageDescription('tag', group)).toBe('Max_Speed (GameObjectType): Top speed.');
 });
 
-test('type, enum, set and kind templates', () => {
+test('type, enum and kind templates', () => {
   expect(pageDescription('type', { name: 'Faction', count: 1234 })).toBe(`Faction, an XML object type of ${GAME}, with every tag it reads.`);
   expect(pageDescription('enum', { name: 'AbilityFlagType', count: 3 })).toBe(`AbilityFlagType, an XML enum of ${GAME}, with its values.`);
-  expect(pageDescription('set', { name: 'AbilityType', count: 2 })).toBe(`AbilityType, a hardcoded value set of ${GAME} XML, with its values.`);
   expect(pageDescription('kind', { name: 'Planet' })).toBe(`Planet, an object kind of ${GAME}.`);
 });
 

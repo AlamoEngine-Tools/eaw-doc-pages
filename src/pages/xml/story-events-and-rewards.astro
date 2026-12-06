@@ -3,7 +3,9 @@
  * Story events and rewards, generated from the `StoryEventType` and `StoryRewardType` enums: one
  * filterable table per category, each row linking the type's own page. The rows keep the anchors
  * of the hand-written page this one replaced (`#story_flag`), as do `#events`, `#rewards` and its
- * auxiliary tables, which are generated enum pages now.
+ * auxiliary tables, which are generated enum pages now. Story Names lists the names a story
+ * declares and refers to (flags, branches, event names), from `references.yaml`; each row's anchor
+ * is the name itself (`#StoryFlag`), which the parameter tables link to.
  */
 import Codicon from '../../components/Codicon.astro';
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
@@ -12,6 +14,7 @@ import Datasheet from '../../components/Datasheet.astro';
 import type { FactGroup } from '../../components/FactsRail.astro';
 import IndexFilter from '../../components/IndexFilter.astro';
 import IndexTable from '../../components/IndexTable.astro';
+import Notes from '../../components/Notes.astro';
 import Prose from '../../components/Prose.astro';
 import Ref from '../../components/Ref.astro';
 import SectionHeading from '../../components/SectionHeading.astro';
@@ -59,7 +62,7 @@ const rewards = rewardEnum.values ?? [];
 
 // Anchors in page order: events first, so an event keeps a slug a reward shares
 // (`#story_objective_timeout` is the event; the reward row is `#reward-story_objective_timeout`).
-const taken = new Set(['events', 'rewards', 'parameter-enums', ...Object.values(OLD_TABLE_ANCHORS).flat()]);
+const taken = new Set(['events', 'rewards', 'parameter-enums', 'story-names', ...model.xml.references.map((r) => r.name), ...Object.values(OLD_TABLE_ANCHORS).flat()]);
 const columns = [
   { key: 'label', label: t('site.story.label', undefined, locals) },
   { key: 'family', label: t('site.story.family', undefined, locals) },
@@ -85,7 +88,11 @@ const paramEnums = [...new Set([...events, ...rewards].flatMap((v) => (v.params 
   (a, b) => a.localeCompare(b, 'en'),
 );
 
-const files = ['enums/StoryEventType.yaml', 'enums/StoryRewardType.yaml'];
+const storyNames = [...model.xml.references]
+  .sort((a, b) => a.name.localeCompare(b.name, 'en'))
+  .map((r) => ({ name: r.name, html: inlineHtml(resolveText(r.description, lang) ?? ''), notes: r.notes ?? [] }));
+
+const files = ['enums/StoryEventType.yaml', 'enums/StoryRewardType.yaml', ...(storyNames.length > 0 ? ['references.yaml'] : [])];
 const title = t('site.story.title', undefined, locals);
 const rail: FactGroup[] = [
   {
@@ -103,6 +110,7 @@ const headings = [
   { depth: 2, slug: 'events', text: t('site.story.events', undefined, locals) },
   { depth: 2, slug: 'rewards', text: t('site.story.rewards', undefined, locals) },
   { depth: 2, slug: 'parameter-enums', text: t('site.story.enums', undefined, locals) },
+  ...(storyNames.length > 0 ? [{ depth: 2, slug: 'story-names', text: t('site.story.names', undefined, locals) }] : []),
 ];
 const lead = [resolveText(eventEnum.description, lang), resolveText(rewardEnum.description, lang)].filter((s): s is string => !!s);
 const description = truncate(toAscii(t('site.story.describe', { events: formatCount(events.length, lang), rewards: formatCount(rewards.length, lang) }, locals)));
@@ -138,6 +146,26 @@ const description = truncate(toAscii(t('site.story.describe', { events: formatCo
         }
       </ul>
     </section>
+    {
+      storyNames.length > 0 && (
+        <section>
+          <SectionHeading level={2} icon="symbol-key" label={t('site.story.names', undefined, locals)} id="story-names" />
+          <dl class="story-names">
+            {storyNames.map((n) => (
+              <>
+                <dt id={n.name}>
+                  <code>{n.name}</code>
+                </dt>
+                <dd>
+                  <Fragment set:html={n.html} />
+                  <Notes notes={n.notes} />
+                </dd>
+              </>
+            ))}
+          </dl>
+        </section>
+      )
+    }
     <div class="story-sources">
       {files.map((file) => <SourceNote kind="schema" version={model.schemaTag} href={schemaSourceUrl(model.schemaTag, file)} file={file} />)}
     </div>
@@ -180,6 +208,33 @@ const description = truncate(toAscii(t('site.story.describe', { events: formatCo
     margin: 0.5rem 0 0;
     padding: 0;
     list-style: none;
+  }
+  .story-names {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 0.4rem 1.25rem;
+    margin: 0.5rem 0 0;
+    font-size: var(--sl-text-sm);
+  }
+  .story-names dt,
+  .story-names dd {
+    margin: 0;
+  }
+  .story-names dt {
+    scroll-margin-top: calc(var(--sl-nav-height, 3.5rem) + 1rem);
+  }
+  .story-names dt:target code {
+    outline: 2px solid var(--sl-color-accent);
+    outline-offset: 2px;
+  }
+  @media (max-width: 40rem) {
+    .story-names {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.15rem;
+    }
+    .story-names dd {
+      margin-bottom: 0.5rem;
+    }
   }
   .story-enums li {
     margin: 0;

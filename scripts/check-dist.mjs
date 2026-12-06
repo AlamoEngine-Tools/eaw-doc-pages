@@ -13,7 +13,7 @@ export const REQUIRED = [
   '/xml/tags/Texture_Name/',
   '/xml/tags/Armor_Type/preview.json',
   '/xml/enums/AbilityFlagType/',
-  '/xml/sets/AbilityType/',
+  '/xml/enums/AbilityType/',
   '/xml/kinds/Planet/',
   '/xml/files/',
   '/xml/unresolved-references/',

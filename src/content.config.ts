@@ -78,10 +78,6 @@ export const collections = {
     loader: modelLoader('xmlEnums', (m) => m.xml.enums.map((e) => ({ id: e.name, data: { ...e } }))),
     schema: z.looseObject({ name: z.string() }),
   }),
-  xmlSets: defineCollection({
-    loader: modelLoader('xmlSets', (m) => m.xml.sets.map((s) => ({ id: s.name, data: { ...s } }))),
-    schema: z.looseObject({ name: z.string() }),
-  }),
   xmlKinds: defineCollection({
     loader: modelLoader('xmlKinds', (m) => m.xml.kinds.map((k) => ({ id: k.kind, data: { ...k } }))),
     schema: z.looseObject({ kind: z.string() }),

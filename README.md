@@ -6,7 +6,7 @@ Corruption, published at <https://aet-sweaw-modding.readthedocs.io>. An Astro an
 - Hand-written pages, under `src/content/docs/`: the tools, the Lua concepts, the XML and story
   mode guides, and the Empire at War Edit manual.
 - Generated from the [eaw-schema](https://github.com/AlamoEngine-Tools/eaw-schema) release: the
-  XML tag, type, enum, set, and kind pages, the story event and reward pages, and the Lua
+  XML tag, type, enum, and kind pages, the story event and reward pages, and the Lua
   function, class, and library pages.
 - Generated from the [language server](https://github.com/AlamoEngine-Tools/pg-starwarsgame-lsp):
   the EaWEdit diagnostics pages, from its diagnostics catalogue, and the commands, settings, and
@@ -37,7 +37,8 @@ the Microsoft package in `styles/Microsoft/`, the house style and vocabulary in 
 
 `sources.json` pins the inputs:
 
-- `schema`: the eaw-schema repository and release tag.
+- `schema`: the eaw-schema repository and release tag. Before a release is tagged, `tag` may hold
+  a full commit id instead; pages show its first seven characters. The site reads schema 3.x.
 - `diagnostics`: the SARIF catalogue of EaWEdit's rules, and the language server commit it was
   generated from.
 - `extension`: the language server release tag and the extension's folder in that repository.
@@ -73,7 +74,7 @@ npm run build && npm run check
 ## URL scheme
 
 - `/xml/`: overview; `/xml/types/<TypeName>/`, `/xml/tags/<Tag_Name>/`, `/xml/enums/<Name>/`,
-  `/xml/sets/<Name>/`, `/xml/kinds/<Kind>/`, `/xml/files/`, `/xml/story-events-and-rewards/`,
+  `/xml/kinds/<Kind>/`, `/xml/files/`, `/xml/story-events-and-rewards/`,
   `/xml/story-events/<NAME>/`, `/xml/story-rewards/<NAME>/`.
 - `/lua/`: overview; `/lua/functions/<Name>/`, `/lua/classes/<Class>/`,
   `/lua/libraries/<PGLibrary>/`, `/lua/entry-points/`, and the concept pages
@@ -84,7 +85,8 @@ npm run build && npm run check
 - `/tools/...`: the tool pages.
 
 Schema names keep their casing in the URL; tag pages use the spelling most owning types use. The
-old MkDocs URLs under `/techdoc/` redirect to their new pages (`src/redirects.ts`).
+old MkDocs URLs under `/techdoc/`, and the set pages of schema 2.x under `/xml/sets/`, redirect to
+their new pages (`src/redirects.ts`).
 
 ## Contributing
 

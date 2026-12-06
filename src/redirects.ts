@@ -19,7 +19,12 @@ export const luaLibraries = [
   'PGInterventions',
 ] as const;
 
+/** The hardcoded sets of schema 2.x; schema 3.0.0 made them enums. */
+export const formerSets = ['AbilityClass', 'AbilityType', 'BehaviorModule'] as const;
+
 export const redirects: Record<string, string> = {
+  '/xml/sets/': '/xml/enums/',
+  ...Object.fromEntries(formerSets.map((name) => [`/xml/sets/${name}/`, `/xml/enums/${name}/`])),
   // The parents of the story type pages; the types are listed on one page.
   '/xml/story-events/': '/xml/story-events-and-rewards/',
   '/xml/story-rewards/': '/xml/story-events-and-rewards/',

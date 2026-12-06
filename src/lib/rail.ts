@@ -1,13 +1,14 @@
 /** Facts-rail groups that several generated pages share. */
 import type { FactGroup } from '../components/FactsRail.astro';
 import type { DiagnosticRule } from '../loaders/sarif';
+import { shortRef } from '../loaders/schema-fetch';
 import { t } from './i18n';
 
 type Row = FactGroup['rows'][number];
 
 /** `Source`: the schema version, then the file (and line) when given. */
 export function sourceGroup(schemaTag: string, locals?: App.Locals, files: { file: string; line?: number }[] = []): FactGroup {
-  const rows: Row[] = [{ key: t('site.rail.schema', undefined, locals), value: schemaTag }];
+  const rows: Row[] = [{ key: t('site.rail.schema', undefined, locals), value: shortRef(schemaTag) }];
   if (files.length === 1) {
     rows.push({ key: t('site.rail.file', undefined, locals), value: files[0].file });
     if (files[0].line) rows.push({ key: t('site.rail.line', undefined, locals), value: String(files[0].line) });

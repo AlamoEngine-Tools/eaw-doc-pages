@@ -8,7 +8,6 @@ export type Described = {
   type: { name: string; count: number; description?: LocalisedText };
   tag: TagGroup;
   enum: { name: string; count: number; description?: LocalisedText };
-  set: { name: string; count: number; description?: LocalisedText };
   kind: { name: string; description?: LocalisedText };
   storyType: { name: string; kind: string; label?: string; description?: LocalisedText };
   diagnostic: { id: string; group: string; description?: string; retired?: boolean; name?: string };
@@ -65,7 +64,6 @@ export type Titled = {
   tag: { name: string; owners: string[] };
   type: { name: string };
   enum: { name: string };
-  set: { name: string };
   kind: { name: string };
   storyEvent: { name: string };
   storyReward: { name: string };

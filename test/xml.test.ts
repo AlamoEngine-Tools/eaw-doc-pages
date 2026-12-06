@@ -8,7 +8,6 @@ import {
   referencedBy,
   tagLine,
   tagsUsingEnum,
-  tagsUsingSet,
   tagsWithValidationId,
   type XmlSchema,
 } from '../src/loaders/xml';
@@ -35,13 +34,13 @@ async function copyFixture(): Promise<string> {
 }
 
 test('loads every category of the fixture', () => {
-  expect(schema.version).toBe('2.3.1');
+  expect(schema.version).toBe('3.0.0');
   expect(schema.types.map((t) => t.typeName)).toEqual(['Faction', 'GameObjectType']);
   // Faction, GameObjectType and StoryPlotManifest (added for the stem-is-not-a-type test).
   expect(schema.tagFiles.length).toBe(3);
-  expect(schema.enums.map((e) => e.name)).toEqual(['AbilityFlagType']);
+  expect(schema.enums.map((e) => e.name)).toEqual(['AbilityFlagType', 'AbilityType']);
   expect(schema.enums[0].values?.map((v) => v.name)).toEqual(['CAN_BE_SQUASHED', 'WEAPONS_ENABLED_FLAG']);
-  expect(schema.sets.map((s) => s.name)).toEqual(['AbilityType']);
+  expect(schema.references.map((r) => r.name)).toEqual(['StoryFlag', 'StoryBranch']);
   expect(schema.kinds.map((k) => k.kind)).toEqual(['Planet']);
   expect(schema.kinds[0].notes?.[0].kind).toBe('Remark');
   expect(schema.metafiles.map((m) => m.path)).toEqual(['data/xml/factionfiles.xml']);
@@ -136,9 +135,9 @@ test('referencedBy lists tags whose referenceType names the type', () => {
   expect(referencedBy(schema, 'faction')).toEqual([]);
 });
 
-test('tagsUsingEnum, tagsUsingSet and tagsWithValidationId', () => {
+test('tagsUsingEnum and tagsWithValidationId', () => {
   expect(tagsUsingEnum(schema, 'AbilityFlagType')).toEqual([{ typeName: 'Faction', tag: 'Force_Alignment' }]);
-  expect(tagsUsingSet(schema, 'AbilityType')).toEqual([{ typeName: 'GameObjectType', tag: 'Locomotor_Name' }]);
+  expect(tagsUsingEnum(schema, 'AbilityType')).toEqual([{ typeName: 'GameObjectType', tag: 'Locomotor_Name' }]);
   expect(tagsWithValidationId(schema, 'non-negative-value')).toEqual([
     { typeName: 'GameObjectType', tag: 'Damage_Absorb_Amount' },
   ]);

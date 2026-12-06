@@ -7,7 +7,7 @@ const css = () => readFile(join(import.meta.dirname, '..', '..', 'src', 'styles'
 test('tokens define both themes and the kind colours', async () => {
   const text = await css();
   expect(text).toContain(":root[data-theme='dark']");
-  for (const k of ['type', 'enum', 'set', 'story', 'lua', 'warning', 'error', 'tag']) expect(text).toContain(`--kind-${k}:`);
+  for (const k of ['type', 'enum', 'story', 'lua', 'warning', 'error', 'tag']) expect(text).toContain(`--kind-${k}:`);
   expect(text).toContain('--sl-font:');
   expect(text).toContain('--sl-font-mono:');
 });

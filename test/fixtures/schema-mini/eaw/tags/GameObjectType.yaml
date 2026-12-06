@@ -12,8 +12,8 @@ tags:
       en: "Faction that owns the object."
   - tag: Locomotor_Name
     type: NameReference
-    referenceKind: hardcodedSet
-    referenceType: AbilityType
+    referenceKind: enum
+    enumName: AbilityType
     valueGroup: Locomotor
     description:
       en: "Hardcoded-set reference."

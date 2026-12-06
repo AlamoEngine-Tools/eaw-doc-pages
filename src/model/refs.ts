@@ -9,12 +9,12 @@ import {
   enumUrl,
   fileAnchor,
   kindUrl,
+  referenceTypeUrl,
   luaClassUrl,
   luaEntryPointUrl,
   luaFunctionUrl,
   luaGlobalUrl,
   luaLibraryUrl,
-  setUrl,
   storyEventUrl,
   storyRewardUrl,
   tagUrl,
@@ -26,7 +26,7 @@ export type RefKind =
   | 'xmlType'
   | 'xmlTag'
   | 'xmlEnum'
-  | 'xmlSet'
+  | 'xmlReference'
   | 'xmlKind'
   | 'xmlFile'
   | 'storyEvent'
@@ -60,7 +60,7 @@ export type SchemaRefInput = { referenceKind?: string; referenceType?: string; e
 export type SchemaRefResult = { kind: RefKind; name: string } | { textKey: string } | { raw: string };
 
 const KINDS: RefKind[] = [
-  'xmlType', 'xmlTag', 'xmlEnum', 'xmlSet', 'xmlKind', 'xmlFile',
+  'xmlType', 'xmlTag', 'xmlEnum', 'xmlReference', 'xmlKind', 'xmlFile',
   'storyEvent', 'storyReward',
   'luaFunction', 'luaClass', 'luaAlias', 'luaGlobal', 'luaEntryPoint', 'luaLibrary', 'diagnostic',
   'editorCommand', 'editorSetting',
@@ -99,7 +99,7 @@ export function buildRefIndex(model: SiteModel, warn: (message: string) => void 
   const valuesOf = (name: string) => model.xml.enums.find((e) => e.name === name)?.values ?? [];
   for (const v of valuesOf('StoryEventType')) maps.storyEvent.set(v.name, storyEventUrl(v.name));
   for (const v of valuesOf('StoryRewardType')) maps.storyReward.set(v.name, storyRewardUrl(v.name));
-  for (const s of model.xml.sets) maps.xmlSet.set(s.name, setUrl(s.name));
+  for (const r of model.xml.references) maps.xmlReference.set(r.name, referenceTypeUrl(r.name));
   for (const k of model.xml.kinds) maps.xmlKind.set(k.kind, kindUrl(k.kind));
   for (const m of model.xml.metafiles) maps.xmlFile.set(m.path, fileAnchor(m.path));
   for (const d of model.xml.scannedDirectories) maps.xmlFile.set(d.path, fileAnchor(d.path));
@@ -111,8 +111,8 @@ export function buildRefIndex(model: SiteModel, warn: (message: string) => void 
       // `/lua/globals/` lists the engine stubs' globals only; a library global has no row there.
       else if (item.kind === 'global' && model.lua.engine.includes(stub)) maps.luaGlobal.set(item.g.name, luaGlobalUrl(item.g.name));
       else if (item.kind === 'alias') {
-        // An alias has no page of its own; it links to the XML set or enum it derives from.
-        const url = maps.xmlSet.get(item.a.name) ?? maps.xmlEnum.get(item.a.name);
+        // An alias has no page of its own; it links to the XML enum it derives from.
+        const url = maps.xmlEnum.get(item.a.name);
         if (url) maps.luaAlias.set(item.a.name, url);
       }
     }
@@ -144,10 +144,13 @@ function classify(index: RefIndex, ref: SchemaRefInput, warn?: (m: string) => vo
   const lower = kind?.toLowerCase();
   if (lower === 'xmlobject') {
     const name = ref.referenceType ?? '';
-    return { kind: !index.maps.xmlType.has(name) && index.maps.xmlKind.has(name) ? 'xmlKind' : 'xmlType', name };
+    if (index.maps.xmlType.has(name)) return { kind: 'xmlType', name };
+    if (index.maps.xmlKind.has(name)) return { kind: 'xmlKind', name };
+    // A story name (StoryFlag), declared in references.yaml.
+    if (index.maps.xmlReference.has(name)) return { kind: 'xmlReference', name };
+    return { kind: 'xmlType', name };
   }
   if (lower === 'enum') return { kind: 'xmlEnum', name: ref.enumName ?? '' };
-  if (lower === 'hardcodedset') return { kind: 'xmlSet', name: ref.referenceType ?? '' };
   if (lower && Object.hasOwn(KIND_TEXT, lower)) return { textKey: KIND_TEXT[lower] };
   if (kind) {
     warn?.(`unknown referenceKind '${kind}'`);

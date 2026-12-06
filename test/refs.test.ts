@@ -37,12 +37,13 @@ test('resolves every kind on the fixture model', () => {
     ['xmlType', 'Faction', '/xml/types/Faction/'],
     ['xmlTag', 'Texture_Name', '/xml/tags/Texture_Name/'],
     ['xmlEnum', 'AbilityFlagType', '/xml/enums/AbilityFlagType/'],
-    ['xmlSet', 'AbilityType', '/xml/sets/AbilityType/'],
+    ['xmlEnum', 'AbilityType', '/xml/enums/AbilityType/'],
+    ['xmlReference', 'StoryFlag', '/xml/story-events-and-rewards/#StoryFlag'],
     ['xmlKind', 'Planet', '/xml/kinds/Planet/'],
     ['xmlFile', 'data/xml/factionfiles.xml', '/xml/files/#data-xml-factionfiles-xml'],
     ['luaFunction', 'ScriptMessage', '/lua/functions/ScriptMessage/'],
     ['luaClass', 'Player', '/lua/classes/Player/'],
-    ['luaAlias', 'AbilityType', '/xml/sets/AbilityType/'],
+    ['luaAlias', 'AbilityType', '/xml/enums/AbilityType/'],
     ['luaLibrary', 'PGBase', '/lua/libraries/PGBase/'],
     ['diagnostic', 'aetswg-003-0069', '/eaw-edit/diagnostics/aetswg-003-0069/'],
   ];
@@ -71,7 +72,6 @@ test('refKindUnknownRendersText', () => {
 
 test('resolveSchemaRef maps the known kinds', () => {
   expect(resolveSchemaRef(idx, { referenceKind: 'enum', enumName: 'AbilityFlagType' })).toEqual({ kind: 'xmlEnum', name: 'AbilityFlagType' });
-  expect(resolveSchemaRef(idx, { referenceKind: 'hardcodedSet', referenceType: 'AbilityType' })).toEqual({ kind: 'xmlSet', name: 'AbilityType' });
   expect(resolveSchemaRef(idx, { referenceKind: 'xmlObject', referenceType: 'Faction' })).toEqual({ kind: 'xmlType', name: 'Faction' });
   expect(resolveSchemaRef(idx, { referenceKind: 'textureFile' })).toEqual({ textKey: 'site.refText.textureFile' });
   expect(resolveSchemaRef(idx, { referenceKind: 'boneName' })).toEqual({ textKey: 'site.refText.boneName' });
@@ -93,13 +93,19 @@ test('xmlObject resolves a kind name too', () => {
   expect(resolveSchemaRef(idx, { referenceKind: 'xmlObject', referenceType: 'Planet' })).toEqual({ kind: 'xmlKind', name: 'Planet' });
 });
 
+test('xmlObject resolves a story name from references.yaml', () => {
+  expect(resolveSchemaRef(idx, { referenceKind: 'xmlObject', referenceType: 'StoryFlag' })).toEqual({ kind: 'xmlReference', name: 'StoryFlag' });
+  // A name references.yaml does not declare stays an unresolved type.
+  expect(resolveSchemaRef(idx, { referenceKind: 'xmlObject', referenceType: 'StoryNope' })).toEqual({ kind: 'xmlType', name: 'StoryNope' });
+});
+
 test('resolveLuaType links class members and leaves nil as text', () => {
   expect(resolveLuaType(idx, luaType('Player|nil'))).toEqual([
     { member: 'Player', url: resolveRef(idx, 'luaClass', 'Player') },
     { member: 'nil' },
   ]);
-  expect(resolveLuaType(idx, luaType('AbilityType'))).toEqual([{ member: 'AbilityType', url: '/xml/sets/AbilityType/' }]);
-  // Faction is an alias of string literals with no matching set or enum: text only
+  expect(resolveLuaType(idx, luaType('AbilityType'))).toEqual([{ member: 'AbilityType', url: '/xml/enums/AbilityType/' }]);
+  // Faction is an alias of string literals with no matching enum: text only
   expect(resolveLuaType(idx, luaType('Faction'))).toEqual([{ member: 'Faction' }]);
 });
 

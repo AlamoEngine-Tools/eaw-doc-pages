@@ -10,7 +10,6 @@ export const KNOWN_REFERENCE_KINDS = [
   'modelFile',
   'workspaceFile',
   'mapFile',
-  'hardcodedSet',
   'audioFile',
   'unknown',
 ] as const;
@@ -52,6 +51,7 @@ export const TagEntrySchema = z.looseObject({
   valueGroup: z.string().optional(),
   ...documented,
   multipleAllowed: z.boolean().optional(),
+  caseSensitive: z.boolean().optional(),
   variantMode: z.string().optional(),
   repeatMode: z.string().optional(),
   validationOverride: z
@@ -81,6 +81,7 @@ const EnumParamSchema = z.looseObject({
 export const EnumValueSchema = z.looseObject({
   name: z.string(),
   value: text.optional(),
+  label: LocalisedTextSchema.optional(),
   ...documented,
   groups: z.array(z.string()).optional(),
   params: z.array(EnumParamSchema).optional(),
@@ -94,11 +95,9 @@ export const EnumFileSchema = z.looseObject({
   values: z.array(EnumValueSchema).optional(),
 });
 
-export const SetFileSchema = z.looseObject({
-  name: z.string(),
-  ...documented,
-  values: z.array(z.looseObject({ name: z.string(), ...documented, groups: z.array(z.string()).optional() })),
-});
+/** `references.yaml`: names a `referenceType` gives that are neither a type nor a kind (StoryFlag). */
+export const ReferenceTypeEntrySchema = z.looseObject({ name: z.string(), ...documented });
+export const ReferenceFileSchema = z.looseObject({ referenceTypes: z.array(ReferenceTypeEntrySchema) });
 
 export const KindEntrySchema = z.looseObject({
   kind: z.string(),
@@ -132,7 +131,7 @@ export type TagEntry = z.infer<typeof TagEntrySchema>;
 export type TypeEntry = z.infer<typeof TypeEntrySchema>;
 export type EnumValue = z.infer<typeof EnumValueSchema>;
 export type EnumFile = z.infer<typeof EnumFileSchema>;
-export type SetFile = z.infer<typeof SetFileSchema>;
+export type ReferenceTypeEntry = z.infer<typeof ReferenceTypeEntrySchema>;
 export type KindEntry = z.infer<typeof KindEntrySchema>;
 export type MetafileEntry = z.infer<typeof MetafileEntrySchema>;
 export type ScannedDirectory = z.infer<typeof ScannedDirectorySchema>;

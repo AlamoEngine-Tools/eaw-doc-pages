@@ -12,14 +12,14 @@ import {
   KNOWN_NOTE_KINDS,
   KNOWN_REFERENCE_KINDS,
   MetafilesFileSchema,
-  SetFileSchema,
+  ReferenceFileSchema,
   TagFileSchema,
   TypesFileSchema,
   type EnumFile,
   type KindEntry,
   type MetafileEntry,
+  type ReferenceTypeEntry,
   type ScannedDirectory,
-  type SetFile,
   type TagEntry,
   type TypeEntry,
 } from './xml-types';
@@ -29,7 +29,8 @@ export type XmlSchema = {
   types: TypeEntry[];
   tagFiles: { typeName: string; file: string; tags: TagEntry[] }[];
   enums: EnumFile[];
-  sets: SetFile[];
+  /** Names a `referenceType` gives that are neither a type nor a kind (`references.yaml`). */
+  references: ReferenceTypeEntry[];
   kinds: KindEntry[];
   metafiles: MetafileEntry[];
   scannedDirectories: ScannedDirectory[];
@@ -178,23 +179,23 @@ export async function loadXmlSchema(eawDir: string, warn: Warn): Promise<XmlSche
     types: [],
     tagFiles: [],
     enums: [],
-    sets: [],
+    references: [],
     kinds: [],
     metafiles: [],
     scannedDirectories: [],
   };
 
-  for (const rel of index.types) {
+  for (const rel of index.types ?? []) {
     const { data } = await readYaml(eawDir, rel, TypesFileSchema, warn);
     for (const t of data.types) checkNotes(rel, `type '${t.typeName}'`, t.notes, warn);
     schema.types.push(...data.types);
   }
-  for (const rel of index.kinds) {
+  for (const rel of index.kinds ?? []) {
     const { data } = await readYaml(eawDir, rel, KindsFileSchema, warn);
     for (const k of data.kinds) checkNotes(rel, `kind '${k.kind}'`, k.notes, warn);
     schema.kinds.push(...data.kinds);
   }
-  for (const rel of index.tags) {
+  for (const rel of index.tags ?? []) {
     const { data, text } = await readYaml(eawDir, rel, TagFileSchema, warn);
     const lines = tagLinesInOrder(text, data.tags.map((t) => t.tag));
     data.tags.forEach((t, i) => {
@@ -203,17 +204,17 @@ export async function loadXmlSchema(eawDir: string, warn: Warn): Promise<XmlSche
     });
     schema.tagFiles.push({ typeName: basename(rel).replace(/\.yaml$/, ''), file: rel, tags: data.tags });
   }
-  for (const rel of index.enums) {
+  for (const rel of index.enums ?? []) {
     const { data } = await readYaml(eawDir, rel, EnumFileSchema, warn);
     checkEnum(rel, data, warn);
     schema.enums.push(data);
   }
-  for (const rel of index.hardcoded) {
-    const { data } = await readYaml(eawDir, rel, SetFileSchema, warn);
-    checkNotes(rel, `set '${data.name}'`, data.notes, warn);
-    schema.sets.push(data);
+  for (const rel of index.references ?? []) {
+    const { data } = await readYaml(eawDir, rel, ReferenceFileSchema, warn);
+    for (const r of data.referenceTypes) checkNotes(rel, `reference type '${r.name}'`, r.notes, warn);
+    schema.references.push(...data.referenceTypes);
   }
-  for (const rel of index.meta) {
+  for (const rel of index.meta ?? []) {
     const { data } = await readYaml(eawDir, rel, MetafilesFileSchema, warn);
     for (const m of data.metafiles ?? []) {
       if (!(KNOWN_METAFILE_TYPES as readonly string[]).includes(m.metaFileType)) {
@@ -280,11 +281,6 @@ export function referencedBy(schema: XmlSchema, typeOrKind: string): TagRef[] {
 
 export function tagsUsingEnum(schema: XmlSchema, enumName: string): TagRef[] {
   return tagsWhere(schema, (t) => t.enumName === enumName);
-}
-
-/** Tags with `referenceKind: hardcodedSet` whose `referenceType` names the set. */
-export function tagsUsingSet(schema: XmlSchema, setName: string): TagRef[] {
-  return tagsWhere(schema, (t) => t.referenceKind?.toLowerCase() === 'hardcodedset' && t.referenceType === setName);
 }
 
 export function tagsWithValidationId(schema: XmlSchema, id: string): TagRef[] {

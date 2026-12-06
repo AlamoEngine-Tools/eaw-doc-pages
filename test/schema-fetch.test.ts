@@ -7,6 +7,7 @@ import {
   ensureSchema,
   rawUrl,
   SchemaFetchError,
+  shortRef,
 } from '../src/loaders/schema-fetch';
 
 const repository = 'AlamoEngine-Tools/eaw-schema';
@@ -52,6 +53,22 @@ test('rawUrl builds the tag URL', () =>
     'https://raw.githubusercontent.com/AlamoEngine-Tools/eaw-schema/refs/tags/v2.3.1/eaw/_index.json',
   ));
 
+test('rawUrl builds the commit URL for a full commit id', () => {
+  const sha = 'e5f92c4a4025a74d6f3c326e89164ab703ac93d8';
+  expect(rawUrl('AlamoEngine-Tools/eaw-schema', sha, 'eaw/_index.json')).toBe(
+    `https://raw.githubusercontent.com/AlamoEngine-Tools/eaw-schema/${sha}/eaw/_index.json`,
+  );
+  expect(shortRef(sha)).toBe('e5f92c4');
+  expect(shortRef('v3.0.0')).toBe('v3.0.0');
+});
+
+test('computeBaselineHash refuses an index of another schema major', async () => {
+  const index = JSON.parse(await readFile(fixture('eaw/_index.json'), 'utf8'));
+  const err = await computeBaselineHash(fixture('eaw'), { ...index, schemaVersion: '2.3.1' }).catch((e) => e);
+  expect(err).toBeInstanceOf(SchemaFetchError);
+  expect(err.message).toContain("'2.3.1' is not 3.x");
+});
+
 test('computeBaselineHash matches the fixture index', async () => {
   const index = JSON.parse(await readFile(fixture('eaw/_index.json'), 'utf8'));
   expect(await computeBaselineHash(fixture('eaw'), index)).toBe(index.baselineHash);
@@ -64,7 +81,7 @@ test('ensureSchema downloads every listed file through the given fetch and verif
 
   const expected = [
     'eaw/_index.json',
-    ...[...index.tags, ...index.types, ...index.kinds, ...index.enums, ...index.hardcoded, ...index.meta].map(
+    ...[...index.tags, ...index.types, ...index.kinds, ...index.enums, ...index.meta, ...index.references].map(
       (p: string) => `eaw/${p}`,
     ),
     'lua/_files.json',
@@ -115,14 +132,22 @@ test('ensureSchema names eaw/_index.json when it is not JSON', async () => {
   expect(err.message).toContain('eaw/_index.json');
 });
 
-test('ensureSchema names eaw/_index.json when a list is missing', async () => {
+test('ensureSchema names eaw/_index.json when a list is not a list', async () => {
   const index = JSON.parse(await readFile(fixture('eaw/_index.json'), 'utf8'));
-  delete index.tags;
+  index.tags = 'tags/Faction.yaml';
   const { impl } = fakeFetch({ 'eaw/_index.json': Buffer.from(JSON.stringify(index)) });
   const err = await ensureSchema({ repository, tag, cacheDir, fetch: impl }).catch((e) => e);
   expect(err).toBeInstanceOf(SchemaFetchError);
   expect(err.message).toContain('eaw/_index.json');
   expect(err.message).toContain('tags');
+});
+
+test('ensureSchema reads a list the index leaves out as empty', async () => {
+  const index = JSON.parse(await readFile(fixture('eaw/_index.json'), 'utf8'));
+  delete index.references;
+  const { impl, requested } = fakeFetch({ 'eaw/_index.json': Buffer.from(JSON.stringify(index)) });
+  await ensureSchema({ repository, tag, cacheDir, fetch: impl, warn: () => {} });
+  expect([...requested]).not.toContain('eaw/references.yaml');
 });
 
 test('ensureSchema names lua/_files.json when entryPoints is missing', async () => {
