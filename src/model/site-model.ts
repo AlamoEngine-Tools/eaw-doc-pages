@@ -108,11 +108,11 @@ export const typeUrl = (name: string) => `/xml/types/${name}/`;
 export const tagUrl = (group: Pick<TagGroup, 'canonical'>) => `/xml/tags/${group.canonical}/`;
 export const enumUrl = (name: string) => `/xml/enums/${name}/`;
 export const kindUrl = (name: string) => `/xml/kinds/${name}/`;
-/** A reference type (`StoryFlag`) has no page; it is a row of the story overview's Story Names. */
-export const referenceTypeUrl = (name: string) => `/xml/story-events-and-rewards/#${name}`;
+/** A reference type (`StoryFlag`) has no page of its own; it is a row of Story Names. */
+export const referenceTypeUrl = (name: string) => `/story/names/#${name}`;
 /** A story event or reward type; separate folders, since one name is both (`STORY_OBJECTIVE_TIMEOUT`). */
-export const storyEventUrl = (name: string) => `/xml/story-events/${name}/`;
-export const storyRewardUrl = (name: string) => `/xml/story-rewards/${name}/`;
+export const storyEventUrl = (name: string) => `/story/events/${name}/`;
+export const storyRewardUrl = (name: string) => `/story/rewards/${name}/`;
 export const filesUrl = '/xml/files/';
 export const fileAnchor = (path: string) => `${filesUrl}#${slugify(path)}`;
 export const luaClassUrl = (name: string) => `/lua/classes/${name}/`;

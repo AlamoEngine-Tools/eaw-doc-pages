@@ -1,12 +1,16 @@
 // Moves a pin in sources.json (the schema, or with --target extension the VS Code extension) to the
 // newest published release; the extension counts pre-releases while it is pre-1.0.
 // Usage: node scripts/bump-sources.mjs --repo OWNER/NAME [--target schema|extension] [--tag vX.Y.Z] [--sources sources.json]
-// Without --tag the releases are read through `gh api`. Prints `changed <old> -> <new>` or
+// Without --tag the releases are read through `gh api`; schema releases below SCHEMA_MAJOR don't
+// count, so a pin to a commit stays until the release it waits for. Prints `changed <old> -> <new>` or
 // `unchanged <tag>`; exits 2 on errors.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+/** The schema major the site reads (`SCHEMA_MAJOR` in src/loaders/schema-fetch.ts; a test compares them). */
+export const SCHEMA_MAJOR = 3;
 
 const TAG = /^v(\d+)\.(\d+)\.(\d+)$/;
 
@@ -19,14 +23,14 @@ function compare(a, b) {
   return 0;
 }
 
-/** Highest `vX.Y.Z` among non-draft releases (pre-releases only with `includePrerelease`), or undefined. */
-export function newestTag(releases, { includePrerelease = false } = {}) {
+/** Highest `vX.Y.Z` of at least `minMajor` among non-draft releases (pre-releases only with `includePrerelease`), or undefined. */
+export function newestTag(releases, { includePrerelease = false, minMajor = 0 } = {}) {
   let best;
   let bestParts;
   for (const r of releases) {
     if (r.draft || (r.prerelease && !includePrerelease)) continue;
     const p = parts(r.tag_name);
-    if (!p) continue;
+    if (!p || p[0] < minMajor) continue;
     if (!bestParts || compare(p, bestParts) > 0) {
       best = r.tag_name;
       bestParts = p;
@@ -85,14 +89,19 @@ function main() {
   try {
     const args = parseArgs(process.argv.slice(2));
     const extension = args.target === 'extension';
+    const text = readFileSync(args.sources, 'utf8');
+    const old = JSON.parse(text)[args.target]?.tag;
     let tag = args.tag || undefined;
     if (!tag) {
       if (!args.repo) throw new Error('--repo is required without --tag');
-      tag = newestTag(readReleases(args.repo), { includePrerelease: extension });
+      const releases = readReleases(args.repo);
+      tag = newestTag(releases, { includePrerelease: extension, minMajor: extension ? 0 : SCHEMA_MAJOR });
+      if (!tag && !extension && newestTag(releases)) {
+        console.log(`unchanged ${old}`);
+        return;
+      }
       if (!tag) throw new Error(`no published vX.Y.Z release in ${args.repo}`);
     }
-    const text = readFileSync(args.sources, 'utf8');
-    const old = JSON.parse(text)[args.target]?.tag;
     const next = extension ? bumpExtensionTag(text, tag) : bumpSchemaTag(text, tag);
     if (old === tag) {
       console.log(`unchanged ${tag}`);

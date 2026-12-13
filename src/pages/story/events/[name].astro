@@ -8,7 +8,7 @@ import { getSiteModel } from '../../../model/build-context';
 
 export async function getStaticPaths() {
   const values = storyValues(await getSiteModel(), 'event');
-  assertCaseUnique(values.map((v) => v.name), 'xml/story-events');
+  assertCaseUnique(values.map((v) => v.name), 'story/events');
   return values.map((value) => ({ params: { name: value.name }, props: { value } }));
 }
 

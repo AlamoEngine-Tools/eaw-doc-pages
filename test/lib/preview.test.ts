@@ -71,6 +71,7 @@ test('a tag without description has no description key', () => {
 test('a story type preview has its display name as status and its parameters as facts', () => {
   const value = {
     name: 'STORY_FLAG',
+    label: { en: 'Evaluate Flag' },
     description: { en: 'Checks a flag.' },
     params: [
       { position: 1, type: 'Int', label: { en: 'Value' } },
@@ -86,6 +87,6 @@ test('a story type preview has its display name as status and its parameters as 
     { key: 'Value', value: 'Int' },
     { key: 'Operator', value: 'StoryFlagCompareMethod, optional' },
   ]);
-  expect(p.url).toBe('/xml/story-events/STORY_FLAG/');
+  expect(p.url).toBe('/story/events/STORY_FLAG/');
   expect(previewFor('storyReward', { name: 'NEW_REWARD' }, fx.model, undefined, 'en').status).toBe('Story reward');
 });

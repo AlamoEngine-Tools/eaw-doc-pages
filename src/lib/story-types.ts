@@ -1,18 +1,19 @@
 /**
- * Story event and reward types: their display names and families (`data/story-types.json`, a
- * snapshot of the maintainers' review until the schema carries both; `tools/story-types/`), the
- * label of each parameter row (ported from the extension's `storyGraph/paramLabels.ts`), and who
+ * Story event and reward types: their display names (the schema's `label`), their families
+ * (`data/story-types.json`, a snapshot of the maintainers' review until the schema carries them;
+ * `tools/story-types/`), the label of each parameter row (ported from the extension's `storyGraph/paramLabels.ts`), and who
  * uses an enum or type in a parameter.
  */
 import data from '../../data/story-types.json';
 import type { EnumValue } from '../loaders/xml-types';
 import { storyEventUrl, storyRewardUrl, type SiteModel } from '../model/site-model';
+import { resolveText } from './text';
 
 export type StoryCategory = 'event' | 'reward';
 export type StoryFamily = { id: string; label: string; description: string };
 
-type Entry = { label: string; family: string };
-const TYPES = data as { families: StoryFamily[] } & Record<StoryCategory, Record<string, Entry | undefined>>;
+/** The family id of each type, by category. */
+const TYPES = data as { families: StoryFamily[] } & Record<StoryCategory, Record<string, string | undefined>>;
 
 /** The enum that lists each category's types. */
 export const STORY_ENUMS: Record<StoryCategory, string> = { event: 'StoryEventType', reward: 'StoryRewardType' };
@@ -24,12 +25,12 @@ export function storyCategory(enumName: string): StoryCategory | undefined {
   return STORY_CATEGORIES.find((c) => STORY_ENUMS[c] === enumName);
 }
 
-/** The display name of a type (`Evaluate Flag`); undefined for one the snapshot does not know yet. */
-export const storyLabel = (category: StoryCategory, name: string): string | undefined => TYPES[category][name]?.label;
+/** The display name of a type (`Evaluate Flag`); undefined for one the schema gives none. */
+export const storyLabel = (value: Pick<EnumValue, 'label'>, lang: string): string | undefined => resolveText(value.label, lang);
 
 /** The family of a type; undefined for one the snapshot does not know yet. */
 export function storyFamily(category: StoryCategory, name: string): StoryFamily | undefined {
-  const id = TYPES[category][name]?.family;
+  const id = TYPES[category][name];
   return TYPES.families.find((f) => f.id === id);
 }
 

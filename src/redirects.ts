@@ -25,13 +25,10 @@ export const formerSets = ['AbilityClass', 'AbilityType', 'BehaviorModule'] as c
 export const redirects: Record<string, string> = {
   '/xml/sets/': '/xml/enums/',
   ...Object.fromEntries(formerSets.map((name) => [`/xml/sets/${name}/`, `/xml/enums/${name}/`])),
-  // The parents of the story type pages; the types are listed on one page.
-  '/xml/story-events/': '/xml/story-events-and-rewards/',
-  '/xml/story-rewards/': '/xml/story-events-and-rewards/',
   '/techdoc/': '/xml/',
   '/techdoc/reference/xml/': '/xml/',
   '/techdoc/reference/xml/xml-tag-overview/': '/xml/',
-  '/techdoc/reference/xml/xml-events-rewards/': '/xml/story-events-and-rewards/',
+  '/techdoc/reference/xml/xml-events-rewards/': '/story/events/',
   '/techdoc/reference/lua/': '/lua/',
   '/techdoc/reference/lua/luafunctions/': '/lua/functions/',
   '/techdoc/reference/lua/libraries/': '/lua/libraries/',

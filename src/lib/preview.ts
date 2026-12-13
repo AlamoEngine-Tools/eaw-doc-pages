@@ -154,7 +154,7 @@ export function previewFor<K extends PreviewKind>(
         const value = p.enumName ?? p.referenceType ?? (textKey ? l(textKey) : p.type) ?? '';
         return { key: label, value: p.optional ? l('site.story.optional', { value }) : value };
       });
-      return data(v.name, storyTypeUrl(category, v.name), params, storyLabel(category, v.name) ?? l(`site.story.kind.${category}`), resolveText(v.description, lang));
+      return data(v.name, storyTypeUrl(category, v.name), params, storyLabel(v, lang) ?? l(`site.story.kind.${category}`), resolveText(v.description, lang));
     }
     case 'luaFunction': {
       const fn = entity as LuaFunction;

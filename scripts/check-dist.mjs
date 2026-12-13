@@ -43,23 +43,25 @@ export const REQUIRED = [
   '/eaw-edit/settings/',
   '/eaw-edit/whats-new/',
   '/contributing/',
-  '/xml/story-events-and-rewards/',
-  '/xml/story-events/STORY_FLAG/',
-  '/xml/story-events/STORY_FLAG/preview.json',
-  '/xml/story-rewards/LINK_TACTICAL/',
+  '/story/events/',
+  '/story/rewards/',
+  '/story/names/',
+  '/story/events/STORY_FLAG/',
+  '/story/events/STORY_FLAG/preview.json',
+  '/story/rewards/LINK_TACTICAL/',
   // One name that is both an event and a reward.
-  '/xml/story-events/STORY_OBJECTIVE_TIMEOUT/',
-  '/xml/story-rewards/STORY_OBJECTIVE_TIMEOUT/',
+  '/story/events/STORY_OBJECTIVE_TIMEOUT/',
+  '/story/rewards/STORY_OBJECTIVE_TIMEOUT/',
   '/xml/enums/StoryEventType/',
   '/xml/enums/StoryRewardType/',
-  '/xml/story-mode/',
-  '/xml/story-mode/plots/',
-  '/xml/story-mode/events/',
-  '/xml/story-mode/rewards/',
-  '/xml/story-mode/flags-and-branches/',
-  '/xml/story-mode/tactical-battles/',
-  '/xml/story-mode/dialogs/',
-  '/xml/story-mode/lua-and-multiplayer/',
+  '/story/',
+  '/story/plots/',
+  '/story/events-and-prerequisites/',
+  '/story/reward-behaviour/',
+  '/story/flags-and-branches/',
+  '/story/tactical-battles/',
+  '/story/dialogs/',
+  '/story/lua-and-multiplayer/',
   '/tools/eaw/mod-tools/',
   '/tools/eaw/map-editor/',
   '/tools/eaw/map-editor/land-map-checklist/',
@@ -76,25 +78,19 @@ export const REQUIRED_TEXT = [
   { path: '/xml/kinds/Planet/', key: 'site.kind.predicateNote' },
   // The error page is the site's own datasheet, not Starlight's default page.
   { path: '/404.html', key: 'site.error.subtitle' },
-  // Story events and rewards is generated from the schema, not the old hand-written page.
-  { path: '/xml/story-events-and-rewards/', key: 'site.story.subtitle' },
+  // Events and rewards each have their own list, and a page per type.
+  { path: '/story/events/', key: 'site.story.guide.event' },
+  { path: '/story/rewards/', key: 'site.story.guide.reward' },
 ];
 
-/**
- * Anchors that must exist whether or not a page links to them. `story-anchors.json` is every
- * heading anchor of the hand-written story page (values, sections, auxiliary tables), which the
- * generated page keeps for links from outside the site; dropping one is an edit to that list. A
- * required anchor whose page is missing is reported too.
- */
-const STORY_ANCHORS = JSON.parse(readFileSync(fileURLToPath(new URL('./story-anchors.json', import.meta.url)), 'utf8'));
+/** Anchors that must exist whether or not a page links to them; one whose page is missing is reported too. */
 export const REQUIRED_FRAGMENTS = [
-  ...STORY_ANCHORS.map((id) => `/xml/story-events-and-rewards/#${id}`),
   '/xml/enums/StoryEventType/#story_flag',
   '/xml/enums/StoryRewardType/#link_tactical',
 ];
 const CATALOGUE = JSON.parse(readFileSync(fileURLToPath(new URL('../src/content/i18n/en.json', import.meta.url)), 'utf8'));
 
-const CASE_DIRS = ['xml/tags', 'xml/story-events', 'xml/story-rewards', 'lua/classes', 'lua/functions'];
+const CASE_DIRS = ['xml/tags', 'story/events', 'story/rewards', 'lua/classes', 'lua/functions'];
 // `undefined` only counts when it is a whole text node (`<td>undefined</td>`):
 // documentation prose legitimately says "an undefined flag".
 const LEAK = /\bsite\.[a-z][A-Za-z0-9.]*|\bNaN\b|\[object Object\]/;

@@ -3,22 +3,22 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { parse } from 'yaml';
 import { describe, expect, test } from 'vitest';
-import { booleanParamLabel, paramLabel, positionedParams, shortParamLabel, storyAnchor, storyCategory, storyFamily, storyLabel } from '../../src/lib/story-types';
+import sources from '../../sources.json';
+import { booleanParamLabel, paramLabel, positionedParams, shortParamLabel, storyAnchor, storyCategory, STORY_CATEGORIES, STORY_ENUMS, storyFamily, storyLabel } from '../../src/lib/story-types';
+import type { EnumValue } from '../../src/loaders/xml-types';
 
 describe('names and families', () => {
-  test('a type has its reviewed name and family', () => {
-    expect(storyLabel('event', 'STORY_FLAG')).toBe('Evaluate Flag');
+  test('a type has the name the schema gives it', () => {
+    expect(storyLabel({ label: { en: 'Evaluate Flag' } }, 'en')).toBe('Evaluate Flag');
+    expect(storyLabel({}, 'en')).toBeUndefined();
+  });
+
+  test('a type has its reviewed family', () => {
     expect(storyFamily('reward', 'SET_FLAG')?.label).toBe('Flags and event flow');
     expect(storyFamily('reward', 'MULTIMEDIA')?.id).toBe(storyFamily('reward', 'SPEECH')?.id);
   });
 
-  test('an event and a reward of one name keep their own', () => {
-    expect(storyLabel('event', 'STORY_OBJECTIVE_TIMEOUT')).toBe('Objective Timed Out');
-    expect(storyLabel('reward', 'STORY_OBJECTIVE_TIMEOUT')).toBe('Objective Timeout');
-  });
-
-  test('a type the snapshot does not know has neither', () => {
-    expect(storyLabel('event', 'STORY_NEW')).toBeUndefined();
+  test('a type the snapshot does not know has no family', () => {
     expect(storyFamily('reward', 'STORY_NEW')).toBeUndefined();
   });
 
@@ -28,13 +28,11 @@ describe('names and families', () => {
     expect(storyCategory('StoryDialogCommand')).toBeUndefined();
   });
 
-  test('every type of the snapshot names a family it lists, and no display name repeats', async () => {
+  test('every type of the snapshot names a family it lists', async () => {
     const data = JSON.parse(await readFile(join(import.meta.dirname, '..', '..', 'data', 'story-types.json'), 'utf8'));
     const ids = new Set(data.families.map((f: { id: string }) => f.id));
     for (const category of ['event', 'reward']) {
-      const entries = Object.values(data[category]) as { label: string; family: string }[];
-      expect(entries.filter((e) => !ids.has(e.family) || !e.label)).toEqual([]);
-      expect(new Set(entries.map((e) => e.label)).size).toBe(entries.length);
+      expect(Object.entries(data[category]).filter(([, family]) => !ids.has(family as string))).toEqual([]);
     }
   });
 });
@@ -89,12 +87,20 @@ describe('storyAnchor', () => {
 });
 
 describe('the schema story enums', () => {
-  const dir = join(import.meta.dirname, '..', '..', '.cache', 'schema', 'v2.3.1', 'eaw', 'enums');
-  const load = async (name: string) => (parse(await readFile(join(dir, `${name}.yaml`), 'utf8')) as { values: { name: string }[] }).values.map((v) => v.name);
+  const dir = join(import.meta.dirname, '..', '..', '.cache', 'schema', sources.schema.tag, 'eaw', 'enums');
+  const values = async (name: string) => (parse(await readFile(join(dir, `${name}.yaml`), 'utf8')) as { values: EnumValue[] }).values;
+  const load = async (name: string) => (await values(name)).map((v) => v.name);
 
   // Needs the schema cache a build leaves behind; skipped (and shown as skipped) without it.
   test.skipIf(!existsSync(join(dir, 'StoryEventType.yaml')))('only STORY_OBJECTIVE_TIMEOUT is in both enums', async () => {
     const rewards = new Set(await load('StoryRewardType'));
     expect((await load('StoryEventType')).filter((n) => rewards.has(n))).toEqual(['STORY_OBJECTIVE_TIMEOUT']);
+  });
+
+  test.skipIf(!existsSync(join(dir, 'StoryEventType.yaml')))('every type has a display name and a family', async () => {
+    for (const category of STORY_CATEGORIES) {
+      const bare = (await values(STORY_ENUMS[category])).filter((v) => !storyLabel(v, 'en') || !storyFamily(category, v.name));
+      expect(bare.map((v) => v.name)).toEqual([]);
+    }
   });
 });

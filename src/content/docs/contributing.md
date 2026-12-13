@@ -5,7 +5,7 @@ description: "How to edit these pages, where the generated content comes from, a
 
 ## Page Sources
 
-- Hand-written pages (tools, XML and Lua concepts, the Empire at War Edit manual): edit or add a Markdown file
+- Hand-written pages (tools, story mode, XML and Lua concepts, the Empire at War Edit manual): edit or add a Markdown file
   under `src/content/docs/` in the
   [documentation repository](https://github.com/AlamoEngine-Tools/eaw-doc-pages), and open a pull
   request. Each such page carries an edit link in its footer that opens its source file.
@@ -64,7 +64,7 @@ npm run lint:prose
 - The commands, settings, and What's New pages come from the extension release named in
   `sources.json` (`extension.tag`). The build downloads the extension's manifest, its strings, and
   its changelog from that tag.
-- The display names and families of the story events and rewards come from
+- The display names of the story events and rewards come from the schema. Their families come from
   `data/story-types.json`, a snapshot of the maintainers' review, until the schema carries them.
 - A name in the sources that leads to no page is listed on
   [Unresolved references](/xml/unresolved-references/), with its file and line.

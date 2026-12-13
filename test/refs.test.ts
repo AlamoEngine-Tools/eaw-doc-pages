@@ -38,7 +38,7 @@ test('resolves every kind on the fixture model', () => {
     ['xmlTag', 'Texture_Name', '/xml/tags/Texture_Name/'],
     ['xmlEnum', 'AbilityFlagType', '/xml/enums/AbilityFlagType/'],
     ['xmlEnum', 'AbilityType', '/xml/enums/AbilityType/'],
-    ['xmlReference', 'StoryFlag', '/xml/story-events-and-rewards/#StoryFlag'],
+    ['xmlReference', 'StoryFlag', '/story/names/#StoryFlag'],
     ['xmlKind', 'Planet', '/xml/kinds/Planet/'],
     ['xmlFile', 'data/xml/factionfiles.xml', '/xml/files/#data-xml-factionfiles-xml'],
     ['luaFunction', 'ScriptMessage', '/lua/functions/ScriptMessage/'],

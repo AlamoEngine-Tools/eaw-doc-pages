@@ -58,27 +58,4 @@ Unlike unit scripts, story plot scripts aren't pooled by default. The game disca
 The game passes story events to the script by calling its `Story_Event_Trigger(name)` function (implemented in PGStoryMode).
 
 ### Dialog Files
-The dialog files in this folder are text files with a specific syntax that define the story log entries in galactic campaigns. The first entry starts with `[CHAPTER 0]`, and comments start with `#`.
-
-| Command | Arguments | Description |
-|---|---|---|
-| `TITLE` | Text file string | The title shown directly over the main text body, not the one shown in the list of log entries. |
-| `MOVIE` | `Movies.xml` entry | |
-| `WAIT` | Number (or `SPEECH`?) | |
-| `SFX` | SFX event XML name | Play SFX. |
-| `TEXTCOLOR` | Four numbers 0-255 | Set the text color of any text entries after this command, in RGBA color format. |
-| `TEXT` | Text file string | Display a text file entry. |
-| `NEWLINE` | Number | Add the given number of empty lines. |
-| `EXTRA_TEXT` | - | |
-| `DIALOG` | `SpeechEvent` XML name | |
-| `MOVIE_ONCE` | ? | |
-| `MUSIC` | ? | |
-| `ANIM` | ? | |
-| `CLEARTEXT` | ? | |
-| `IMAGE` | ? | |
-| `CLEARIMAGE` | ? | |
-| `PAUSE` | ? | |
-| `LOADCINEMATIC` | ? | |
-| `HIDECINEMATIC` | ? | |
-| `STOPMOVIE` | ? | |
-| `WAIT_SPEECH` | ? | |
+The dialog files in this folder are text files that define the story log entries in galactic campaigns. [The Dialog File](/story/dialogs/#the-dialog-file) describes their format, and [StoryDialogCommand](/xml/enums/StoryDialogCommand/) lists the commands with their arguments.

@@ -1,7 +1,7 @@
 {
   "schema": {
     "repository": "AlamoEngine-Tools/eaw-schema",
-    "tag": "e5f92c4a4025a74d6f3c326e89164ab703ac93d8"
+    "tag": "fe81fc6a3fe0f3e182b1afb6cb4697017e81b26c"
   },
   "diagnostics": {
     "file": "data/diagnostics.sarif.json",

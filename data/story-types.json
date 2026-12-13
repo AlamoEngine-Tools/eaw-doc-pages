@@ -42,12 +42,12 @@
     },
     {
       "id": "battle-flow",
-      "label": "Battle flow and outcome",
+      "label": "Tactical Combat Flow",
       "description": "How a tactical battle is set up, joined, left and decided: maps, plot files, retreat, victory, defeat and retry."
     },
     {
       "id": "battle-rules",
-      "label": "Battle rules",
+      "label": "Tactical Combat Rules",
       "description": "Switches that change what is allowed in a battle: autoresolve, reinforcements, bounty, retreat, invasion, odds and weather."
     },
     {
@@ -77,827 +77,212 @@
     }
   ],
   "event": {
-    "STORY_ACCUMULATE": {
-      "label": "Accumulate Credits",
-      "family": "economy-and-tech"
-    },
-    "STORY_AI_NOTIFICATION": {
-      "label": "Lua Notification",
-      "family": "event-flow"
-    },
-    "STORY_ATTACK_HARDPOINT": {
-      "label": "Attack Hardpoint",
-      "family": "player-input"
-    },
-    "STORY_BASE_DESTROYED": {
-      "label": "Base Lost",
-      "family": "planets-and-ownership"
-    },
-    "STORY_BEGIN_ERA": {
-      "label": "Begin Era",
-      "family": "clock-and-campaign"
-    },
-    "STORY_BUY_BLACK_MARKET": {
-      "label": "Buy Black Market Item",
-      "family": "corruption-and-covert"
-    },
-    "STORY_CAPTURE_HERO": {
-      "label": "Capture Hero",
-      "family": "units-and-heroes"
-    },
-    "STORY_CAPTURE_STRUCTURE": {
-      "label": "Capture Structure",
-      "family": "planets-and-ownership"
-    },
-    "STORY_CHECK_DESTROYED": {
-      "label": "All Objects Destroyed",
-      "family": "units-and-heroes"
-    },
-    "STORY_CLICK_GUI": {
-      "label": "Click GUI Element",
-      "family": "player-input"
-    },
-    "STORY_COMMAND_UNIT": {
-      "label": "Issue Unit Command",
-      "family": "player-input"
-    },
-    "STORY_CONQUER": {
-      "label": "Conquer Planet",
-      "family": "planets-and-ownership"
-    },
-    "STORY_CONQUER_COUNT": {
-      "label": "Count Planets Conquered",
-      "family": "planets-and-ownership"
-    },
-    "STORY_CONSTRUCT": {
-      "label": "Construct Unit",
-      "family": "economy-and-tech"
-    },
-    "STORY_CONSTRUCT_LEVEL": {
-      "label": "Construct Base Level",
-      "family": "planets-and-ownership"
-    },
-    "STORY_CORRUPTION_CHANGED": {
-      "label": "Corruption Changed",
-      "family": "corruption-and-covert"
-    },
-    "STORY_CORRUPTION_INCREASED": {
-      "label": "Corruption Changed (Alias)",
-      "family": "corruption-and-covert"
-    },
-    "STORY_CORRUPTION_TACTICAL_COMPLETE": {
-      "label": "Corruption Mission Success",
-      "family": "corruption-and-covert"
-    },
-    "STORY_CORRUPTION_TACTICAL_FAILED": {
-      "label": "Corruption Mission Failed",
-      "family": "corruption-and-covert"
-    },
-    "STORY_DEFEAT_HERO": {
-      "label": "Hero Defeated",
-      "family": "units-and-heroes"
-    },
-    "STORY_DEPLOY": {
-      "label": "Hero Landed",
-      "family": "fleets-and-movement"
-    },
-    "STORY_DESTROY": {
-      "label": "Object Destroyed (Galactic)",
-      "family": "units-and-heroes"
-    },
-    "STORY_DESTROY_BASE": {
-      "label": "Base Destroyed",
-      "family": "planets-and-ownership"
-    },
-    "STORY_DIFFICULTY_LEVEL": {
-      "label": "Difficulty Level",
-      "family": "clock-and-campaign"
-    },
-    "STORY_ELAPSED": {
-      "label": "Seconds Elapsed",
-      "family": "clock-and-campaign"
-    },
-    "STORY_ENTER": {
-      "label": "Unit in Orbit",
-      "family": "fleets-and-movement"
-    },
-    "STORY_FLAG": {
-      "label": "Evaluate Flag",
-      "family": "event-flow"
-    },
-    "STORY_FLEET_BOUNCED": {
-      "label": "Fleet Bounced",
-      "family": "fleets-and-movement"
-    },
-    "STORY_FOG_OBJECT_REVEAL": {
-      "label": "Unit Revealed",
-      "family": "camera-and-view"
-    },
-    "STORY_FOG_POSITION_REVEAL": {
-      "label": "Position Revealed",
-      "family": "camera-and-view"
-    },
-    "STORY_FULL_STOP": {
-      "label": "Unit Stopped",
-      "family": "units-and-heroes"
-    },
-    "STORY_GALACTIC_SABOTAGE": {
-      "label": "Structure Sabotaged",
-      "family": "corruption-and-covert"
-    },
-    "STORY_GARRISON_UNIT": {
-      "label": "Unit Garrisoned",
-      "family": "units-and-heroes"
-    },
-    "STORY_GENERIC": {
-      "label": "Event Trigger",
-      "family": "player-input"
-    },
-    "STORY_GUARD_UNIT": {
-      "label": "Guard Ordered",
-      "family": "player-input"
-    },
-    "STORY_INVASION_BOUNCED": {
-      "label": "Invasion Bounced",
-      "family": "fleets-and-movement"
-    },
-    "STORY_LAND_ON": {
-      "label": "Unit Landed",
-      "family": "fleets-and-movement"
-    },
-    "STORY_LAND_TACTICAL": {
-      "label": "Land Battle Plot",
-      "family": "battle-flow"
-    },
-    "STORY_LOAD_TACTICAL_MAP": {
-      "label": "Tactical Battle Started",
-      "family": "battle-flow"
-    },
-    "STORY_LOSE_BATTLES": {
-      "label": "Battles Lost",
-      "family": "battle-flow"
-    },
-    "STORY_MISSION_FAILED": {
-      "label": "Mission Failed",
-      "family": "battle-flow"
-    },
-    "STORY_MISSION_LOST": {
-      "label": "Mission Lost",
-      "family": "battle-flow"
-    },
-    "STORY_MOVE": {
-      "label": "Hero Entered Orbit",
-      "family": "fleets-and-movement"
-    },
-    "STORY_NONE": {
-      "label": "No Event",
-      "family": "no-effect"
-    },
-    "STORY_MOVIE_DONE": {
-      "label": "Movie Finished",
-      "family": "speech-and-movies"
-    },
-    "STORY_OBJECTIVE_TIMEOUT": {
-      "label": "Objective Timed Out",
-      "family": "objectives"
-    },
-    "STORY_OPEN_CORRUPTION": {
-      "label": "Corruption Menu Opened",
-      "family": "corruption-and-covert"
-    },
-    "STORY_PLANET_DESTROYED": {
-      "label": "Planet Destroyed",
-      "family": "planets-and-ownership"
-    },
-    "STORY_POLITICAL_CONTROL": {
-      "label": "Political Control",
-      "family": "planets-and-ownership"
-    },
-    "STORY_REINFORCE": {
-      "label": "Unit Reinforced",
-      "family": "units-and-heroes"
-    },
-    "STORY_RETREAT": {
-      "label": "Faction Retreated",
-      "family": "battle-flow"
-    },
-    "STORY_SELECT_PLANET": {
-      "label": "Planet Selected",
-      "family": "player-input"
-    },
-    "STORY_SELECT_UNIT": {
-      "label": "Unit Selected",
-      "family": "player-input"
-    },
-    "STORY_SPACE_TACTICAL": {
-      "label": "Space Battle Plot",
-      "family": "battle-flow"
-    },
-    "STORY_SPEECH_DONE": {
-      "label": "Speech Finished",
-      "family": "speech-and-movies"
-    },
-    "STORY_TACTICAL_DESTROY": {
-      "label": "Destroyed in Battle",
-      "family": "units-and-heroes"
-    },
-    "STORY_TECH_LEVEL": {
-      "label": "Tech Level Reached",
-      "family": "economy-and-tech"
-    },
-    "STORY_TRIGGER": {
-      "label": "Prerequisite Triggered",
-      "family": "event-flow"
-    },
-    "STORY_UNIT_ARRIVED": {
-      "label": "Unit Arrived",
-      "family": "units-and-heroes"
-    },
-    "STORY_UNIT_PROXIMITY": {
-      "label": "Unit in Range",
-      "family": "units-and-heroes"
-    },
-    "STORY_VICTORY": {
-      "label": "Faction Won",
-      "family": "battle-flow"
-    },
-    "STORY_WIN_BATTLES": {
-      "label": "Battles Won",
-      "family": "battle-flow"
-    },
-    "STORY_ZOOM_INTO_PLANET": {
-      "label": "Zoomed into Planet",
-      "family": "player-input"
-    },
-    "STORY_ZOOM_OUT_PLANET": {
-      "label": "Zoomed Out of Planet",
-      "family": "player-input"
-    }
+    "STORY_ACCUMULATE": "economy-and-tech",
+    "STORY_AI_NOTIFICATION": "event-flow",
+    "STORY_ATTACK_HARDPOINT": "player-input",
+    "STORY_BASE_DESTROYED": "planets-and-ownership",
+    "STORY_BEGIN_ERA": "clock-and-campaign",
+    "STORY_BUY_BLACK_MARKET": "corruption-and-covert",
+    "STORY_CAPTURE_HERO": "units-and-heroes",
+    "STORY_CAPTURE_STRUCTURE": "planets-and-ownership",
+    "STORY_CHECK_DESTROYED": "units-and-heroes",
+    "STORY_CLICK_GUI": "player-input",
+    "STORY_COMMAND_UNIT": "player-input",
+    "STORY_CONQUER": "planets-and-ownership",
+    "STORY_CONQUER_COUNT": "planets-and-ownership",
+    "STORY_CONSTRUCT": "economy-and-tech",
+    "STORY_CONSTRUCT_LEVEL": "planets-and-ownership",
+    "STORY_CORRUPTION_CHANGED": "corruption-and-covert",
+    "STORY_CORRUPTION_INCREASED": "corruption-and-covert",
+    "STORY_CORRUPTION_TACTICAL_COMPLETE": "corruption-and-covert",
+    "STORY_CORRUPTION_TACTICAL_FAILED": "corruption-and-covert",
+    "STORY_DEFEAT_HERO": "units-and-heroes",
+    "STORY_DEPLOY": "fleets-and-movement",
+    "STORY_DESTROY": "units-and-heroes",
+    "STORY_DESTROY_BASE": "planets-and-ownership",
+    "STORY_DIFFICULTY_LEVEL": "clock-and-campaign",
+    "STORY_ELAPSED": "clock-and-campaign",
+    "STORY_ENTER": "fleets-and-movement",
+    "STORY_FLAG": "event-flow",
+    "STORY_FLEET_BOUNCED": "fleets-and-movement",
+    "STORY_FOG_OBJECT_REVEAL": "camera-and-view",
+    "STORY_FOG_POSITION_REVEAL": "camera-and-view",
+    "STORY_FULL_STOP": "units-and-heroes",
+    "STORY_GALACTIC_SABOTAGE": "corruption-and-covert",
+    "STORY_GARRISON_UNIT": "units-and-heroes",
+    "STORY_GENERIC": "player-input",
+    "STORY_GUARD_UNIT": "player-input",
+    "STORY_INVASION_BOUNCED": "fleets-and-movement",
+    "STORY_LAND_ON": "fleets-and-movement",
+    "STORY_LAND_TACTICAL": "battle-flow",
+    "STORY_LOAD_TACTICAL_MAP": "battle-flow",
+    "STORY_LOSE_BATTLES": "battle-flow",
+    "STORY_MISSION_FAILED": "battle-flow",
+    "STORY_MISSION_LOST": "battle-flow",
+    "STORY_MOVE": "fleets-and-movement",
+    "STORY_NONE": "no-effect",
+    "STORY_MOVIE_DONE": "speech-and-movies",
+    "STORY_OBJECTIVE_TIMEOUT": "objectives",
+    "STORY_OPEN_CORRUPTION": "corruption-and-covert",
+    "STORY_PLANET_DESTROYED": "planets-and-ownership",
+    "STORY_POLITICAL_CONTROL": "planets-and-ownership",
+    "STORY_REINFORCE": "units-and-heroes",
+    "STORY_RETREAT": "battle-flow",
+    "STORY_SELECT_PLANET": "player-input",
+    "STORY_SELECT_UNIT": "player-input",
+    "STORY_SPACE_TACTICAL": "battle-flow",
+    "STORY_SPEECH_DONE": "speech-and-movies",
+    "STORY_TACTICAL_DESTROY": "units-and-heroes",
+    "STORY_TECH_LEVEL": "economy-and-tech",
+    "STORY_TRIGGER": "event-flow",
+    "STORY_UNIT_ARRIVED": "units-and-heroes",
+    "STORY_UNIT_PROXIMITY": "units-and-heroes",
+    "STORY_VICTORY": "battle-flow",
+    "STORY_WIN_BATTLES": "battle-flow",
+    "STORY_ZOOM_INTO_PLANET": "player-input",
+    "STORY_ZOOM_OUT_PLANET": "player-input"
   },
   "reward": {
-    "ACTIVATE_RETRY_DIALOG": {
-      "label": "Show Retry Dialog",
-      "family": "battle-flow"
-    },
-    "ADD_OBJECTIVE": {
-      "label": "Add Objective",
-      "family": "objectives"
-    },
-    "BOMBARD_DELAY": {
-      "label": "Set Bombardment Delay",
-      "family": "battle-rules"
-    },
-    "BUILDABLE_UNIT": {
-      "label": "Unlock Unit",
-      "family": "economy-and-tech"
-    },
-    "CHANGE_OWNER": {
-      "label": "Change Owner",
-      "family": "planets-and-ownership"
-    },
-    "COMMANDBAR_MOVIE": {
-      "label": "Play Command Bar Movie",
-      "family": "speech-and-movies"
-    },
-    "CREDITS": {
-      "label": "Add Credits",
-      "family": "economy-and-tech"
-    },
-    "DESTROY_OBJECT": {
-      "label": "Destroy Object",
-      "family": "units-and-heroes"
-    },
-    "DISABLE_AUTORESOLVE": {
-      "label": "Disable Autoresolve",
-      "family": "battle-rules"
-    },
-    "DISABLE_BOUNTY_COLLECTION": {
-      "label": "Disable Bounty Collection",
-      "family": "battle-rules"
-    },
-    "DISABLE_BRANCH": {
-      "label": "Disable Branch",
-      "family": "event-flow"
-    },
-    "DISABLE_BUILDABLE": {
-      "label": "Disable Build Option",
-      "family": "economy-and-tech"
-    },
-    "DISABLE_DIRECT_INVASION": {
-      "label": "Disable Direct Invasion",
-      "family": "battle-rules"
-    },
-    "DISABLE_EVENT": {
-      "label": "Disable Input Event",
-      "family": "player-input"
-    },
-    "DISABLE_MOVIES": {
-      "label": "Disable Movies",
-      "family": "speech-and-movies"
-    },
-    "DISABLE_REINFORCEMENTS": {
-      "label": "Disable Reinforcements",
-      "family": "battle-rules"
-    },
-    "DISABLE_RETREAT": {
-      "label": "Disable Retreat",
-      "family": "battle-rules"
-    },
-    "DISABLE_SPECIAL_STRUCTURE": {
-      "label": "Disable Special Structure",
-      "family": "units-and-heroes"
-    },
-    "DISABLE_STORY_EVENT": {
-      "label": "Disable Story Event",
-      "family": "event-flow"
-    },
-    "DUAL_FLASH": {
-      "label": "Alternate Two Flashes",
-      "family": "tutorial-aids"
-    },
-    "ENABLE_AUTORESOLVE": {
-      "label": "Enable Autoresolve",
-      "family": "battle-rules"
-    },
-    "ENABLE_BOUNTY_COLLECTION": {
-      "label": "Enable Bounty Collection",
-      "family": "battle-rules"
-    },
-    "ENABLE_BUILDABLE": {
-      "label": "Enable Build Option",
-      "family": "economy-and-tech"
-    },
-    "ENABLE_CAMPAIGN_VICTORY_MOVIE": {
-      "label": "Enable Victory Movie",
-      "family": "speech-and-movies"
-    },
-    "ENABLE_COMBAT_CINEMATIC": {
-      "label": "Enable Combat Cinematics",
-      "family": "camera-and-view"
-    },
-    "ENABLE_DIRECT_INVASION": {
-      "label": "Enable Direct Invasion",
-      "family": "battle-rules"
-    },
-    "ENABLE_EVENT": {
-      "label": "Enable Input Event",
-      "family": "player-input"
-    },
-    "ENABLE_FLEET_COMBINE": {
-      "label": "Enable Fleet Combining",
-      "family": "fleets-and-movement"
-    },
-    "ENABLE_FOW": {
-      "label": "Lock Fog of War",
-      "family": "camera-and-view"
-    },
-    "ENABLE_GALACTIC_CORRUPTION_HOLOGRAM": {
-      "label": "Enable Corruption Hologram",
-      "family": "corruption-and-covert"
-    },
-    "ENABLE_GALACTIC_REVEAL": {
-      "label": "Enable Planet Reveals",
-      "family": "camera-and-view"
-    },
-    "ENABLE_INVASION": {
-      "label": "Enable Invasion",
-      "family": "planets-and-ownership"
-    },
-    "ENABLE_OBJECTIVE_DISPLAY": {
-      "label": "Show Objectives",
-      "family": "objectives"
-    },
-    "ENABLE_OVERWHELMING_ODDS": {
-      "label": "Enable Overwhelming Odds",
-      "family": "battle-rules"
-    },
-    "ENABLE_SABOTAGE": {
-      "label": "Enable Sabotage",
-      "family": "corruption-and-covert"
-    },
-    "ENABLE_VICTORY": {
-      "label": "Allow Victory",
-      "family": "battle-flow"
-    },
-    "FINISHED_TUTORIAL": {
-      "label": "Mark Tutorial Finished",
-      "family": "tutorial-aids"
-    },
-    "FLASH_ADVANCED_MAP_OBJECT": {
-      "label": "Flash on Planet View",
-      "family": "tutorial-aids"
-    },
-    "FLASH_FLEET_WITH_UNIT": {
-      "label": "Flash Fleet with Unit",
-      "family": "tutorial-aids"
-    },
-    "FLASH_GUI": {
-      "label": "Flash GUI Element",
-      "family": "tutorial-aids"
-    },
-    "FLASH_OBJECT": {
-      "label": "Flash Object",
-      "family": "tutorial-aids"
-    },
-    "FLASH_PLANET": {
-      "label": "Flash Planet",
-      "family": "tutorial-aids"
-    },
-    "FLASH_PLANET_GUI": {
-      "label": "Flash Planet GUI Element",
-      "family": "tutorial-aids"
-    },
-    "FLASH_PRODUCTION_CHOICE": {
-      "label": "Flash Production Choice",
-      "family": "tutorial-aids"
-    },
-    "FLASH_SPECIAL_ABILITY": {
-      "label": "Flash Ability Button",
-      "family": "tutorial-aids"
-    },
-    "FLASH_TERRAIN": {
-      "label": "Flash Terrain",
-      "family": "tutorial-aids"
-    },
-    "FLASH_UNIT": {
-      "label": "Flash Command Bar Unit",
-      "family": "tutorial-aids"
-    },
-    "FORCE_CLICK_GUI": {
-      "label": "Click GUI Element",
-      "family": "player-input"
-    },
-    "FORCE_RESPAWN": {
-      "label": "Respawn Hero",
-      "family": "units-and-heroes"
-    },
-    "FORCE_RETREAT": {
-      "label": "Force Retreat",
-      "family": "battle-flow"
-    },
-    "GIVE_BLACK_MARKET": {
-      "label": "Give Black Market Item",
-      "family": "corruption-and-covert"
-    },
-    "HIDE_AUTORESOLVE": {
-      "label": "Hide Autoresolve",
-      "family": "battle-rules"
-    },
-    "HIDE_CURSOR_ON_CLICK": {
-      "label": "Hide Cursor on Click",
-      "family": "tutorial-aids"
-    },
-    "HIDE_RAID_SLOT": {
-      "label": "Stop Showing Raid Slot",
-      "family": "corruption-and-covert"
-    },
-    "HIDE_SMUGGLE_SLOT": {
-      "label": "Stop Showing Smuggle Slot",
-      "family": "corruption-and-covert"
-    },
-    "HIDE_STEAL_SLOT": {
-      "label": "Stop Showing Steal Slot",
-      "family": "corruption-and-covert"
-    },
-    "HIDE_TUTORIAL_CURSOR": {
-      "label": "Hide Tutorial Cursor",
-      "family": "tutorial-aids"
-    },
-    "HIGHLIGHT_OBJECT": {
-      "label": "Highlight Object",
-      "family": "tutorial-aids"
-    },
-    "INCREMENT_FLAG": {
-      "label": "Increment Flag",
-      "family": "event-flow"
-    },
-    "INFORMATION": {
-      "label": "No Effect",
-      "family": "no-effect"
-    },
-    "INVADE_PLANET": {
-      "label": "Invade Planet",
-      "family": "fleets-and-movement"
-    },
-    "LINK_TACTICAL": {
-      "label": "Start Tactical Battle",
-      "family": "battle-flow"
-    },
-    "LOAD_CAMPAIGN": {
-      "label": "Queue Campaign",
-      "family": "clock-and-campaign"
-    },
-    "LOCK_CONTROLS": {
-      "label": "Lock Controls",
-      "family": "player-input"
-    },
-    "LOCK_PLANET_SELECTION": {
-      "label": "Lock Planet Selection",
-      "family": "player-input"
-    },
-    "LOCK_UNIT": {
-      "label": "Lock Unit",
-      "family": "economy-and-tech"
-    },
-    "MOVE_FLEET": {
-      "label": "Move Fleet",
-      "family": "fleets-and-movement"
-    },
-    "MULTIMEDIA": {
-      "label": "Text, Speech, and Movie",
-      "family": "speech-and-movies"
-    },
-    "NEW_POWER_FOR_ALL": {
-      "label": "Unlock Ability",
-      "family": "units-and-heroes"
-    },
-    "OBJECTIVE_COMPLETE": {
-      "label": "Complete Objective",
-      "family": "objectives"
-    },
-    "OBJECTIVE_FAILED": {
-      "label": "Fail Objective",
-      "family": "objectives"
-    },
-    "PAUSE_GALACTIC": {
-      "label": "Pause Galactic Timers",
-      "family": "clock-and-campaign"
-    },
-    "PAUSE_GALACTIC_GAME": {
-      "label": "Pause Galactic Game",
-      "family": "clock-and-campaign"
-    },
-    "PAUSE_GAME": {
-      "label": "Toggle Options Menu",
-      "family": "clock-and-campaign"
-    },
-    "PICK_PLANET": {
-      "label": "Pick Planet",
-      "family": "event-flow"
-    },
-    "PLANET_FACTION": {
-      "label": "Change Planet Faction",
-      "family": "planets-and-ownership"
-    },
-    "POSITION_CAMERA": {
-      "label": "Position Camera",
-      "family": "camera-and-view"
-    },
-    "RANDOM_STORY": {
-      "label": "Trigger Random Story",
-      "family": "event-flow"
-    },
-    "REMOVE_ALL_OBJECTIVES": {
-      "label": "Remove All Objectives",
-      "family": "objectives"
-    },
-    "REMOVE_CORRUPTION": {
-      "label": "Remove Corruption",
-      "family": "corruption-and-covert"
-    },
-    "REMOVE_OBJECTIVE": {
-      "label": "Remove Objective",
-      "family": "objectives"
-    },
-    "REMOVE_POWER_FROM_ALL": {
-      "label": "Lock Ability",
-      "family": "units-and-heroes"
-    },
-    "REMOVE_STORY_GOAL": {
-      "label": "Remove Story Goal",
-      "family": "objectives"
-    },
-    "REMOVE_UNIT": {
-      "label": "Remove Unit",
-      "family": "units-and-heroes"
-    },
-    "RESET_BRANCH": {
-      "label": "Reset Branch",
-      "family": "event-flow"
-    },
-    "RESET_EVENT": {
-      "label": "Reset Event",
-      "family": "event-flow"
-    },
-    "RESET_GALACTIC_FILTERS": {
-      "label": "Reset Galactic Filters",
-      "family": "camera-and-view"
-    },
-    "RESTRICT_ALL_ABILITIES": {
-      "label": "Restrict All Abilities",
-      "family": "corruption-and-covert"
-    },
-    "RESTRICT_AUTORESOLVE": {
-      "label": "Restrict Autoresolve",
-      "family": "battle-rules"
-    },
-    "RESTRICT_BLACK_MARKET": {
-      "label": "Restrict Black Market",
-      "family": "corruption-and-covert"
-    },
-    "RESTRICT_CORRUPTION": {
-      "label": "Restrict Corruption",
-      "family": "corruption-and-covert"
-    },
-    "RESTRICT_SABOTAGE": {
-      "label": "Restrict Sabotage",
-      "family": "corruption-and-covert"
-    },
-    "REVEAL_ALL_PLANETS": {
-      "label": "Reveal All Planets",
-      "family": "camera-and-view"
-    },
-    "REVEAL_PLANET": {
-      "label": "Reveal Planet",
-      "family": "camera-and-view"
-    },
-    "SABOTAGE_STRUCTURE": {
-      "label": "Sabotage Structure",
-      "family": "corruption-and-covert"
-    },
-    "SCREEN_TEXT": {
-      "label": "Show Screen Text",
-      "family": "speech-and-movies"
-    },
-    "SCROLL_CAMERA": {
-      "label": "Scroll Camera",
-      "family": "camera-and-view"
-    },
-    "SCROLL_LOCK": {
-      "label": "Lock Scrolling",
-      "family": "camera-and-view"
-    },
-    "SELECT_PLANET": {
-      "label": "Select Planet",
-      "family": "player-input"
-    },
-    "SET_ADVISOR": {
-      "label": "Set Advisor Hints",
-      "family": "tutorial-aids"
-    },
-    "SET_FLAG": {
-      "label": "Set Flag",
-      "family": "event-flow"
-    },
-    "SET_HEALTH": {
-      "label": "Set Health",
-      "family": "units-and-heroes"
-    },
-    "SET_MAX_TECH_LEVEL": {
-      "label": "Set Maximum Tech Level",
-      "family": "economy-and-tech"
-    },
-    "SET_PLANET_RESTRICTED": {
-      "label": "Restrict Planet",
-      "family": "planets-and-ownership"
-    },
-    "SET_PLANET_SPAWN": {
-      "label": "Set Planet Spawn Share",
-      "family": "planets-and-ownership"
-    },
-    "SET_PLANET_VISIBILITY_LEVEL": {
-      "label": "Set Planet Visibility",
-      "family": "camera-and-view"
-    },
-    "SET_SANDBOX_OBJECTIVES": {
-      "label": "Set Sandbox Objectives",
-      "family": "objectives"
-    },
-    "SET_SPAWN": {
-      "label": "Set Spawner Share",
-      "family": "planets-and-ownership"
-    },
-    "SET_TACTICAL_MAP": {
-      "label": "Set Tactical Map",
-      "family": "battle-flow"
-    },
-    "SET_TECH_LEVEL": {
-      "label": "Set Tech Level",
-      "family": "economy-and-tech"
-    },
-    "SET_WEATHER": {
-      "label": "Set Weather",
-      "family": "battle-rules"
-    },
-    "SFX": {
-      "label": "Play Sound Effect",
-      "family": "speech-and-movies"
-    },
-    "SHOW_COMMAND_BAR": {
-      "label": "Show Command Bar",
-      "family": "tutorial-aids"
-    },
-    "SHOW_RAID_SLOT": {
-      "label": "Show Raid Slot",
-      "family": "corruption-and-covert"
-    },
-    "SHOW_SMUGGLE_SLOT": {
-      "label": "Show Smuggle Slot",
-      "family": "corruption-and-covert"
-    },
-    "SHOW_SPECIAL_SLOT": {
-      "label": "Show Special Slot",
-      "family": "corruption-and-covert"
-    },
-    "SHOW_STEAL_SLOT": {
-      "label": "Show Steal Slot",
-      "family": "corruption-and-covert"
-    },
-    "SKIRMISH_RULES": {
-      "label": "Use Skirmish Rules",
-      "family": "battle-flow"
-    },
-    "SPAWN_HERO": {
-      "label": "Spawn Hero",
-      "family": "units-and-heroes"
-    },
-    "SPEECH": {
-      "label": "Play Speech",
-      "family": "speech-and-movies"
-    },
-    "START_CINEMATIC_MODE": {
-      "label": "Start Cinematic Mode",
-      "family": "camera-and-view"
-    },
-    "START_MOVIE": {
-      "label": "Play Movie",
-      "family": "speech-and-movies"
-    },
-    "STATISTIC_CHANGE": {
-      "label": "Change Planet Statistic",
-      "family": "planets-and-ownership"
-    },
-    "STOP_CINEMATIC_MODE": {
-      "label": "Stop Cinematic Mode",
-      "family": "camera-and-view"
-    },
-    "STOP_COMMANDBAR_MOVIE": {
-      "label": "Stop Command Bar Movie",
-      "family": "speech-and-movies"
-    },
-    "STORY_ELEMENT": {
-      "label": "Activate Story File",
-      "family": "event-flow"
-    },
-    "STORY_GOAL_COMPLETED": {
-      "label": "Complete Story Goal",
-      "family": "objectives"
-    },
-    "STORY_OBJECTIVE_TIMEOUT": {
-      "label": "Objective Timeout",
-      "family": "objectives"
-    },
-    "SWITCH_CONTROL": {
-      "label": "Switch AI Control",
-      "family": "clock-and-campaign"
-    },
-    "SWITCH_SIDES": {
-      "label": "Switch Sides",
-      "family": "clock-and-campaign"
-    },
-    "TRIGGER_AI": {
-      "label": "Set AI Trigger",
-      "family": "event-flow"
-    },
-    "TRIGGER_EVENT": {
-      "label": "Trigger Event",
-      "family": "event-flow"
-    },
-    "TUTORIAL_DIALOG": {
-      "label": "Show Tutorial Dialog",
-      "family": "tutorial-aids"
-    },
-    "TUTORIAL_PLAYER": {
-      "label": "Mark Tutorial Player",
-      "family": "tutorial-aids"
-    },
-    "UNIQUE_UNIT": {
-      "label": "Spawn Units",
-      "family": "units-and-heroes"
-    },
-    "UNPAUSE_GALACTIC": {
-      "label": "Unpause Galactic Timers",
-      "family": "clock-and-campaign"
-    },
-    "UPDATE_OBJECTIVE": {
-      "label": "Update Objective",
-      "family": "objectives"
-    },
-    "USE_RETRY_DIALOG": {
-      "label": "Allow Mission Retry",
-      "family": "battle-flow"
-    },
-    "VICTORY": {
-      "label": "Force Victory",
-      "family": "battle-flow"
-    },
-    "ZOOM_IN": {
-      "label": "Zoom into Planet",
-      "family": "player-input"
-    },
-    "ZOOM_OUT": {
-      "label": "Zoom Out of Planet",
-      "family": "player-input"
-    }
+    "ACTIVATE_RETRY_DIALOG": "battle-flow",
+    "ADD_OBJECTIVE": "objectives",
+    "BOMBARD_DELAY": "battle-rules",
+    "BUILDABLE_UNIT": "economy-and-tech",
+    "CHANGE_OWNER": "planets-and-ownership",
+    "COMMANDBAR_MOVIE": "speech-and-movies",
+    "CREDITS": "economy-and-tech",
+    "DESTROY_OBJECT": "units-and-heroes",
+    "DISABLE_AUTORESOLVE": "battle-rules",
+    "DISABLE_BOUNTY_COLLECTION": "battle-rules",
+    "DISABLE_BRANCH": "event-flow",
+    "DISABLE_BUILDABLE": "economy-and-tech",
+    "DISABLE_DIRECT_INVASION": "battle-rules",
+    "DISABLE_EVENT": "player-input",
+    "DISABLE_MOVIES": "speech-and-movies",
+    "DISABLE_REINFORCEMENTS": "battle-rules",
+    "DISABLE_RETREAT": "battle-rules",
+    "DISABLE_SPECIAL_STRUCTURE": "units-and-heroes",
+    "DISABLE_STORY_EVENT": "event-flow",
+    "DUAL_FLASH": "tutorial-aids",
+    "ENABLE_AUTORESOLVE": "battle-rules",
+    "ENABLE_BOUNTY_COLLECTION": "battle-rules",
+    "ENABLE_BUILDABLE": "economy-and-tech",
+    "ENABLE_CAMPAIGN_VICTORY_MOVIE": "speech-and-movies",
+    "ENABLE_COMBAT_CINEMATIC": "camera-and-view",
+    "ENABLE_DIRECT_INVASION": "battle-rules",
+    "ENABLE_EVENT": "player-input",
+    "ENABLE_FLEET_COMBINE": "fleets-and-movement",
+    "ENABLE_FOW": "camera-and-view",
+    "ENABLE_GALACTIC_CORRUPTION_HOLOGRAM": "corruption-and-covert",
+    "ENABLE_GALACTIC_REVEAL": "camera-and-view",
+    "ENABLE_INVASION": "planets-and-ownership",
+    "ENABLE_OBJECTIVE_DISPLAY": "objectives",
+    "ENABLE_OVERWHELMING_ODDS": "battle-rules",
+    "ENABLE_SABOTAGE": "corruption-and-covert",
+    "ENABLE_VICTORY": "battle-flow",
+    "FINISHED_TUTORIAL": "tutorial-aids",
+    "FLASH_ADVANCED_MAP_OBJECT": "tutorial-aids",
+    "FLASH_FLEET_WITH_UNIT": "tutorial-aids",
+    "FLASH_GUI": "tutorial-aids",
+    "FLASH_OBJECT": "tutorial-aids",
+    "FLASH_PLANET": "tutorial-aids",
+    "FLASH_PLANET_GUI": "tutorial-aids",
+    "FLASH_PRODUCTION_CHOICE": "tutorial-aids",
+    "FLASH_SPECIAL_ABILITY": "tutorial-aids",
+    "FLASH_TERRAIN": "tutorial-aids",
+    "FLASH_UNIT": "tutorial-aids",
+    "FORCE_CLICK_GUI": "player-input",
+    "FORCE_RESPAWN": "units-and-heroes",
+    "FORCE_RETREAT": "battle-flow",
+    "GIVE_BLACK_MARKET": "corruption-and-covert",
+    "HIDE_AUTORESOLVE": "battle-rules",
+    "HIDE_CURSOR_ON_CLICK": "tutorial-aids",
+    "HIDE_RAID_SLOT": "corruption-and-covert",
+    "HIDE_SMUGGLE_SLOT": "corruption-and-covert",
+    "HIDE_STEAL_SLOT": "corruption-and-covert",
+    "HIDE_TUTORIAL_CURSOR": "tutorial-aids",
+    "HIGHLIGHT_OBJECT": "tutorial-aids",
+    "INCREMENT_FLAG": "event-flow",
+    "INFORMATION": "no-effect",
+    "INVADE_PLANET": "fleets-and-movement",
+    "LINK_TACTICAL": "battle-flow",
+    "LOAD_CAMPAIGN": "clock-and-campaign",
+    "LOCK_CONTROLS": "player-input",
+    "LOCK_PLANET_SELECTION": "player-input",
+    "LOCK_UNIT": "economy-and-tech",
+    "MOVE_FLEET": "fleets-and-movement",
+    "MULTIMEDIA": "speech-and-movies",
+    "NEW_POWER_FOR_ALL": "units-and-heroes",
+    "OBJECTIVE_COMPLETE": "objectives",
+    "OBJECTIVE_FAILED": "objectives",
+    "PAUSE_GALACTIC": "clock-and-campaign",
+    "PAUSE_GALACTIC_GAME": "clock-and-campaign",
+    "PAUSE_GAME": "clock-and-campaign",
+    "PICK_PLANET": "event-flow",
+    "PLANET_FACTION": "planets-and-ownership",
+    "POSITION_CAMERA": "camera-and-view",
+    "RANDOM_STORY": "event-flow",
+    "REMOVE_ALL_OBJECTIVES": "objectives",
+    "REMOVE_CORRUPTION": "corruption-and-covert",
+    "REMOVE_OBJECTIVE": "objectives",
+    "REMOVE_POWER_FROM_ALL": "units-and-heroes",
+    "REMOVE_STORY_GOAL": "objectives",
+    "REMOVE_UNIT": "units-and-heroes",
+    "RESET_BRANCH": "event-flow",
+    "RESET_EVENT": "event-flow",
+    "RESET_GALACTIC_FILTERS": "camera-and-view",
+    "RESTRICT_ALL_ABILITIES": "corruption-and-covert",
+    "RESTRICT_AUTORESOLVE": "battle-rules",
+    "RESTRICT_BLACK_MARKET": "corruption-and-covert",
+    "RESTRICT_CORRUPTION": "corruption-and-covert",
+    "RESTRICT_SABOTAGE": "corruption-and-covert",
+    "REVEAL_ALL_PLANETS": "camera-and-view",
+    "REVEAL_PLANET": "camera-and-view",
+    "SABOTAGE_STRUCTURE": "corruption-and-covert",
+    "SCREEN_TEXT": "speech-and-movies",
+    "SCROLL_CAMERA": "camera-and-view",
+    "SCROLL_LOCK": "camera-and-view",
+    "SELECT_PLANET": "player-input",
+    "SET_ADVISOR": "tutorial-aids",
+    "SET_FLAG": "event-flow",
+    "SET_HEALTH": "units-and-heroes",
+    "SET_MAX_TECH_LEVEL": "economy-and-tech",
+    "SET_PLANET_RESTRICTED": "planets-and-ownership",
+    "SET_PLANET_SPAWN": "planets-and-ownership",
+    "SET_PLANET_VISIBILITY_LEVEL": "camera-and-view",
+    "SET_SANDBOX_OBJECTIVES": "objectives",
+    "SET_SPAWN": "planets-and-ownership",
+    "SET_TACTICAL_MAP": "battle-flow",
+    "SET_TECH_LEVEL": "economy-and-tech",
+    "SET_WEATHER": "battle-rules",
+    "SFX": "speech-and-movies",
+    "SHOW_COMMAND_BAR": "tutorial-aids",
+    "SHOW_RAID_SLOT": "corruption-and-covert",
+    "SHOW_SMUGGLE_SLOT": "corruption-and-covert",
+    "SHOW_SPECIAL_SLOT": "corruption-and-covert",
+    "SHOW_STEAL_SLOT": "corruption-and-covert",
+    "SKIRMISH_RULES": "battle-flow",
+    "SPAWN_HERO": "units-and-heroes",
+    "SPEECH": "speech-and-movies",
+    "START_CINEMATIC_MODE": "camera-and-view",
+    "START_MOVIE": "speech-and-movies",
+    "STATISTIC_CHANGE": "planets-and-ownership",
+    "STOP_CINEMATIC_MODE": "camera-and-view",
+    "STOP_COMMANDBAR_MOVIE": "speech-and-movies",
+    "STORY_ELEMENT": "event-flow",
+    "STORY_GOAL_COMPLETED": "objectives",
+    "STORY_OBJECTIVE_TIMEOUT": "objectives",
+    "SWITCH_CONTROL": "clock-and-campaign",
+    "SWITCH_SIDES": "clock-and-campaign",
+    "TRIGGER_AI": "event-flow",
+    "TRIGGER_EVENT": "event-flow",
+    "TUTORIAL_DIALOG": "tutorial-aids",
+    "TUTORIAL_PLAYER": "tutorial-aids",
+    "UNIQUE_UNIT": "units-and-heroes",
+    "UNPAUSE_GALACTIC": "clock-and-campaign",
+    "UPDATE_OBJECTIVE": "objectives",
+    "USE_RETRY_DIALOG": "battle-flow",
+    "VICTORY": "battle-flow",
+    "ZOOM_IN": "player-input",
+    "ZOOM_OUT": "player-input"
   }
 }

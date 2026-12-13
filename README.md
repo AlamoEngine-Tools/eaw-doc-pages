@@ -51,8 +51,8 @@ The diagnostics catalogue, `data/diagnostics.sarif.json`, is written by a throwa
 in `tools/diagnostics-bridge/` from a checkout of the language server repository, until the
 server publishes the catalogue with its releases.
 
-`data/story-types.json` holds the display names and families of the story events and rewards, until
-the schema carries them. `tools/story-types/snapshot.mjs` writes it from the maintainers' review
+`data/story-types.json` holds the families of the story events and rewards, until the schema carries
+them. `tools/story-types/snapshot.mjs` writes it from the maintainers' review
 page; don't edit it by hand.
 
 ## Following schema releases
@@ -74,8 +74,9 @@ npm run build && npm run check
 ## URL scheme
 
 - `/xml/`: overview; `/xml/types/<TypeName>/`, `/xml/tags/<Tag_Name>/`, `/xml/enums/<Name>/`,
-  `/xml/kinds/<Kind>/`, `/xml/files/`, `/xml/story-events-and-rewards/`,
-  `/xml/story-events/<NAME>/`, `/xml/story-rewards/<NAME>/`.
+  `/xml/kinds/<Kind>/`, `/xml/files/`.
+- `/story/`: the story mode guide, and its reference: `/story/events/`, `/story/events/<NAME>/`,
+  `/story/rewards/`, `/story/rewards/<NAME>/`, `/story/names/`.
 - `/lua/`: overview; `/lua/functions/<Name>/`, `/lua/classes/<Class>/`,
   `/lua/libraries/<PGLibrary>/`, `/lua/entry-points/`, and the concept pages
   `/lua/script-lifecycle/`, `/lua/script-categories/`, `/lua/tips/`, `/lua/known-issues/`.

@@ -93,11 +93,10 @@ describe('checkDist', () => {
   });
 
   it('fails when a required anchor is missing from its page', async () => {
-    const root = await fakeDist({ 'xml/story-events-and-rewards/index.html': page(`<p>${en['site.story.subtitle']}</p><h2 id="events">e</h2>`) });
+    const root = await fakeDist({ 'xml/enums/StoryEventType/index.html': page('<h2 id="values">v</h2>') });
     const r = checkDist(root);
     expect(r.ok).toBe(false);
-    expect(r.missingFragments).toContain('/xml/story-events-and-rewards/#story_flag');
-    expect(r.missingFragments).not.toContain('/xml/story-events-and-rewards/#events');
+    expect(r.missingFragments).toEqual(['/xml/enums/StoryEventType/#story_flag']);
   });
 
   it('reports a required anchor whose page is missing', async () => {
@@ -107,14 +106,6 @@ describe('checkDist', () => {
     expect(r.ok).toBe(false);
     expect(r.missing).toContain('/xml/enums/StoryEventType/');
     expect(r.missingFragments).toEqual(['/xml/enums/StoryEventType/#story_flag']);
-  });
-
-  it('guards every anchor of the hand-written story page', () => {
-    const story = (REQUIRED_FRAGMENTS as string[]).filter((f) => f.startsWith('/xml/story-events-and-rewards/#'));
-    expect(story).toHaveLength(222);
-    for (const id of ['events', 'rewards', 'story_destroy_base', 'story_objective_timeout', 'corruption-types', 'filters']) {
-      expect(story).toContain(`/xml/story-events-and-rewards/#${id}`);
-    }
   });
 
   it('detects names that differ only by case', () => {

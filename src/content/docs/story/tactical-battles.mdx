@@ -3,7 +3,7 @@ title: "Tactical Battles"
 description: "Story-driven tactical battles in Empire at War: LINK_TACTICAL, a plot inside the battle, and reporting a win or loss back with flags and STORY_MISSION_LOST."
 ---
 
-import Ref from '../../../../components/Ref.astro';
+import Ref from '../../../components/Ref.astro';
 
 A story mission is a tactical battle with a plot of its own. The galactic story starts the battle
 and names the battle's plot manifest; the battle's plot runs while the battle lasts and reports
@@ -11,7 +11,7 @@ the outcome back.
 
 ## Linking a Battle
 
-[`LINK_TACTICAL`](/xml/story-rewards/LINK_TACTICAL/) forces a battle when its event
+[`LINK_TACTICAL`](/story/rewards/LINK_TACTICAL/) forces a battle when its event
 triggers. In galactic mode the battle starts at once; otherwise the game queues it.
 
 | Param | Value |
@@ -53,7 +53,7 @@ The showcase links a land battle at Endor once the Ewoks have joined:
 ```
 
 `Story_Plots_Endor_Bigger_Land.xml` is a plot manifest like a campaign's; see
-[Plots of tactical battles](/xml/story-mode/plots/#plots-of-tactical-battles).
+[Plots of tactical battles](/story/plots/#plots-of-tactical-battles).
 
 ## Reporting the Outcome
 
@@ -81,7 +81,7 @@ before the link, which then takes this event as its prerequisite:
 </Event>
 ```
 
-In the battle's plot, [`STORY_VICTORY`](/xml/story-events/STORY_VICTORY/) triggers when
+In the battle's plot, [`STORY_VICTORY`](/story/events/STORY_VICTORY/) triggers when
 the faction in Param 1 wins. Give it the flag reward, and give it no prerequisite:
 
 ```xml
@@ -95,13 +95,13 @@ the faction in Param 1 wins. Give it the flag reward, and give it no prerequisit
 </Event>
 ```
 
-Back in the galaxy, a [`STORY_FLAG`](/xml/story-events/STORY_FLAG/) event waits for
-the flag; [Comparing a flag](/xml/story-mode/flags-and-branches/#comparing-a-flag) shows the
+Back in the galaxy, a [`STORY_FLAG`](/story/events/STORY_FLAG/) event waits for
+the flag; [Comparing a flag](/story/flags-and-branches/#comparing-a-flag) shows the
 showcase's.
 
 ### A Loss
 
-In the galactic plot, [`STORY_MISSION_LOST`](/xml/story-events/STORY_MISSION_LOST/)
+In the galactic plot, [`STORY_MISSION_LOST`](/story/events/STORY_MISSION_LOST/)
 triggers when the battle is lost. Param 1 is the battle's plot manifest file name, the one in
 Param 7 of the link; the game compares it in upper case.
 
@@ -120,7 +120,7 @@ closes misses it. The showcase arms it with the link:
 
 ### Retrying a Lost Mission
 
-[`USE_RETRY_DIALOG`](/xml/story-rewards/USE_RETRY_DIALOG/) opens the retry dialog when
+[`USE_RETRY_DIALOG`](/story/rewards/USE_RETRY_DIALOG/) opens the retry dialog when
 the player loses the mission, and the retry loads the last auto-save. On the Steam release this is
 partly broken, because the Steam release has auto-saves turned off.
 
@@ -128,21 +128,21 @@ partly broken, because the Steam release has auto-saves turned off.
 
 Not every story battle is linked. To give a plot to a battle that happens in play, use an event:
 
-- [`STORY_LAND_TACTICAL`](/xml/story-events/STORY_LAND_TACTICAL/) and
-  [`STORY_SPACE_TACTICAL`](/xml/story-events/STORY_SPACE_TACTICAL/) trigger when a land
+- [`STORY_LAND_TACTICAL`](/story/events/STORY_LAND_TACTICAL/) and
+  [`STORY_SPACE_TACTICAL`](/story/events/STORY_SPACE_TACTICAL/) trigger when a land
   or a space battle starts at the planets in Param 2, and load the plot manifest in Param 1 into
   the battle.
-- [`SET_TACTICAL_MAP`](/xml/story-rewards/SET_TACTICAL_MAP/) replaces the map that the
-  next battle loads. [`STORY_LOAD_TACTICAL_MAP`](/xml/story-events/STORY_LOAD_TACTICAL_MAP/)
+- [`SET_TACTICAL_MAP`](/story/rewards/SET_TACTICAL_MAP/) replaces the map that the
+  next battle loads. [`STORY_LOAD_TACTICAL_MAP`](/story/events/STORY_LOAD_TACTICAL_MAP/)
   triggers when a battle starts at a planet, optionally only with given heroes present. The shipped
   game uses neither.
 
 ## Inside the Battle
 
 A battle's plot works like a galactic one, with events that make sense in tactical mode:
-[`STORY_TACTICAL_DESTROY`](/xml/story-events/STORY_TACTICAL_DESTROY/) counts destroyed
-objects, [`STORY_UNIT_PROXIMITY`](/xml/story-events/STORY_UNIT_PROXIMITY/) waits for
+[`STORY_TACTICAL_DESTROY`](/story/events/STORY_TACTICAL_DESTROY/) counts destroyed
+objects, [`STORY_UNIT_PROXIMITY`](/story/events/STORY_UNIT_PROXIMITY/) waits for
 units to come close, and the objective rewards such as
-[`ADD_OBJECTIVE`](/xml/story-rewards/ADD_OBJECTIVE/) fill the objective list. The
+[`ADD_OBJECTIVE`](/story/rewards/ADD_OBJECTIVE/) fill the objective list. The
 battle's Lua script can raise events in the battle's plot; the showcase's does, see
-[Lua and multiplayer](/xml/story-mode/lua-and-multiplayer/).
+[Lua and multiplayer](/story/lua-and-multiplayer/).

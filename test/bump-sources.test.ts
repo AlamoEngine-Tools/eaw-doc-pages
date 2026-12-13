@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error plain ESM script without types
-import { bumpSchemaTag, newestTag } from '../scripts/bump-sources.mjs';
+import { bumpSchemaTag, newestTag, SCHEMA_MAJOR as BUMP_MAJOR } from '../scripts/bump-sources.mjs';
+import { SCHEMA_MAJOR } from '../src/loaders/schema-fetch';
 
 const rel = (tag_name: string, extra: Record<string, boolean> = {}) => ({
   tag_name,
@@ -27,6 +28,15 @@ describe('newestTag', () => {
   it('returns undefined for an empty list and for non-semver tags', () => {
     expect(newestTag([])).toBeUndefined();
     expect(newestTag([rel('nightly'), rel('v2.3'), rel('2.3.1'), rel('v2.3.1-rc1')])).toBeUndefined();
+  });
+
+  it('leaves out releases below the asked major', () => {
+    expect(newestTag([rel('v2.3.1'), rel('v3.0.0')], { minMajor: 3 })).toBe('v3.0.0');
+    expect(newestTag([rel('v2.3.1')], { minMajor: 3 })).toBeUndefined();
+  });
+
+  it('knows the schema major the loader reads', () => {
+    expect(BUMP_MAJOR).toBe(SCHEMA_MAJOR);
   });
 });
 

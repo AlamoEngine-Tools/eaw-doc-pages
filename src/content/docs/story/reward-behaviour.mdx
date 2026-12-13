@@ -1,9 +1,9 @@
 ---
-title: "Rewards"
+title: "Reward Behaviour"
 description: "What an Empire at War story event does when it triggers: the reward tags, spawn rewards, the movie pause, tutorial flashes, and input locks."
 ---
 
-import Ref from '../../../../components/Ref.astro';
+import Ref from '../../../components/Ref.astro';
 
 A reward is what an event does when it triggers: give credits, spawn a unit, change a planet's
 owner, play a movie, flash a button, or start a battle. Despite the name, most rewards are
@@ -14,11 +14,11 @@ actions, not gifts.
 An event has at most one reward. `Reward_Type` names it, one of the
 <Ref kind="xmlEnum" name="StoryRewardType" code /> values, and its parameters go in
 `Reward_Param1` to `Reward_Param14`. Each reward's page in
-[Story events and rewards](/xml/story-events-and-rewards/) lists its parameters by tag.
+[Story rewards](/story/rewards/) lists its parameters by tag.
 
 A reward is optional. An event without one still arms the events that name it as a prerequisite,
 and still shows its story dialog. To do two things at the same moment, add a second event with
-[`STORY_TRIGGER`](/xml/story-events/STORY_TRIGGER/) that names the first as its
+[`STORY_TRIGGER`](/story/events/STORY_TRIGGER/) that names the first as its
 prerequisite.
 
 ## Rewards That Use the Trigger Object
@@ -26,13 +26,13 @@ prerequisite.
 Many events pass a trigger object to their reward: the game object involved in what tripped the
 event. Some rewards use it when you leave their planet parameter empty.
 
-[`SPAWN_HERO`](/xml/story-rewards/SPAWN_HERO/) and
-[`UNIQUE_UNIT`](/xml/story-rewards/UNIQUE_UNIT/) share one implementation:
+[`SPAWN_HERO`](/story/rewards/SPAWN_HERO/) and
+[`UNIQUE_UNIT`](/story/rewards/UNIQUE_UNIT/) share one implementation:
 
 - With a planet, they spawn there. A planet type that has no instance in the galaxy falls back to
   the player's first planet, then to the nearest owned planet and a safe orbit.
 - With the planet empty, they spawn at the trigger object. An event with no trigger object, such
-  as [`STORY_TRIGGER`](/xml/story-events/STORY_TRIGGER/), spawns nothing.
+  as [`STORY_TRIGGER`](/story/events/STORY_TRIGGER/), spawns nothing.
 - Param 3 is a count, for both of them.
 
 The showcase names the planet, because its reward runs on a `STORY_TRIGGER`:
@@ -50,9 +50,9 @@ The showcase names the planet, because its reward runs on a `STORY_TRIGGER`:
 
 ## Movies and the Pause
 
-[`START_MOVIE`](/xml/story-rewards/START_MOVIE/) plays a movie from `Movies.xml` and
+[`START_MOVIE`](/story/rewards/START_MOVIE/) plays a movie from `Movies.xml` and
 pauses the game while it plays. The game resumes when a
-[`STORY_MOVIE_DONE`](/xml/story-events/STORY_MOVIE_DONE/) event is evaluated. Arm a
+[`STORY_MOVIE_DONE`](/story/events/STORY_MOVIE_DONE/) event is evaluated. Arm a
 `STORY_MOVIE_DONE` event whenever a plot plays a movie this way: without one, the game can stay
 paused.
 
@@ -64,41 +64,41 @@ the player's input.
 ### Flashes
 
 The `FLASH_*` rewards show a flashing arrow over an interface element, a planet, a unit, or a
-production choice. [`FLASH_GUI`](/xml/story-rewards/FLASH_GUI/) names an element of
+production choice. [`FLASH_GUI`](/story/rewards/FLASH_GUI/) names an element of
 `CommandBarComponents.xml`;
-[`FLASH_PLANET_GUI`](/xml/story-rewards/FLASH_PLANET_GUI/) flashes a part of a planet's
+[`FLASH_PLANET_GUI`](/story/rewards/FLASH_PLANET_GUI/) flashes a part of a planet's
 display, such as its fleet slots.
 
 - Give a flash an identifier (the **Flash id** parameter), and
-  [`HIDE_TUTORIAL_CURSOR`](/xml/story-rewards/HIDE_TUTORIAL_CURSOR/) with the same
+  [`HIDE_TUTORIAL_CURSOR`](/story/rewards/HIDE_TUTORIAL_CURSOR/) with the same
   identifier removes it. `HIDE_TUTORIAL_CURSOR` without an identifier removes the flash shown
   without one.
 - `FLASH_PLANET_GUI` with any value in Param 5, `0` included, makes the flash persistent: it stays
   through tactical battles until a reward removes it.
-- [`HIDE_CURSOR_ON_CLICK`](/xml/story-rewards/HIDE_CURSOR_ON_CLICK/) hides flashes when
+- [`HIDE_CURSOR_ON_CLICK`](/story/rewards/HIDE_CURSOR_ON_CLICK/) hides flashes when
   the player next clicks.
-- [`DUAL_FLASH`](/xml/story-rewards/DUAL_FLASH/) makes the next two flash events of the
+- [`DUAL_FLASH`](/story/rewards/DUAL_FLASH/) makes the next two flash events of the
   plot alternate. The shipped game never uses it.
 
 ### Input
 
-- [`LOCK_CONTROLS`](/xml/story-rewards/LOCK_CONTROLS/) locks the mouse on the map and
+- [`LOCK_CONTROLS`](/story/rewards/LOCK_CONTROLS/) locks the mouse on the map and
   the command bar. It doesn't lock the keyboard. Loading a save game unlocks, and the start or end
   of a battle clears the lock.
-- [`DISABLE_EVENT`](/xml/story-rewards/DISABLE_EVENT/) and
-  [`ENABLE_EVENT`](/xml/story-rewards/ENABLE_EVENT/) switch planet zooming, single
+- [`DISABLE_EVENT`](/story/rewards/DISABLE_EVENT/) and
+  [`ENABLE_EVENT`](/story/rewards/ENABLE_EVENT/) switch planet zooming, single
   buttons, or all input (<Ref kind="xmlEnum" name="StoryTutorialEventType" code />).
-- [`START_CINEMATIC_MODE`](/xml/story-rewards/START_CINEMATIC_MODE/) starts the galactic
+- [`START_CINEMATIC_MODE`](/story/rewards/START_CINEMATIC_MODE/) starts the galactic
   planet tour of the tutorials: the game ignores input and shows the letterbox until
-  [`STOP_CINEMATIC_MODE`](/xml/story-rewards/STOP_CINEMATIC_MODE/). Outside galactic
+  [`STOP_CINEMATIC_MODE`](/story/rewards/STOP_CINEMATIC_MODE/). Outside galactic
   mode it does nothing.
 
 ### Dialog and Completion
 
-- [`TUTORIAL_DIALOG`](/xml/story-rewards/TUTORIAL_DIALOG/) opens the tutorial dialog.
+- [`TUTORIAL_DIALOG`](/story/rewards/TUTORIAL_DIALOG/) opens the tutorial dialog.
   Its Continue button raises the generic event `Continue_Tutorial`, which a
-  [`STORY_GENERIC`](/xml/story-events/STORY_GENERIC/) event waits for.
-- [`FINISHED_TUTORIAL`](/xml/story-rewards/FINISHED_TUTORIAL/) marks a tutorial done.
+  [`STORY_GENERIC`](/story/events/STORY_GENERIC/) event waits for.
+- [`FINISHED_TUTORIAL`](/story/rewards/FINISHED_TUTORIAL/) marks a tutorial done.
   Its parameter is the campaign name in upper case, `TUTORIAL_ONE` in the shipped scripts. The game
   stores it in the player profile, which sets the checkmark in the Tutorials menu.
 
@@ -106,14 +106,14 @@ display, such as its fleet slots.
 
 The game accepts these reward names but does nothing with them:
 
-- [`DISABLE_AUTORESOLVE`](/xml/story-rewards/DISABLE_AUTORESOLVE/) and
-  [`ENABLE_AUTORESOLVE`](/xml/story-rewards/ENABLE_AUTORESOLVE/) only write a log line.
+- [`DISABLE_AUTORESOLVE`](/story/rewards/DISABLE_AUTORESOLVE/) and
+  [`ENABLE_AUTORESOLVE`](/story/rewards/ENABLE_AUTORESOLVE/) only write a log line.
   Set autoresolve for the whole campaign with the
   <Ref kind="xmlTag" name="Is_Autoresolve_Allowed" /> campaign tag, or per planet with
-  [`RESTRICT_AUTORESOLVE`](/xml/story-rewards/RESTRICT_AUTORESOLVE/).
-- [`DISABLE_DIRECT_INVASION`](/xml/story-rewards/DISABLE_DIRECT_INVASION/) and
-  [`ENABLE_DIRECT_INVASION`](/xml/story-rewards/ENABLE_DIRECT_INVASION/) set a value
+  [`RESTRICT_AUTORESOLVE`](/story/rewards/RESTRICT_AUTORESOLVE/).
+- [`DISABLE_DIRECT_INVASION`](/story/rewards/DISABLE_DIRECT_INVASION/) and
+  [`ENABLE_DIRECT_INVASION`](/story/rewards/ENABLE_DIRECT_INVASION/) set a value
   that the game stores in save games but never reads.
-- [`INFORMATION`](/xml/story-rewards/INFORMATION/) does nothing.
+- [`INFORMATION`](/story/rewards/INFORMATION/) does nothing.
 
 The reward pages mark these and the other values the shipped game never uses.

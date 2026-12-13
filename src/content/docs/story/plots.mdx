@@ -3,7 +3,7 @@ title: "Plots and Manifests"
 description: "How an Empire at War campaign loads its story: the campaign's story tags, the plot manifest with active and suspended plots, and its Lua scripts."
 ---
 
-import Ref from '../../../../components/Ref.astro';
+import Ref from '../../../components/Ref.astro';
 
 A campaign doesn't list its events directly. It names a plot manifest for each faction, and the
 manifest names the plots, the files that hold the events.
@@ -30,7 +30,7 @@ The showcase campaign plays the Rebels only:
 Every plot that the manifest loads belongs to that faction's player, and so do the plots of the
 battles that these plots start. Events and rewards that speak of the local player mean this
 player; see
-[The plot's local player](/xml/story-mode/events/#the-plots-local-player).
+[The plot's local player](/story/events-and-prerequisites/#the-plots-local-player).
 
 ## The Plot Manifest
 
@@ -68,7 +68,7 @@ See also [Engine facts](/xml/#engine-facts).
 
 An active plot responds to the game as soon as the manifest loads. A suspended plot waits: its events
 don't respond to the game until an event in an active plot activates it with the
-[`STORY_ELEMENT`](/xml/story-rewards/STORY_ELEMENT/) reward. That reward takes the plot
+[`STORY_ELEMENT`](/story/rewards/STORY_ELEMENT/) reward. That reward takes the plot
 file name without its extension.
 
 Use suspended plots for story arcs that start later, so that their events can't trigger early.
@@ -95,13 +95,13 @@ A plot's root element is `Story`, and each `Event` element in it is one event of
 ```
 
 An event's name must be unique within its plot file. Two plots can each have an event of the same
-name. [Events and prerequisites](/xml/story-mode/events/) covers the event block.
+name. [Events and prerequisites](/story/events-and-prerequisites/) covers the event block.
 
 ## Plots of Tactical Battles
 
 A tactical battle can run its own plot manifest, with its own plots and Lua script. The galactic
 story names that manifest when it starts the battle;
-[Tactical battles](/xml/story-mode/tactical-battles/) covers how. The showcase's battle manifest
+[Tactical battles](/story/tactical-battles/) covers how. The showcase's battle manifest
 loads the battle's script and plot:
 
 ```xml

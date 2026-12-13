@@ -24,7 +24,7 @@ test.skipIf(!existsSync(cachedFiles))('the library names are the schema librarie
 test('every redirect is an old /techdoc/ or moved /tools/ or /xml/ URL to a site URL', () => {
   for (const [from, to] of Object.entries(redirects)) {
     expect(from).toMatch(/^\/(techdoc|tools|xml)\/(.*\/)?$/);
-    expect(to).toMatch(/^\/(xml|lua|tools)\/.*$/);
+    expect(to).toMatch(/^\/(xml|story|lua|tools)\/.*$/);
     expect(to.endsWith('/')).toBe(true);
   }
 });

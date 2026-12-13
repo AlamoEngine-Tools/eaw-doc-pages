@@ -16,7 +16,7 @@ through the plot manifests to the `Story_*.xml` thread files, and understands th
 Edit and Simulation modes are experimental, each behind its own setting:
 <Ref kind="editorSetting" name="aet-eaw-edit.experimental.storyEditing" code /> and
 <Ref kind="editorSetting" name="aet-eaw-edit.experimental.storySimulator" code />.
-For the events and rewards, see [Story events and rewards](/xml/story-events-and-rewards/).
+For the types, see [Story events](/story/events/) and [Story rewards](/story/rewards/).
 
 ### Campaign Editor View
 
@@ -95,7 +95,7 @@ Setting: <Ref kind="editorSetting" name="aet-eaw-edit.experimental.storySimulato
   step without replaying the battle.
 - **`Continue_Tutorial` listener**: a decision only while a tutorial dialog shows. The Continue
   button of the dialog raises it, a
-  [`TUTORIAL_DIALOG`](/xml/story-rewards/TUTORIAL_DIALOG/) reward puts the dialog up,
+  [`TUTORIAL_DIALOG`](/story/rewards/TUTORIAL_DIALOG/) reward puts the dialog up,
   and continuing closes it. A flag poll that already holds is the clock's work, not a wait: the
   story isn't waiting for input while a chain behind a flag write is still landing.
 - **Rule out**: a decision you know won't come in this run (for example, the defeat listener of a
@@ -103,13 +103,13 @@ Setting: <Ref kind="editorSetting" name="aet-eaw-edit.experimental.storySimulato
   game. The Ruled out group at the end of the decisions reverses the call, and the listener firing
   after all clears it.
 - **Linked battle pending**, as in the game's pending-battle panel: a
-  [`LINK_TACTICAL`](/xml/story-rewards/LINK_TACTICAL/) reward makes the battle pending
+  [`LINK_TACTICAL`](/story/rewards/LINK_TACTICAL/) reward makes the battle pending
   and holds gameplay time. The story keeps running (pushes, flag polls, scripts, generic and GUI
-  events). Only [`STORY_ELAPSED`](/xml/story-events/STORY_ELAPSED/) timers stand
+  events). Only [`STORY_ELAPSED`](/story/events/STORY_ELAPSED/) timers stand
   still. The decision sits on the battle's portal:
   - **Fight** opens the battle's panel straight into its session.
   - **Auto-resolve** leaves won or lost and the flag picks to you.
-  - A [`FORCE_CLICK_GUI`](/xml/story-rewards/FORCE_CLICK_GUI/) on the left choice
+  - A [`FORCE_CLICK_GUI`](/story/rewards/FORCE_CLICK_GUI/) on the left choice
     button fights by itself, as the tutorial does, and on the right one autoresolves.
   - While a battle is pending or running, the `battle_end_closed` listener is the battle's to
     raise, not a decision.
@@ -157,7 +157,7 @@ Group <Ref kind="diagnostic" name="aetswg-009-*" code />.
 
 - Event names, flags, and AI-notification ids indexed across XML and Lua
 - Go to definition from `Prereq` tokens and
-  [`STORY_AI_NOTIFICATION`](/xml/story-events/STORY_AI_NOTIFICATION/) ids to the Lua
+  [`STORY_AI_NOTIFICATION`](/story/events/STORY_AI_NOTIFICATION/) ids to the Lua
   `Story_Event("...")` call
 - `F2` renames across threads and scripts
 

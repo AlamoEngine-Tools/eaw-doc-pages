@@ -3,7 +3,7 @@ title: "Lua and Multiplayer"
 description: "Lua in Empire at War story mode: plot scripts, raising events from Lua, story events in a script's state machine, AI story triggers, and multiplayer."
 ---
 
-import Ref from '../../../../components/Ref.astro';
+import Ref from '../../../components/Ref.astro';
 
 XML events cover what the game reports by itself. For anything else, a Lua script watches the
 game and raises an event in the plot when it sees what it waits for. Events in the plot can drive
@@ -29,7 +29,7 @@ plot scripts build on.
 ## Raising an Event from Lua
 
 <Ref kind="luaFunction" name="Story_Event" code /> raises an identifier, and every
-armed [`STORY_AI_NOTIFICATION`](/xml/story-events/STORY_AI_NOTIFICATION/) event that
+armed [`STORY_AI_NOTIFICATION`](/story/events/STORY_AI_NOTIFICATION/) event that
 lists the identifier triggers:
 
 - Param 2 holds the identifiers. The game compares them case-insensitively, and several
@@ -75,10 +75,10 @@ watches the battle from the start, in its first state.
 
 ## AI Story Triggers
 
-[`TRIGGER_AI`](/xml/story-rewards/TRIGGER_AI/) sets a named trigger on a faction's AI
+[`TRIGGER_AI`](/story/rewards/TRIGGER_AI/) sets a named trigger on a faction's AI
 player, and Lua reads it with
 <Ref kind="luaFunction" name="Check_Story_Flag" code />. These triggers are separate
-from the [story flags](/xml/story-mode/flags-and-branches/#story-flags) that `SET_FLAG` creates:
+from the [story flags](/story/flags-and-branches/#story-flags) that `SET_FLAG` creates:
 `Check_Story_Flag` doesn't see story flags, and `STORY_FLAG` doesn't see AI triggers.
 
 ## Plots from Lua

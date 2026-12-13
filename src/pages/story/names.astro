@@ -1,0 +1,74 @@
+---
+/**
+ * The names a story declares and refers to (flags, branches, event names), from `references.yaml`.
+ * Each row's anchor is the name itself (`#StoryFlag`), which the parameter tables link to.
+ */
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import Datasheet from '../../components/Datasheet.astro';
+import Notes from '../../components/Notes.astro';
+import SourceNote from '../../components/SourceNote.astro';
+import { pageLang, t } from '../../lib/i18n';
+import { inlineHtml } from '../../lib/inline';
+import { toAscii, truncate } from '../../lib/page-meta';
+import { formatCount } from '../../lib/rail';
+import { resolveText } from '../../lib/text';
+import { getSiteModel } from '../../model/build-context';
+import { schemaSourceUrl } from '../../model/site-model';
+
+const model = await getSiteModel();
+const locals = Astro.locals;
+const lang = pageLang(Astro.currentLocale);
+const file = 'references.yaml';
+const names = [...model.xml.references]
+  .sort((a, b) => a.name.localeCompare(b.name, 'en'))
+  .map((r) => ({ name: r.name, html: inlineHtml(resolveText(r.description, lang) ?? ''), notes: r.notes ?? [] }));
+const title = t('site.story.names', undefined, locals);
+const description = truncate(toAscii(t('site.story.describe.names', { count: formatCount(names.length, lang) }, locals)));
+---
+<StarlightPage frontmatter={{ title, description, tableOfContents: false }}>
+  <Datasheet rail={[]} title={title} identifier={false}>
+    <dl class="story-names">
+      {names.map((n) => (
+        <>
+          <dt id={n.name}>
+            <code>{n.name}</code>
+          </dt>
+          <dd>
+            <Fragment set:html={n.html} />
+            <Notes notes={n.notes} />
+          </dd>
+        </>
+      ))}
+    </dl>
+    <SourceNote kind="schema" version={model.schemaTag} href={schemaSourceUrl(model.schemaTag, file)} file={file} />
+  </Datasheet>
+</StarlightPage>
+
+<style>
+  .story-names {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 0.6rem 1.25rem;
+    margin: 0;
+  }
+  .story-names dt,
+  .story-names dd {
+    margin: 0;
+  }
+  .story-names dt {
+    scroll-margin-top: calc(var(--sl-nav-height, 3.5rem) + 1rem);
+  }
+  .story-names dt:target code {
+    outline: 2px solid var(--sl-color-accent);
+    outline-offset: 2px;
+  }
+  @media (max-width: 40rem) {
+    .story-names {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.15rem;
+    }
+    .story-names dd {
+      margin-bottom: 0.5rem;
+    }
+  }
+</style>

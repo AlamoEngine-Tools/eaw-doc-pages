@@ -35,7 +35,7 @@ const locals = Astro.locals;
 const lang = pageLang(Astro.currentLocale);
 const { name } = value;
 const file = `enums/${STORY_ENUMS[category]}.yaml`;
-const label = storyLabel(category, name);
+const label = storyLabel(value, lang);
 const family = storyFamily(category, name);
 const siblings = storySiblings(model, category, name);
 const related = STORY_CATEGORIES.filter((c) => siblings[c].length > 0);
