@@ -4,3 +4,7 @@ dist/
 .cache/
 *.code-workspace
 .superpowers/
+# Working files of the maintainers and their tools, kept locally
+.claude/
+plans/
+specs/

@@ -1,5 +1,5 @@
 {
-  "$comment": "Every capture the manual places, by the id its page's <Capture> names. kind: png or webm (with a poster), each taken in VS Code's Light Modern and Dark Modern. state: the showcase state the workspace opens at. setup: the one-line reminder; scripts/capture-briefs.md has the full brief. scripts/capture.mjs takes them; docs: specs/2026-11-19-editor-docs-design.md, Media.",
+  "$comment": "Every capture the manual places, by the id its page's <Capture> names. kind: png or webm (with a poster), each taken in VS Code's Light Modern and Dark Modern. state: the showcase state the workspace opens at. setup: the one-line reminder; scripts/capture-briefs.md has the full brief. scripts/capture.mjs takes them.",
   "captures": [
     { "id": "overview/hero", "kind": "png", "state": "finished", "setup": "GroundIndigenous_Ewoks.xml open, hover card on Max_Speed of Ewok_Hunter, Problems panel open with three diagnostics (make them: misspell a tag, an unknown sound event, a value that isn't a number), Empire at War Edit activity icon visible" },
     { "id": "setup/project-offer", "kind": "png", "state": "start", "setup": "Delete StevesEwokMod.pgproj, reopen the folder, wait for the Create project file notification" },
