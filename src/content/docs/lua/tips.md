@@ -1,33 +1,22 @@
 ---
 title: "Lua Tips"
-description: "Practical notes on Lua scripting: error handling, cameras, AI scripting, testing, and spawning units."
+description: "Lua scripting in Empire at War: script errors, the cinematic camera, AI upgrades, reloading a changed script, and spawning units."
 ---
 
-The [known issues](/lua/known-issues/) page is the reference for engine bugs. The following entries summarise them.
-
-:::caution[Upvalues]
-A function that uses a local variable declared outside it (an upvalue) loses that binding when the game loads a save. The save stores the function's code and the number of upvalues, not their values, and the game restores the function with undefined upvalue slots. After a load, the next use of such a variable reads or writes through an invalid pointer, which crashes the game or corrupts memory without warning. Functions that use only globals, their parameters, and their own locals are unaffected. Treat any upvalue in a script that the game can save as a defect.
-:::
-
----
-
-**`Prevent_AI_Usage` caveat:** Ends the whole script (the game doesn't crash) when the unit's owner has no active AI in the current mode. This also affects SpawnList in that situation. See [`Prevent_AI_Usage` caveat](/lua/known-issues/#prevent_ai_usage-caveat).
-
----
-
-**`Resume_Hyperspace_In`:** The function exists. It releases an attacking fleet that `LINK_TACTICAL` reward parameter 9 set to `2` holds in hyperspace, and it acts only in space battles. See [`Resume_Hyperspace_In` problems](/lua/known-issues/#resume_hyperspace_in-problems).
-
----
+[Known issues](/lua/known-issues/) covers three engine problems:
+[upvalues](/lua/known-issues/#upvalues) after loading a save,
+[`Prevent_AI_Usage`](/lua/known-issues/#prevent_ai_usage-caveat) on a faction without an active AI, and
+[`Resume_Hyperspace_In`](/lua/known-issues/#resume_hyperspace_in-problems).
 
 ## Tips and Tricks
 
 ---
 
 **AI activation in tactical battles:**
-In tactical battles, the engine activates the AI only for players that have units on the map at the start of the battle. To activate the AI for a faction that has no units at the beginning, use the `Enable_As_Actor` command. This is the way to give a faction an AI presence in a battle.
+In tactical battles, the engine activates the AI only for players that have units on the map at the start of the battle. To activate the AI of a faction that has none, call `Enable_As_Actor` on its player.
 
 :::note[Unverified]
-The claim that the AI activates only for factions with units at battle start isn't confirmed, and neither is the reason (performance).
+It isn't confirmed that the AI activates only for players with units on the map at the start.
 :::
 
 ---
@@ -41,8 +30,8 @@ Engine functions never throw C++ exceptions into Lua. Lua errors are the only er
 
 ---
 
-**Set/Transition Cinematic Camera/Target Key:**
-These four commands make almost any camera shot possible. For all four, the first parameter is a game object whose position serves as a reference point for the camera setting. For the transition functions, the second parameter is the time they take to perform the transition to the new position. The remaining seven parameters, in this order, do the following:
+**Cinematic camera keys:**
+`Set_Cinematic_Camera_Key` places the camera, and `Set_Cinematic_Target_Key` the point it looks at. `Transition_Cinematic_Camera_Key` and `Transition_Cinematic_Target_Key` move them there over time. For all four, the first parameter is a game object whose position is the reference point. For the two transition functions, the second parameter is the time of the transition. The remaining seven parameters are, in this order:
 
 - Three parameters are coordinates that determine the offset from the reference position. By default, they're normal Cartesian x, y, z coordinates (same orientation as in the Map Editor).
 - The next parameter takes the value 0 or 1. When it's 1, the game reads the three coordinate parameters as spherical coordinates, with the first one the distance and the last one the angle in the x-y plane.
@@ -53,25 +42,25 @@ The last parameter only matters together with an attached object: when it's 1, t
 
 ---
 
-**`TestValid`:** Use this function to check whether a game object is still valid, that is, alive. You always need it before you use a game object variable for anything else, because otherwise the script crashes if the unit died. A nil check isn't equivalent to it and can't replace it. An invalid game object variable can persist for a while before it gets deleted.
+**`TestValid`:** Returns whether a game object still exists. Call it before every other use of a game object variable: if the unit died, using the variable crashes the script. A nil check can't replace it, because the variable of a destroyed object isn't nil at once.
 
 ---
 
 ### AI Scripting
 **Upgrade selection:**
-The vanilla PurchaseLandUpgradesGeneric script contains entries such as `"E_Secure_Area_Upgrade = 0,10"`. Even though the AI can choose only one upgrade, it has a higher chance of choosing an upgrade from a list with a higher number.
+The vanilla PurchaseLandUpgradesGeneric script contains entries such as `"E_Secure_Area_Upgrade = 0,10"`. The AI chooses one upgrade at a time, and the second number is its weight. The AI is more likely to choose an upgrade with a higher weight.
 According to Locutus, the AI researches everything weighted 10 almost as soon as it's available, everything weighted 5 soon after, and everything weighted 1 sporadically.
 
 ---
 
 ### Testing
-**Reloading scripts:** A change to a Lua script usually doesn't require a restart of the game. The game loads story plot scripts only at the start of a battle or galactic campaign, so returning to the main menu is always enough to reload them (this also applies to XML story files). Other scripts, such as library scripts, are harder to reload, but in general you can reload them as well, except for evaluator scripts.
+**Reloading scripts:** The game loads story plot scripts and XML story files at the start of a battle or galactic campaign. To reload them, return to the main menu and start again. The game loads evaluator scripts once, at launch, so a change to one needs a restart of the game. Every other script keeps its old code while an idle or used state of it exists.
 
 :::note[Unverified]
-Sometimes, it helps to make the changes and tell the game to reload the script before you return to the main menu and restart the scenario.
+If a change doesn't take effect, tell the game to reload the script before you return to the main menu.
 :::
 
-The rules behind this, described in full under [Game-level transitions](/lua/script-lifecycle/#2-game-level-transitions):
+The rules, which [Game-level transitions](/lua/script-lifecycle/#2-game-level-transitions) describes in full:
 
 - Story plot scripts aren't pooled by default, so every campaign or mission start loads them from the file again.
 - A pooled state never loads its file a second time, and returning to the main menu doesn't empty the pool. So an idle state from an earlier game still runs the code it was loaded with. Loading a save game or starting a skirmish, multiplayer, or replay game empties the pool.
@@ -88,11 +77,11 @@ The rules behind this, described in full under [Game-level transitions](/lua/scr
 
 ---
 
-**SpawnList:** PGSpawnUnits defines this function, which spawns entire unit lists at once. It calls `Prevent_AI_Usage` on every spawned unit (`Prevent_AI_Usage(true)` when `allow_ai_usage` is false, `Prevent_AI_Usage(false)` otherwise). This can cause problems when you spawn units for a faction with no AI (see [`Prevent_AI_Usage` caveat](/lua/known-issues/#prevent_ai_usage-caveat)).
+**SpawnList:** PGSpawnUnits defines this function, which spawns entire unit lists at once. It calls `Prevent_AI_Usage` on every spawned unit (`Prevent_AI_Usage(true)` when `allow_ai_usage` is false, `Prevent_AI_Usage(false)` otherwise). For a faction without an active AI, that call can end the script (see [`Prevent_AI_Usage` caveat](/lua/known-issues/#prevent_ai_usage-caveat)).
 
 ---
 
-**Hyperspacing in:** To spawn a unit from hyperspace at a pre-placed marker with a script, you usually use this set of commands:
+**Hyperspacing in:** To bring a unit out of hyperspace at a marker on the map:
 ```lua
 unit = Spawn_Unit(object_type, marker_object, player)[1]
 unit.Teleport_And_Face(marker_object)
@@ -102,8 +91,6 @@ unit.Cinematic_Hyperspace_In(delay)
 
 ---
 
-**Delayed hyperspace exit for tactical missions:** In tactical missions, you sometimes want to delay the arrival of the attacking fleet. Older documentation states that you can do this by setting `Reward_Param9` of the corresponding `LINK_TACTICAL` to `2`, which would prevent the attackers from arriving until a script calls `Resume_Hyperspace_In()` from Lua.
-
-This is how it works: with `Reward_Param9` set to `2`, the attacking fleet's units stay hidden and the arrival cinematic doesn't start until a script calls `Resume_Hyperspace_In()`. The function acts only in space battles.
+**Delayed arrival of the attacking fleet:** In a space battle, set `Reward_Param9` of the `LINK_TACTICAL` reward to `2`. The attacking fleet's units stay hidden, and the arrival cinematic doesn't start, until a script calls `Resume_Hyperspace_In()`.
 
 ---

@@ -26,8 +26,8 @@ Alamo Engine Tools and contributors maintain this site under the MIT licence. Th
 | [eaw-doc-pages](https://github.com/AlamoEngine-Tools/eaw-doc-pages) | This site: the hand-written pages and the site's code |
 | [eaw-schema](https://github.com/AlamoEngine-Tools/eaw-schema) | The XML schema and the Lua stubs the reference pages are generated from |
 | [pg-starwarsgame-lsp](https://github.com/AlamoEngine-Tools/pg-starwarsgame-lsp) | The language server and its diagnostics catalogue |
-| [eaw-emmyluadoc](https://github.com/AlamoEngine-Tools/eaw-emmyluadoc) | The EmmyLua documentation conventions for the engine's Lua |
-| [ModVerify](https://github.com/AlamoEngine-Tools/ModVerify) | The mod verification tool |
+| [eaw-emmyluadoc](https://github.com/AlamoEngine-Tools/eaw-emmyluadoc) | EmmyLua annotations for the engine's Lua functions and types, superseded by the stubs in eaw-schema |
+| [ModVerify](https://github.com/AlamoEngine-Tools/ModVerify) | A command-line tool that checks a mod's XML and other game files for common errors |
 
 ## Local Preview
 
