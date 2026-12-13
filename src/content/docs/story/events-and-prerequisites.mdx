@@ -5,8 +5,9 @@ description: "The Empire at War story event block: the Event element and its tag
 
 import Ref from '../../../components/Ref.astro';
 
-An event is the unit of a story: it waits for one thing to happen, and when it does, it triggers
-and runs its reward. Prerequisites decide when an event starts waiting.
+An event waits for one condition, such as a fleet's arrival at a planet. When the condition holds,
+the event triggers and runs its reward. An event with prerequisites starts to wait only after they
+have triggered.
 
 ## The Event Block
 

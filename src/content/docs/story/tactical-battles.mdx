@@ -57,9 +57,8 @@ The showcase links a land battle at Endor once the Ewoks have joined:
 
 ## Reporting the Outcome
 
-Each game mode runs a story of its own, so the battle's plot and the galactic plots are apart while
-the battle lasts. They share flags, and the galactic plot hears about a loss through its own
-event.
+The battle's plot and the galactic plots run separately. All plots share the flags, so the battle's
+plot can report a win by setting one. A loss triggers `STORY_MISSION_LOST` in the galactic plot.
 
 ### A Win
 
@@ -126,7 +125,7 @@ partly broken, because the Steam release has auto-saves turned off.
 
 ## A Plot for a Battle the Player Starts
 
-Not every story battle is linked. To give a plot to a battle that happens in play, use an event:
+For a battle that starts in play, without `LINK_TACTICAL`, use these types:
 
 - [`STORY_LAND_TACTICAL`](/story/events/STORY_LAND_TACTICAL/) and
   [`STORY_SPACE_TACTICAL`](/story/events/STORY_SPACE_TACTICAL/) trigger when a land
@@ -139,7 +138,7 @@ Not every story battle is linked. To give a plot to a battle that happens in pla
 
 ## Inside the Battle
 
-A battle's plot works like a galactic one, with events that make sense in tactical mode:
+A battle's plot uses the same event block as a galactic one. Some types work only in a battle:
 [`STORY_TACTICAL_DESTROY`](/story/events/STORY_TACTICAL_DESTROY/) counts destroyed
 objects, [`STORY_UNIT_PROXIMITY`](/story/events/STORY_UNIT_PROXIMITY/) waits for
 units to come close, and the objective rewards such as

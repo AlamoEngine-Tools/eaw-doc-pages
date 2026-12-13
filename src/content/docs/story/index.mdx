@@ -9,9 +9,9 @@ import Ref from '../../../components/Ref.astro';
 Story mode is the scripting system behind the campaigns and tutorials of Empire at War and Forces
 of Corruption. You write it in XML: an event waits for something to happen in the game, and when
 it triggers, it runs a reward, such as credits, a new unit, a dialog, or a tactical battle. Lua
-scripts can join in.
+scripts can raise events and react to them.
 
-The guide pages explain how the parts fit together and how to write them. The
+The [guide](#guide) covers how to write plots, events, battles, and dialogs. The
 [reference](#reference) has a page for every event and reward type, with its parameters.
 Empire at War Edit, the VS Code extension, draws a campaign's events as a
 [story graph](/eaw-edit/story/) and checks them as you type.
@@ -68,7 +68,7 @@ repository as `showcase/StevesEwokMod`. It extends the sample mod of the
 <CardGrid>
   <LinkCard title="Plots and Manifests" href="/story/plots/" description="How a campaign loads its plots, active and suspended plots, and the manifest tags." />
   <LinkCard title="Events and Prerequisites" href="/story/events-and-prerequisites/" description="The event block, parameters, arming, prerequisites, filters, and the plot's local player." />
-  <LinkCard title="Reward Behaviour" href="/story/reward-behaviour/" description="What an event does when it triggers: spawns, event control, movies, and tutorial flashes." />
+  <LinkCard title="Reward Behaviour" href="/story/reward-behaviour/" description="The reward tags, where spawned units appear, the movie pause, tutorial flashes, and input locks." />
   <LinkCard title="Flags and Branches" href="/story/flags-and-branches/" description="Story flags, branches, and the rewards that disable, reset, and trigger events." />
   <LinkCard title="Tactical Battles" href="/story/tactical-battles/" description="Linking a battle, giving it its own plot, and reporting the outcome back to the galaxy." />
   <LinkCard title="Story Dialogs" href="/story/dialogs/" description="The dialog tags of an event, the dialog script format, and a sample chapter." />

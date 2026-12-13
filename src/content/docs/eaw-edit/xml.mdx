@@ -6,8 +6,9 @@ description: "Empire at War Edit XML features: completion, hover, diagnostics, n
 import Ref from '../../../components/Ref.astro';
 import HoverPreview from '../../../components/HoverPreview.astro';
 
-The language server indexes the full Empire at War and Forces of Corruption object graph across
-the workspace and checks every XML file the `.pgproj` lists as the game reads it.
+The language server indexes the XML objects of the game and the workspace, with the references
+between them. It parses every XML file in the `.pgproj`'s directories by the rules of the game's own
+reader and reports what the game would reject or misread.
 
 ## Reference
 

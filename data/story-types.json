@@ -3,77 +3,77 @@
     {
       "id": "event-flow",
       "label": "Flags and event flow",
-      "description": "Story flags and Lua notifications, and the types that arm, trigger, reset, disable or randomise other event blocks and story files."
+      "description": "Events trigger on the value of a story flag, a notification from Lua, or a triggered prerequisite. Rewards set flags and AI triggers, trigger, reset, or disable events and branches, and activate suspended plots."
     },
     {
       "id": "clock-and-campaign",
       "label": "Clock and campaign",
-      "description": "Elapsed time, pausing the galactic game, the era and difficulty a game runs at, and campaign and side changes."
+      "description": "Events trigger after a number of seconds, in an era, or at a difficulty level. Rewards pause the galactic game, start another campaign, or switch the player's faction or a faction's AI."
     },
     {
       "id": "objectives",
       "label": "Objectives and story log",
-      "description": "Tactical objectives, their completion and timeout, the sandbox objectives and the story log."
+      "description": "The event triggers when a tactical objective isn't completed in time. Rewards add, change, complete, fail, or remove tactical objectives, and complete or remove goals in the story log."
     },
     {
       "id": "economy-and-tech",
       "label": "Economy and tech",
-      "description": "Credits, tech levels, construction, and what can be built."
+      "description": "Events trigger on a number of credits, a finished construction, or a tech level. Rewards add credits, set a tech level or its maximum, and unlock or lock what a player can build."
     },
     {
       "id": "planets-and-ownership",
       "label": "Planets and ownership",
-      "description": "Who holds a planet and its bases: conquest, base levels, political control, owner changes, planet restrictions, spawning and statistics."
+      "description": "Events trigger when a planet is conquered or destroyed, when a base is built or destroyed, or when a structure is captured. Rewards change the owner of planets and objects, allow or block invasions and fleet stops, and set indigenous spawn shares and planet statistics."
     },
     {
       "id": "fleets-and-movement",
       "label": "Fleets and movement",
-      "description": "Fleets and heroes entering, landing, moving, bouncing and invading in galactic mode."
+      "description": "Events trigger when a unit or hero enters orbit or lands, or when a fleet or invasion is bounced from a planet. Rewards move a fleet, start an invasion, or switch fleet combining on or off."
     },
     {
       "id": "units-and-heroes",
       "label": "Units and heroes",
-      "description": "Individual units and heroes: spawning, removing, damaging, capturing, defeating, garrisoning and tracking them, and their abilities, in either mode."
+      "description": "Events trigger when units or heroes are destroyed, defeated, garrisoned, or reinforced, or when a unit arrives, stops, or comes near an object. Rewards spawn, destroy, or remove units, respawn heroes, set health, and unlock or lock abilities."
     },
     {
       "id": "corruption-and-covert",
       "label": "Corruption and covert operations",
-      "description": "Forces of Corruption corruption, sabotage, raid, smuggle and steal slots, and the black market."
+      "description": "Events trigger when a planet's corruption changes, a corruption mission ends, a structure is sabotaged, a black market item is bought, or the corruption menu opens. Rewards remove corruption, restrict corruption, sabotage, or the black market, grant black market items, and show ability slots."
     },
     {
       "id": "battle-flow",
       "label": "Tactical Combat Flow",
-      "description": "How a tactical battle is set up, joined, left and decided: maps, plot files, retreat, victory, defeat and retry."
+      "description": "Events trigger when a tactical battle starts, is won, is lost, or is retreated from. Rewards start a battle, set its map, force a retreat or a victory, and offer a retry after a loss."
     },
     {
       "id": "battle-rules",
       "label": "Tactical Combat Rules",
-      "description": "Switches that change what is allowed in a battle: autoresolve, reinforcements, bounty, retreat, invasion, odds and weather."
+      "description": "Rewards switch reinforcements, retreat, bounty, overwhelming odds, and autoresolve at a planet on or off, and set the bombardment delay. The rewards for weather, direct invasion, and campaign-wide autoresolve have no effect."
     },
     {
       "id": "player-input",
       "label": "Player input and selection",
-      "description": "What the player clicks, selects, zooms and commands, and the rewards that force, lock or disable those inputs."
+      "description": "Events trigger when the player clicks an interface element, selects a planet or unit, gives a unit an order, or zooms into or out of a planet. Rewards click, select, or zoom for the player, or block the mouse, the planet selection, or single inputs."
     },
     {
       "id": "camera-and-view",
       "label": "Camera and view",
-      "description": "Camera movement, cinematic mode, fog of war, planet reveals, and view filters."
+      "description": "Events trigger when a unit or position is revealed through fog of war. Rewards move the camera, lock scrolling, start and stop cinematic mode, switch fog of war, and reveal or hide planets on the galactic map."
     },
     {
       "id": "speech-and-movies",
       "label": "Speech, sound, and movies",
-      "description": "Speech, sound effects, movies and on-screen text, and the events that fire when they finish."
+      "description": "Events trigger when a speech or movie ends. Rewards play speeches, sound effects, and movies, show text on screen, and switch movies on or off."
     },
     {
       "id": "tutorial-aids",
       "label": "Tutorial and highlighting",
-      "description": "Flashing, highlighting and cursors, tutorial dialogs and tutorial player status, and advisor and command bar display."
+      "description": "Rewards flash or highlight interface elements, planets, and units, open the tutorial dialog, mark a tutorial as finished, and show or hide the advisor hints and the command bar."
     },
     {
       "id": "no-effect",
       "label": "No effect",
-      "description": "Types with no topic and no effect: the null event type and the reward documented as doing nothing."
+      "description": "The game drops an event of type STORY_NONE with a load error. INFORMATION does nothing."
     }
   ],
   "event": {

@@ -23,27 +23,23 @@ The game calls the `main` function when it spawns the unit. Instead of defining 
 Unit and structure scripts must set the variable `ServiceRate` to a number in the setup phase. If it's nil or not a number, the game never services the script at all, and its `main` never runs. The shipped PGStateMachine library sets it to 0.2 before `Definitions` runs.
 
 ## `Interventions`
-This folder defines the base game intervention scripts. They're AI plans for the player that use some specific logic.
+Contains the game's intervention scripts: AI plans that run for the player, built on PGInterventions.
 
 ## `Library`
-This folder contains library scripts that don't have a specific purpose on their own, but provide common base functionality for other scripts.
+Contains the scripts that other scripts load with `require`. Each library's page lists its functions and globals.
 
-Each library has its own page under Libraries, generated from the language server's Lua stubs,
-with every function, its parameters, and its globals. The one-line summaries that this page used
-to repeat now live in those stubs.
-
-* **PGDebug** ([`PGDebug.lua`](/lua/libraries/PGDebug/)): Contains debugging commands that are off in the release build.
-* **PGBase** ([`PGBase.lua`](/lua/libraries/PGBase/)): Requires PGDebug. Defines some basic functionality.
-* **PGBaseDefinitions** ([`PGBaseDefinitions.lua`](/lua/libraries/PGBaseDefinitions/)): Requires PGBase. Mainly defines or resets commonly used variables, and defines some additional functions.
-* **PGCommands** ([`PGCommands.lua`](/lua/libraries/PGCommands/)): Requires PGBaseDefinitions. Contains functions to set callbacks for certain events, and some advanced unit and taskforce functionality.
-* **PGAICommands** ([`PGAICommands.lua`](/lua/libraries/PGAICommands/)): Requires PGCommands. Overrides `Base_Definitions` and sets values used in AI scripts. Also defines unit category contrast values for the AI.
-* **PGTaskForce** ([`PGTaskForce.lua`](/lua/libraries/PGTaskForce/)): Requires PGAICommands. Defines taskforce functions for AI scripts.
-* **PGEvents** ([`PGEvents.lua`](/lua/libraries/PGEvents/)): Requires PGTaskForce. Defines default event handlers for taskforces, and some helper functions.
-* **PGStateMachine** ([`PGStateMachine.lua`](/lua/libraries/PGStateMachine/)): Requires PGCommands. Implements a state machine.
-* **PGStoryMode** ([`PGStoryMode.lua`](/lua/libraries/PGStoryMode/)): Requires PGStateMachine. Uses the state machine to handle story events.
-* **PGMoveUnits** ([`PGMoveUnits.lua`](/lua/libraries/PGMoveUnits/)): Requires PGBaseDefinitions. Defines functions to use movement commands for unit lists.
-* **PGSpawnUnits** ([`PGSpawnUnits.lua`](/lua/libraries/PGSpawnUnits/)): Requires PGBaseDefinitions. Defines functions to reinforce and to spawn a list of units.
-* **PGInterventions** ([`PGInterventions.lua`](/lua/libraries/PGInterventions/)): Requires PGBaseDefinitions. Basic setup and helper functions for interventions.
+* **PGDebug** ([`PGDebug.lua`](/lua/libraries/PGDebug/)): Debug messages and script errors, off in the release build.
+* **PGBase** ([`PGBase.lua`](/lua/libraries/PGBase/)): Requires PGDebug. `Sleep`, `BlockOnCommand`, and `PumpEvents` for threads, `TestValid` for object references, `ScriptExit`, `Flush_G`, and number helpers.
+* **PGBaseDefinitions** ([`PGBaseDefinitions.lua`](/lua/libraries/PGBaseDefinitions/)): Requires PGBase. `Base_Definitions`, which resets the shared globals and calls the script's `Definitions`, `Evaluator_Clean_Up`, and two unit list functions.
+* **PGCommands** ([`PGCommands.lua`](/lua/libraries/PGCommands/)): Requires PGBaseDefinitions. Callbacks for timers, deaths, attacks, and proximity, and functions for abilities, garrisons, and production.
+* **PGAICommands** ([`PGAICommands.lua`](/lua/libraries/PGAICommands/)): Requires PGCommands. A `Base_Definitions` for AI plans, and `Set_Contrast_Values`, which tells the AI how effective each unit category is against the others.
+* **PGTaskForce** ([`PGTaskForce.lua`](/lua/libraries/PGTaskForce/)): Requires PGAICommands. Functions that assemble, move, land, launch, reinforce, and release the task forces of AI plans.
+* **PGEvents** ([`PGEvents.lua`](/lua/libraries/PGEvents/)): Requires PGTaskForce. The default task force event handlers, such as `Default_Unit_Damaged`, and functions that send units to heal or kite.
+* **PGStateMachine** ([`PGStateMachine.lua`](/lua/libraries/PGStateMachine/)): Requires PGCommands. The state machine: `Define_State`, `Set_Next_State`, and the `main` that runs the states.
+* **PGStoryMode** ([`PGStoryMode.lua`](/lua/libraries/PGStoryMode/)): Requires PGStateMachine, PGSpawnUnits, and PGMoveUnits. `Story_Event_Trigger`, which enters the state that `StoryModeEvents` assigns to a story event.
+* **PGMoveUnits** ([`PGMoveUnits.lua`](/lua/libraries/PGMoveUnits/)): Requires PGBaseDefinitions. Formation move, attack, attack-move, and guard orders for a list of units.
+* **PGSpawnUnits** ([`PGSpawnUnits.lua`](/lua/libraries/PGSpawnUnits/)): Requires PGBaseDefinitions. `ReinforceList` and `SpawnList`, which bring in a list of units as reinforcements or spawn them.
+* **PGInterventions** ([`PGInterventions.lua`](/lua/libraries/PGInterventions/)): Requires PGBaseDefinitions. The start and end of an intervention, a wait for a flag, and the choice of a reward unit.
 
 ## `Miscellaneous`
 GameScoring, FleetEvents, and other scripts without a folder of their own.

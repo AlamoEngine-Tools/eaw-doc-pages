@@ -5,16 +5,15 @@ description: "Community-maintained documentation of the tools, Lua scripting, XM
 
 import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 
-Community-maintained documentation for Star Wars: Empire at War and its expansion Forces of
-Corruption. It covers the tools, the engine's scripting and data formats, and the quirks you'd
-otherwise learn the hard way.
+Community-maintained documentation for modding Star Wars: Empire at War and its expansion Forces of
+Corruption.
 
 <CardGrid>
   <LinkCard title="Modding Tools" href="/tools/" description="The map and particle editors, the model viewer, the 3D suites, and VS Code: what each does, where to get it, and which are still maintained." />
   <LinkCard title="XML" href="/xml/" description="Every tag the game parses, grouped by the type that owns it, and how the game matches tag names." />
   <LinkCard title="Story Mode" href="/story/" description="Campaign scripting: the guide to plots, events, rewards, tactical battles, and dialogs, and a page for every story event and reward." />
   <LinkCard title="Lua" href="/lua/" description="Every engine function, class, and global, and the vanilla libraries. Then the concepts: the script lifecycle, the script categories, tips, and known issues." />
-  <LinkCard title="Empire at War Edit" href="/eaw-edit/" description="The manual for Empire at War Edit, the VS Code extension: setup, XML and Lua editing, the Lua debugger, story mode, previews, localisation, and the diagnostics." />
+  <LinkCard title="Empire at War Edit" href="/eaw-edit/" description="The manual for Empire at War Edit, the VS Code extension: setup, XML and Lua editing, the Lua debugger, story mode, the model and encyclopedia previews, localisation, and the diagnostics." />
 </CardGrid>
 
 ## Contributing
@@ -24,10 +23,11 @@ and open a pull request. Every hand-written page carries an edit link to its sou
 and Lua reference text is generated: edit it in the
 [schema repository](https://github.com/AlamoEngine-Tools/eaw-schema). Edit the diagnostics text
 in the [language server repository](https://github.com/AlamoEngine-Tools/pg-starwarsgame-lsp).
-The [contributing page](/contributing/) has the full account, including how to run the site locally.
+The [contributing page](/contributing/) covers the generated content, the checks, and how to run
+the site locally.
 
 ## Project
 
 Alamo Engine Tools and contributors maintain these pages next to the tools they document. The
-[GitHub organisation](https://github.com/AlamoEngine-Tools) holds the related repositories,
-listed with what each holds on the [contributing page](/contributing/#project).
+[contributing page](/contributing/#project) lists the repositories of the
+[GitHub organisation](https://github.com/AlamoEngine-Tools) and what each holds.

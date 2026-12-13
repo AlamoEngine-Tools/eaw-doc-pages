@@ -1,6 +1,6 @@
 ---
 title: "Known Issues and Quirks"
-description: "Engine behaviour of the Lua runtime that works against a script author, with what to do instead."
+description: "Known issues of Lua scripts in Empire at War: upvalues that crash the game after a load, scripts that end on factions without an active AI, and fleets held in hyperspace."
 ---
 
 ## Upvalues
