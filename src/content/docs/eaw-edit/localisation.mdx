@@ -12,8 +12,10 @@ The **Localisation Editor** activity bar view groups the project's files into **
 
 ### Grid
 
-- **Editing**: staged edits, with a count on **Save**, and one all-or-nothing write. The Localisation
-  Editor refuses the write if the file changed on disk
+- **Editing**: staged edits, with a count on **Save**. A save is one edit that VS Code applies and
+  saves at once, to all files or to none, so one undo takes it back. The Localisation Editor refuses
+  a save when the file changed on disk, holds unsaved changes in another editor, or belongs to a
+  dependency
 - **Validate**: checks without writing. Duplicate and empty keys are errors in text files and
   expected in credits files
 - **Rows**: the right-click menu adds and deletes rows, and reorders them in credits files
@@ -66,7 +68,8 @@ This project treats `rolls.csv` as a credits file next to the `credits*` files:
 
 ### Formats
 
-One format per project: a CSV project's credits file is a `.csv`. `"type": "DAT"` projects edit
-compiled `.dat` files directly (language from the file name, sort order preserved).
-<Ref kind="editorCommand" name="EaWEdit: Set Localisation Project Format" /> changes the format
-from inside EaWEdit.
+One format per project: a CSV project's credits file is a `.csv`.
+
+A compiled `.dat` opens, shows its rows, and can be validated, but not edited: it's what **Export to
+DAT** builds from the project. To edit the texts of a `"type": "DAT"` project, convert it to CSV or
+XML with <Ref kind="editorCommand" name="EaWEdit: Set Localisation Project Format" />.

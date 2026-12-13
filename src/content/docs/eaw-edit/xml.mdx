@@ -92,6 +92,27 @@ as standard XML.
     project from the start, in an existing one once, on upgrade
   - Deleting that entry turns it on
 
+### Names Defined Twice
+
+One name can have two definitions. Which one the game uses depends on the registry file that lists
+their files, and on the order it lists them in. Layers make no difference: the game doesn't know
+that one project builds on another.
+
+| Definitions | The game uses |
+|---|---|
+| Game objects, SFX events | The first |
+| Campaigns, command bar components, hardpoints, mouse pointers, trade routes | The last |
+| Factions | Both, but a lookup by name finds the first |
+| Targeting priority sets | All of them, merged into the first |
+
+The server reports the definition the game doesn't use
+(<Ref kind="diagnostic" name="aetswg-010-0006" code />), each targeting priority set merged into an
+earlier one (<Ref kind="diagnostic" name="aetswg-010-0007" code />), and both definitions where no
+registry orders them (<Ref kind="diagnostic" name="aetswg-010-0008" code />).
+
+A project's copy of a shipped file replaces that file, so its definitions don't count against the
+shipped ones. [Files](/xml/files/) lists each registry with its rule.
+
 ### Folding and Selection
 
 - **Folding**: elements over several lines, multi-line comments

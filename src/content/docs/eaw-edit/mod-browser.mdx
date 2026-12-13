@@ -20,7 +20,8 @@ preview. It's read-only.
     - Left: closes it, then goes to its parent
     - `Enter`: opens
     - `Space`: selects
-    - `F12`: goes to the definition
+    - `F12`: goes to the definition (**EaWEdit: Go to Definition in Mod Browser**). To use another key,
+      bind the command in Keyboard Shortcuts.
   - With the mouse, selecting a list's row opens that entry's relations in the rail. The keys
     select without opening.
   - Width: drag the right edge. The rail keeps the width.
@@ -41,7 +42,7 @@ preview. It's read-only.
   - Models: animations, particle systems, textures, references
   - Particle systems: textures, and as references the models whose proxies carry them and the
     objects naming them
-  - Animations: model
+  - Animations: model, and the objects that play the animation
   - Textures and audio: references
   - Lua scripts: loaded by, requires
   - Enums: references
@@ -66,12 +67,14 @@ preview. It's read-only.
   - Schema type, tag, and behaviour: its documentation (value type, what it references, its enum
     and values, whether it repeats, description, notes)
   - Enum: built in or dynamic, its documentation, every value, the tags typed with it
-  - Textures, audio, and animations: none. Selecting one shows its relations.
+  - Animation: header, problems, its model, the objects that play it, and the objects that borrow it
+    through an animation override
+  - Texture: its picture, with its dimensions, format, mip levels, and alpha channel
+  - Sound: its waveform, with its length, sample rate, channels, encoding, and size
 - **Tabs**: selecting a row only selects it. Double-clicking the row or pressing `Enter` opens the
   entry in a tab beside the table's own, which keeps its search, scroll, and selection. The
   browser reuses one preview tab, in italic, until you pin it.
-- **Actions**: `F12` goes to the definition. The context menu lists only the actions that are
-  available. A row's hover icons and the entry's page offer these actions, and show an
+- **Actions**: the context menu lists only the actions that are available. A row's hover icons and the entry's page offer these actions, and show an
   unavailable one dimmed, with the reason:
   - Preview unit
   - Show encyclopedia card

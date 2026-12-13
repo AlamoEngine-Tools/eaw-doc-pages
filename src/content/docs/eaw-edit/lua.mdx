@@ -66,8 +66,11 @@ checks them against the engine as the game runs them.
 - **Lua 5.0, as the game runs it**: `#`, `%`, `...` as a value, and long strings with `=` levels
   are Lua 5.1. The server reports them as errors
   (<Ref kind="diagnostic" name="aetswg-012-3011" code />) because the game doesn't load a script
-  that uses them. It reports a long comment with `=` levels over several lines too, because Lua
-  5.0 reads `--[=[` as a line comment and the rest as code.
+  that uses them. The same rule reports:
+  - A long comment with `=` levels over several lines: Lua 5.0 reads `--[=[` as a line comment and
+    the rest as code
+  - A label (`::name::`), which is Lua 5.2
+  - A statement after `break` or `return`, which Lua 5.0 allows only as the last statement of a block
 
 ### Lua Analyzer
 

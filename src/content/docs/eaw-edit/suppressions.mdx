@@ -41,7 +41,11 @@ comment. A scope with no target (an `-object` directive outside
 any object, a trailing directive) covers its own line only.
 
 The **across the project** quick fix writes project-wide suppressions to
-`.aetswg/suppressions.json`. Keep that file in version control with the mod.
+`.aetswg/suppressions.json`. Keep that file in version control with the mod. These suppressions also
+apply to the model preview's problem list, which no comment can reach.
+
+The `<!-- <Override Name="..."/> -->` comment of earlier versions does nothing. For a name with two
+definitions, see [Names defined twice](/eaw-edit/xml/#names-defined-twice).
 
 ### Lists, Wildcards, and Reasons
 
@@ -71,7 +75,7 @@ A directive takes several ids, comma-separated, and a note after `reason::`:
 | <Ref kind="diagnostic" name="aetswg-013-*" code /> | Suppression comments themselves |
 | <Ref kind="diagnostic" name="aetswg-014-*" code /> | Model preview: what assembling a unit or reading a particle file found |
 | <Ref kind="diagnostic" name="aetswg-015-*" code /> | XML strictness: XML the game reads that standard tools reject, or reads differently |
-| <Ref kind="diagnostic" name="aetswg-016-*" code /> | Lua analyzer: findings that hold for any Lua (unused or redefined locals, unreachable code, annotation errors) |
+| <Ref kind="diagnostic" name="aetswg-016-*" code /> | Lua analyzer: findings that hold for any Lua (unused or redefined locals, unbalanced assignments, annotation errors) |
 
 Groups classify the problem, not the language: <Ref kind="diagnostic" name="aetswg-001-*" code />
 covers XML and Lua alike.
@@ -81,6 +85,8 @@ covers XML and Lua alike.
 - <Ref kind="diagnostic" name="aetswg-013-0001" code />: an entry that isn't an id or wildcard
   (a typo, or missing leading zeros: `aetswg-4-1` for `aetswg-004-0001`)
 - <Ref kind="diagnostic" name="aetswg-013-0002" code />: a directive naming no diagnostic
+- `aetswg-013-0003`: an entry naming no rule, no group, or a retired rule. For an entry in
+  `.aetswg/suppressions.json`, a notification says so once per session
 
 The server rejects only the bad entry, and the rest of the list applies. To silence these
 diagnostics, use <Ref kind="diagnostic" name="aetswg-013-*" code />.

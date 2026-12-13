@@ -36,14 +36,19 @@ The paths belong in `directories.xml` or `directories.scripts`
 **Raw server output**: set
 <Ref kind="editorSetting" name="aet-eaw-edit.lsp.debug.trace.server" code /> to
 `messages` and open the **EaWEdit LSP Trace** output channel. With several projects open, each
-project has its own, with the project name in parentheses.
+project has its own, with the project name in brackets.
 
 **No diagnostics at all, for any file**: set
 <Ref kind="editorSetting" name="aet-eaw-edit.lsp.debug.logLevel" code /> to `Debug`
-and restart the server. The setting names the output channel and the log file. With several
-projects open, each project has its own output channel, with the project name in parentheses. A
-Debug build of the server then writes its `aetswg-*.log` in each project's folder instead of the
-first workspace folder.
+and restart the server. Then read the **Alamo Engine Tools - Empire at War Edit** output channel: it
+says whether the server registered for XML documents, and whether each opened document reached it.
+At the default level neither line appears. With several projects open, each project has its own
+channel, with the project name in brackets.
+
+**Log file**: set `aet-eaw-edit.lsp.debug.fileLogLevel` to a level such as `Debug` and restart the
+server. It then writes `aetswg-<project>-<date>.log` to the workspace's folder under
+`~/.aetswg/logs/`, which <Ref kind="editorCommand" name="EaWEdit: Copy Bug Report Info" /> names.
+The server deletes log files after 14 days.
 
 ### Debugger
 
