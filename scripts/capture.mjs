@@ -13,6 +13,11 @@
 //   node scripts/capture.mjs record <id> --theme light|dark
 //       sizes the window, counts down 3 s, records for the capture's seconds, and saves the
 //       theme's 1200x750 WebM (VP9) with its last frame as the poster. Needs ffmpeg (PATH or FFMPEG).
+//   node scripts/capture.mjs suite [<id> | <prefix>/ ...] [--theme light|dark] [--kind png|webm] [--list]
+//       retakes the captures automatically, each from its brief's first step in both themes, through the
+//       language server repository's UI harness (its npm run captures:docs; AET_LSP_REPO when that
+//       repository is not ../PG.StarWarsGame.LSP). A capture whose checks fail is not saved and the
+//       summary says what differed. Its windows open on a desktop of their own.
 //
 // Every capture is taken once per theme, so the site shows the one matching the reader's theme.
 // The countdown is the time to switch to VS Code and get the mouse in place. Each capture's full
@@ -147,6 +152,16 @@ async function record(id) {
   console.log(`Saved ${out} and ${poster}`);
 }
 
+/** Runs the language server repository's capture suite on this repository. */
+function suite(args) {
+  const lsp = process.env.AET_LSP_REPO ?? resolve(root, '..', 'PG.StarWarsGame.LSP');
+  const client = join(lsp, 'PG.StarWarsGame.LSP.Client.VSCode', 'aet-eaw-edit');
+  const runner = join(client, 'ui-test', 'doc-captures', 'run.mjs');
+  if (!existsSync(runner)) throw new Error(`no capture suite at ${runner}: set AET_LSP_REPO to the language server repository`);
+  const r = spawnSync(process.execPath, [runner, ...args], { cwd: client, stdio: 'inherit', env: { ...process.env, AET_DOCS_REPO: root } });
+  process.exitCode = r.status ?? 1;
+}
+
 switch (command) {
   case 'list':
     for (const c of captures) {
@@ -163,7 +178,10 @@ switch (command) {
   case 'record':
     await record(arg);
     break;
+  case 'suite':
+    suite(process.argv.slice(3));
+    break;
   default:
-    console.log('Usage: node scripts/capture.mjs list | workspace <start|finished> [--theme light|dark] [--vsix <file>] | shot <id> --theme light|dark | record <id> --theme light|dark');
+    console.log('Usage: node scripts/capture.mjs list | workspace <start|finished> [--theme light|dark] [--vsix <file>] | shot <id> --theme light|dark | record <id> --theme light|dark | suite [<id> ...] [--theme light|dark] [--kind png|webm] [--list]');
     process.exitCode = command ? 1 : 0;
 }
