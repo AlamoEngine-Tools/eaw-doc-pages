@@ -81,10 +81,26 @@ Every `.pgproj` under the open folders is a project with a language server of it
 - Commands act on the project of the document in front. With no document in front, they act on
   the project you picked last in the window, or on one you pick from a list.
   <Ref kind="editorCommand" name="EaWEdit: Select Project" /> changes the pick.
-- The story and localisation navigators list one group per project.
+- The Mod Browser view lists the outlines of each project under its name, in the order of the window's
+  folders. A project comes before the projects in its subfolders.
 - Each project has its own output channel and log file. The log files of a workspace share one
   folder under `~/.aetswg/logs/`.
-- With a single project, one server runs, and the navigators show no project level.
+- With a single project, one server runs, and the view shows no project level.
+
+### Saved Files
+
+| Path | Holds | Version control |
+|---|---|---|
+| `.aetswg/suppressions.json` | Project-wide [suppressions](/eaw-edit/suppressions/) | Yes |
+| `.aetswg/story-layout.json` | Node positions and edge corners of the story graphs | Yes |
+| `.aetswg/settings/view.state.json` | The [pins](/eaw-edit/mod-browser/#pins) of the search filters | Yes |
+| `.aetswg/local/view.state.json` | The places of the localisation dialogs, and the model preview's attacker weapons and faction | No |
+| `.aetswg/indices/`, `bones/`, `preview/` | Caches the server rebuilds | No |
+| `~/.aetswg/settings/user.state.json` | Panel widths, page layouts of the Mod Browser, and the settings of the previews and the simulator, for every project | - |
+| `~/.aetswg/baselines/`, `schema/` | [Downloads](/eaw-edit/downloads/) | - |
+| `~/.aetswg/logs/` | Server logs ([Troubleshooting](/eaw-edit/troubleshooting/#language-server)) | - |
+
+The server writes `.aetswg/.gitignore`, which leaves out the folders marked No.
 
 ### Upgrading from 0.1.x
 
@@ -112,6 +128,7 @@ A `.pgproj` in the old shape fails to load with a notification naming this fix.
 **Several `.pgproj` files.** Each one gets a language server of its own. See
 [Several projects in one window](#several-projects-in-one-window).
 
-**Cached indexes.** Delete `.aetswg` next to every `.pgproj` and `%USERPROFILE%\.aetswg\`, then run
-<Ref kind="editorCommand" name="EaWEdit: Restart LSP Server" />. The server rebuilds both
-automatically.
+**Cached indexes.** Delete `.aetswg\indices` next to every `.pgproj` and
+`%USERPROFILE%\.aetswg\baselines`, then run
+<Ref kind="editorCommand" name="EaWEdit: Restart LSP Server" />. The server rebuilds both. Keep the rest
+of `.aetswg`: it holds your suppressions and story layouts.

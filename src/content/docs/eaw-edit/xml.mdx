@@ -14,7 +14,8 @@ reader and reports what the game would reject or misread.
 
 ### Features
 
-- **Completions**: enum values and named objects from the whole workspace
+- **Completions**: enum values and named objects from the whole workspace, and the members of the lists
+  compiled into the engine, such as behaviours, ability types, and hardpoint types
 - **Hover**: type, description, and valid values for tags, enum values, and references
 - **Diagnostics**
   - Unknown references
@@ -27,7 +28,9 @@ reader and reports what the game would reject or misread.
   - Tags required or forbidden together
   - Comparisons between tags of one object
   - Variant-inheritance rules
-- **Go to definition**: `F12` / `Ctrl+Click`, across files
+- **Go to definition**: `F12` / `Ctrl+Click`, across files. On a texture's name, it opens the file the game
+  opens for it, and on a model's name the model preview. A file that exists only in an archive opens
+  nothing.
 - **Find all references**: `Shift+F12`
 - **Rename**: `F2`, workspace-wide
 - **Code actions**: quick fixes, including creating a missing localisation key
@@ -36,7 +39,9 @@ reader and reports what the game would reject or misread.
 - **Automatic closing tags**: on `>` (needs `editor.formatOnType`)
 - **Linked editing**: opening and closing tag renamed together (needs `editor.linkedEditing`)
 - **Variant inheritance**: <Ref kind="editorCommand" name="EaWEdit: Show Effective Object (Variant Inheritance)" />
-  opens the merged XML of a <Ref kind="xmlTag" name="Variant_Of_Existing_Type" code /> object
+  opens the merged XML of a <Ref kind="xmlTag" name="Variant_Of_Existing_Type" code /> object, with a
+  comment over each tag that says where it comes from: inherited, overridden, merged, or added. It does
+  the same for an SFX event with a <Ref kind="xmlTag" name="Use_Preset" code />
 - **XML structure**: judged by the game's own reader, with repairs. See [XML structure](#xml-structure)
 - **Folding, expand selection, matching-tag highlight**: on malformed files too. See
   [Folding and selection](#folding-and-selection)
@@ -53,9 +58,11 @@ as standard XML.
 | Reads the file | Reject it | Warning | <Ref kind="diagnostic" name="aetswg-015-0001" code /> to <Ref kind="diagnostic" name="aetswg-015-0003" code /> |
 | Reads less than the file shows, or something else | Accept it | Warning | <Ref kind="diagnostic" name="aetswg-015-0004" code /> to <Ref kind="diagnostic" name="aetswg-015-0006" code /> |
 
-- **One error per dropped file**: the first point the game's reader stops at
-- **Empire at War and Forces of Corruption**: where they differ (a mismatched end tag), the
-  stricter Forces of Corruption rule applies
+- **One finding per dropped file**: the first point the game's reader stops at
+- **Mismatched end tags** (<Ref kind="diagnostic" name="aetswg-012-3002" code /> and
+  <Ref kind="diagnostic" name="aetswg-012-3003" code />): Empire at War reads the file with a message,
+  and Forces of Corruption drops it. They're warnings in a project whose `game` is `eaw`, and errors
+  in one for Forces of Corruption
 - **Comments inside values**: read as the game reads them. The game cuts the comment out and
   joins the text around it
 
@@ -113,6 +120,24 @@ registry orders them (<Ref kind="diagnostic" name="aetswg-010-0008" code />).
 
 A project's copy of a shipped file replaces that file, so its definitions don't count against the
 shipped ones. [Files](/xml/files/) lists each registry with its rule.
+
+### Asset Names
+
+The server looks an asset up as the game does, so a name that only looks right is reported.
+
+- **Textures**: the name as written, then its stem up to the first dot with `.dds` appended, and nothing
+  else. A missing `.dds` is reported even when a `.tga` of the same stem exists.
+  - The game reads a PNG wherever it reads a texture. The server recommends a DDS instead
+    (<Ref kind="diagnostic" name="aetswg-004-0022" strict={false} code />).
+  - The name as written is searched for in every mod folder and archive before any `.dds`. The server
+    warns when this finds the game's file in place of the mod's `.dds`
+    (<Ref kind="diagnostic" name="aetswg-004-0023" strict={false} code />).
+- **Models**: the name as written, then its stem with `.alo` appended. `NI_EWOK` loads `NI_EWOK.alo`.
+- **Animation overrides** (<Ref kind="xmlTag" name="Land_Model_Anim_Override_Name" code /> and
+  <Ref kind="xmlTag" name="Space_Model_Anim_Override_Name" code />): only the start of a file name. The
+  game loads `<name>_<TYPE>_<NN>.ala` from the folder of the object's own model.
+- **Command bar buttons**: from the mod's own mega texture if it has one, otherwise from the game's. A
+  button the mod's mega texture lacks is reported.
 
 ### Folding and Selection
 

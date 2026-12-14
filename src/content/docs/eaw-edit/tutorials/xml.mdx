@@ -41,7 +41,8 @@ The [XML Editing](/eaw-edit/xml/) reference describes each feature this tutorial
    ```
 
 5. `Ctrl+Click` on `Ewok_Hunter` in `Variant_Of_Existing_Type`. The definition the game uses opens:
-   Steve's, above. `Shift+F12` lists every reference to it, the game's own variants included.
+   Steve's, above. `Shift+F12` on its name lists the mod's references to it. So far your new unit
+   holds the only one, so VS Code goes there without a list.
 
    <Capture id="xml/definition" alt="Go to definition from Variant_Of_Existing_Type to Steve's Ewok_Hunter, then the references list" caption="Go to definition and references" />
 
@@ -76,8 +77,9 @@ The [XML Editing](/eaw-edit/xml/) reference describes each feature this tutorial
     - Add `<Death_SFXEvent_Start_Die>SFX_Ewok_Roar_Louder</Death_SFXEvent_Start_Die>`. No sound
       event of that name exists.
 
-12. Delete the end tags `</Indigenous_Unit>` of both variants. The game would drop the whole file,
-    so the server reports one error, where the game's reader stops. Open the lightbulb and select
+12. Delete the end tags `</Indigenous_Unit>` of both variants. Empire at War reads such a file with a
+    message, and Forces of Corruption drops it. The project's `game` is `eaw`, so the server reports one
+    warning, at the first end tag that doesn't match. Open the lightbulb and select
     **Fix all repairable XML structure problems in this file**. The end tags come back where the
     file shows each element ends.
 

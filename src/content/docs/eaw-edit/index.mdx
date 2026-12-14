@@ -11,7 +11,10 @@ import VscodeMinimum from '../../../components/VscodeMinimum.astro';
 Empire at War Edit is the Alamo Engine Tools extension for VS Code. It runs a language server for
 the XML and Lua files of Empire at War and Forces of Corruption mods.
 
-<Capture id="overview/hero" alt="A unit's XML with a hover card open on Max_Speed, the Problems panel with three diagnostics and their ids, and the Empire at War Edit icon in the activity bar" caption="Empire at War Edit in VS Code" />
+The extension is a preview release: some features aren't complete, and behaviour can change between
+versions.
+
+<Capture id="overview/hero" alt="The XML of Ewok_Hunter with the hover card of Max_Speed open, and the Problems panel with two errors, two warnings, and an information message, each with its id" caption="Empire at War Edit in VS Code" />
 
 ## Requirements
 
@@ -31,7 +34,8 @@ install a .NET runtime. The extension ships for Windows x64 only.
      [`AlamoEngineTools.aet-eaw-edit`](https://marketplace.visualstudio.com/items?itemName=AlamoEngineTools.aet-eaw-edit),
      in the Extensions view or with `code --install-extension AlamoEngineTools.aet-eaw-edit`.
    - From the [Releases page](https://github.com/AlamoEngine-Tools/pg-starwarsgame-lsp/releases):
-     take `aet-eaw-edit-x.x.x.vsix` and run **Extensions: Install from VSIX**.
+     take `aet-eaw-edit-x.x.x.vsix` and run **Extensions: Install from VSIX**, or
+     `code --install-extension aet-eaw-edit-x.x.x.vsix` in a terminal.
 
    After you install or update the extension, the What's New page opens once with the release
    notes. <Ref kind="editorCommand" name="EaWEdit: What's New" /> opens it again.
@@ -53,10 +57,10 @@ install a .NET runtime. The extension ships for Windows x64 only.
   <LinkCard title="Lua Editing" href="/eaw-edit/lua/" description="String-argument completion, the engine stubs, the game's state machine, and the bundled Lua analyzer." />
   <LinkCard title="Lua Debugger" href="/eaw-edit/lua-debugger/" description="Breakpoints, call stack, locals, and the Debug Console, connected to the game's debug build." />
   <LinkCard title="Suppressions" href="/eaw-edit/suppressions/" description="Diagnostic ids, quick fixes, directives in XML, Lua, and dialog files, and project-wide suppressions." />
-  <LinkCard title="Story Mode" href="/eaw-edit/story/" description="The Campaign Editor view, the story graph, edit and simulation modes, and the campaign diagnostics." />
+  <LinkCard title="Story Mode" href="/eaw-edit/story/" description="A campaign's events as a graph to read, edit, and simulate, and the campaign diagnostics." />
   <LinkCard title="Model Preview" href="/eaw-edit/model-preview/" description="Models, animations, the assembled unit with hardpoints and turrets, the gameplay lens, and particles." />
   <LinkCard title="Encyclopedia Preview" href="/eaw-edit/encyclopedia/" description="The in-game encyclopedia card of a unit, wrapped as the game wraps it." />
-  <LinkCard title="Mod Browser" href="/eaw-edit/mod-browser/" description="Browse the game data, assets, scripts, and schema as lists, relations, and previews." />
+  <LinkCard title="Mod Browser" href="/eaw-edit/mod-browser/" description="Every object, asset, script, text file, and story of the project, with its relations and a preview. Texture viewer and sound player." />
   <LinkCard title="Localisation Editor" href="/eaw-edit/localisation/" description="Text and credits files as a grid: staged edits, languages, inherited rows, and the credits crawl." />
   <LinkCard title="Tutorials" href="/eaw-edit/tutorials/" description="One task per feature on Steve's Ewok Mod, the Map Editor's 2006 sample mod, from the project file to the credits crawl." />
   <LinkCard title="Downloads" href="/eaw-edit/downloads/" description="The three data sources the extension fetches, when it fetches them, and how to turn each one off." />

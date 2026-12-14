@@ -5,36 +5,48 @@ description: "Empire at War Edit localisation editor: text and credits files as 
 
 import Ref from '../../../components/Ref.astro';
 
-The **Localisation Editor** activity bar view groups the project's files into **Text files** and
-**Credits files**. Each file opens in a grid tab of its own, and you can split tabs side by side.
+The Localisation Editor shows a text or credits file as a table. It opens in the
+[Mod Browser](/eaw-edit/mod-browser/), in a tab beside the browser's lists.
 
 ## Reference
 
+### Opening a File
+
+The **Localisation** outline of the Mod Browser has two lists, **Text** and **Credits**, each with a
+row per language and the files that hold it.
+
+- A file opened beneath a language shows that language's column alone. **Open file** on the Text list
+  shows every language.
+- Files of one language each that belong together (`.properties`, `.dat`) open as one table.
+- From the Command Palette, <Ref kind="editorCommand" name="EaWEdit: Open Localisation Editor" /> asks
+  for the file and opens it the same way.
+- **Open as text**, in the file's context menu, opens it in VS Code's text editor, as does
+  <Ref kind="editorCommand" name="EaWEdit: Open Localisation File as Text" />.
+
 ### Grid
 
-- **Editing**: staged edits, with a count on **Save**. A save is one edit that VS Code applies and
-  saves at once, to all files or to none, so one undo takes it back. The Localisation Editor refuses
-  a save when the file changed on disk, holds unsaved changes in another editor, or belongs to a
-  dependency
-- **Validate**: checks without writing. Duplicate and empty keys are errors in text files and
-  expected in credits files
-- **Rows**: the right-click menu adds and deletes rows, and reorders them in credits files
-- **Add language**: from the game's language list, for formats that hold more than one
-- **Fill language**: from another language or from the game's own translations
-- **Inherited rows**: hidden by default. The **Inherited** toggle shows them. Overridden rows
-  offer **Reset to inherited value**
-- **Filter**: plain text, wildcard (`*`, `?`), or regex, scoped to keys, one language, or
-  everything
-- **Columns**: choose language columns from the header gear. Empty languages are hidden at first
-- **Export to DAT** and **Convert to another format**: from the file's context menu
-  (<Ref kind="editorCommand" name="EaWEdit: Export Localisation to DAT" />,
-  <Ref kind="editorCommand" name="EaWEdit: Convert Localisation File to Another Format" />).
-  Conversion keeps the original
-- **New project**: <Ref kind="editorCommand" name="EaWEdit: New Localisation Project" />,
-  initialised from the Empire at War and Forces of Corruption baseline, or imported from existing
-  files. The default format comes
-  from <Ref kind="editorSetting" name="aet-eaw-edit.localisation.format" code />
-- **Plain text**: <Ref kind="editorCommand" name="EaWEdit: Open Localisation File as Text" />
+- **Save**: edits are staged, and **Save** shows their count. A save is one edit that VS Code applies
+  and saves at once, to all files or to none, so one undo takes it back. The Localisation Editor
+  refuses a save when the file changed on disk, holds unsaved changes in another editor, or belongs to
+  a dependency.
+- **Discard**: drops the staged edits after a question.
+  <Ref kind="editorSetting" name="aet-eaw-edit.editors.confirmDiscard" strict={false} code /> turns the
+  question off.
+- **Validate**: the mark at the right end of the toolbar checks the file without writing it. Duplicate
+  and empty keys are errors in text files and expected in credits files.
+- **Rows**: the context menu adds and deletes rows, and reorders them in credits files.
+- **Add language**: adds a column from the game's language list. For a format with one language per
+  file, it creates a file beside this one with the same keys.
+- **Fill language**: copies another language, or the game's own translations, into the cells a language
+  leaves empty.
+- **Inherited rows**: rows whose texts equal the parent project's in every language, hidden at first.
+  **Hide identical parent translations**, beside the search, shows them and carries their count.
+  Overridden rows offer **Reset to inherited value**.
+- **Search**: the magnifier on the table's lower right corner filters the rows by plain text, wildcard
+  (`*`, `?`), or regular expression. **Search in** limits it to the key or one language and can be
+  [pinned](/eaw-edit/mod-browser/#pins).
+- **Columns**: the gear at the end of the header row shows and hides languages. Empty languages are
+  hidden at first.
 
 A save rewrites changed rows only. Untouched rows keep their quoting, comments, and line endings.
 
@@ -49,7 +61,8 @@ rows, and order survive editing.
   - `[TBL]`: blank spacer
 - <Ref kind="editorCommand" name="EaWEdit: Open Credits Preview to the Side" /> and
   <Ref kind="editorCommand" name="EaWEdit: Play Credits Crawl Full Screen" /> play the staged rows
-  as the game does
+  as the game does. Both also stand in the editor's title bar while a credits file is open. The full
+  screen covers the whole tab.
 
 Detection: engine naming (`credits*`), or `localisation.credits` in the `.pgproj`. For the
 values, see [`localisation.credits.detection`](/eaw-edit/setup/#pgproj-localisation-credits-detection).
@@ -70,6 +83,21 @@ This project treats `rolls.csv` as a credits file next to the `credits*` files:
 
 One format per project: a CSV project's credits file is a `.csv`.
 
+- **Export to DAT**: <Ref kind="editorCommand" name="EaWEdit: Export Localisation to DAT" /> writes the
+  compiled `.dat` files the game loads, one per language. It stops at an entry a `.dat` can't hold,
+  such as a key that ends in a space, names it, and writes nothing.
+- **Conversion**: <Ref kind="editorCommand" name="EaWEdit: Convert Localisation File to Another Format" />
+  writes a CSV, XML, properties, or DAT file as CSV, XML, or properties, keeps the original, and sets
+  the project to the new format.
+- **Project format**: <Ref kind="editorCommand" name="EaWEdit: Set Localisation Project Format" />
+  changes the format the project loads. It converts no file.
+- **New project**: <Ref kind="editorCommand" name="EaWEdit: New Localisation Project" /> starts from the
+  game's own texts or imports existing CSV, XML, properties, or DAT files. The default format comes from
+  <Ref kind="editorSetting" name="aet-eaw-edit.localisation.format" code />.
+
+The toolbar has the first two as buttons, and both lists in the Mod Browser have the last two. From the
+Command Palette, each command asks for the file it needs.
+
 A compiled `.dat` opens, shows its rows, and can be validated, but not edited: it's what **Export to
-DAT** builds from the project. To edit the texts of a `"type": "DAT"` project, convert it to CSV or
-XML with <Ref kind="editorCommand" name="EaWEdit: Set Localisation Project Format" />.
+DAT** builds from the project. To edit the texts of a `"type": "DAT"` project, convert its files to CSV
+or XML.

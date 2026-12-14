@@ -74,3 +74,4 @@ eaw-doc-pages
 eaw-schema
 eaw-emmyluadoc
 mip
+(?i)minimap

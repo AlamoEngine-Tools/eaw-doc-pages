@@ -1,85 +1,179 @@
 ---
 title: "Mod Browser"
-description: "Empire at War Edit Mod Browser: a read-only view of the game data, assets, scripts, and schema, with a rail, paged lists, relations, and preview tiles."
+description: "Empire at War Edit Mod Browser: the project's game data, assets, scripts, localisation, stories, and the schema as lists, relations, and preview pages."
 ---
 
 import Ref from '../../../components/Ref.astro';
 
-The Mod Browser lists what the project indexes, by type, with each entry's relations and a
-preview. It's read-only.
+The Mod Browser lists what the project indexes, by type, with each entry's relations and a preview
+page. It's also where a localisation file and a story graph open. Apart from the localisation and
+the names of campaign sets, it changes nothing in the mod.
 
 ## Reference
 
-- **Mod Browser view**: the outlines Game Data, Assets, Scripts, and Schema, with one panel per
-  project. <Ref kind="editorCommand" name="EaWEdit: Open Mod Browser" /> opens it.
-- **Rail**: VS Code's tree of lists, their loaded entries, and each entry's relations, with a
-  picture per kind. The breadcrumb shows the path to the open entry.
-  - Keys:
-    - Up and down, `Page Up`, `Page Down`, `Home`, `End`
-    - Right: opens a row, then goes to its first child
-    - Left: closes it, then goes to its parent
-    - `Enter`: opens
-    - `Space`: selects
-    - `F12`: goes to the definition (**EaWEdit: Go to Definition in Mod Browser**). To use another key,
-      bind the command in Keyboard Shortcuts.
-  - With the mouse, selecting a list's row opens that entry's relations in the rail. The keys
-    select without opening.
-  - Width: drag the right edge. The rail keeps the width.
-- **Lists**: each entry once, as the definition the game uses, with its origin (the project or
-  dependency that defines it, by name, or `Game`) and what it overrides
-  - Paged on the server, 200 at a time. Select a column header to sort there: name, type, behaves
-    like, origin.
-  - Search form: name, what it behaves like with its count, and origin. Drag its top edge to change
-    its height.
-  - A filter in each column header, writing into the same search
-  - Column widths and order: drag them in the header. Each list keeps them, and filtering and
-    sorting don't change them.
-- **Relations**: computed for one entry, when it opens. An empty one counts zero, with the reason.
-  - Game objects: models, particle systems, particles, SFX and speech events, hardpoints, other
-    references, textures, Lua script, references, and overrides (the definitions that the one the
-    game uses replaces, each opening at its line unless it's packed)
-  - Objects only the game defines: no relations from their tags (`Not in the mod's files`)
-  - Models: animations, particle systems, textures, references
-  - Particle systems: textures, and as references the models whose proxies carry them and the
-    objects naming them
-  - Animations: model, and the objects that play the animation
-  - Textures and audio: references
-  - Lua scripts: loaded by, requires
-  - Enums: references
+### Outlines
+
+The **Mod Browser** view in the Empire at War Edit side bar lists six outlines per project. Select
+one, or run <Ref kind="editorCommand" name="EaWEdit: Open Mod Browser" />, to open the browser in an
+editor tab.
+
+- **Game Data**: the XML objects by type, campaigns grouped by `Campaign_Set`
+- **Assets**: models, particle systems, animations, textures, and audio
 - **Scripts**: Lua scripts by their folder under `Data/Scripts`: GameObject, Library, Story, AI,
   Evaluators, FreeStore, Interventions, Miscellaneous, and Other for any other folder
   ([Script categories](/lua/script-categories/))
-- **Schema**:
-  - The XML types, each with its tags
-  - The enums, each built in or dynamic and opening into its values. A dynamic enum's values come
-    from the game's files and the project's, and each value lists the objects using it.
-  - The behaviours, with what decides each and the game objects that have it
-  - A value is a key and a value: the name XML writes and what the engine uses for it, two
-    columns of the list. An animation type's value is the name its files are filed under:
-    `Transition To Move` is `<model>_MOVESTART_<NN>.ala`.
-- **Previews**: an entry opens into its tiles, each at a fixed place on its type's grid
-  - Game object: header, problems, encyclopedia card with its faction switch, references
-  - Other XML object: header, problems, what its tags name, references
-  - Model: header (bones and counts), problems, textures, particle systems, animations,
-    references, and its tree of bones, meshes, and effects down the right half
-  - Particle system: header, problems, textures, references
-  - Lua script: header (size, lines, and dates), loaded by, requires
-  - Schema type, tag, and behaviour: its documentation (value type, what it references, its enum
-    and values, whether it repeats, description, notes)
-  - Enum: built in or dynamic, its documentation, every value, the tags typed with it
-  - Animation: header, problems, its model, the objects that play it, and the objects that borrow it
-    through an animation override
-  - Texture: its picture, with its dimensions, format, mip levels, and alpha channel
-  - Sound: its waveform, with its length, sample rate, channels, encoding, and size
-- **Tabs**: selecting a row only selects it. Double-clicking the row or pressing `Enter` opens the
-  entry in a tab beside the table's own, which keeps its search, scroll, and selection. The
-  browser reuses one preview tab, in italic, until you pin it.
-- **Actions**: the context menu lists only the actions that are available. A row's hover icons and the entry's page offer these actions, and show an
-  unavailable one dimmed, with the reason:
-  - Preview unit
-  - Show encyclopedia card
-  - Show effective object
-  - Preview model
-  - Preview on its model (an animation, with its model's clip selected)
-  - Reveal in File Explorer
-  - Copy name
+- **Schema**: the XML types with their tags, the enums with their values, and the behaviours with
+  the game objects that have them
+  - An enum is built in or dynamic. A dynamic enum's values come from the game's files and the
+    project's, and each value lists the objects using it.
+  - A value has two columns, the name XML writes and what the engine uses for it. An animation
+    type's value is the name its files are filed under: `Transition To Move` is
+    `<model>_MOVESTART_<NN>.ala`.
+- **Localisation**: the text files and the credits files, each under its language. A file opens in
+  the [Localisation Editor](/eaw-edit/localisation/).
+- **Story**: the Campaign list of Game Data, with each campaign's stories
+  ([Campaigns](/eaw-edit/story/#campaigns))
+
+### Rail
+
+The rail on the left is a tree of the lists, their loaded entries, and each entry's relations. An
+entry has the same relations wherever it stands in the tree. The breadcrumb over the page shows the
+path to the open entry, and **Reveal in tree** in front of it goes back to that entry in the rail.
+
+| Key | Effect |
+|---|---|
+| Up, down, `Page Up`, `Page Down`, `Home`, `End` | Moves through the rows |
+| Right | Opens a row, then goes to its first child |
+| Left | Closes a row, then goes to its parent |
+| `Enter` | Opens the entry |
+| `Space` | Selects the row |
+| `F12` | Goes to the definition. To use another key, bind <Ref kind="editorCommand" name="EaWEdit: Go to Definition in Mod Browser" strict={false} /> in Keyboard Shortcuts. |
+
+With the mouse, selecting a list's row opens that entry's relations in the rail. The keys select
+without opening.
+
+### Lists
+
+A list shows each entry once, as the definition the game uses, with its origin (the project or
+dependency that defines it, by name, or `Game`) and what it overrides.
+
+- **Columns**: name, type, behaves like, affiliation, and origin for game objects. Select a header to
+  sort by it, and drag headers to set the order and the width. Each list keeps both. A variant
+  without an affiliation of its own shows its base's.
+- **Search**: the magnifier on the table's lower right corner searches the whole list by name, as
+  plain text, wildcard, or regular expression. The lists above the field limit it to what an object
+  behaves like, its affiliation, and its origin, each with several values at once.
+- **Column filters**: the filter in a column header narrows only the rows already loaded. The line
+  under the table says how many rows are shown, loaded, and listed.
+- **Loading**: a list opens with 5,000 rows, **Load more** adds as many, and **Load all** loads the
+  rest. <Ref kind="editorSetting" name="aet-eaw-edit.editors.modBrowserMaxRows" strict={false} code />
+  sets the number. When it's empty, every list loads whole.
+
+#### Pins
+
+The last row of a filter's list pins the values you picked: **Origin**, for example, to the mod
+without the game's own objects. Every list starts at the pin, in this session and the next, and the
+filter's clear button returns to it. **Unpin** removes it. A list beneath an entry ignores pins and
+shows all the entry holds.
+
+The search in the story graph and in the Localisation Editor has pins too. All of them are kept per
+project in `.aetswg/settings/view.state.json`.
+
+### Relations
+
+The browser computes an entry's relations when it opens. An empty one counts zero and gives the
+reason. What every entry has, such as references and overrides, stands last, folded under
+**Relations**.
+
+- **Game objects**: models, particle systems, particles, SFX and speech events, hardpoints, textures,
+  Lua script, the objects its tags name, the objects that name it, and the definitions it overrides,
+  each opening at its line unless it's packed
+- **Objects only the game defines**: no relations from their tags (`Not in the mod's files`)
+- **Campaigns**: stories, and the map with its planets, trade routes, and starting forces
+- **Stories**: plot files, battles, scripts, flags, notifications, and AI triggers
+- **Models**: animations, particle systems, textures, and the objects using them
+- **Particle systems**: textures, and the models and objects using them
+- **Animations**: the model, the objects that play the animation with a model of their own, and the
+  objects that borrow it through <Ref kind="xmlTag" name="Land_Model_Anim_Override_Name" code /> or
+  <Ref kind="xmlTag" name="Space_Model_Anim_Override_Name" code />
+- **Textures and audio**: the objects using them
+- **Lua scripts**: the scripts and objects that load them, and the scripts they require
+
+### Tabs
+
+Selecting a row only selects it. Double-clicking the row or pressing `Enter` opens the entry in a tab
+beside the table's own, which keeps its search, scroll, and selection. The browser reuses one preview
+tab, in italic, until you pin it.
+
+### Preview Pages
+
+An entry opens into a page of tiles. Every tile stays in its place for every entry of the same kind,
+and one with nothing to show says why.
+
+- **Unit, planet, upgrade, team, and any other game object**: header, problems, encyclopedia card
+  with its faction switch, relations, references, models, hardpoints, SFX events, and active and
+  passive abilities. The planet page leaves the card out, because the preview doesn't draw planet
+  cards.
+- **Story and battle**: header and plot files, and a story's battles
+- **Other XML object**: header, problems, relations, references
+- **Model**: header (bones and counts), problems, textures, particle systems, animations, references,
+  and the tree of its bones, meshes, and effects
+- **Particle system**: header, problems, textures, references
+- **Animation**: header, problems, its model, and both lists of the objects that play it. A clip the
+  game never opens, because of its name or a missing earlier take, says so under **Problems**.
+- **Texture**: its picture, with its dimensions, format, mip levels, and alpha channel
+- **Sound**: its waveform, with its length, sample rate, channels, encoding, and size. This page and the
+  texture's also list the objects using the file.
+- **Lua script**: header (size, lines, and dates), loaded by, requires
+- **Schema type, tag, behaviour, and enum**: the documentation, with the tags of a type, the values of
+  an enum or a tag, and the objects of a behaviour
+
+**Arrange tiles**, at the end of the breadcrumb, turns the page into its own editor. Move a tile by its
+grip or the arrow keys, resize it from its corner, hide it with its eye, and bring it back with **Add
+tile**. The layout applies to every page of that kind in every project. **Reset to default** removes
+it.
+
+### Actions
+
+The context menu lists only the actions that are available. A row's hover icons and the entry's page
+also show an unavailable one, dimmed, with the reason.
+
+- **Every entry**: copy name
+- **Objects, scripts, stories, and battles**: go to definition
+- **Game objects**: preview unit, show encyclopedia card
+- **Variants, and SFX events that copy a preset**: show effective object
+- **Models and particle systems**: preview model
+- **Animations**: preview on its model, with the clip selected
+- **Textures**: view texture
+- **Sounds and SFX events**: play sound
+- **Stories and battles**: open story graph
+- **Assets**: reveal in File Explorer
+- **Campaign sets**: rename set. It rewrites the `Campaign_Set` value of every campaign in the
+  project that names the set, and one undo takes it back. A dependency's campaigns keep their value.
+- **Localisation files**: open as text, export to DAT, convert to another format
+
+### Texture Viewer
+
+<Ref kind="editorCommand" name="EaWEdit: View Texture" strict={false} /> opens a DDS, TGA, or PNG
+texture, loose or packed in the game's archives, in a panel of its own.
+
+- Every mip level in the file
+- The red, green, blue, and alpha channels, each on its own switch. Alpha alone is drawn in grey.
+- A checkered, black, or white ground, and the picture tiled two by two
+- The position, colour, and alpha of the pixel under the pointer
+- The wheel zooms, dragging moves the picture, and a double-click fits it
+
+### Sound Player
+
+<Ref kind="editorCommand" name="EaWEdit: Play Sound" strict={false} /> plays a WAV or MP3 file, loose
+or packed, or an SFX event of the project.
+
+- **Event**: plays as the game picks, with one sample each from <Ref kind="xmlTag" name="Pre_Samples" code />,
+  <Ref kind="xmlTag" name="Samples" code />, and <Ref kind="xmlTag" name="Post_Samples" code />. They're drawn at random each time or, with
+  <Ref kind="xmlTag" name="Play_Sequentially" code />, taken in order. The lists include what
+  <Ref kind="xmlTag" name="Use_Preset" code /> copies.
+- **Waveforms**: one per sample, each with its own zoom. **Reset view** shows them all on one time axis.
+- **Localised events**: the text of the event's entry under each sample. The game shows no subtitle for
+  an SFX event.
+- **The game's own events**: not playable, because the baseline holds only their names. Their sound
+  files play from the Audio list.

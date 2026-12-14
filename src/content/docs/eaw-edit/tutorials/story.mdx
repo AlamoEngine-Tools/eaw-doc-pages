@@ -18,13 +18,13 @@ The [Story Mode](/eaw-edit/story/) reference describes each feature this tutoria
 1. Turn on <Ref kind="editorSetting" name="aet-eaw-edit.experimental.storySimulator" code />
    and <Ref kind="editorSetting" name="aet-eaw-edit.experimental.storyEditing" code />.
 
-2. Open the Campaign Editor view. Under `Campaign_Endor_Bigger`, the Rebel faction holds the
-   galactic thread `Story_Endor_Bigger.xml` and the land battle at Endor, with the battle's plot
-   file and script beneath it.
+2. In the Mod Browser view, select **Story**, and unfold `Endor_Bigger` down to the Rebel player. It
+   holds the galactic thread `Story_Endor_Bigger.xml` and the land battle at Endor, with the battle's
+   plot file and script beneath it.
 
-   <Capture id="story/campaign-view" alt="The Campaign Editor view with Campaign_Endor_Bigger, the Rebel faction, its galactic thread, and the battle with its plot and script" caption="Campaign Editor view" />
+   <Capture id="story/campaign-view" alt="The Mod Browser with Campaign_Endor_Bigger unfolded: the Rebel player, its galactic thread, and the battle with its plot and script, beside the page of the Rebel story" caption="Campaign in the Mod Browser" />
 
-3. Open the Rebel graph. The events run `Rebels_Arrive_Endor`, `Ewoks_Notice`,
+3. On the page of the Rebel story, select **Open story graph**. The events run `Rebels_Arrive_Endor`, `Ewoks_Notice`,
    `Endor_Scoreboard_Zeroed`, and `Battle_Of_Endor_Again`, whose `LINK_TACTICAL` is a portal into
    the battle. `Battle_Of_Endor_Again_Lost` and `Battle_Of_Endor_Again_Won` listen for the
    outcome.
@@ -34,7 +34,7 @@ The [Story Mode](/eaw-edit/story/) reference describes each feature this tutoria
 4. Zoom in on `Battle_Of_Endor_Again`. Each slot of its `LINK_TACTICAL` reward carries its name,
    and the tooltip describes it.
 
-   <Capture id="story/event" alt="The Battle_Of_Endor_Again event zoomed in, with its reward slots by name and a slot's tooltip" caption="An event's params by name" />
+   <Capture id="story/event" alt="The Battle_Of_Endor_Again event zoomed in: each slot of its Link Tactical Battle reward by name, and the link to the battle's portal" caption="An event's params by name" />
 
 5. Switch to Simulation and play. The first decision is `Rebels_Arrive_Endor`: answer it as met.
    The chain runs to `Battle_Of_Endor_Again`, and the battle is pending on its portal.

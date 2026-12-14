@@ -80,12 +80,25 @@ A directive takes several ids, comma-separated, and a note after `reason::`:
 Groups classify the problem, not the language: <Ref kind="diagnostic" name="aetswg-001-*" code />
 covers XML and Lua alike.
 
+### Retired Ids
+
+Version 0.6.0 retired or moved these ids. A suppression of the old id no longer silences the finding, so
+name the new one.
+
+| Old id | Finding | New id |
+|---|---|---|
+| <Ref kind="diagnostic" name="aetswg-001-0021" strict={false} code /> in Lua | A name of an object of the wrong type | <Ref kind="diagnostic" name="aetswg-006-0005" strict={false} code /> |
+| <Ref kind="diagnostic" name="aetswg-001-0029" strict={false} code /> | A story dialog argument that doesn't resolve | <Ref kind="diagnostic" name="aetswg-005-0001" strict={false} code /> for a localisation key, <Ref kind="diagnostic" name="aetswg-001-0021" strict={false} code /> for an object, <Ref kind="diagnostic" name="aetswg-006-0005" strict={false} code /> for an object of the wrong type |
+| <Ref kind="diagnostic" name="aetswg-003-0074" strict={false} code /> | A default name missing from `Damage_Types` or `Armor_Types` | <Ref kind="diagnostic" name="aetswg-011-0019" strict={false} code /> for damage types, <Ref kind="diagnostic" name="aetswg-011-0021" strict={false} code /> for armour types |
+| <Ref kind="diagnostic" name="aetswg-011-0001" strict={false} code />, <Ref kind="diagnostic" name="aetswg-011-0002" strict={false} code /> | A built-in damage type missing from `Damage_Types` | <Ref kind="diagnostic" name="aetswg-011-0019" strict={false} code /> |
+| <Ref kind="diagnostic" name="aetswg-011-0003" strict={false} code />, <Ref kind="diagnostic" name="aetswg-011-0004" strict={false} code /> | An unknown or deprecated behaviour or ability type | <Ref kind="diagnostic" name="aetswg-002-0009" strict={false} code />, <Ref kind="diagnostic" name="aetswg-006-0014" strict={false} code /> |
+
 ### Invalid Directives
 
 - <Ref kind="diagnostic" name="aetswg-013-0001" code />: an entry that isn't an id or wildcard
   (a typo, or missing leading zeros: `aetswg-4-1` for `aetswg-004-0001`)
 - <Ref kind="diagnostic" name="aetswg-013-0002" code />: a directive naming no diagnostic
-- `aetswg-013-0003`: an entry naming no rule, no group, or a retired rule. For an entry in
+- <Ref kind="diagnostic" name="aetswg-013-0003" strict={false} code />: an entry naming no rule, no group, or a retired rule. For an entry in
   `.aetswg/suppressions.json`, a notification says so once per session
 
 The server rejects only the bad entry, and the rest of the list applies. To silence these

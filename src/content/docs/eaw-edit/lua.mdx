@@ -34,6 +34,11 @@ checks them against Lua 5.0 and the functions, classes, and globals the engine r
   - A script's own definition of an engine function takes the engine's parameter and return types.
   - Hover documents the [entry points](/lua/entry-points/), the functions the game or a vanilla
     library calls by name. Rename leaves an entry point the game calls unchanged.
+- **`require` as the game resolves it**: the server looks the name up as written, with `.lua` or `.lc`
+  appended, in the game folder and then in these folders under `Data/Scripts`, in this order: `Library`,
+  `GameObject`, `FreeStore`, `Miscellaneous`, `Story`, `AI`, `AI/SpaceMode`, `AI/LandMode`,
+  `AI/StoryArc`, `Interventions`, `Evaluators`. A script in any other folder needs its path in the
+  `require`. Completion offers the name that loads each script. A script the game ships counts as found.
 - **One Lua state per script**: the game runs every script with the libraries it requires in a
   state of its own. References, code lenses, and go to definition stay within that state. A rename
   of a global reaches every script sharing a library that defines or calls it.

@@ -16,7 +16,17 @@ Symptoms and fixes for the language server, the project file, and the Lua debugg
 ([Setup](/eaw-edit/setup/#mod-folder)). Check that
 <Ref kind="editorSetting" name="aet-eaw-edit.lsp.executable" code /> is empty (the
 bundled server) or points to a `PG.StarWarsGame.LSP.Server.exe`. Then run
-<Ref kind="editorCommand" name="EaWEdit: Restart LSP Server" />.
+<Ref kind="editorCommand" name="EaWEdit: Restart LSP Server" />. If no server came up at all,
+<Ref kind="editorCommand" name="EaWEdit: Force LSP Startup" /> stops every server in the window, checks
+that the executable exists, and starts one per project.
+
+**Outdated diagnostics**: <Ref kind="editorCommand" name="EaWEdit: Re-validate Workspace" /> checks
+every indexed XML file and every open file of the other languages again, in every project of the window.
+
+**Models or textures of the game missing in the previews**: set
+<Ref kind="editorSetting" name="aet-eaw-edit.lsp.source.baseGameDirectory" code /> and
+<Ref kind="editorSetting" name="aet-eaw-edit.lsp.source.expansionDirectory" code /> to the folder that
+holds the game's `Data`, not to `Data` itself. A notification names a folder that doesn't fit.
 
 **`LSP server failed to start`**: Windows might have blocked the downloaded executable. Open
 Properties for `PG.StarWarsGame.LSP.Server.exe`, select **Unblock**, and restart the server.
@@ -45,10 +55,14 @@ says whether the server registered for XML documents, and whether each opened do
 At the default level neither line appears. With several projects open, each project has its own
 channel, with the project name in brackets.
 
-**Log file**: set `aet-eaw-edit.lsp.debug.fileLogLevel` to a level such as `Debug` and restart the
-server. It then writes `aetswg-<project>-<date>.log` to the workspace's folder under
+**Log file**: set
+<Ref kind="editorSetting" name="aet-eaw-edit.lsp.debug.fileLogLevel" strict={false} code /> to a
+level such as `Debug` and restart the server. It then writes `aetswg-<project>-<date>.log` to the workspace's folder under
 `~/.aetswg/logs/`, which <Ref kind="editorCommand" name="EaWEdit: Copy Bug Report Info" /> names.
-The server deletes log files after 14 days.
+The server deletes log files after 14 days, and the folder of a workspace after 30 days without a new
+line. You can delete the `aetswg-*.log` files that versions before 0.6.0 left in the project.
+
+**Development settings**: the settings page hides the log and trace settings. Search it for `@tag:advanced` to show them, or write them in `settings.json`.
 
 ### Debugger
 
