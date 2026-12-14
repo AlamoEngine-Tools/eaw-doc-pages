@@ -23,7 +23,7 @@ const description = truncate(toAscii(ext ? t('site.describe.commands', { count }
       ext && model.extensionSource ? (
         <>
           <CommandsTable commands={ext.commands} lang={lang} />
-          <SourceNote kind="extension" version={`v${ext.version}`} href={extensionSourceUrl(model.extensionSource, 'package.json')} file="package.json" />
+          <SourceNote kind="extension" version={model.extensionSource.tag} href={extensionSourceUrl(model.extensionSource, 'package.json')} file="package.json" />
         </>
       ) : (
         <p class="catalogue-none">{t('site.editor.none', undefined, locals)}</p>

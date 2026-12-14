@@ -28,7 +28,7 @@ const description = truncate(toAscii(ext ? t('site.describe.whatsNew', { count }
       ext && model.extensionSource ? (
         <>
           <ReleaseNotes releases={releases} />
-          <SourceNote kind="extension" version={`v${ext.version}`} href={extensionSourceUrl(model.extensionSource, 'CHANGELOG.md')} file="CHANGELOG.md" />
+          <SourceNote kind="extension" version={model.extensionSource.tag} href={extensionSourceUrl(model.extensionSource, 'CHANGELOG.md')} file="CHANGELOG.md" />
         </>
       ) : (
         <p class="catalogue-none">{t('site.editor.none', undefined, locals)}</p>
