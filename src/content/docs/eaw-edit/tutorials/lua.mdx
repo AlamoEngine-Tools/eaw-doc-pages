@@ -1,32 +1,44 @@
 ---
 title: "Lua Editing Tutorial"
-description: "Tutorial: write a story script in Empire at War Edit with string-argument completion, state machine hover, and a jump from the plot's XML to Lua."
+description: "Tutorial: write a story script in Empire at War Edit with completion of game object names, state hover, and a jump from the battle's story XML to the Lua script."
 ---
 
 import { Steps } from '@astrojs/starlight/components';
 import Capture from '../../../../components/Capture.astro';
 import Ref from '../../../../components/Ref.astro';
 
-Write the story script of the Ewok mod's land battle: it waits for the first Ewok on the map and
-tells the battle's plot. Start from
-[`StevesEwokMod-finished.zip`](/downloads/StevesEwokMod-finished.zip) and delete
-`Data/Scripts/Story/Story_Endor_Bigger.lua`. The battle's plot manifest,
-`Story_Plots_Endor_Bigger_Land.xml`, still names the script in `Lua_Script`.
+Write the script of the Ewok mod's land battle at Endor. The script waits until the first Ewok is on
+the map, then shows a message and tells the battle's story that the Ewoks are here.
 
-The [Lua Editing](/eaw-edit/lua/) reference describes each feature this tutorial uses.
+## Preparation
+
+Unzip [`StevesEwokMod-finished.zip`](/downloads/StevesEwokMod-finished.zip) and delete
+`Data\Scripts\Story\Story_Endor_Bigger.lua`. Open the `StevesEwokMod` folder in VS Code with
+**File** > **Open Folder**. The battle's story file, `Data\XML\Story_Plots_Endor_Bigger_Land.xml`,
+still names the script, so the game runs it once you've written it.
+
+The game runs a story script as a set of states. The script is in one state at a time, and the
+game calls the state's function when the state starts (`OnEnter`), on every update while it lasts
+(`OnUpdate`), and when it ends (`OnExit`). This script has three states: `Waiting`, `Enlarging`,
+and `Done`.
+
+## Script
 
 <Steps>
 
-1. Create `Data/Scripts/Story/Story_Endor_Bigger.lua` and require the game's state machine and
-   story libraries. Inside the quotes, completion offers the module names.
+1. In the Explorer, right-click the folder `Data\Scripts\Story`, select **New File**, and name it
+   `Story_Endor_Bigger.lua`.
+
+2. Load the game's libraries for states and stories. When you type inside the quotes, a list
+   offers the library names.
 
    ```lua
    require("PGStateMachine")
    require("PGStoryMode")
    ```
 
-2. Register three states in <Ref kind="luaEntryPoint" name="Definitions" code />,
-   the entry point the game calls when it sets up the script:
+3. Below, register the three states in <Ref kind="luaEntryPoint" name="Definitions" code />, the
+   function the game calls when it loads the script:
 
    ```lua
    function Definitions()
@@ -36,11 +48,11 @@ The [Lua Editing](/eaw-edit/lua/) reference describes each feature this tutorial
    end
    ```
 
-   Until the three functions exist, the server reports each registration: what it registers isn't
-   a function yet.
+   EaWEdit marks each of the three lines as a problem, because the functions they name don't exist
+   yet. The marks go away as you write the functions.
 
-3. Write the first state. Inside the quotes of `Find_First_Object`, type `Ewok`: completion lists
-   the game objects of that name, the mod's variants among them. Pick `Ewok_Hunter`.
+4. Write the first state. When you type `Ewok` inside the quotes of `Find_First_Object`, a list
+   offers the game's objects of that name, the mod's variants among them. Select `Ewok_Hunter`.
 
    ```lua
    function State_Waiting(message)
@@ -53,20 +65,23 @@ The [Lua Editing](/eaw-edit/lua/) reference describes each feature this tutorial
    end
    ```
 
+   On every update, the state looks for an `Ewok_Hunter` on the map. When it finds one, the script
+   moves on to `Enlarging`.
+
    <Capture id="lua/completion" alt="Completion inside Find_First_Object listing Ewok_Hunter and its variants" caption="Completion of a game object name in Lua" />
 
-4. Hover over `message` in `State_Waiting`. Its type is the state message: `OnEnter`, `OnUpdate`,
-   or `OnExit`. Inside `Set_Next_State`, completion offers the three state names, and a name you
-   didn't register is a diagnostic.
+5. Point at `message` in the first line of `State_Waiting`. The box shows its possible values:
+   `OnEnter`, `OnUpdate`, and `OnExit`. Inside the quotes of `Set_Next_State`, the list offers the
+   three state names, and EaWEdit underlines a name you didn't register.
 
    <Capture id="lua/state-machine" alt="Hover on a state handler's message parameter, typed OnEnter, OnUpdate, or OnExit" caption="State machine hover" />
 
-5. Hover over `TestValid`. The engine's card comes first, then the analyzer's answer.
+6. Point at `TestValid`. The box shows the game's description of the function first, then its
+   parameters and return value.
 
    <Capture id="lua/analyzer-hover" alt="Hover on TestValid with the engine card above the analyzer's signature" caption="Engine card and analyzer hover" />
 
-6. Write the other two states. The text key completes from the mod's text file, and
-   `EWOKS_ENLARGED` is the id the battle's plot waits for:
+7. Write the other two states:
 
    ```lua
    function State_Enlarging(message)
@@ -81,9 +96,18 @@ The [Lua Editing](/eaw-edit/lua/) reference describes each feature this tutorial
    end
    ```
 
-7. Open `Data/XML/Story_Endor_Bigger_Land.xml` and press `F12` on `EWOKS_ENLARGED` in the
-   `STORY_AI_NOTIFICATION` event. The script opens at its `Story_Event` call.
+   `Game_Message` shows a text from the mod's text file in the game. Inside its quotes, the list
+   offers the text keys. `Story_Event` sends `EWOKS_ENLARGED` to the battle's story, which waits for
+   it.
+
+8. Save the file with `Ctrl+S`.
 
 </Steps>
 
-The script now matches the finished state, except for its comments and debug messages.
+## Script and Story
+
+Open `Data\XML\Story_Endor_Bigger_Land.xml`. In the event that waits for the script,
+`STORY_AI_NOTIFICATION`, right-click `EWOKS_ENLARGED` and select **Go to Definition**, or press
+`F12`. The script opens at its `Story_Event` line.
+
+The script now matches the finished download, except for its comments and debug messages.

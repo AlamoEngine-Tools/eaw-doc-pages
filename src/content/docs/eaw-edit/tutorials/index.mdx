@@ -1,40 +1,61 @@
 ---
 title: "Tutorials"
-description: "Empire at War Edit tutorials on Steve's Ewok Mod, the Map Editor's 2006 sample mod: one task per feature, from the project file to the credits crawl."
+description: "Empire at War Edit tutorials on Steve's Ewok Mod, the Map Editor's 2006 sample mod: set up the mod, edit its XML and Lua, debug a script, follow its campaign, and write its text."
 ---
 
-Each tutorial walks through one task on Steve's Ewok Mod, the sample mod that shipped with the Map
-Editor in 2006. Steve Tall made the Ewoks huge (`Scale_Factor` 4.0) and virtually indestructible
-(`Tactical_Health` 15000). The tutorials add bigger Ewoks, an Ewok-crewed walker, a company, a small
-campaign with a battle script, and the mod's text and credits. The mod adds its own files and
-copies none of the game's. Only its two registries, `GameObjectFiles.xml` and `CampaignFiles.xml`,
-replace the game's, and they list the game's files as well as the mod's. Everything else comes
-from the game, through the baseline.
+The nine tutorials use Empire at War Edit on one mod, from opening it for the first time to writing
+its credits. You don't need any programming experience. Each tutorial names the download it starts
+from.
 
-## Mod
+## Steve's Ewok Mod
 
-- [`StevesEwokMod-start.zip`](/downloads/StevesEwokMod-start.zip): Steve's override of
-  `Ewok_Hunter` and the project file
-- [`StevesEwokMod-finished.zip`](/downloads/StevesEwokMod-finished.zip): everything the tutorials
-  add
+Steve's Ewok Mod is the sample mod that Petroglyph shipped with the Map Editor in 2006. Steve Tall
+made the Ewoks huge and hard to kill: he raised their size, `Scale_Factor`, to 4.0 and
+their health, `Tactical_Health`, to 15000. The tutorials add two bigger Ewoks, an AT-ST walker with
+an Ewok crew, a company that brings them into battle, a short campaign with a scripted battle, and
+the mod's text and credits.
 
-Each tutorial names the state it starts from. To play the mod, copy the folder into the game's
-`Mods` folder and start Empire at War with `sweaw.exe MODPATH=Mods\StevesEwokMod`. It's for
-Empire at War only.
+The mod comes in two states:
+
+- [`StevesEwokMod-start.zip`](/downloads/StevesEwokMod-start.zip): the mod before the tutorials,
+  with Steve's Ewok and the project file
+- [`StevesEwokMod-finished.zip`](/downloads/StevesEwokMod-finished.zip): the mod after the
+  tutorials, with everything they add
+
+To unzip a download, right-click it in File Explorer and select **Extract All**. Each zip holds the
+folder `StevesEwokMod`.
 
 ## Tutorials
 
-1. [Setup](/eaw-edit/tutorials/setup/): open the mod and let the extension write its project file
-2. [XML editing](/eaw-edit/tutorials/xml/): two Ewok variants, a walker, and a company, then four
-   broken files repaired
-3. [Lua editing](/eaw-edit/tutorials/lua/): the battle's story script and its state machine
-4. [Lua debugger](/eaw-edit/tutorials/lua-debugger/): the script stopped in the game's debug build
-5. [Story mode](/eaw-edit/tutorials/story/): the campaign's graph, simulated lost and won, and a
-   new event
-6. [Model preview](/eaw-edit/tutorials/model-preview/): the Ewok-crewed walker assembled and shot at
-7. [Encyclopedia preview](/eaw-edit/tutorials/encyclopedia/): a unit's encyclopedia entry and its
-   wrap
-8. [Mod Browser](/eaw-edit/tutorials/mod-browser/): every object of one armour type, and Steve's
-   Ewok traced to its definition
-9. [Localisation editor](/eaw-edit/tutorials/localisation/): the mod's text in English and German,
-   and its credits
+1. [Setup](/eaw-edit/tutorials/setup/): install EaWEdit and prepare an existing mod for it
+2. [XML editing](/eaw-edit/tutorials/xml/): add two Ewok variants, a walker, and a company, then
+   find and fix four errors
+3. [Lua editing](/eaw-edit/tutorials/lua/): write the battle's story script and its states
+4. [Lua debugger](/eaw-edit/tutorials/lua-debugger/): stop the script in the running game and
+   look at its values
+5. [Story mode](/eaw-edit/tutorials/story/): follow the campaign as a graph, play its battle lost
+   and won, and add an event
+6. [Model preview](/eaw-edit/tutorials/model-preview/): look at the Ewok-crewed walker as the game
+   builds it, and shoot at it
+7. [Encyclopedia preview](/eaw-edit/tutorials/encyclopedia/): write a unit's encyclopedia text and
+   see it as the game shows it
+8. [Mod Browser](/eaw-edit/tutorials/mod-browser/): find every object of one armour type, and
+   find where Steve's Ewok is defined
+9. [Localisation editor](/eaw-edit/tutorials/localisation/): write the mod's text in English and
+   German, and its credits
+
+## Playing the Mod
+
+The mod is for Empire at War. It doesn't work with Forces of Corruption.
+
+1. Copy the `StevesEwokMod` folder into the `Mods` folder inside the game's `GameData` folder.
+   Create `Mods` if it doesn't exist. In the Steam release, `GameData` is in
+   `steamapps\common\Star Wars Empire at War`.
+2. Start the game and select the mod in its mod menu.
+
+If the mod doesn't appear in the mod menu, start `GameData\sweaw.exe` with
+`MODPATH=Mods\StevesEwokMod` after it. For example, create a shortcut to `sweaw.exe`, open its
+**Properties**, and add ` MODPATH=Mods\StevesEwokMod` to the end of **Target**.
+
+The game reads a mod's text only from compiled `.dat` files. The
+[Localisation editor](/eaw-edit/tutorials/localisation/) tutorial ends with the export.

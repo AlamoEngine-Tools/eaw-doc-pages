@@ -1,21 +1,35 @@
 ---
 title: "XML Editing Tutorial"
-description: "Tutorial: add Ewok variants in Empire at War Edit with completion, hover, go to definition, effective object, rename, quick fixes, and Fix all."
+description: "Tutorial: add Ewok variants in Empire at War Edit with completion, hover, go to definition, the effective object, rename, and quick fixes, then find and fix four errors."
 ---
 
 import { Steps } from '@astrojs/starlight/components';
 import Capture from '../../../../components/Capture.astro';
-import Ref from '../../../../components/Ref.astro';
 
-Add two bigger Ewoks to [Steve's Ewok Mod](/eaw-edit/tutorials/) as variants of his `Ewok_Hunter`,
-give them a walker and a company, then break the file in four ways and repair it. Start from
-[`StevesEwokMod-start.zip`](/downloads/StevesEwokMod-start.zip).
+Add two bigger Ewoks to [Steve's Ewok Mod](/eaw-edit/tutorials/), then an AT-ST walker with an
+Ewok crew and a company that brings them into battle. At the end, break the file in four ways and
+let EaWEdit find and fix each error.
 
-The [XML Editing](/eaw-edit/xml/) reference describes each feature this tutorial uses.
+## Preparation
+
+Unzip [`StevesEwokMod-start.zip`](/downloads/StevesEwokMod-start.zip) and open the
+`StevesEwokMod` folder in VS Code with **File** > **Open Folder**. The download has its project
+file, so EaWEdit starts without asking.
+
+The game describes each unit in XML. A unit is an element such as
+`<Indigenous_Unit Name="Ewok_Hunter">`, with one tag per property inside it, for example
+`<Scale_Factor>4.0</Scale_Factor>` for its size. A variant is a unit that takes every tag of an
+existing unit, its parent, and changes only the tags it lists.
+
+## First Variant
 
 <Steps>
 
-1. Open `Data/XML/GroundIndigenous_Ewoks.xml`. Below Steve's `Ewok_Hunter`, start a new unit:
+1. Open the Explorer with the top icon in the bar on the far left, or `Ctrl+Shift+E`. Open
+   `Data\XML\GroundIndigenous_Ewoks.xml`. It holds Steve's `Ewok_Hunter`.
+
+2. Find Steve's end tag `</Indigenous_Unit>`, near the end of the file. On a new line below it,
+   type this unit:
 
    ```xml
    <Indigenous_Unit Name="Ewok_Hunter_Even_Huger">
@@ -23,69 +37,125 @@ The [XML Editing](/eaw-edit/xml/) reference describes each feature this tutorial
    </Indigenous_Unit>
    ```
 
-2. Inside `Variant_Of_Existing_Type`, type `Ewok_`. Completion lists the objects of that name from
-   the mod and the game. Pick `Ewok_Hunter`.
+3. Click between `<Variant_Of_Existing_Type>` and its end tag, and type `Ewok_`. A list of the
+   objects whose names start that way opens, from the mod and from the game. If it doesn't open,
+   press `Ctrl+Space`. Select `Ewok_Hunter`.
 
    <Capture id="xml/completion" alt="Completion inside Variant_Of_Existing_Type listing Ewok_Hunter, Ewok_Hunter_B, and other Ewok objects from the mod and the game" caption="Completion of a game object name" />
 
-3. Add `<Scale_Factor>` and hover over the tag name. The hover shows the tag's value type, its
-   description, and its owner.
+4. On a new line after it, type `<Scale_Factor>` and point at the tag name with the mouse. A box
+   shows what the tag does, which kind of value it takes, and the type of object it belongs to.
 
    <Capture id="xml/hover" alt="Hover on Scale_Factor showing its float type, description, and owning type" caption="Hover on a tag" />
 
-4. Set the value and add Steve's kind of comment:
+5. Make the line read as below, with a comment above it. The game ignores the text between `<!--`
+   and `-->`.
 
    ```xml
    <!-- Steve was being cautious -->
    <Scale_Factor>8.0</Scale_Factor>
    ```
 
-5. `Ctrl+Click` on `Ewok_Hunter` in `Variant_Of_Existing_Type`. The definition the game uses opens:
-   Steve's, above. `Shift+F12` on its name lists the mod's references to it. So far your new unit
-   holds the only one, so VS Code goes there without a list.
+6. Hold `Ctrl` and click `Ewok_Hunter` inside `Variant_Of_Existing_Type`. VS Code jumps to the
+   `Ewok_Hunter` the game uses: Steve's, at the top of this file, which replaces the game's own.
+   Right-click its name and select **Go to References**. Your new unit is the only one in the mod
+   that refers to it, so VS Code goes straight there.
 
    <Capture id="xml/definition" alt="Go to definition from Variant_Of_Existing_Type to Steve's Ewok_Hunter, then the references list" caption="Go to definition and references" />
 
-6. With the caret in the new unit, run
-   <Ref kind="editorCommand" name="EaWEdit: Show Effective Object (Variant Inheritance)" />. The
-   merged XML opens beside it: every tag of `Ewok_Hunter`, with `Scale_Factor` at 8.0.
+7. Above your unit, select the grey link **^ Variant of Ewok_Hunter - show effective object**. The
+   unit opens beside the file as the game builds it: every tag of `Ewok_Hunter`, with `Scale_Factor`
+   at 8.0.
 
    <Capture id="xml/effective-object" alt="The merged XML of Ewok_Hunter_Even_Huger beside its source, with Scale_Factor 8.0" caption="Effective object of a variant" />
 
-7. Add `Ewok_Chief_Absolute_Unit` the same way: a variant of `Ewok_Hunter` with `Scale_Factor` 6.0,
-   and `Tactical_Health` 150000 under the comment `For when 15000 is not enough`.
+</Steps>
 
-8. From [`StevesEwokMod-finished.zip`](/downloads/StevesEwokMod-finished.zip), copy
-   `GroundVehicles_Ewoks.xml` and `GroundCompanies_Ewoks.xml` into `Data/XML`. Register both in
-   `Data/XML/GameObjectFiles.xml`: the vehicles after `GroundVehicles.xml`, which defines their
-   parent, and the company after `GroundCompaniesIndigenous.xml`.
+## Second Variant
 
-9. Back in `GroundIndigenous_Ewoks.xml`, the code lens above each unit counts its references.
-   `Ewok_Hunter_Even_Huger` now has them from the company's `Company_Units`.
+Below `Ewok_Hunter_Even_Huger`, add the second unit:
+
+```xml
+<Indigenous_Unit Name="Ewok_Chief_Absolute_Unit">
+	<Variant_Of_Existing_Type>Ewok_Hunter</Variant_Of_Existing_Type>
+	<Scale_Factor>6.0</Scale_Factor>
+
+	<!-- For when 15000 is not enough -->
+	<Tactical_Health>150000</Tactical_Health>
+</Indigenous_Unit>
+```
+
+Save the file with `Ctrl+S`.
+
+## Walker and Company
+
+<Steps>
+
+1. Unzip [`StevesEwokMod-finished.zip`](/downloads/StevesEwokMod-finished.zip) into another folder.
+   Copy `GroundVehicles_Ewoks.xml` and `GroundCompanies_Ewoks.xml` from its `Data\XML` folder into
+   the `Data\XML` folder of your mod. The first file holds the walker, a variant of the game's
+   captured AT-ST. The second holds the company, `Endor_Ewok_Enlargement_Party`, which brings your
+   Ewoks into battle.
+
+2. The game loads only the XML files that `GameObjectFiles.xml` lists, from top to bottom. The mod's
+   copy lists the game's files and the mod's own. Open `Data\XML\GameObjectFiles.xml` and add the two
+   `File` lines marked below. The walker's file goes after `GroundVehicles.xml`, which defines its
+   parent.
+
+   ```xml
+   	<File>GroundVehicles.xml</File>
+   	<File>GroundVehicles_Ewoks.xml</File>
+   ```
+
+   ```xml
+   	<File>GroundCompaniesIndigenous.xml</File>
+   	<File>GroundCompanies_Ewoks.xml</File>
+   ```
+
+   Save the file.
+
+3. Go back to `GroundIndigenous_Ewoks.xml`. The grey link above each unit counts the places that
+   refer to it. `Ewok_Hunter_Even_Huger` now has references from the company file, which lists it
+   under `Company_Units`. Select the link to see them.
 
    <Capture id="xml/code-lens" alt="Reference counts above Ewok_Hunter, Ewok_Hunter_Even_Huger, and Ewok_Chief_Absolute_Unit" caption="Reference counts" />
 
-10. On `Ewok_Hunter_Even_Huger`, press `F2` and type a new name. The preview lists the edits in
-    both files. Apply it, then rename it back.
+4. Right-click `Ewok_Hunter_Even_Huger` in the unit's first line and select **Rename Symbol**, or
+   press `F2`. Type a new name and press `Shift+Enter`. VS Code lists the changes it would make, in
+   both files. Apply them.
 
-    <Capture id="xml/rename" alt="Rename of Ewok_Hunter_Even_Huger previewing the edits in GroundIndigenous_Ewoks.xml and GroundCompanies_Ewoks.xml" caption="Rename across files" />
+   <Capture id="xml/rename" alt="Rename of Ewok_Hunter_Even_Huger previewing the edits in GroundIndigenous_Ewoks.xml and GroundCompanies_Ewoks.xml" caption="Rename across files" />
 
-11. Break the file one way at a time. Read each problem in the Problems panel, then fix it with
-    `Ctrl+.`:
-    - Spell the tag `<Scale_Facter>`. The diagnostic suggests the tag's name.
-    - Set `<Tactical_Health>a lot</Tactical_Health>`. The value isn't a number.
-    - Add `<Death_SFXEvent_Start_Die>SFX_Ewok_Roar_Louder</Death_SFXEvent_Start_Die>`. No sound
-      event of that name exists.
-
-12. Delete the end tags `</Indigenous_Unit>` of both variants. Empire at War reads such a file with a
-    message, and Forces of Corruption drops it. The project's `game` is `eaw`, so the server reports one
-    warning, at the first end tag that doesn't match. Open the lightbulb and select
-    **Fix all repairable XML structure problems in this file**. The end tags come back where the
-    file shows each element ends.
-
-    <Capture id="xml/fix-all" alt="Fix all repairable XML structure problems restoring two deleted end tags in GroundIndigenous_Ewoks.xml" caption="Fix all on an element left open" />
+5. Rename the unit back to `Ewok_Hunter_Even_Huger`. The later tutorials use that name.
 
 </Steps>
 
-The mod's XML now matches the finished state, apart from the units' text keys and the campaign
-and story files. The other tutorials start from the finished mod, which has them.
+## Errors
+
+EaWEdit underlines an error with a wavy line and lists it in the Problems panel, which **View** >
+**Problems** opens. Make the errors below one at a time in `GroundIndigenous_Ewoks.xml` and read
+each message. Then put the cursor on the underlined text and press `Ctrl+.`. If EaWEdit offers a
+fix, such as **Replace with 'Scale_Factor'**, select it. Otherwise, undo your change with `Ctrl+Z`.
+
+<Steps>
+
+1. In one of your units, change the tag name `Scale_Factor` to `Scale_Facter`. EaWEdit doesn't know
+   the tag and suggests the right name.
+
+2. Change a value to `<Tactical_Health>a lot</Tactical_Health>`. The value must be a number.
+
+3. Add the line
+   `<Death_SFXEvent_Start_Die>SFX_Ewok_Roar_Louder</Death_SFXEvent_Start_Die>`. No sound event of
+   that name exists.
+
+4. Delete the end tags `</Indigenous_Unit>` of both your units. Empire at War loads such a file with
+   an error message, and Forces of Corruption doesn't load it at all. EaWEdit reports one warning, at
+   the first end tag that no longer matches. Press `Ctrl+.` there and select
+   **Fix all repairable XML structure problems in this file**. Both end tags come back.
+
+   <Capture id="xml/fix-all" alt="Fix all repairable XML structure problems restoring two deleted end tags in GroundIndigenous_Ewoks.xml" caption="Fix all on an element left open" />
+
+</Steps>
+
+The mod's XML now matches the finished download, except for the units' text and the campaign. The
+other tutorials start from the finished download, which has them.

@@ -1,59 +1,105 @@
 ---
 title: "Story Mode Tutorial"
-description: "Tutorial: follow an Empire at War campaign in the story graph, simulate its battle lost and won, and add an event in Edit mode."
+description: "Tutorial: follow an Empire at War campaign in the Empire at War Edit story graph, simulate its battle lost and won, and add an event in Edit mode."
 ---
 
 import { Steps } from '@astrojs/starlight/components';
 import Capture from '../../../../components/Capture.astro';
 import Ref from '../../../../components/Ref.astro';
 
-Follow the Ewok mod's campaign, `Campaign_Endor_Bigger`, through its graph, play it to the battle
-and lose it, then win it, and add an event in Edit mode. Start from
-[`StevesEwokMod-finished.zip`](/downloads/StevesEwokMod-finished.zip).
+Follow the Ewok mod's campaign, **Endor, Bigger**, as a graph. Then play the campaign in a
+simulation up to its battle, lose the battle, try again and win it, and add an event of your own.
 
-The [Story Mode](/eaw-edit/story/) reference describes each feature this tutorial uses.
+## Preparation
+
+Unzip [`StevesEwokMod-finished.zip`](/downloads/StevesEwokMod-finished.zip) and open the
+`StevesEwokMod` folder in VS Code with **File** > **Open Folder**.
+
+A campaign's story is a list of events in XML files. Each event waits for something to happen in
+the game, its trigger, such as a battle won. When the trigger happens, the event fires and does
+something, its reward, such as starting a battle. An event can also wait for other events to fire
+first. EaWEdit draws the events as boxes and joins each one to the events that wait for it.
+
+The simulation and Edit mode are experimental and off at first. To turn them on, open the settings
+with **File** > **Preferences** > **Settings** or `Ctrl+,`. Search for `storySimulator` and tick
+<Ref kind="editorSetting" name="aet-eaw-edit.experimental.storySimulator" code />. Then search for
+`storyEditing` and tick <Ref kind="editorSetting" name="aet-eaw-edit.experimental.storyEditing" code />.
+EaWEdit restarts by itself after each change.
+
+## Story Graph
 
 <Steps>
 
-1. Turn on <Ref kind="editorSetting" name="aet-eaw-edit.experimental.storySimulator" code />
-   and <Ref kind="editorSetting" name="aet-eaw-edit.experimental.storyEditing" code />.
+1. In the bar on the far left, select the Empire at War Edit icon. The Mod Browser view opens. Select
+   **Story**. The Mod Browser opens in a tab.
 
-2. In the Mod Browser view, select **Story**, and unfold `Endor_Bigger` down to the Rebel player. It
-   holds the galactic thread `Story_Endor_Bigger.xml` and the land battle at Endor, with the battle's
-   plot file and script beneath it.
+2. In the tree on the left of the tab, unfold the campaign set `Endor_Bigger` down to the Rebel
+   story. It holds the galactic story file, `Story_Endor_Bigger.xml`, and the land battle at Endor
+   with its own story file and script.
 
    <Capture id="story/campaign-view" alt="The Mod Browser with Campaign_Endor_Bigger unfolded: the Rebel player, its galactic thread, and the battle with its plot and script, beside the page of the Rebel story" caption="Campaign in the Mod Browser" />
 
-3. On the page of the Rebel story, select **Open story graph**. The events run `Rebels_Arrive_Endor`, `Ewoks_Notice`,
-   `Endor_Scoreboard_Zeroed`, and `Battle_Of_Endor_Again`, whose `LINK_TACTICAL` is a portal into
-   the battle. `Battle_Of_Endor_Again_Lost` and `Battle_Of_Endor_Again_Won` listen for the
-   outcome.
+3. On the page of the Rebel story, select **Open story graph**. The events run from
+   `Rebels_Arrive_Endor` through `Ewoks_Notice` and `Endor_Scoreboard_Zeroed` to
+   `Battle_Of_Endor_Again`, which starts the battle. The dashed box stands for the battle. Two events
+   wait for its result: `Battle_Of_Endor_Again_Lost` and `Battle_Of_Endor_Again_Won`.
 
    <Capture id="story/graph" alt="The Rebel story graph of Campaign_Endor_Bigger: the event chain, the battle portal, and the two outcome listeners" caption="Story graph" />
 
-4. Zoom in on `Battle_Of_Endor_Again`. Each slot of its `LINK_TACTICAL` reward carries its name,
-   and the tooltip describes it.
+4. Zoom in on `Battle_Of_Endor_Again` with the mouse wheel. Its reward, **Link Tactical Battle**,
+   lists its settings by name, such as the planet and the map file. Point at a setting to read what
+   it does.
 
    <Capture id="story/event" alt="The Battle_Of_Endor_Again event zoomed in: each slot of its Link Tactical Battle reward by name, and the link to the battle's portal" caption="An event's params by name" />
 
-5. Switch to Simulation and play. The first decision is `Rebels_Arrive_Endor`: answer it as met.
-   The chain runs to `Battle_Of_Endor_Again`, and the battle is pending on its portal.
+</Steps>
 
-6. Select **Auto-resolve** and pick lost. `Battle_Of_Endor_Again_Lost` fires, then
-   `Ewoks_Grow_Further`, which brings two more Enlargement Parties.
+## Simulation
+
+The simulation runs the story as the game would, but nothing moves or fights. Whenever the game
+would decide something, such as whether the player reached a planet, the simulation stops and asks
+you.
+
+<Steps>
+
+1. At the top right of the panel, select **Simulation**, then the play button below it.
+
+2. The simulation stops at its first decision. Under **Decisions**, open `Rebels_Arrive_Endor` and
+   select **Assume the trigger met**. The story runs on to `Battle_Of_Endor_Again` and waits for the
+   battle.
+
+3. Select the battle's dashed box, then **Auto-resolve** and **Lost**. `Battle_Of_Endor_Again_Lost`
+   fires, then `Ewoks_Grow_Further`, which sends two more Ewok Enlargement Parties to Endor. The
+   **Trace** panel at the bottom lists each step.
 
    <Capture id="story/simulation" alt="The simulation playing the Ewok campaign to the battle decision, with the flow along the edges and the trace panel" caption="Simulation to a decision" />
 
-7. Rewind to the battle and select **Fight** instead. The battle's panel opens on its own clock.
-   Answer the Rebel victory: `Endor_Bigger_Victory` raises `ENDOR_BIGGER_WON` to 1, the flag
-   crosses into the galaxy, and `Battle_Of_Endor_Again_Won` fires.
+4. Select **Retry**, the circular arrow beside **Battle lost**. The simulation goes back to just before
+   the battle's result. Select the battle's dashed box again, then **Fight**.
 
-8. Switch to Edit mode. From the palette, drop a new event, drag a prerequisite to it from
-   `Battle_Of_Endor_Again_Won`, and give it a name. Save: the event lands in
-   `Story_Endor_Bigger.xml` with its tags in the engine's order.
+5. The battle opens in a panel of its own. Under **Decisions**, answer `Endor_Bigger_Victory`, the
+   Rebel victory. It sets the flag `ENDOR_BIGGER_WON` to 1. The galactic story reads the flag, and
+   `Battle_Of_Endor_Again_Won` fires.
+
+</Steps>
+
+## New Event
+
+<Steps>
+
+1. At the top right of the panel, select **Edit**.
+
+2. Drag an event type from the palette onto the empty canvas, and give the new event a name on its
+   box.
+
+3. Drag from the dot on the right of `Battle_Of_Endor_Again_Won` to the dot on the left of your new
+   event. Your event now waits for `Battle_Of_Endor_Again_Won`.
 
    <Capture id="story/edit-mode" alt="Edit mode: a new event dropped from the palette and a prerequisite dragged to it from Battle_Of_Endor_Again_Won" caption="Edit mode" />
 
-9. Undo the change to return to the finished state.
+4. Select **Save** in the panel's toolbar. EaWEdit writes the event into `Story_Endor_Bigger.xml`.
 
 </Steps>
+
+The other tutorials start from a fresh copy of the finished download, so your event doesn't affect
+them.

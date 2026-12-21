@@ -1,50 +1,101 @@
 ---
 title: "Setup Tutorial"
-description: "Tutorial: open Steve's Ewok Mod in Empire at War Edit, let the extension write the .pgproj project file, and read the first diagnostics."
+description: "Tutorial: install Empire at War Edit in VS Code, open Steve's Ewok Mod, let the extension write the mod's .pgproj project file, and read the problems it finds."
 ---
 
 import { Steps } from '@astrojs/starlight/components';
 import Capture from '../../../../components/Capture.astro';
 import Ref from '../../../../components/Ref.astro';
+import VscodeMinimum from '../../../../components/VscodeMinimum.astro';
 
-Open [Steve's Ewok Mod](/eaw-edit/tutorials/) for the first time and let the extension write its
-project file.
+Install Empire at War Edit, open [Steve's Ewok Mod](/eaw-edit/tutorials/) in VS Code, and let
+EaWEdit create the mod's project file. EaWEdit then checks the mod and lists the problems it finds.
 
-The [Setup](/eaw-edit/setup/) reference describes each feature this tutorial uses.
+## Requirements
+
+- Windows 11, 64-bit
+- Empire at War, installed. EaWEdit finds a Steam install by itself.
+- [VS Code](https://code.visualstudio.com/) <VscodeMinimum /> or later, the free code editor from
+  Microsoft. EaWEdit is an extension for it.
+
+## Installation
 
 <Steps>
 
-1. Download [`StevesEwokMod-start.zip`](/downloads/StevesEwokMod-start.zip) and unzip it. Delete
-   `StevesEwokMod.pgproj`, so the folder is a mod without a project file.
+1. Open VS Code. In the bar on the far left, select **Extensions**, the icon of four squares, or
+   press `Ctrl+Shift+X`.
 
-2. In VS Code, open the `StevesEwokMod` folder. It has a `Data/XML` folder, so the language
-   server starts and the extension offers a project file.
+2. Search for `Empire at War Edit` and install the extension by Alamo Engine Tools. The
+   **What's New** page opens with the release notes. You can close it.
 
-3. Select **Create project file**. The extension writes `StevesEwokMod.pgproj` from what the
-   folder holds and opens it.
+</Steps>
+
+## Project File
+
+<Steps>
+
+1. Download [`StevesEwokMod-start.zip`](/downloads/StevesEwokMod-start.zip) and unzip it. In the
+   `StevesEwokMod` folder, delete `StevesEwokMod.pgproj`. This tutorial creates the file again, as
+   you would for a mod of your own.
+
+2. In VS Code, select **File** > **Open Folder** and choose the `StevesEwokMod` folder. When VS Code
+   asks whether you trust the authors of the files, select **Yes, I trust the authors**. EaWEdit
+   doesn't run in a folder you don't trust.
+
+3. The folder holds `Data\XML`, so EaWEdit recognises it as a mod. A message in the lower right
+   corner offers a project file. Select **Create project file**.
 
    <Capture id="setup/project-offer" alt="The Create project file and Not for this folder buttons in a notification over the Ewok mod's folder" caption="Project file offer" />
 
-4. Check `game`. The mod is for Empire at War, so it reads `eaw`.
+   EaWEdit writes `StevesEwokMod.pgproj` and opens it. The project file tells EaWEdit which game
+   the mod is for and which folders hold its files.
 
-5. Add what the later tutorials need: the `scripts` directory and the `localisation` node. The
-   start state has neither folder yet, so the extension didn't list them.
+4. Check the line `"game": "eaw"`. `eaw` stands for Empire at War, `foc` for Forces of Corruption.
+   Steve's mod is for Empire at War.
+
+5. The later tutorials add Lua scripts in `Data\Scripts` and text files in `Data\Text`. These folders
+   don't exist yet, so EaWEdit didn't enter them. Select all the text in the file with `Ctrl+A` and
+   replace it with this text:
 
    ```json
-   "directories": {
-     "xml": ["Data/XML"],
-     "scripts": ["Data/Scripts"]
-   },
-   "localisation": {
-     "type": "CSV",
-     "directory": "Data/Text"
-   },
+   {
+     "_type": "aetswg.ModProject",
+     "_typeVersion": "aetswg-1.1.0",
+     "game": "eaw",
+     "name": "Steve's Ewok Mod",
+     "directories": {
+       "xml": ["Data/XML"],
+       "scripts": ["Data/Scripts"]
+     },
+     "localisation": {
+       "type": "CSV",
+       "directory": "Data/Text"
+     },
+     "projectReferences": []
+   }
    ```
 
-6. Save the file and run <Ref kind="editorCommand" name="EaWEdit: Reload Mod Project" />.
+6. Save the file with **File** > **Save** or `Ctrl+S`.
 
-7. Open the Problems panel with `Ctrl+Shift+M`. On the first start, the server downloads the
-   Empire at War baseline and scans the mod; diagnostics follow. Each one names its id in the Code
-   column. Select a diagnostic to open its line.
+7. Open the Command Palette with **View** > **Command Palette** or `Ctrl+Shift+P`. Type
+   `Reload Mod Project` and select <Ref kind="editorCommand" name="EaWEdit: Reload Mod Project" />.
+   EaWEdit reads the project file again. Every EaWEdit command runs from the Command Palette, and its
+   name starts with `EaWEdit:`.
+
+</Steps>
+
+## Problems
+
+<Steps>
+
+1. Open the Problems panel with **View** > **Problems** or `Ctrl+Shift+M`.
+
+2. Wait for the check to finish. The first time, EaWEdit downloads the game baseline, a list of
+   every object and text in Empire at War, and compares the mod with it. The problems appear when the
+   check is done.
+
+3. Read the list. Each entry shows the message, its file and line, and a code that starts with
+   `aetswg`. The [Diagnostics](/eaw-edit/diagnostics/) page explains every code. Select an entry to
+   open its file at that line.
 
 </Steps>

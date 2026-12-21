@@ -1,40 +1,71 @@
 ---
 title: "Lua Debugger Tutorial"
-description: "Tutorial: stop a story script of Steve's Ewok Mod in the game's debug build, read its locals, and evaluate Lua in the Debug Console."
+description: "Tutorial: stop a story script of Steve's Ewok Mod in the game's debug build, read its values, and run Lua in the Debug Console of Empire at War Edit."
 ---
 
 import { Steps } from '@astrojs/starlight/components';
 import Capture from '../../../../components/Capture.astro';
 
-Stop the Ewok mod's battle script when the first Ewok appears. You need the game's debug build.
-Start from [`StevesEwokMod-finished.zip`](/downloads/StevesEwokMod-finished.zip), unzipped to a
-path without spaces.
+Stop the Ewok mod's battle script in the running game at the moment the first Ewok appears, and
+look at the script's values while the game waits.
 
-The [Lua Debugger](/eaw-edit/lua-debugger/) reference describes each feature this tutorial uses.
+## Preparation
+
+- **Debug build**: the game's normal executables can't talk to a debugger. Download
+  `EAW_FOC_Debug_Kit_64.zip` from Petroglyph's
+  [mod tool page](https://www.petroglyphgames.com/eawmodtool/) and set it up as its README
+  describes. The README also explains how to open the game's console, which this tutorial needs.
+- **Mod**: unzip [`StevesEwokMod-finished.zip`](/downloads/StevesEwokMod-finished.zip) to a folder
+  whose path has no spaces, such as `C:\Mods`. The game can't start a mod from a path with spaces.
+  Open the `StevesEwokMod` folder in VS Code with **File** > **Open Folder**.
+
+## Debug Configuration
 
 <Steps>
 
-1. Open `Data/Scripts/Story/Story_Endor_Bigger.lua` and set a breakpoint on
-   `Set_Next_State("Enlarging")` in `State_Waiting`.
+1. Open the Run and Debug view with the icon of a play button and a bug in the bar on the far left,
+   or `Ctrl+Shift+D`. Select **create a launch.json file** and pick **Empire at War Lua**.
 
-2. In Run and Debug, create `launch.json` with the **Empire at War Lua** configurations and set
-   `program` to the debug build's executable. Start the launch configuration. The game starts with
-   `MODPATH=` set to the mod.
+2. VS Code creates `.vscode\launch.json` with two configurations. In the one named
+   **Launch Empire at War (Lua)**, write the full path of the debug build's executable between the
+   quotes after `"program":`. Write each `\` in the path as `/`, for example
+   `"program": "C:/Games/EaW/GameData/StarWarsI.exe"`. Save the file.
 
-3. Start Galactic Conquest **Endor, Bigger** as the Rebel Alliance and move a unit to Endor. The
-   Ewoks join, and the land battle at Endor starts with the battle script attached.
+</Steps>
 
-4. When the first Ewok appears on the map, the game stops at the breakpoint. The call stack shows
-   `State_Waiting`, the Variables view shows `ewok`, and the **Lua Scripts** view lists the script
-   with its threads.
+## Breakpoint
+
+<Steps>
+
+1. Open `Data\Scripts\Story\Story_Endor_Bigger.lua`. In `State_Waiting`, select the margin left of
+   the line number of `Set_Next_State("Enlarging")`. A red dot marks the breakpoint: the game stops
+   when it reaches this line.
+
+2. At the top of the Run and Debug view, select **Launch Empire at War (Lua)** and select the green
+   play button, or press `F5`. The game starts with the mod.
+
+3. As soon as the game runs, open its console and enter `luadebug`. This starts the game's
+   connection to the debugger. VS Code waits 60 seconds for it.
+
+4. In the game, start Galactic Conquest, pick **Endor, Bigger**, and play as the Rebel Alliance.
+   Move a unit to Endor. The land battle at Endor starts, with the script running.
+
+5. When the first Ewok appears on the map, the game stops at the breakpoint. Switch to VS Code. The
+   game stays frozen while the script is stopped. The Run and Debug view shows:
+   - **Call Stack**: the function the script stopped in, `State_Waiting`
+   - **Variables**: the script's values, among them `ewok`
+   - **Lua Scripts**: every script the game is running
 
    <Capture id="lua-debugger/breakpoint" alt="The battle script stopped in State_Waiting, with the call stack, the ewok local, and the Lua Scripts view" caption="Stopped at a breakpoint" />
 
-5. In the Debug Console, evaluate `tostring(ewok)`. The console runs it in the stopped script.
+6. Open the Debug Console with **View** > **Debug Console**. Type `tostring(ewok)` and press
+   `Enter`. The game runs the Lua code in the stopped script and shows the result.
 
    <Capture id="lua-debugger/console" alt="The Debug Console evaluating tostring(ewok) in the stopped battle script" caption="Debug Console in a stopped script" />
 
-6. Continue with `F5`. The script moves to `Enlarging` and sends `EWOKS_ENLARGED` to the battle's
-   plot.
+7. Press `F5` to let the game continue. The script moves to its `Enlarging` state and sends
+   `EWOKS_ENLARGED` to the battle's story.
 
 </Steps>
+
+If VS Code reports that the game didn't answer, see [Troubleshooting](/eaw-edit/troubleshooting/#debugger).
