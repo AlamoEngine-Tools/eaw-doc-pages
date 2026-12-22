@@ -15,16 +15,16 @@ tools, and their use is discouraged.
 ### Download
 
 - **Blender**: the [Blender website](https://www.blender.org/download/). For the add-on, take
-  [Blender 3.6 LTS](https://www.blender.org/download/lts/3-6/); 3.6.23 is its last release, and the
+  [Blender 3.6 LTS](https://www.blender.org/download/lts/3-6/). Its last release is 3.6.23, and the
   series no longer gets fixes.
 - **Alamo Tools**: the
   [`andrewfullard/Blender-ALAMO-Plugin`](https://github.com/andrewfullard/Blender-ALAMO-Plugin)
   fork by EvilBobTheBob is the most actively maintained. Its current release is
   [v0.0.3.6](https://github.com/andrewfullard/Blender-ALAMO-Plugin/releases/tag/v0.0.3.6),
-  April 2026, released as the Blender 3.6 version; its README says it's tested with Blender 3.6.
+  April 2026, released as the Blender 3.6 version. Its README says it's tested with Blender 3.6.
   The original,
   [`Gaukler/Blender-ALAMO-Plugin`](https://github.com/Gaukler/Blender-ALAMO-Plugin), was tested
-  with Blender 2.82. Both are under the MIT license. Other forks:
+  with Blender 2.82. Both are under the MIT licence. Other forks:
   [forks of the original](https://github.com/Gaukler/Blender-ALAMO-Plugin/forks).
 
 ### Supported Versions
@@ -36,7 +36,7 @@ tools, and their use is discouraged.
   [Blender 5.x](https://github.com/andrewfullard/Blender-ALAMO-Plugin/pull/13), each with a known
   issue listed.
 - Models of Empire at War and Forces of Corruption. Animations in the Forces of Corruption format
-  only; convert base game animations with the
+  only. Convert base game animations with the
   [Animation Converter](https://github.com/GlyphXTools/animation-converter).
 
 ### Install Steps
@@ -54,7 +54,7 @@ tools, and their use is discouraged.
    if they don't exist.
 
 4. Start Blender and select **Edit** > **Preferences** > **Add-ons**. Search for the add-on, and
-   select the check box of `Import-Export: ALAMO Tools`.
+   select the checkbox for `Import-Export: ALAMO Tools`.
 
 </Steps>
 
@@ -74,12 +74,12 @@ files. In the 3D view, the sidebar (N) shows the add-on's properties of the acti
 
 ## Export Rules
 
-Open the Blender console before you import or export; the add-on writes its warnings and errors
+Open the Blender console before you import or export. The add-on writes its warnings and errors
 there.
 
 - **Assign a material** to every mesh, and give it the UV map and vertex weights its shader
   needs.
-- **Keep objects without an object-level transform**: origin at the center, no rotation, no
+- **Keep objects without an object-level transform**: origin at the centre, no rotation, no
   scale. The exporter ignores object transforms. To place an object, attach it to a bone with a
   **Child Of** constraint; **Create Constraint Bone** in the sidebar does that for the selected
   object.

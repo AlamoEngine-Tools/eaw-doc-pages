@@ -230,8 +230,8 @@ state.
 - **Pooled:** yes by default. Most shipped unit scripts are pooled.
 - **Host-assigned globals:** `Object`, on a fresh or reused attach. On a load, the game restores
   it from the save.
-- **Service:** once per `ServiceRate` seconds of the object's game mode, gated on
-  `LastService`. Not at all while the galactic game is paused or a battle runs under it. The
+- **Service:** once every `ServiceRate` seconds of game time, gated on
+  `LastService`. It isn't serviced at all while the galactic game is paused or a battle runs under it. The
   game reads `LastService` and `ServiceRate` from the script, and services it only when the
   current game time minus `LastService` exceeds `ServiceRate`. On the first service, the game
   replaces a `nil` `LastService`. The game never services a script whose `ServiceRate` is nil or
@@ -343,8 +343,8 @@ skips the call without notice.
   the middle of a `Sleep` has no side effects.
 - Use `GlobalValue` for values that cross scripts or battles. Prefix keys with the mod's name,
   and store plain values or small tables.
-- Verify behaviour in a second battle as well as the first, and after a save and load taken in
-  the middle of a state.
+- Verify behaviour in a second battle as well as the first, and after saving in the middle of a
+  state and loading that save.
 - Monitor the script log during tests. The game removes a thread that raises a Lua error, and
   the rest of the script continues. The game logs an argument error in an engine function
   (wrong parameter count or type, a function used in the wrong game mode, `Prevent_AI_Usage` on

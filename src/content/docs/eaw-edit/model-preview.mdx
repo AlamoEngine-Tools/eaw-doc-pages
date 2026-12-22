@@ -15,7 +15,7 @@ from its XML.
 
 - **Alamo Model Preview**: the editor for `.alo` models and `.ala` animations. It shows what the
   file holds, without any XML: every part it marks visible, a stealth shell or a shield mesh included,
-  and every effect it leaves on. <Ref kind="editorCommand" name="EaWEdit: Preview Model" /> opens a model by
+  and every effect it doesn't mark hidden. <Ref kind="editorCommand" name="EaWEdit: Preview Model" /> opens a model by
   file name.
 - **Preview Assembled Unit** (<Ref kind="editorCommand" name="EaWEdit: Preview Assembled Unit" />
   and the GameObject code lens): the unit as the game builds it, with its hardpoints on their
@@ -93,7 +93,7 @@ again. The camera, the overlays, the lens, and the attacker stay.
   Petroglyph's published shader sources into
   <Ref kind="editorSetting" name="aet-eaw-edit.shaders.directory" code />. The
   extension never redistributes them ([Downloads](/eaw-edit/downloads/)). Without them, the preview
-  draws no bloom
+  draws no bloom.
 - **Game models**: from the game install, found in the Steam library or the Windows registry, or
   set in <Ref kind="editorSetting" name="aet-eaw-edit.lsp.source.baseGameDirectory" code />
   and, for Forces of
@@ -101,6 +101,6 @@ again. The camera, the overlays, the lens, and the attacker stay.
 - **Hardpoint reticles**: from `.dds` files only, as in the game
 - **Energy pool**: behind
   <Ref kind="editorSetting" name="aet-eaw-edit.features.preview.energyPool" code />,
-  a development setting, off on purpose. The engine implements it, but the shipped game disables it
+  a development setting, off on purpose. The engine implements it, but the shipped game disables it.
 - **Not covered**: the sounds that animation SFX maps start. AloViewer remains the tool for those. Single
-  sounds and SFX events play in the [Sound Player](/eaw-edit/mod-browser/#sound-player)
+  sounds and SFX events play in the [Sound Player](/eaw-edit/mod-browser/#sound-player).

@@ -38,7 +38,7 @@ Engine functions never throw C++ exceptions into Lua. Lua errors are the only er
 - The next parameter takes 0 or a game object. If you give a game object, the camera or target position attaches to it and follows its movements (for example, to make the camera follow a moving ship).
 - The second-to-last parameter takes 0 or 1. If it's 1, the function evaluates the given coordinate offset in the attached object's coordinate system instead of the map's coordinate system. This works only if the previous parameter attaches the function to a game object.
 
-The last parameter only matters together with an attached object: when it's 1, the key uses the centre of the object's world bounds instead of its position. It doesn't play an animation.
+The last parameter only matters together with an attached object: when it's 1, the key uses the centre of the object's world bounds instead of its position. The parameter doesn't play an animation.
 
 ---
 
@@ -47,6 +47,7 @@ The last parameter only matters together with an attached object: when it's 1, t
 ---
 
 ### AI Scripting
+
 **Upgrade selection:**
 The vanilla PurchaseLandUpgradesGeneric script contains entries such as `"E_Secure_Area_Upgrade = 0,10"`. The AI chooses one upgrade at a time, and the second number is its weight. The AI is more likely to choose an upgrade with a higher weight.
 According to Locutus, the AI researches everything weighted 10 almost as soon as it's available, everything weighted 5 soon after, and everything weighted 1 sporadically.
@@ -54,13 +55,14 @@ According to Locutus, the AI researches everything weighted 10 almost as soon as
 ---
 
 ### Testing
-**Reloading scripts:** The game loads story plot scripts and XML story files at the start of a battle or galactic campaign. To reload them, return to the main menu and start again. The game loads evaluator scripts once, at launch, so a change to one needs a restart of the game. Every other script keeps its old code while an idle or used state of it exists.
+
+**Reloading scripts:** The game loads story plot scripts and XML story files at the start of a battle or galactic campaign. To reload them, return to the main menu and start again. The game loads evaluator scripts once, at launch, so a change to one needs a restart of the game. All other scripts keep their old code while an idle or used state of them exists.
 
 :::note[Unverified]
 If a change doesn't take effect, tell the game to reload the script before you return to the main menu.
 :::
 
-The rules, which [Game-level transitions](/lua/script-lifecycle/#2-game-level-transitions) describes in full:
+The rules, which [Game-level transitions](/lua/script-lifecycle/#2-game-level-transitions) describes in full, are:
 
 - Story plot scripts aren't pooled by default, so every campaign or mission start loads them from the file again.
 - A pooled state never loads its file a second time, and returning to the main menu doesn't empty the pool. So an idle state from an earlier game still runs the code it was loaded with. Loading a save game or starting a skirmish, multiplayer, or replay game empties the pool.
@@ -82,11 +84,13 @@ The rules, which [Game-level transitions](/lua/script-lifecycle/#2-game-level-tr
 ---
 
 **Hyperspacing in:** To bring a unit out of hyperspace at a marker on the map:
+
 ```lua
 unit = Spawn_Unit(object_type, marker_object, player)[1]
 unit.Teleport_And_Face(marker_object)
 unit.Cinematic_Hyperspace_In(delay)
 ```
+
 `Teleport_And_Face` makes sure the unit faces the same direction as the marker. The `[1]` is required because `Spawn_Unit` returns a table with the spawned game object in the first position. `Spawn_Unit` takes the position second and the player third. The engine has no `Hyperspace_In` method on game objects. The method is `Cinematic_Hyperspace_In`. The `delay` is a number of frames, not seconds.
 
 ---

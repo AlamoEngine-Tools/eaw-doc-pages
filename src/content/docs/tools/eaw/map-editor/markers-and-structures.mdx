@@ -23,7 +23,7 @@ The **Add Object** list shows each object by its XML name in capitals. For examp
 
 ## Spawn Markers
 
-`PLAYER_0_SPAWN_POINT_MARKER` to `PLAYER_7_SPAWN_POINT_MARKER`, in the **MARKER** category, set
+`PLAYER_0_SPAWN_POINT_MARKER` to `PLAYER_7_SPAWN_POINT_MARKER` are in the **MARKER** category and set
 where each player's starting units appear. Each has a `PLAYER_n_POSITION_MARKER` partner. The
 game ships markers for players 0 to 7, so a map supports up to 8 players per side.
 
@@ -52,7 +52,7 @@ The **MARKER** category has one per faction, `REINFORCEMENT_POINT_REBEL` and
 ## Skirmish Structures
 
 Skirmish maps use the same structures as maps spawned in galactic mode. Most are build pads in the
-**GROUNDBUILDABLE** category; the tech facility and the base shields are in
+**GROUNDBUILDABLE** category. The tech facility and the base shields are in
 **SPECIALSTRUCTURE**.
 
 | Structure | Rebellion | Empire | Purpose |
@@ -64,13 +64,13 @@ Skirmish maps use the same structures as maps spawned in galactic mode. Most are
 | Light vehicle factory | `R_GROUND_LIGHT_VEHICLE_FACTORY_BUILD_PAD` | `E_GROUND_LIGHT_VEHICLE_FACTORY_BUILD_PAD` | Unlocks light vehicles at the command center, and can unlock vehicle heroes |
 | Heavy vehicle factory | `R_GROUND_HEAVY_VEHICLE_FACTORY_BUILD_PAD` | `E_GROUND_HEAVY_VEHICLE_FACTORY_BUILD_PAD` | Unlocks heavy vehicles at the command center, and produces vehicle upgrades |
 | Tech facility | `R_GROUND_RESEARCH_FACILITY` | `E_GROUND_RESEARCH_FACILITY` | Produces upgrades for structures and super weapons |
-| Base shield | `R_GROUND_BASE_SHIELD`, `R_GROUND_BASE_SHIELD_SMALL`; pads `R_GROUND_BASE_SHIELD_BUILD_PAD`, `R_SMALL_GROUND_BASE_SHIELD_BUILD_PAD` | `E_GROUND_BASE_SHIELD`, `E_GROUND_BASE_SHIELD_SMALL`; pads `E_GROUND_BASE_SHIELD_BUILD_PAD`, `E_SMALL_GROUND_BASE_SHIELD_BUILD_PAD` | A [base shield](/xml/kinds/BaseShield/); the tech facility upgrades it |
+| Base shield | `R_GROUND_BASE_SHIELD`, `R_GROUND_BASE_SHIELD_SMALL`, and pads `R_GROUND_BASE_SHIELD_BUILD_PAD`, `R_SMALL_GROUND_BASE_SHIELD_BUILD_PAD` | `E_GROUND_BASE_SHIELD`, `E_GROUND_BASE_SHIELD_SMALL`, and pads `E_GROUND_BASE_SHIELD_BUILD_PAD`, `E_SMALL_GROUND_BASE_SHIELD_BUILD_PAD` | A [base shield](/xml/kinds/BaseShield/); the tech facility upgrades it |
 
 <Aside type="note" title="Measured">
 The 2006 walkthrough names the base shields `R_BASE_SHIELD`, `R_BASE_SHIELD_SMALL`,
-`E_BASE_SHIELD`, and `E_BASE_SHIELD_SMALL`. No object has those names; the names in the table
+`E_BASE_SHIELD`, and `E_BASE_SHIELD_SMALL`. No object has those names. The names in the table
 are the ones in the shipped `SpecialStructures.xml` and `GroundBuildablesSkirmish.xml`. The
-walkthrough also calls the Rebel tech facility a structure that "hasn't been created yet";
+walkthrough also calls the Rebel tech facility a structure that "hasn't been created yet."
 `R_Ground_Research_Facility`, with its own model, is in the XML that shipped with the editor.
 </Aside>
 

@@ -15,7 +15,7 @@ the map, then shows a message and tells the battle's story that the Ewoks are he
 
 Unzip [`StevesEwokMod-finished.zip`](/downloads/StevesEwokMod-finished.zip) and delete
 `Data\Scripts\Story\Story_Endor_Bigger.lua`. Open the `StevesEwokMod` folder in VS Code with
-**File** > **Open Folder**. The battle's story file, `Data\XML\Story_Plots_Endor_Bigger_Land.xml`,
+**File** > **Open Folder**. The battle's plot manifest, `Data\XML\Story_Plots_Endor_Bigger_Land.xml`,
 still names the script, so the game runs it once you've written it.
 
 The game runs a story script as a set of states. The script is in one state at a time, and the
@@ -38,7 +38,7 @@ and `Done`.
    require("PGStoryMode")
    ```
 
-3. Below, register the three states in <Ref kind="luaEntryPoint" name="Definitions" code />, the
+3. Register the three states in <Ref kind="luaEntryPoint" name="Definitions" code />, the
    function the game calls when it loads the script:
 
    ```lua

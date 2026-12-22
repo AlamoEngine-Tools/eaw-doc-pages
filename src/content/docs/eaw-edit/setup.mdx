@@ -14,8 +14,8 @@ game it checks the mod against. For installation, see [Empire at War Edit](/eaw-
 ### Mod Folder
 
 The language server starts for a workspace with a `.pgproj`, or for a folder laid out like a mod
-without one: a `Data` folder holding `XML`, `Scripts`, `Art`, `Audio`, `Text` or a MEG archive,
-or a `modinfo.json`. The game's own folder and any other folder don't get a server.
+without one: a `modinfo.json`, or a `Data` folder holding `XML`, `Scripts`, `Art`, `Audio`, `Text`,
+or a MEG archive. The game's own folder and any other folder don't get a server.
 
 ### Project File
 
@@ -128,7 +128,7 @@ A `.pgproj` in the old shape fails to load with a notification naming this fix.
 **Several `.pgproj` files.** Each one gets a language server of its own. See
 [Several projects in one window](#several-projects-in-one-window).
 
-**Cached indexes.** Delete `.aetswg\indices` next to every `.pgproj` and
+**Cached indexes.** Delete `.aetswg\indices` next to every `.pgproj`, and delete
 `%USERPROFILE%\.aetswg\baselines`, then run
 <Ref kind="editorCommand" name="EaWEdit: Restart LSP Server" />. The server rebuilds both. Keep the rest
 of `.aetswg`: it holds your suppressions and story layouts.

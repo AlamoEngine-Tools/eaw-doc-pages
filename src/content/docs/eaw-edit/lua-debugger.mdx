@@ -20,7 +20,7 @@ You need a debug build of the game with its Lua debug server running. Retail bui
 ### Features
 
 - Breakpoints in Lua files under the project's script directories
-- Attach to a running game, or launch it with the mod chain
+- Attaching to a running game, or launching it with the mod chain
 - Call stack, locals in the Variables view, watches, and hovers on plain names
 - Debug Console running Lua in the selected or stopped script
 - **Lua Scripts** view: every running script instance with its coroutine threads. Break in a
@@ -36,7 +36,7 @@ a new file; set `program` to the debug build's executable before you launch:
 
 <DebuggerAttributes />
 
-Without `clientName`, the game logs the debugger as `AetLuaDebugger:` and its process id.
+Without `clientName`, the game logs the debugger as `AetLuaDebugger:` followed by its process id.
 
 ### Launch and the Mod Chain
 
@@ -56,7 +56,7 @@ Without `clientName`, the game logs the debugger as `AetLuaDebugger:` and its pr
   threads: <Ref kind="editorCommand" name="EaWEdit: Refresh Script Threads" />
 - <Ref kind="editorCommand" name="EaWEdit: Break in Script" /> and
   <Ref kind="editorCommand" name="EaWEdit: Break in Thread" />: break at the next Lua line of the
-  script or thread. Unavailable, with the reason in the tooltip, while a script is stopped or a
+  script or thread. Both are unavailable, with the reason in the tooltip, while a script is stopped or a
   break is already waiting
 
 ### Limits of the Game's Debug Server
@@ -78,6 +78,6 @@ For connection problems, see [Troubleshooting](/eaw-edit/troubleshooting/#debugg
 ### Acknowledgement
 
 **EvilBobTheBob** ([@andrewfullard](https://github.com/andrewfullard)), of Phoenix Rising and
-EaWX, whose [`eaw-lua-debugger`](https://github.com/andrewfullard/eaw-lua-debugger), a Python
-client, documented the game's Lua debug server protocol. This debugger is built on that
+EaWX, wrote [`eaw-lua-debugger`](https://github.com/andrewfullard/eaw-lua-debugger), a Python
+client that documented the game's Lua debug server protocol. This debugger is built on that
 description.

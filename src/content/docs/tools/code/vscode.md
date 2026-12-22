@@ -32,10 +32,10 @@ The older `"telemetry.enableTelemetry": false` is deprecated and replaced by `te
 
 Empire at War Edit, by Alamo Engine Tools, is the extension and language server built for the
 files of Empire at War and Forces of Corruption: XML and Lua completion, hover, diagnostics,
-navigation and rename, story mode, the localisation editor, model preview, and the Lua debugger.
+navigation and rename, story mode, the Localisation Editor, model preview, and the Lua debugger.
 
 - Marketplace: [`AlamoEngineTools.aet-eaw-edit`](https://marketplace.visualstudio.com/items?itemName=AlamoEngineTools.aet-eaw-edit)
-- Manual: [Empire at War Edit](/eaw-edit/), with the requirements, the setup and every feature
+- Manual: [Empire at War Edit](/eaw-edit/), with the requirements, the setup, and every feature
 
 ## Other Extensions
 
