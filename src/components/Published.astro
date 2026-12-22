@@ -1,0 +1,16 @@
+---
+/**
+ * Its content only where the page at `slug` is in the build. Starlight leaves draft pages out of
+ * production builds, and a link to one stays out with them.
+ */
+import { getEntry } from 'astro:content';
+
+interface Props {
+  slug: string;
+}
+
+const entry = await getEntry('docs', Astro.props.slug);
+const shown = entry !== undefined && (import.meta.env.MODE !== 'production' || !entry.data.draft);
+---
+
+{shown && <slot />}

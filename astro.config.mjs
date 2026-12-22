@@ -1,7 +1,15 @@
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import sitemap from '@astrojs/sitemap';
 import { luaLibraries, redirects } from './src/redirects.ts';
+import { draftSlugs, publishedSidebar } from './src/lib/drafts.ts';
+
+// Starlight leaves draft pages out of production builds and refuses a sidebar entry for one there.
+const published = (items) =>
+  process.env.NODE_ENV === 'production'
+    ? publishedSidebar(items, draftSlugs(fileURLToPath(new URL('./src/content/docs', import.meta.url))))
+    : items;
 
 export default defineConfig({
   site: 'https://aet-sweaw-modding.readthedocs.io',
@@ -50,7 +58,7 @@ export default defineConfig({
       },
       // Sidebar labels: `label` is the English (root locale) text; a further locale adds its
       // label under `translations` keyed by its language tag (Starlight's own mechanism).
-      sidebar: [
+      sidebar: published([
         { label: 'Home', translations: {}, link: '/' },
         {
           label: 'Tools',
@@ -224,7 +232,7 @@ export default defineConfig({
           ],
         },
         { slug: 'contributing' },
-      ],
+      ]),
     }),
     sitemap(),
   ],

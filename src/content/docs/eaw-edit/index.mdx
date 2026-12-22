@@ -5,6 +5,7 @@ description: "Empire at War Edit for VS Code: requirements, installation, and th
 
 import { CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
 import Capture from '../../../components/Capture.astro';
+import Published from '../../../components/Published.astro';
 import Ref from '../../../components/Ref.astro';
 import VscodeMinimum from '../../../components/VscodeMinimum.astro';
 
@@ -62,7 +63,7 @@ install a .NET runtime. The extension ships for Windows x64 only.
   <LinkCard title="Encyclopedia Preview" href="/eaw-edit/encyclopedia/" description="The in-game encyclopedia card of a unit, wrapped as the game wraps it." />
   <LinkCard title="Mod Browser" href="/eaw-edit/mod-browser/" description="Every object, asset, script, text file, and story of the project, with its relations and a preview. Texture viewer and sound player." />
   <LinkCard title="Localisation Editor" href="/eaw-edit/localisation/" description="Text and credits files as a grid: staged edits, languages, inherited rows, and the credits crawl." />
-  <LinkCard title="Tutorials" href="/eaw-edit/tutorials/" description="One task per feature on Steve's Ewok Mod, the Map Editor's 2006 sample mod, from the project file to the credits crawl." />
+  <Published slug="eaw-edit/tutorials"><LinkCard title="Tutorials" href="/eaw-edit/tutorials/" description="One task per feature on Steve's Ewok Mod, the Map Editor's 2006 sample mod, from the project file to the credits crawl." /></Published>
   <LinkCard title="Downloads" href="/eaw-edit/downloads/" description="The three data sources the extension fetches, when it fetches them, and how to turn each one off." />
   <LinkCard title="Troubleshooting" href="/eaw-edit/troubleshooting/" description="Symptoms and fixes: no diagnostics, server start, debugger connection, and bug reports." />
 </CardGrid>
