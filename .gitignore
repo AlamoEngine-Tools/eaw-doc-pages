@@ -6,5 +6,9 @@ dist/
 .superpowers/
 # Working files of the maintainers and their tools, kept locally
 .claude/
+CLAUDE.md
+claude.md
+agents.md
+AGENTS.md
 plans/
 specs/
