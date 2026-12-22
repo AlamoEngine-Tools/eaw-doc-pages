@@ -1,0 +1,47 @@
+---
+title: "Encyclopedia Preview Tutorial"
+description: "Tutorial: write a unit's encyclopedia text in Empire at War Edit and see how the game wraps it, by faction and screen size."
+draft: true
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Capture from '../../../../components/Capture.astro';
+
+Write the encyclopedia text of `Ewok_Hunter_Even_Huger` and see it as the game shows it. The
+encyclopedia is the box that appears in the game when you point at a unit's button.
+
+## Preparation
+
+Unzip [`StevesEwokMod-finished.zip`](/downloads/StevesEwokMod-finished.zip) and open the
+`StevesEwokMod` folder in VS Code with **File** > **Open Folder**. Open
+`Data\Text\MasterTextFile.csv`, delete the line that starts with `TEXT_TOOLTIP_EWOK_EVEN_HUGER`, and
+save the file.
+
+The game doesn't keep a unit's text in its XML. The XML names a text key, such as
+`TEXT_TOOLTIP_EWOK_EVEN_HUGER`, and the mod's text file holds the text for each key in each language.
+
+## Encyclopedia Text
+
+<Steps>
+
+1. Open `Data\XML\GroundIndigenous_Ewoks.xml`. In `Ewok_Hunter_Even_Huger`, EaWEdit underlines the
+   key `TEXT_TOOLTIP_EWOK_EVEN_HUGER` in `Encyclopedia_Text`, because the text file no longer has
+   it.
+
+2. Put the cursor on the key, press `Ctrl+.`, and select
+   **Create localisation key 'TEXT_TOOLTIP_EWOK_EVEN_HUGER'**. The new key opens in the Localisation
+   Editor. Type `Now 433% Ewok.` as its English text and select **Save**.
+
+3. Above the unit, select the grey link **preview encyclopedia**. The box shows the unit's icon,
+   its name **Ewok, Even Huger**, its class, and the two texts that `Encyclopedia_Text` names: yours,
+   then `TEXT_TOOLTIP_UNIT_CAPTURE_ABILITY` from the game. The lines break where the game breaks
+   them.
+
+4. Switch the **Faction** to see the box as the other side's interface draws it. Pick another
+   screen resolution to see the lines break in other places.
+
+   <Capture id="encyclopedia/rebel" alt="The encyclopedia card of Ewok_Hunter_Even_Huger under the Rebel faction" caption="Encyclopedia card, Rebel" />
+
+   <Capture id="encyclopedia/empire" alt="The encyclopedia card of Ewok_Hunter_Even_Huger under the Empire faction" caption="Encyclopedia card, Empire" />
+
+</Steps>

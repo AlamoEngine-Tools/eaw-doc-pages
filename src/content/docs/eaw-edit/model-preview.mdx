@@ -1,0 +1,106 @@
+---
+title: "Model Preview"
+description: "Empire at War Edit model preview: ALO models and ALA animations, the assembled unit with hardpoints, turrets, and firing arcs, particles, and shaders."
+---
+
+import Capture from '../../../components/Capture.astro';
+import Ref from '../../../components/Ref.astro';
+
+The preview draws a model or an animation file on its own, or a unit as the game assembles it
+from its XML.
+
+## Reference
+
+### Editors and Commands
+
+- **Alamo Model Preview**: the editor for `.alo` models and `.ala` animations. It shows what the
+  file holds, without any XML: every part it marks visible, a stealth shell or a shield mesh included,
+  and every effect it leaves on. <Ref kind="editorCommand" name="EaWEdit: Preview Model" /> opens a model by
+  file name.
+- **Preview Assembled Unit** (<Ref kind="editorCommand" name="EaWEdit: Preview Assembled Unit" />
+  and the GameObject code lens): the unit as the game builds it, with its hardpoints on their
+  attachment bones, its turrets, firing arcs, and team colour. Its XML decides which parts and effects
+  are visible, in the state the game creates the unit in.
+- **Diagnostics**: group <Ref kind="diagnostic" name="aetswg-014-*" code />, the problems
+  found while assembling a unit or reading a particle file
+- **Cache**: <Ref kind="editorCommand" name="EaWEdit: Clear Preview Cache" strict={false} /> deletes the
+  converted models the preview keeps in the project's `.aetswg/preview/`. Opening a model converts it again.
+
+### Model State
+
+The controls at the foot of the picture work in every lens.
+
+- **Damage state** and **detail level**: each a list of the levels, with the health band a damage state
+  covers and the meshes and triangles a detail level draws. In the Gameplay lens, the hull's health sets
+  the damage state.
+- **Map environment**: the model a land unit takes on each environment its
+  <Ref kind="xmlTag" name="Land_Terrain_Model_Mapping" code /> names
+- **Turrets**: pointing at a turret shows its yaw and pitch handles. **Reset all turrets** returns each
+  one to the pose in the model file.
+- **Speed**: dims the engine effects as the game does, from full at <Ref kind="xmlTag" name="Max_Speed" code />
+  to a fifth at rest. **Engines disabled** makes them flicker, as a hit that disables engines does. Both
+  need the `SIMPLE_SPACE_LOCOMOTOR` behaviour.
+- **Ion stun**: shows the unit's ion stun effects. It needs the `ION_STUN_EFFECT` behaviour.
+
+**Scene reset**, beside the lens dial, puts the unit or model back as it loaded, without loading it
+again. The camera, the overlays, the lens, and the attacker stay.
+
+### Lenses
+
+- **Model lens**: the model tree with a switch per part, the skeleton, and the facts of a selected part
+- **Animation lens**
+  - Clip library by family, action, and take
+  - Animation set, in the title of the clip library: the set an object's
+    <Ref kind="xmlTag" name="Land_Model_Anim_Override_Name" code /> or
+    <Ref kind="xmlTag" name="Space_Model_Anim_Override_Name" code /> names, the model's own, or
+    another model's from a searched list. A set you pick from another model is marked as not the one
+    the game plays, and lasts until you open the preview again.
+  - The game's loop rule: idle repeats, death doesn't
+  - Transport, playback speed
+- **Gameplay lens**
+  - An attacker's weapon against the unit or one of its hardpoints: you set its damage, damage type, and
+    blast, or take them from a projectile
+  - The unit's abilities, with the parts and effects each one switches
+  - Shields, hull, and hardpoint health
+  - Destroying and repairing one hardpoint or all of them, with damage smoke and death clone
+  - Damage log naming the armour type per hit
+- **Particle files**: instead of the lenses, the system's emitters and a player with play, pause, stop,
+  restart, and speed. **Stop** lets the particles already in the air finish.
+
+### Camera and Scene
+
+- **Camera presets**: a saved view. **Update** takes the current view into a preset. **Opens with** binds
+  the preset you pick to the object, its type, or a category, so that each of them opens with it.
+- **Scene settings**: backdrop, ground, three lights, wind, weather, and draw distance
+- **Shadow**: in Game rendering, a model without a shadow mesh casts none, as in the game. **Stand-in
+  shadow** draws one for an unfinished model.
+- **Save a picture**: writes the framed area as an image at the size you set, with a transparent
+  background if you want one
+
+<Capture id="model-preview/model-lens" alt="The model lens on a stormtrooper: the model tree, the LOD level, and the skeleton with its bone names drawn over the model" caption="Model lens" />
+
+<Capture id="model-preview/animation-lens" alt="The animation lens: the clip library by family and action, and the transport" caption="Animation lens" />
+
+<Capture id="model-preview/particles" alt="An explosion from the game in the preview, with its seven emitters listed and the playback controls below them" caption="Particles" />
+
+### Sources and Tools
+
+- **Handoff**: *Open in AloViewer* and *Open in Particle Editor*,
+  through <Ref kind="editorSetting" name="aet-eaw-edit.tools.aloViewerExecutable" code />
+  and <Ref kind="editorSetting" name="aet-eaw-edit.tools.particleEditorExecutable" code />
+  ([AloViewer](/tools/eaw/alo_viewer/), [Particle Editor](/tools/eaw/particle_editor/))
+- **Shaders**: <Ref kind="editorCommand" name="EaWEdit: Set Up Base Shader Sources" /> fetches
+  Petroglyph's published shader sources into
+  <Ref kind="editorSetting" name="aet-eaw-edit.shaders.directory" code />. The
+  extension never redistributes them ([Downloads](/eaw-edit/downloads/)). Without them, the preview
+  draws no bloom
+- **Game models**: from the game install, found in the Steam library or the Windows registry, or
+  set in <Ref kind="editorSetting" name="aet-eaw-edit.lsp.source.baseGameDirectory" code />
+  and, for Forces of
+  Corruption, <Ref kind="editorSetting" name="aet-eaw-edit.lsp.source.expansionDirectory" code />
+- **Hardpoint reticles**: from `.dds` files only, as in the game
+- **Energy pool**: behind
+  <Ref kind="editorSetting" name="aet-eaw-edit.features.preview.energyPool" code />,
+  a development setting, off on purpose. The engine implements it, but the shipped game disables it
+- **Not covered**: the sounds that animation SFX maps start. AloViewer remains the tool for those. Single
+  sounds and SFX events play in the [Sound Player](/eaw-edit/mod-browser/#sound-player)

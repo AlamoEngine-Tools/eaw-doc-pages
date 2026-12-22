@@ -1,0 +1,74 @@
+---
+/**
+ * A floating icon button that returns to the top of the page. It appears once the reader has
+ * scrolled `SHOW_AFTER` pixels and moves keyboard focus to the page title before scrolling, so a
+ * focus change never cuts the smooth scroll short and the next Tab continues from the top. The
+ * label is the accessible name and the tooltip.
+ */
+import Codicon from './Codicon.astro';
+import { t } from '../lib/i18n';
+
+const label = t('site.backToTop', undefined, Astro.locals);
+---
+<button type="button" class="back-to-top" aria-label={label} title={label} data-back-to-top hidden>
+  <Codicon name="arrow-up" />
+</button>
+
+<script>
+  /** Scroll distance, in CSS pixels, from which the button shows. */
+  const SHOW_AFTER = 400;
+  const button = document.querySelector<HTMLButtonElement>('[data-back-to-top]');
+  if (button) {
+    const update = () => {
+      button.hidden = window.scrollY < SHOW_AFTER;
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    button.addEventListener('click', () => {
+      const title = document.getElementById('_top');
+      if (title) {
+        if (!title.hasAttribute('tabindex')) title.setAttribute('tabindex', '-1');
+        title.focus({ preventScroll: true });
+      }
+      if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    });
+  }
+</script>
+
+<style>
+  .back-to-top {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 10;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--button);
+    color: var(--button-ink);
+    box-shadow: var(--shadow-widget);
+    font-size: 1.25rem;
+    cursor: pointer;
+  }
+  .back-to-top[hidden] {
+    display: none;
+  }
+  .back-to-top:hover {
+    background: var(--button-hover);
+  }
+  .back-to-top:focus-visible {
+    outline: 1px solid var(--focus);
+    outline-offset: 2px;
+  }
+  @media print {
+    .back-to-top {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,107 @@
+---
+title: "Blender"
+description: "Blender with the community Alamo Tools add-on for Empire at War models and animations: where to get both, installation, export rules, and non-manifold repair."
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+Blender is the free and open source 3D creation suite. With the community Alamo Tools add-on, it
+imports and exports the game's models (`.alo`) and animations (`.ala`). It's the maintained way
+to make the game's 3D assets. The [3ds Max exporters](/tools/modelling/autodesk/) are legacy
+tools, and their use is discouraged.
+
+## Installation
+
+### Download
+
+- **Blender**: the [Blender website](https://www.blender.org/download/). For the add-on, take
+  [Blender 3.6 LTS](https://www.blender.org/download/lts/3-6/); 3.6.23 is its last release, and the
+  series no longer gets fixes.
+- **Alamo Tools**: the
+  [`andrewfullard/Blender-ALAMO-Plugin`](https://github.com/andrewfullard/Blender-ALAMO-Plugin)
+  fork by EvilBobTheBob is the most actively maintained. Its current release is
+  [v0.0.3.6](https://github.com/andrewfullard/Blender-ALAMO-Plugin/releases/tag/v0.0.3.6),
+  April 2026, released as the Blender 3.6 version; its README says it's tested with Blender 3.6.
+  The original,
+  [`Gaukler/Blender-ALAMO-Plugin`](https://github.com/Gaukler/Blender-ALAMO-Plugin), was tested
+  with Blender 2.82. Both are under the MIT license. Other forks:
+  [forks of the original](https://github.com/Gaukler/Blender-ALAMO-Plugin/forks).
+
+### Supported Versions
+
+- Blender 3.6 for the maintained fork: the version its release and its README name. The add-on
+  declares Blender 2.93 as its minimum.
+- Blender 4.x and 5.x: not in a release yet. The fork has them as open release candidates,
+  [Blender 4.x](https://github.com/andrewfullard/Blender-ALAMO-Plugin/pull/12) and
+  [Blender 5.x](https://github.com/andrewfullard/Blender-ALAMO-Plugin/pull/13), each with a known
+  issue listed.
+- Models of Empire at War and Forces of Corruption. Animations in the Forces of Corruption format
+  only; convert base game animations with the
+  [Animation Converter](https://github.com/GlyphXTools/animation-converter).
+
+### Install Steps
+
+<Steps>
+
+1. Install Blender 3.6 from its [download page](https://www.blender.org/download/lts/3-6/): the
+   Windows installer (`.msi`), the Microsoft Store package (`.msix`), or the portable `.zip`.
+
+2. On the add-on's [release page](https://github.com/andrewfullard/Blender-ALAMO-Plugin/releases/tag/v0.0.3.6),
+   download **Source code (zip)** and extract it.
+
+3. Copy the `io_alamo_tools` folder into Blender's add-ons folder,
+   `%APPDATA%\Blender Foundation\Blender\3.6\scripts\addons`. Create the `scripts\addons` folders
+   if they don't exist.
+
+4. Start Blender and select **Edit** > **Preferences** > **Add-ons**. Search for the add-on, and
+   select the check box of `Import-Export: ALAMO Tools`.
+
+</Steps>
+
+<Aside>
+In the downloaded zip, the add-on sits one folder down, in `io_alamo_tools`. To install it with
+**Install** in the add-on preferences instead of copying it, zip the `io_alamo_tools` folder
+alone and select that zip.
+</Aside>
+
+A video walkthrough of the installation and first use:
+[Installation guide and tutorial](https://www.youtube.com/watch?v=YholfWkvc5w) on YouTube.
+
+### Verification
+
+**File** > **Import** and **File** > **Export** list the add-on's options for `.alo` and `.ala`
+files. In the 3D view, the sidebar (N) shows the add-on's properties of the active object.
+
+## Export Rules
+
+Open the Blender console before you import or export; the add-on writes its warnings and errors
+there.
+
+- **Assign a material** to every mesh, and give it the UV map and vertex weights its shader
+  needs.
+- **Keep objects without an object-level transform**: origin at the center, no rotation, no
+  scale. The exporter ignores object transforms. To place an object, attach it to a bone with a
+  **Child Of** constraint; **Create Constraint Bone** in the sidebar does that for the selected
+  object.
+- **Shaders and textures** are set in the **Alamo material properties** of the material. Only the
+  texture's name goes into the file; put the texture itself in the mod's folders, where the game
+  finds it.
+- **Animations**: the exporter writes the current action. With **Export Animations**, it writes
+  every action to its own `.ala` file. Scaling in animations isn't supported.
+
+## Non-Manifold Repair
+
+A shadow mesh, one with the shader `MeshShadowVolume.fx` or `RSkinShadowVolume.fx`, must be
+watertight. The exporter refuses a shadow mesh with non-manifold geometry, and selects the
+problem geometry. It's stricter than the game, so an imported model might not export until you
+repair its shadow mesh.
+
+To select non-manifold geometry yourself, go to Edit Mode with vertex or edge selection and
+deselect everything. Then, in the **Select** menu, go to **Select All by Trait** > **Non
+Manifold**. Without deselecting first, Blender adds the non-manifold geometry to the existing
+selection.
+
+**Delete Loose**, **Degenerate Dissolve**, **Merge by Distance**, and **Fill Holes** repair some
+non-manifold geometry. The [`yyhrs/non-manifold`](https://github.com/yyhrs/non-manifold/wiki/home)
+training meshes show the kinds by level: **Delete Loose** repairs levels 6 and 7, and **Merge by
+Distance** repairs level 3 but can also create non-manifold geometry like levels 8 and 9.

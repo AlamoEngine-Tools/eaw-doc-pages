@@ -1,0 +1,95 @@
+---
+title: "Lua and Multiplayer"
+description: "Lua in Empire at War story mode: plot scripts, raising events from Lua, story events in a script's state machine, AI story triggers, and multiplayer."
+---
+
+import Ref from '../../../components/Ref.astro';
+
+A Lua script attached to a plot manifest can check conditions that no event type covers, and raise
+an event in the plot when one holds. The game also calls the script when an event of the plot
+triggers.
+
+## Plot Scripts
+
+A plot manifest attaches a script with <Ref kind="xmlTag" name="Lua_Script" />, by the script's
+name without extension. The showcase's battle manifest attaches `Story_Endor_Bigger`, which is
+`Data/Scripts/Story/Story_Endor_Bigger.lua`:
+
+```xml
+<Lua_Script>Story_Endor_Bigger</Lua_Script>
+```
+
+A manifest can also load AI scripts, to force a specific AI behaviour in one mission. A plot
+script runs for as long as its plot exists.
+[Story plot scripts](/lua/script-lifecycle/#32-story-plot-scripts-lua_script-on-a-story-plot)
+describes its lifecycle, and the
+<Ref kind="luaLibrary" name="PGStoryMode" code /> library is the base the shipped
+plot scripts build on.
+
+## Raising an Event from Lua
+
+<Ref kind="luaFunction" name="Story_Event" code /> raises an identifier, and every
+armed [`STORY_AI_NOTIFICATION`](/story/events/STORY_AI_NOTIFICATION/) event that
+lists the identifier triggers:
+
+- Param 2 holds the identifiers. The game compares them case-insensitively, and several
+  identifiers mean any of them.
+- Param 1 is an optional list of planets. With a list, `Story_Event` must pass the planet, or any
+  other object whose type name is listed, as its second argument; a call without an object then
+  doesn't trigger the event. Without a list, a call that passes an object doesn't trigger it
+  either.
+
+The showcase's battle script waits for the first `Ewok_Hunter` on the map and reports it:
+
+```lua
+function State_Enlarging(message)
+	if message == OnEnter then
+		Game_Message("TEXT_STORY_ENDOR_BIGGER_EWOKS_ENLARGED")
+		Story_Event("EWOKS_ENLARGED")
+		Set_Next_State("Done")
+	end
+end
+```
+
+The battle's plot listens with Param 1 empty, because the call passes no object:
+
+```xml
+<!-- Raised by Story_Endor_Bigger.lua once the first Ewok_Hunter is on the map. -->
+<Event Name="Ewoks_Enlarged">
+	<Event_Type>STORY_AI_NOTIFICATION</Event_Type>
+	<Event_Param2>EWOKS_ENLARGED</Event_Param2>
+</Event>
+```
+
+## Story Events in the Script
+
+A script can react to the plot's events through its state machine
+(<Ref kind="luaLibrary" name="PGStateMachine" code />). When an event of the plot
+triggers, the game calls
+<Ref kind="luaFunction" name="Story_Event_Trigger" code /> in the script with the
+event's name. With `PGStoryMode`, you define a `StoryModeEvents` table in `Definitions()` that maps
+event names to state functions; the event's name then becomes the script's next state.
+
+A script doesn't have to wait for events. The showcase's script defines its states itself and
+watches the battle from the start, in its first state.
+
+## AI Story Triggers
+
+[`TRIGGER_AI`](/story/rewards/TRIGGER_AI/) sets a named trigger on a faction's AI
+player, and Lua reads it with
+<Ref kind="luaFunction" name="Check_Story_Flag" code />. These triggers are separate
+from the [story flags](/story/flags-and-branches/#story-flags) that `SET_FLAG` creates:
+`Check_Story_Flag` doesn't see story flags, and `STORY_FLAG` doesn't see AI triggers.
+
+## Plots from Lua
+
+<Ref kind="luaFunction" name="Get_Story_Plot" code /> returns a plot by its file name
+as a <Ref kind="luaClass" name="StoryPlot" code />, which can activate, suspend, and
+reset the plot, and look up its events.
+
+## Multiplayer
+
+The StoryParser type has a <Ref kind="xmlTag" name="Multiplayer" /> tag, meant to mark an event as
+available in multiplayer games. Petroglyph's document calls the tag unused, and the game isn't
+known to act on it. The document expects that a multiplayer story needs plots of its own, and
+notes that Petroglyph never tested this.

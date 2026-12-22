@@ -1,0 +1,40 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import Datasheet from '../../components/Datasheet.astro';
+import EntryPointList from '../../components/EntryPointList.astro';
+import SourceNote from '../../components/SourceNote.astro';
+import { pageLang, t } from '../../lib/i18n';
+import { groupEntryPoints } from '../../lib/lua-pages';
+import { toAscii, truncate } from '../../lib/page-meta';
+import { formatCount, sourceGroup } from '../../lib/rail';
+import { schemaTreeUrl } from '../../lib/xml-pages';
+import { getRefIndex, getSiteModel } from '../../model/build-context';
+
+const model = await getSiteModel();
+const index = await getRefIndex();
+const locals = Astro.locals;
+const lang = pageLang(Astro.currentLocale);
+const entries = model.lua.entryPoints;
+const groups = groupEntryPoints(entries);
+const count = formatCount(entries.length, lang);
+const headings = groups.map((g) => ({ depth: 2, slug: g.caller, text: t(`site.caller.${g.caller}`, undefined, locals) }));
+const title = t('site.title.entryPoints', undefined, locals);
+const description = truncate(toAscii(t('site.describe.entryPoints', { count }, locals)));
+const rail = [
+  {
+    title: t('site.rail.counts', undefined, locals),
+    icon: 'symbol-event' as const,
+    rows: [
+      { key: t('site.rail.count', undefined, locals), value: count },
+      ...groups.map((g) => ({ key: t(`site.caller.${g.caller}`, undefined, locals), value: formatCount(g.entries.length, lang) })),
+    ],
+  },
+  sourceGroup(model.schemaTag, locals),
+];
+---
+<StarlightPage frontmatter={{ title, description, tableOfContents: false }} headings={headings}>
+  <Datasheet rail={rail} title={title} outline={headings} identifier={false}>
+    <EntryPointList entries={entries} index={index} />
+    <SourceNote kind="schema" version={model.schemaTag} href={schemaTreeUrl(model.schemaTag)} />
+  </Datasheet>
+</StarlightPage>

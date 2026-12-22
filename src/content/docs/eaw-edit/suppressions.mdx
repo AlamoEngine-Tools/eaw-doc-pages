@@ -1,0 +1,107 @@
+---
+title: "Suppressions"
+description: "Suppressing Empire at War Edit diagnostics: ids, quick fixes, directives in XML, Lua, and dialog files, group wildcards, and project-wide suppressions."
+---
+
+import Capture from '../../../components/Capture.astro';
+import Ref from '../../../components/Ref.astro';
+import HoverPreview from '../../../components/HoverPreview.astro';
+import { Diagnostic } from '../../../components/embed';
+
+A suppression silences one diagnostic, a list of them, or a whole group, for a line, an object,
+a file, or the project.
+
+## Reference
+
+### Diagnostic Ids
+
+Every diagnostic carries a stable id of the form `aetswg-<group>-<number>`, shown in the Problems
+panel's Code column. The id holds the group in three digits and the rule within the group in
+four. The following example shows <Ref kind="diagnostic" name="aetswg-003-0069" code />. Each rule
+has a page under [Diagnostics](/eaw-edit/diagnostics/) at `/eaw-edit/diagnostics/<id>/`.
+
+<Diagnostic id="aetswg-003-0069" />
+
+### Quick Fixes
+
+Press `Ctrl+.` on a problem to get four scopes, narrowest first, with none preselected:
+
+- **Suppress `<id>` for this line**
+- **Suppress `<id>` for this `<Unit>` / function / chapter**: only with an enclosing declaration
+- **Suppress `<id>` in this file**
+- **Suppress `<id>` across the project**
+
+<Capture id="suppressions/quick-fix" alt="Ctrl+. on a diagnostic offering the four suppression scopes, then the directive inserted above the element" caption="Suppression quick fix" />
+
+### Directives
+
+The **Suppression** list on every rule's page, as on the card above, gives the comment form for each
+language and the three keywords, filled in with that rule's id. A directive can share a longer
+comment. A scope with no target (an `-object` directive outside
+any object, a trailing directive) covers its own line only.
+
+The **across the project** quick fix writes project-wide suppressions to
+`.aetswg/suppressions.json`. Keep that file in version control with the mod. These suppressions also
+apply to the model preview's problem list, which no comment can reach.
+
+The `<!-- <Override Name="..."/> -->` comment of earlier versions does nothing. For a name with two
+definitions, see [Names defined twice](/eaw-edit/xml/#names-defined-twice).
+
+### Lists, Wildcards, and Reasons
+
+A directive takes several ids, comma-separated, and a note after `reason::`:
+
+```xml
+<!-- aetswg:suppress aetswg-010-0006, aetswg-010-0008 reason:: deliberate shadow, cleared with the art team -->
+```
+
+`*` in place of the number silences a group, for example
+<Ref kind="diagnostic" name="aetswg-004-*" code /> for every asset-file check:
+
+| Group | Covers |
+|---|---|
+| <Ref kind="diagnostic" name="aetswg-001-*" code /> | References that don't resolve |
+| <Ref kind="diagnostic" name="aetswg-002-*" code /> | Enum values |
+| <Ref kind="diagnostic" name="aetswg-003-*" code /> | Value format: numbers, booleans, tuples, arity |
+| <Ref kind="diagnostic" name="aetswg-004-*" code /> | Asset files: models, textures, audio, maps |
+| <Ref kind="diagnostic" name="aetswg-005-*" code /> | Localisation keys |
+| <Ref kind="diagnostic" name="aetswg-006-*" code /> | Unknown, deprecated, and duplicate tags, deprecated and untested values, Lua `require` calls, and files no registry names |
+| <Ref kind="diagnostic" name="aetswg-007-*" code /> | Tags of one object that contradict each other, or that need each other |
+| <Ref kind="diagnostic" name="aetswg-008-*" code /> | Variant inheritance |
+| <Ref kind="diagnostic" name="aetswg-009-*" code /> | Story and campaigns |
+| <Ref kind="diagnostic" name="aetswg-010-*" code /> | Symbols and layers: duplicates, shadowing |
+| <Ref kind="diagnostic" name="aetswg-011-*" code /> | Damage types, values bugged in the engine, and Lua the game runs wrongly: upvalues, state machines, pooled scripts |
+| <Ref kind="diagnostic" name="aetswg-012-*" code /> | Syntax errors, and XML files the game drops |
+| <Ref kind="diagnostic" name="aetswg-013-*" code /> | Suppression comments themselves |
+| <Ref kind="diagnostic" name="aetswg-014-*" code /> | Model preview: missing models, bones, and hardpoints, unreadable files, and particle data the game ignores |
+| <Ref kind="diagnostic" name="aetswg-015-*" code /> | XML strictness: XML the game reads that standard tools reject, or reads differently |
+| <Ref kind="diagnostic" name="aetswg-016-*" code /> | Lua analyzer: findings that hold for any Lua (unused or redefined locals, unbalanced assignments, annotation errors) |
+
+Groups classify the problem, not the language: <Ref kind="diagnostic" name="aetswg-001-*" code />
+covers XML and Lua alike.
+
+### Retired Ids
+
+Version 0.6.0 retired or moved these ids. A suppression of the old id no longer silences the finding, so
+name the new one.
+
+| Old id | Finding | New id |
+|---|---|---|
+| <Ref kind="diagnostic" name="aetswg-001-0021" strict={false} code /> in Lua | A name of an object of the wrong type | <Ref kind="diagnostic" name="aetswg-006-0005" strict={false} code /> |
+| <Ref kind="diagnostic" name="aetswg-001-0029" strict={false} code /> | A story dialog argument that doesn't resolve | <Ref kind="diagnostic" name="aetswg-005-0001" strict={false} code /> for a localisation key, <Ref kind="diagnostic" name="aetswg-001-0021" strict={false} code /> for an object, <Ref kind="diagnostic" name="aetswg-006-0005" strict={false} code /> for an object of the wrong type |
+| <Ref kind="diagnostic" name="aetswg-003-0074" strict={false} code /> | A default name missing from `Damage_Types` or `Armor_Types` | <Ref kind="diagnostic" name="aetswg-011-0019" strict={false} code /> for damage types, <Ref kind="diagnostic" name="aetswg-011-0021" strict={false} code /> for armour types |
+| <Ref kind="diagnostic" name="aetswg-011-0001" strict={false} code />, <Ref kind="diagnostic" name="aetswg-011-0002" strict={false} code /> | A built-in damage type missing from `Damage_Types` | <Ref kind="diagnostic" name="aetswg-011-0019" strict={false} code /> |
+| <Ref kind="diagnostic" name="aetswg-011-0003" strict={false} code />, <Ref kind="diagnostic" name="aetswg-011-0004" strict={false} code /> | An unknown or deprecated behaviour or ability type | <Ref kind="diagnostic" name="aetswg-002-0009" strict={false} code />, <Ref kind="diagnostic" name="aetswg-006-0014" strict={false} code /> |
+
+### Invalid Directives
+
+- <Ref kind="diagnostic" name="aetswg-013-0001" code />: an entry that isn't an id or wildcard
+  (a typo, or missing leading zeros: `aetswg-4-1` for `aetswg-004-0001`)
+- <Ref kind="diagnostic" name="aetswg-013-0002" code />: a directive naming no diagnostic
+- <Ref kind="diagnostic" name="aetswg-013-0003" strict={false} code />: an entry naming no rule, no group, or a retired rule. For an entry in
+  `.aetswg/suppressions.json`, a notification says so once per session
+
+The server rejects only the bad entry, and the rest of the list applies. To silence these
+diagnostics, use <Ref kind="diagnostic" name="aetswg-013-*" code />.
+
+<HoverPreview />

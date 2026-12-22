@@ -1,0 +1,67 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { getCollection } from 'astro:content';
+import Datasheet from '../../../components/Datasheet.astro';
+import type { FactGroup } from '../../../components/FactsRail.astro';
+import LuaSignature from '../../../components/LuaSignature.astro';
+import ParamTable from '../../../components/ParamTable.astro';
+import Prose from '../../../components/Prose.astro';
+import SourceNote from '../../../components/SourceNote.astro';
+import { pageLang, t } from '../../../lib/i18n';
+import { docLines } from '../../../lib/lua-pages';
+import { luaDocLine, pageDescription, searchTitle } from '../../../lib/page-meta';
+import { sourceGroup } from '../../../lib/rail';
+import { assertCaseUnique, sourceHref } from '../../../lib/xml-pages';
+import type { LuaFunction } from '../../../loaders/lua-types';
+import { getRefIndex, getSiteModel } from '../../../model/build-context';
+
+type Entry = { library: string; fn: LuaFunction };
+
+export async function getStaticPaths() {
+  // A dotted `Class.Member` lives on its class page, under the anchor `#Member`.
+  const entries = (await getCollection('luaFunctions')).filter((e) => !e.id.includes('.'));
+  assertCaseUnique(entries.map((e) => e.id), 'lua/functions');
+  return entries.map((e) => ({ params: { name: e.id }, props: { entry: e.data as Entry } }));
+}
+
+const { entry } = Astro.props as { entry: Entry };
+const { fn, library } = entry;
+const model = await getSiteModel();
+const index = await getRefIndex();
+const locals = Astro.locals;
+const lang = pageLang(Astro.currentLocale);
+
+const rail: FactGroup[] = [
+  {
+    title: t('site.rail.function', undefined, locals),
+    icon: 'symbol-method',
+    rows: [
+      {
+        key: t('site.rail.library', undefined, locals),
+        value: library === 'engine' ? t('site.caller.engine', undefined, locals) : { kind: 'luaLibrary' as const, name: library },
+      },
+      ...(fn.isEntryPoint
+        ? [{ key: t('site.rail.entryPoint', undefined, locals), value: fn.entryKinds.join(t('site.sep.list', undefined, locals)) || t('site.value.yes', undefined, locals) }]
+        : []),
+    ],
+  },
+  sourceGroup(model.schemaTag, locals, [{ file: fn.file, line: fn.line || undefined }]),
+];
+const title = fn.name;
+const description = pageDescription('luaFunction', { name: fn.name, library, description: luaDocLine(docLines(fn.doc)) }, locals, lang);
+const subtitle = t('site.subtitle.luaFunction', undefined, locals);
+---
+<StarlightPage frontmatter={{ title, description, tableOfContents: false, head: [{ tag: 'title', content: searchTitle('luaFunction', { name: title }, locals) }] }}>
+  <Datasheet rail={rail} title={title} subtitle={subtitle}>
+    <LuaSignature fn={fn} index={index} block />
+    <Prose lines={docLines(fn.doc)} />
+    <ParamTable fn={fn} index={index} headingLevel={2} />
+    <SourceNote
+      kind="schema"
+      version={model.schemaTag}
+      href={sourceHref(model.schemaTag, { file: fn.file, line: fn.line, context: '' }) ?? ''}
+      file={fn.file}
+      line={fn.line || undefined}
+    />
+  </Datasheet>
+</StarlightPage>

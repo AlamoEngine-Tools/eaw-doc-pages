@@ -1,0 +1,51 @@
+---
+/**
+ * The one-line editor fact: `Editor: <ids>; <facts>`, ids linked with their severity icon. Renders nothing
+ * when there are neither facts nor ids. Fact strings are built (and localised) by the caller.
+ */
+import type { DiagnosticLevel } from '../loaders/sarif';
+import { t } from '../lib/i18n';
+import type { RefIndex } from '../model/refs';
+import Ref from './Ref.astro';
+
+interface Props {
+  facts: string[];
+  diagnosticIds?: string[];
+  /** Level per diagnostic id, when known, for the severity icon. */
+  levels?: Record<string, DiagnosticLevel | undefined>;
+  /** Overrides the build-wide index; for tests. */
+  index?: RefIndex;
+}
+
+const { facts, diagnosticIds = [], levels = {}, index } = Astro.props;
+const locals = Astro.locals;
+const label = t('site.editor.label', undefined, locals);
+const pair = t('site.sep.pair', undefined, locals);
+const list = t('site.sep.list', undefined, locals);
+const sep = t('site.sep.facts', undefined, locals);
+---
+{
+  (facts.length > 0 || diagnosticIds.length > 0) && (
+    <p class="editor-fact">
+      <span class="editor-fact__key">{label}{pair}</span>
+      {diagnosticIds.map((id, i) => (
+        <>
+          {i > 0 && list}
+          <Ref kind="diagnostic" name={id} level={levels[id]} strict={false} code icon index={index} />
+        </>
+      ))}
+      {diagnosticIds.length > 0 && facts.length > 0 && sep}
+      {facts.join(sep)}
+    </p>
+  )
+}
+
+<style>
+  .editor-fact {
+    color: var(--muted);
+    font-size: var(--sl-text-sm);
+  }
+  .editor-fact__key {
+    color: var(--muted);
+  }
+</style>

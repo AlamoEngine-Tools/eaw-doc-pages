@@ -1,0 +1,98 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import Datasheet from '../../components/Datasheet.astro';
+import KindIcon from '../../components/KindIcon.astro';
+import SourceNote from '../../components/SourceNote.astro';
+import { pageLang, t } from '../../lib/i18n';
+import { toAscii, truncate } from '../../lib/page-meta';
+import { formatCount } from '../../lib/rail';
+import { schemaRepoPath, schemaTreeUrl, sourceHref } from '../../lib/xml-pages';
+import { getRefIndex, getSiteModel } from '../../model/build-context';
+
+const model = await getSiteModel();
+const { unresolved } = await getRefIndex();
+const locals = Astro.locals;
+const lang = pageLang(Astro.currentLocale);
+const rows = unresolved.map((u) => ({
+  ...u,
+  path: schemaRepoPath(u.source.file) ?? u.source.file,
+  href: sourceHref(model.schemaTag, u.source),
+}));
+
+const title = t('site.title.unresolved', undefined, locals);
+const description = truncate(toAscii(t('site.describe.unresolved', { count: formatCount(rows.length, lang) }, locals)));
+---
+<StarlightPage frontmatter={{ title, description, tableOfContents: false }}>
+  <Datasheet rail={[]} title={title} identifier={false}>
+    {
+      rows.length === 0 ? (
+        <p class="none">{t('site.unresolved.none', undefined, locals)}</p>
+      ) : (
+        <div class="table-scroll">
+          <table class="unresolved">
+            <thead>
+              <tr>
+                <th scope="col">{t('site.table.kind', undefined, locals)}</th>
+                <th scope="col">{t('site.table.name', undefined, locals)}</th>
+                <th scope="col">{t('site.table.file', undefined, locals)}</th>
+                <th scope="col">{t('site.table.line', undefined, locals)}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((r) => (
+                <tr>
+                  <td class="kind">
+                    <KindIcon kind={r.kind} decorative />
+                    {t(`site.kind.${r.kind}`, undefined, locals)}
+                  </td>
+                  <td class="mono">{r.name}</td>
+                  <td class="mono">{r.href ? <a href={r.href}>{r.path}</a> : r.path}</td>
+                  <td class="mono">{r.source.line && (r.href ? <a href={r.href}>{r.source.line}</a> : r.source.line)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )
+    }
+    <SourceNote kind="schema" version={model.schemaTag} href={schemaTreeUrl(model.schemaTag)} />
+  </Datasheet>
+</StarlightPage>
+
+<style>
+  .none {
+    color: var(--muted);
+  }
+  .table-scroll {
+    overflow-x: auto;
+  }
+  .unresolved {
+    display: table;
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--sl-text-sm);
+  }
+  th {
+    color: var(--muted);
+    font-size: var(--text-group);
+    font-weight: 600;
+    text-align: start;
+  }
+  th,
+  td {
+    padding: 0.35rem 0.5rem;
+    border-bottom: 1px solid var(--line);
+    vertical-align: baseline;
+  }
+  .kind {
+    white-space: nowrap;
+  }
+  .kind :global(.kind-icon) {
+    margin-inline-end: 0.35em;
+    vertical-align: -0.1em;
+  }
+  .mono {
+    font-family: var(--font-mono);
+    overflow-wrap: anywhere;
+  }
+</style>

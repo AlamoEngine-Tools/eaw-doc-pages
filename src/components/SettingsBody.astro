@@ -1,0 +1,78 @@
+---
+/**
+ * The Settings page body: one filter over one table per group, in the fixed group order; a group
+ * without settings has no heading. Rows anchor on the setting id; the description is the rendered
+ * Markdown (the escaped source without it), with the enum values listed under it.
+ */
+import { defaultText, groupSettings, settingDescriptionHtml, type RenderedSetting } from '../lib/editor-pages';
+import { pageLang, t } from '../lib/i18n';
+import type { IndexRow } from '../lib/index-table';
+import IndexFilter from './IndexFilter.astro';
+import IndexTable from './IndexTable.astro';
+import SectionHeading from './SectionHeading.astro';
+
+interface Props {
+  settings: RenderedSetting[];
+  lang?: string;
+}
+
+const { settings } = Astro.props;
+const lang = Astro.props.lang ?? pageLang(Astro.currentLocale);
+const locals = Astro.locals;
+const columns = [
+  { key: 'type', label: t('site.table.type', undefined, locals) },
+  { key: 'default', label: t('site.table.default', undefined, locals) },
+  { key: 'description', label: t('site.table.description', undefined, locals) },
+];
+const rowOf = (s: RenderedSetting): IndexRow => ({
+  name: s.id,
+  id: s.id,
+  mono: true,
+  text: s.description,
+  cells: {
+    type: { text: s.type, mono: true },
+    default: { text: defaultText(s.default), mono: true },
+    description: { html: settingDescriptionHtml(s) },
+  },
+});
+const groups = groupSettings(settings);
+---
+{
+  settings.length > 0 && (
+    <>
+      <IndexFilter total={settings.length} lang={lang} />
+      {groups.map((g) => (
+        <>
+          <SectionHeading level={2} label={t(`site.editor.group.${g.group}`, undefined, locals)} id={`group-${g.group}`} />
+          <IndexTable rows={g.settings.map(rowOf)} columns={columns} nameLabel={t('site.table.setting', undefined, locals)} tableClass="index-table--settings" filter={false} lang={lang} />
+        </>
+      ))}
+    </>
+  )
+}
+
+<style is:global>
+  /* A description is prose: a long path or setting id in it breaks rather than widening the table. */
+  .index-table table.index-table--settings td:last-child code {
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+  .index-table .setting-enums {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.1rem 1rem;
+    margin: 0.3rem 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--muted);
+  }
+  .index-table .setting-enums li {
+    margin: 0;
+  }
+  .index-table td > p {
+    margin: 0;
+  }
+  .index-table td > p + p {
+    margin-top: 0.35rem;
+  }
+</style>

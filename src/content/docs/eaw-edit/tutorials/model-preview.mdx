@@ -1,0 +1,40 @@
+---
+title: "Model Preview Tutorial"
+description: "Tutorial: preview an Ewok-crewed AT-ST in Empire at War Edit as the game builds it, turn its turret, and destroy a hardpoint in the Gameplay lens."
+draft: true
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Capture from '../../../../components/Capture.astro';
+
+Look at the Ewok mod's walker as the game builds it, then shoot at it. The walker is a variant of
+the game's captured AT-ST, so its 3D model, its hardpoints, and its turret come from your game
+install. Hardpoints are the parts of a unit that can be destroyed one by one, such as a weapon.
+
+## Preparation
+
+Unzip [`StevesEwokMod-finished.zip`](/downloads/StevesEwokMod-finished.zip) and open the
+`StevesEwokMod` folder in VS Code with **File** > **Open Folder**. EaWEdit reads the models from
+your Empire at War install.
+
+## Walker
+
+<Steps>
+
+1. Open `Data\XML\GroundVehicles_Ewoks.xml`. Above `AT_ST_Walker_Ewok_Crewed`, select the grey
+   link **preview unit**.
+
+2. The walker opens with its hardpoints in place. Point at the turret and drag its handle to turn
+   it. Select **Arcs** to show where the walker's weapons can fire.
+
+   <Capture id="model-preview/assembled" alt="The Ewok-crewed AT-ST assembled with its hardpoints, the turret turned by its handle, and the firing arcs on" caption="Assembled unit" />
+
+3. Switch to the **Gameplay** lens. Pick an **Attacker** and its **Weapon**, then select a
+   hardpoint and **Destroy hardpoint**. Smoke rises from the destroyed part. The damage log lists
+   each hit with the armour type it struck.
+
+   <Capture id="model-preview/gameplay" alt="The Gameplay lens on the walker: an attacker's weapon, a destroyed hardpoint with smoke, and the damage log" caption="Gameplay lens" />
+
+4. Select **Repair hardpoint** to return the walker to its full state.
+
+</Steps>

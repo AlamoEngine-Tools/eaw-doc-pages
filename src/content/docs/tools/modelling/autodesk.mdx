@@ -1,0 +1,83 @@
+---
+title: "3ds Max 6, 8, and 9"
+description: "Autodesk 3ds Max 6, 8, and 9 with the original Alamo exporters, whose use is discouraged: where to get them, installation, and known issues."
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+:::caution[Legacy Tools]
+The 3ds Max exporters are legacy tools, and their use is discouraged. They work only with 3ds Max
+6, 8, and 9, which Autodesk no longer sells. Use [Blender](/tools/modelling/blender/) with the
+Alamo Tools add-on instead, which is maintained.
+:::
+
+Autodesk 3ds Max is the 3D suite Petroglyph made the game's assets with. Its Alamo exporters write
+the game's model and animation formats: Max2Alamo for 3ds Max 6, and the exporters in the
+`3DSPlugin` folder for 3ds Max 8 and 9.
+
+## Installation
+
+### Download
+
+- **3ds Max 6, 8, or 9**: Autodesk no longer sells these versions. The only sources are
+  third-party vendors and second-hand copies; 3ds Max 8 and 9 often came with course books. Make
+  sure you can trust the vendor of a disc or a key.
+- **Max2Alamo for 3ds Max 6**: `max2alamo.dle`, from the original Map Editor installer, which
+  puts it in `GameData\MaxPlugin`. See [2006 mod tools](/tools/eaw/mod-tools/) and
+  [Map Editor installation](/tools/eaw/map-editor/#install-steps).
+- **Exporters for 3ds Max 8 and 9**: in the `3DSPlugin` folder of both
+  [Map Editor installs](/tools/eaw/map-editor/#install-steps), the original and the latest. Their
+  use is discouraged; use
+  [Blender](/tools/modelling/blender/) instead.
+- **ALO importer**: a community build for 3ds Max 6, 8, 9, and 2013 exists. Its original download
+  site no longer hosts it, and this page doesn't link a copy it can't vouch for.
+
+### Supported Versions
+
+Install the service pack for your version before you install the exporter. The window title of
+3ds Max shows the installed service pack.
+
+| 3ds Max | Service pack |
+| --- | --- |
+| 6 | SP1 |
+| 8 | SP3 |
+| 9 | SP2 |
+
+### Install Steps
+
+<Steps>
+
+1. Install 3ds Max and its service pack.
+
+2. Copy the exporter into the `plugins` folder of 3ds Max: for 3ds Max 6, `max2alamo.dle` from
+   `GameData\MaxPlugin`; for 3ds Max 8 and 9, the exporter from the `3DSPlugin` folder.
+
+3. Start 3ds Max.
+
+</Steps>
+
+### Verification
+
+Max2Alamo shows up in 3ds Max as an export and import option, and adds its own side panels.
+
+
+The `.fx` shader files to apply to the models you export are in
+`GameData\Mods\Source\Data\Art\Shaders`, from the same installer.
+
+## Known Issues
+
+### Activation Code Not Accepted
+
+After a Windows update, 3ds Max can ask for a new activation code and then refuse it. In
+`C:\ProgramData\Autodesk\Software Licenses`, find the `.dat` file that holds the license for
+3ds Max 8 or 9 and delete it. You can then enter the activation code again.
+
+### Menus Leave Shadows on the Viewport
+
+The right-click menu can leave its outline stuck on the viewport. The more you use the menu, the
+less of the viewport you see.
+
+- **Workaround**: select the far right end of the taskbar to show the desktop, then select it
+  again to bring 3ds Max back. This removes the outlines until they build up again.
+- **Possible fix**: copy the 3ds Max executable next to the original and start 3ds Max from the
+  copy. This doesn't work for everyone, but where it works, it's permanent.

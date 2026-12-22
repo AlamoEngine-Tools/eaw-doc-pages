@@ -1,0 +1,152 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { getCollection } from 'astro:content';
+import RefList from '../../../components/RefList.astro';
+import Datasheet from '../../../components/Datasheet.astro';
+import type { FactGroup } from '../../../components/FactsRail.astro';
+import Notes from '../../../components/Notes.astro';
+import Prose from '../../../components/Prose.astro';
+import Ref from '../../../components/Ref.astro';
+import ReferencedBy from '../../../components/ReferencedBy.astro';
+import SectionHeading from '../../../components/SectionHeading.astro';
+import SourceNote from '../../../components/SourceNote.astro';
+import XmlTypeTable from '../../../components/XmlTypeTable.astro';
+import { pageLang, t } from '../../../lib/i18n';
+import { textLines } from '../../../lib/inline';
+import { pageDescription, searchTitle } from '../../../lib/page-meta';
+import { editorGroup, formatCount, sourceGroup } from '../../../lib/rail';
+import { storyTypesUsing } from '../../../lib/story-types';
+import { resolveText } from '../../../lib/text';
+import {
+  baseName,
+  diagnosticsForType,
+  kindsForType,
+  luaFunctionsTargeting,
+  metafilesForType,
+  tagsOfType,
+} from '../../../lib/xml-pages';
+import { referencedBy } from '../../../loaders/xml';
+import type { TypeEntry } from '../../../loaders/xml-types';
+import { getRefIndex, getSiteModel } from '../../../model/build-context';
+import { schemaSourceUrl } from '../../../model/site-model';
+
+export async function getStaticPaths() {
+  return (await getCollection('xmlTypes')).map((e) => ({ params: { type: e.id }, props: { type: e.data as TypeEntry } }));
+}
+
+const { type } = Astro.props as { type: TypeEntry };
+const model = await getSiteModel();
+const index = await getRefIndex();
+const locals = Astro.locals;
+const lang = pageLang(Astro.currentLocale);
+const pair = t('site.sep.pair', undefined, locals);
+const sep = t('site.sep.facts', undefined, locals);
+const name = type.typeName;
+
+const tags = tagsOfType(model, name);
+const tagFile = model.xml.tagFiles.find((f) => f.typeName === name)?.file;
+const registries = metafilesForType(model, name);
+const kinds = kindsForType(model, name).map((k) => k.kind);
+const referencing = referencedBy(model.xml, name);
+const lua = luaFunctionsTargeting(model, 'XmlObject', name);
+const rules = diagnosticsForType(model, name);
+const story = storyTypesUsing(model, name);
+const storyCount = story.event.length + story.reward.length;
+const references = referencing.length + lua.length + storyCount;
+const text = resolveText(type.description, lang);
+
+const rail: FactGroup[] = [
+  {
+    title: t('site.rail.object', undefined, locals),
+    icon: 'symbol-class',
+    rows: [
+      { key: t('site.rail.tags', undefined, locals), value: formatCount(tags.length, lang) },
+      ...(references > 0 ? [{ key: t('site.rail.references', undefined, locals), value: formatCount(references, lang) }] : []),
+    ],
+  },
+  editorGroup(rules, false, locals),
+  sourceGroup(model.schemaTag, locals, [{ file: 'types.yaml' }, ...(tagFile ? [{ file: tagFile }] : [])]),
+];
+
+const headings = [
+  kinds.length && { depth: 2, slug: 'kinds', text: t('site.heading.kinds', undefined, locals) },
+  tags.length && { depth: 2, slug: 'tags', text: t('site.heading.tags', undefined, locals) },
+  referencing.length && { depth: 2, slug: 'referenced-by', text: t('site.heading.referencedBy', undefined, locals) },
+  storyCount > 0 && { depth: 2, slug: 'story-references', text: t('site.heading.storyReferences', undefined, locals) },
+  lua.length && { depth: 2, slug: 'lua-references', text: t('site.heading.luaReferences', undefined, locals) },
+  rules.length && { depth: 2, slug: 'diagnostics', text: t('site.heading.diagnostics', undefined, locals) },
+].filter((h) => !!h);
+const description = pageDescription('type', { name, count: tags.length, description: type.description }, locals, lang);
+---
+<StarlightPage frontmatter={{ title: name, description, tableOfContents: false, head: [{ tag: 'title', content: searchTitle('type', { name }, locals) }] }} headings={headings}>
+  <Datasheet rail={rail} title={name} subtitle={t('site.subtitle.type', undefined, locals)} outline={headings}>
+    {text && <div class="lead"><Prose lines={textLines(text)} /></div>}
+    <ul class="type-facts">
+      <li>
+        {
+          type.nameTag ? (
+            <>
+              {t('site.type.nameTag', undefined, locals)}
+              {pair}
+              <Ref kind="xmlTag" name={type.nameTag} strict={false} code index={index} />
+            </>
+          ) : (
+            t('site.type.singleton', undefined, locals)
+          )
+        }
+      </li>
+      {
+        registries.map((m) => (
+          <li>
+            {t('site.type.registry', undefined, locals)}
+            {pair}
+            <Ref kind="xmlFile" name={m.path} label={baseName(m.path)} strict={false} code index={index} />
+            {m.duplicateNames && <>{sep}{t('site.type.duplicates', { mode: m.duplicateNames }, locals)}</>}
+          </li>
+        ))
+      }
+    </ul>
+    <Notes notes={type.notes} />
+    {
+      kinds.length > 0 && (
+        <section>
+          <SectionHeading level={2} icon="symbol-namespace" label={t('site.heading.kinds', undefined, locals)} id="kinds" />
+          <RefList kind="xmlKind" names={kinds} index={index} />
+        </section>
+      )
+    }
+    {
+      tags.length > 0 && (
+        <section>
+          <SectionHeading level={2} icon="symbol-property" label={t('site.heading.tags', undefined, locals)} id="tags" />
+          <div class="table-scroll"><XmlTypeTable typeName={name} tags={tags} index={index} /></div>
+        </section>
+      )
+    }
+    <ReferencedBy tags={referencing} lua={lua} story={story} index={index} />
+    {
+      rules.length > 0 && (
+        <section>
+          <SectionHeading level={2} icon="issues" label={t('site.heading.diagnostics', undefined, locals)} id="diagnostics" />
+          <RefList kind="diagnostic" names={rules.map((d) => d.id)} levels={Object.fromEntries(rules.map((d) => [d.id, d.level]))} index={index} />
+        </section>
+      )
+    }
+    <SourceNote kind="schema" version={model.schemaTag} href={schemaSourceUrl(model.schemaTag, 'types.yaml')} file="types.yaml" />
+  </Datasheet>
+</StarlightPage>
+
+<style>
+  .type-facts {
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--sl-text-sm);
+  }
+  .type-facts li {
+    margin: 0.2rem 0;
+  }
+  .table-scroll {
+    overflow-x: auto;
+  }
+</style>

@@ -1,0 +1,57 @@
+---
+title: "Passability and AI Zones"
+description: "Painting passability in the Map Editor (clear, steep, water, and structure footprints), and the AI zones the AI uses for pathfinding and threat analysis."
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+## Passability
+
+Passability sets where ground units can go. Flying units, such as TIE bombers, ignore it. A map
+works without painted passability, but units find their way better with it.
+
+<Steps>
+
+1. Select **Height** on the toolbar, and set **Brush Style** to **Passability Code Brush**.
+
+   ![The Brush Style dropdown of the Height panel set to Passability Code Brush.](../../../../../assets/tools/map-editor/passability-code-brush.jpg)
+
+2. Select **Edit** > **Reset Passability**. The editor sets passability from the hills and other
+   height changes you made.
+
+3. Fine-tune it with the brush. Select **Clear**, **Steep**, or **Water** in **Terrain
+   Passability**, and paint. The list is available only with the **Passability Code Brush**.
+
+   ![The Height panel with Passability Code Brush selected and the Terrain Passability dropdown, set to Clear, circled.](../../../../../assets/tools/map-editor/terrain-passability-dropdown.jpg)
+
+</Steps>
+
+While you paint, the terrain shows passability in colour:
+
+| Colour | Passability | Who can cross |
+| --- | --- | --- |
+| Green | Clear | All units |
+| Red | Steep | Flying units only |
+| Blue | Water | Hover units only |
+| Purple | Structure footprint | Nobody, until the structure is destroyed |
+
+### Layout Rules
+
+- Make passable paths about as wide as an Imperial AT-AT is long.
+- Keep passability areas square where you can.
+- Avoid many thin passability zones.
+- Keep impassable objects, such as trees and buildings, inside impassable areas.
+
+## AI Zones
+
+AI zones divide the map for the AI. The AI uses them for:
+
+- High-level pathfinding
+- Local threat analysis
+- AI zone perception hints
+- Judging which places it can reach
+
+AI zones don't set where units can go; [passability](#passability) does that.
+
+To paint AI zones, select **AI Data** on the toolbar and select the context. The paint button
+switches between selecting a zone and painting it.

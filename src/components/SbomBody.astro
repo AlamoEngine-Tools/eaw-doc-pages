@@ -1,0 +1,91 @@
+---
+/**
+ * The SBOM page body: one filter over one table per SPDX document (extension, language server).
+ * Each section names its file with a download link and sums up the declared licences above the
+ * table; a document the release lacks shows a muted line instead.
+ */
+import { pageLang, t } from '../lib/i18n';
+import { escapeHtml } from '../lib/inline';
+import { licenceSummary, sbomRows } from '../lib/sbom-pages';
+import type { SbomModel } from '../loaders/sbom';
+import Codicon from './Codicon.astro';
+import IndexFilter from './IndexFilter.astro';
+import IndexTable from './IndexTable.astro';
+import SectionHeading from './SectionHeading.astro';
+import type { CodiconName } from '../lib/codicons';
+
+interface Props {
+  sbom: SbomModel;
+  lang?: string;
+}
+
+const { sbom } = Astro.props;
+const lang = Astro.props.lang ?? pageLang(Astro.currentLocale);
+const locals = Astro.locals;
+const columns = [
+  { key: 'version', label: t('site.table.version', undefined, locals) },
+  { key: 'licence', label: t('site.table.licence', undefined, locals) },
+];
+const sep = t('site.sep.list', undefined, locals);
+const parts = (['extension', 'server'] as const).map((key) => ({
+  key,
+  icon: (key === 'extension' ? 'extensions' : 'package') as CodiconName,
+  label: t(`site.sbom.${key}`, undefined, locals),
+  doc: sbom[key],
+}));
+const total = parts.reduce((n, p) => n + (p.doc?.packages.length ?? 0), 0);
+/** `MIT 40, Apache-2.0 6, Licence file 11, Not stated 2` as HTML; the counts in their own span. */
+const summaryHtml = (key: 'extension' | 'server') => {
+  const { licences, notStated } = licenceSummary(sbom[key]?.packages ?? []);
+  const entries = licences.map((l) => [l.licence === 'LicenseRef' ? t('site.sbom.licenceFile', undefined, locals) : l.licence, l.count] as const);
+  if (notStated) entries.push([t('site.sbom.notStated', undefined, locals), notStated]);
+  return entries.map(([name, count]) => `${escapeHtml(name)} <span class="sbom-count">${count}</span>`).join(escapeHtml(sep));
+};
+---
+{total > 0 && <IndexFilter total={total} lang={lang} />}
+{
+  parts.map((p) => (
+    <>
+      <SectionHeading level={2} label={p.label} icon={p.icon} id={`sbom-${p.key}`} />
+      {p.doc ? (
+        <>
+          <p class="sbom-file">
+            <Codicon name="cloud-download" />
+            <a href={p.doc.url}>{p.doc.file}</a>
+          </p>
+          <p class="sbom-licences">
+            <span class="sbom-licences__key">{t('site.sbom.licences', undefined, locals)}:</span> <span set:html={summaryHtml(p.key)} />
+          </p>
+          <IndexTable rows={sbomRows(p.doc.packages, locals)} columns={columns} tableClass="index-table--sbom" filter={false} lang={lang} />
+        </>
+      ) : (
+        <p class="sbom-none">{t('site.sbom.missing', { version: sbom.version }, locals)}</p>
+      )}
+    </>
+  ))
+}
+
+<style is:global>
+  .sbom-file,
+  .sbom-licences {
+    margin: 0 0 0.5rem;
+    font-size: var(--sl-text-sm);
+  }
+  .sbom-file {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+  }
+  .sbom-licences__key,
+  .sbom-count,
+  .sbom-none {
+    color: var(--muted);
+  }
+  .sbom-count {
+    font-variant-numeric: tabular-nums;
+  }
+  /* A package name is one token: it keeps its line; version and licence take the rest. */
+  .index-table table.index-table--sbom tbody th {
+    white-space: nowrap;
+  }
+</style>

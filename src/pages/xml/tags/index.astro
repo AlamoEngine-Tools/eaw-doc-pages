@@ -1,0 +1,12 @@
+---
+import IndexPage from '../../../components/IndexPage.astro';
+import { pageLang, t } from '../../../lib/i18n';
+import { tagIndexRows } from '../../../lib/xml-pages';
+import { getSiteModel } from '../../../model/build-context';
+---
+<IndexPage
+  titleKey="site.title.tags"
+  describeKey="site.describe.tags"
+  rows={tagIndexRows(await getSiteModel(), pageLang(Astro.currentLocale))}
+  countLabel={t('site.heading.types', undefined, Astro.locals)}
+/>

@@ -1,0 +1,116 @@
+---
+/**
+ * `function Name(a: T, b?: T) -> R`, each type linked per member; overloads each on a line;
+ * `Deprecated` and `Entry point: <kinds>` badges when they apply.
+ */
+import type { LuaFunction } from '../loaders/lua-types';
+import { t } from '../lib/i18n';
+import type { RefIndex } from '../model/refs';
+import LuaTypeLinks from './LuaTypeLinks.astro';
+
+interface Props {
+  fn: LuaFunction;
+  index: RefIndex;
+  /** Set as a code block, where no card header frames it. */
+  block?: boolean;
+}
+
+const { fn, index, block = false } = Astro.props;
+const locals = Astro.locals;
+const list = t('site.sep.list', undefined, locals);
+const entry = fn.isEntryPoint
+  ? fn.entryKinds.length > 0
+    ? t('site.lua.entryPointKinds', { kinds: fn.entryKinds.join(list) }, locals)
+    : t('site.lua.entryPoint', undefined, locals)
+  : undefined;
+---
+<div class:list={['lua-signature', block && 'lua-signature--block']}>
+  <code class="lua-signature__line"
+    ><span class="kw">function</span> <span class="name">{fn.name}</span>({
+      fn.params.map((p, i) => (
+        <>
+          {i > 0 && ', '}
+          <span class="param">{p.name}{p.optional && '?'}</span>: <LuaTypeLinks type={p.type} index={index} />
+        </>
+      ))
+    }{fn.vararg && <>{fn.params.length > 0 && ', '}<span class="param">...</span></>}){
+      fn.returns.length > 0 && (
+        <>
+          {' -> '}
+          {fn.returns.map((r, i) => (
+            <>
+              {i > 0 && ', '}
+              <LuaTypeLinks type={r.type} index={index} />
+            </>
+          ))}
+        </>
+      )
+    }</code
+  >
+  {fn.overloads.map((o) => <code class="lua-signature__line lua-signature__overload">{o}</code>)}
+  {
+    (fn.deprecated || entry) && (
+      <div class="lua-signature__badges">
+        {fn.deprecated && <span class="badge badge--deprecated">{t('site.lua.deprecated', undefined, locals)}</span>}
+        {entry && <span class="badge badge--entry">{entry}</span>}
+      </div>
+    )
+  }
+</div>
+
+<style>
+  .lua-signature {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+  .lua-signature--block {
+    margin-block: 0.75rem 1rem;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    background: var(--panel);
+  }
+  .lua-signature__line {
+    display: block;
+    padding: 0;
+    background: none;
+    font-family: var(--font-mono);
+    font-size: var(--sl-text-sm);
+    overflow-wrap: normal;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .lua-signature__overload {
+    color: var(--muted);
+  }
+  .kw {
+    color: var(--kind-lua);
+  }
+  .name {
+    font-weight: 500;
+  }
+  .lua-signature__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.25rem;
+  }
+  .badge {
+    padding: 0 0.5em;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-pill);
+    color: var(--muted);
+    font-family: var(--__sl-font);
+    font-size: var(--text-badge);
+    line-height: 1.6;
+  }
+  .badge--deprecated {
+    border-color: var(--kind-warning);
+    color: var(--kind-warning);
+  }
+  .badge--entry {
+    border-color: var(--kind-lua);
+    color: var(--kind-lua);
+  }
+</style>

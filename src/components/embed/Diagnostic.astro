@@ -1,0 +1,30 @@
+---
+/**
+ * A diagnostic rule embedded in a hand-written MDX page: `<Diagnostic id="aetswg-003-0069" />`.
+ * Renders `DiagnosticRule` with the tags that carry the rule's validation id. An unknown id fails
+ * the build.
+ */
+import { tagsWithValidationId } from '../../loaders/xml';
+import { getRefIndex, getSiteModel } from '../../model/build-context';
+import type { RefIndex } from '../../model/refs';
+import type { SiteModel } from '../../model/site-model';
+import DiagnosticRule from '../DiagnosticRule.astro';
+import HoverPreview from '../HoverPreview.astro';
+
+interface Props {
+  id: string;
+  /** Override the build's model and index; for tests. */
+  model?: SiteModel;
+  index?: RefIndex;
+}
+
+const { id } = Astro.props;
+const model = Astro.props.model ?? (await getSiteModel());
+const index = Astro.props.index ?? (await getRefIndex());
+const rule = model.diagnostics.find((r) => r.id === id);
+if (!rule) throw new Error(`Unknown diagnostic ${id} in MDX embed`);
+const typeNames = model.xml.types.map((x) => x.typeName);
+const validationTags = rule.validationId ? tagsWithValidationId(model.xml, rule.validationId) : [];
+---
+<DiagnosticRule rule={rule} index={index} typeNames={typeNames} validationTags={validationTags} card />
+<HoverPreview />

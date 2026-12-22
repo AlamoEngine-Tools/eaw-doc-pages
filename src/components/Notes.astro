@@ -1,0 +1,54 @@
+---
+/**
+ * Schema notes as callouts: BuggedInEngine danger, Deprecated caution, Untested and Remark note,
+ * Since a `Since: <value>` line; an unknown kind is a note titled with the kind.
+ */
+import { Aside } from '@astrojs/starlight/components';
+import type { Note } from '../loaders/xml-types';
+import { pageLang, t } from '../lib/i18n';
+import { textLines } from '../lib/inline';
+import { resolveText } from '../lib/text';
+import Prose from './Prose.astro';
+
+interface Props {
+  notes?: Note[];
+}
+
+type Variant = 'note' | 'caution' | 'danger';
+const VARIANTS: Record<string, Variant> = {
+  BuggedInEngine: 'danger',
+  Deprecated: 'caution',
+  Untested: 'note',
+  Remark: 'note',
+};
+
+const locals = Astro.locals;
+const lang = pageLang(Astro.currentLocale);
+const items = (Astro.props.notes ?? []).map((note) => {
+  if (note.kind === 'Since') return { since: t('site.note.since', { value: note.value ?? '' }, locals) };
+  const known = note.kind in VARIANTS;
+  return {
+    type: known ? VARIANTS[note.kind] : ('note' as Variant),
+    title: known ? t(`site.note.${note.kind}`, undefined, locals) : note.kind,
+    lines: textLines(resolveText(note.text, lang)),
+  };
+});
+---
+{
+  items.map((item) =>
+    'since' in item ? (
+      <p class="note-since">{item.since}</p>
+    ) : (
+      <Aside type={item.type} title={item.title}>
+        <Prose lines={item.lines} />
+      </Aside>
+    ),
+  )
+}
+
+<style>
+  .note-since {
+    color: var(--muted);
+    font-size: var(--sl-text-sm);
+  }
+</style>

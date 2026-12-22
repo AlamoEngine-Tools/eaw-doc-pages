@@ -1,0 +1,89 @@
+---
+/**
+ * Host globals as one table: Name (the row's anchor), Type (class members linked), Description
+ * (stub doc as prose). Rows carry `data-name` and `data-text` (type and doc) for the page's `IndexFilter`.
+ */
+import { t } from '../lib/i18n';
+import { docLines } from '../lib/lua-pages';
+import type { LuaGlobal } from '../loaders/lua-types';
+import type { RefIndex } from '../model/refs';
+import LuaTypeLinks from './LuaTypeLinks.astro';
+import Prose from './Prose.astro';
+
+interface Props {
+  globals: LuaGlobal[];
+  index: RefIndex;
+}
+
+const { globals, index } = Astro.props;
+const locals = Astro.locals;
+// A column nothing fills is left out.
+const hasDoc = globals.some((g) => docLines(g.doc).length > 0);
+---
+{
+  globals.length > 0 && (
+    <div class="lua-globals-scroll"><table class="lua-globals">
+      <thead>
+        <tr>
+          <th scope="col">{t('site.table.name', undefined, locals)}</th>
+          <th scope="col">{t('site.table.type', undefined, locals)}</th>
+          {hasDoc && <th scope="col">{t('site.table.description', undefined, locals)}</th>}
+        </tr>
+      </thead>
+      <tbody>
+        {globals.map((g) => (
+          <tr id={g.name} data-name={g.name.toLowerCase()} data-text={`${g.type.text} ${g.doc.join(' ')}`.replace(/\s+/g, ' ').trim().toLowerCase()}>
+            <th scope="row" class="mono">{g.name}</th>
+            <td><LuaTypeLinks type={g.type} index={index} /></td>
+            {hasDoc && <td><Prose lines={docLines(g.doc)} /></td>}
+          </tr>
+        ))}
+      </tbody>
+    </table></div>
+  )
+}
+
+<style>
+  .lua-globals-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .lua-globals {
+    display: table;
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--sl-text-sm);
+  }
+  th,
+  td {
+    padding: 0.35rem 0.5rem;
+    border-bottom: 1px solid var(--line);
+    vertical-align: baseline;
+    text-align: start;
+  }
+  thead th {
+    color: var(--muted);
+    font-size: var(--text-group);
+    font-weight: 600;
+  }
+  tbody th {
+    font-weight: 500;
+  }
+  tr[hidden] {
+    display: none;
+  }
+  .mono {
+    font-family: var(--font-mono);
+    overflow-wrap: normal;
+    white-space: nowrap;
+  }
+  tbody th {
+    width: 1%;
+  }
+  td :global(p) {
+    margin: 0 0 0.4rem;
+  }
+  td :global(p:last-child) {
+    margin-bottom: 0;
+  }
+</style>

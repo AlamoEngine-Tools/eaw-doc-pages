@@ -1,0 +1,12 @@
+---
+import IndexPage from '../../../components/IndexPage.astro';
+import { t } from '../../../lib/i18n';
+import { luaIndexRows } from '../../../lib/lua-pages';
+import { getSiteModel } from '../../../model/build-context';
+---
+<IndexPage
+  titleKey="site.title.luaLibraries"
+  describeKey="site.describe.luaLibraries"
+  rows={luaIndexRows(await getSiteModel(), 'libraries')}
+  countLabel={t('site.rail.functions', undefined, Astro.locals)}
+/>

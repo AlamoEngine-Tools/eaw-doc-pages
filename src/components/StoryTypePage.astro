@@ -1,0 +1,112 @@
+---
+/**
+ * The page of one story event or reward type: description, notes, parameters, the guide pages that
+ * mention it, the other types of its family.
+ */
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import type { EnumValue } from '../loaders/xml-types';
+import { pageLang, t } from '../lib/i18n';
+import { textLines } from '../lib/inline';
+import { pageDescription, searchTitle } from '../lib/page-meta';
+import { sourceGroup } from '../lib/rail';
+import { mentionsOf } from '../lib/story-mentions';
+import { STORY_CATEGORIES, STORY_ENUMS, STORY_REF_KIND, storyFamily, storyLabel, storySiblings, storyTypeUrl, type StoryCategory } from '../lib/story-types';
+import { resolveText } from '../lib/text';
+import { getRefIndex, getSiteModel } from '../model/build-context';
+import { schemaSourceUrl } from '../model/site-model';
+import RefList from './RefList.astro';
+import Datasheet from './Datasheet.astro';
+import type { FactGroup } from './FactsRail.astro';
+import Notes from './Notes.astro';
+import Prose from './Prose.astro';
+import SectionHeading from './SectionHeading.astro';
+import SourceNote from './SourceNote.astro';
+import StoryParamTable from './StoryParamTable.astro';
+
+interface Props {
+  value: EnumValue;
+  category: StoryCategory;
+}
+
+const { value, category } = Astro.props;
+const model = await getSiteModel();
+const index = await getRefIndex();
+const locals = Astro.locals;
+const lang = pageLang(Astro.currentLocale);
+const { name } = value;
+const file = `enums/${STORY_ENUMS[category]}.yaml`;
+const label = storyLabel(value, lang);
+const family = storyFamily(category, name);
+const siblings = storySiblings(model, category, name);
+const related = STORY_CATEGORIES.filter((c) => siblings[c].length > 0);
+const mentions = await mentionsOf(storyTypeUrl(category, name));
+const text = resolveText(value.description, lang);
+const params = value.params ?? [];
+
+const kind = t(`site.story.kind.${category}`, undefined, locals);
+const subtitle = label ? t('site.story.named', { kind, label }, locals) : kind;
+const rail: FactGroup[] = [
+  {
+    title: kind,
+    icon: category === 'event' ? 'rocket' : 'star-full',
+    rows: [
+      ...(family ? [{ key: t('site.story.family', undefined, locals), value: family.label }] : []),
+      { key: t('site.kind.xmlEnum', undefined, locals), value: { kind: 'xmlEnum' as const, name: STORY_ENUMS[category] } },
+    ],
+  },
+  sourceGroup(model.schemaTag, locals, [{ file }]),
+];
+const headings = [
+  params.length > 0 && { depth: 2, slug: 'parameters', text: t('site.heading.parameters', undefined, locals) },
+  mentions.length > 0 && { depth: 2, slug: 'mentions', text: t('site.story.mentions', undefined, locals) },
+  related.length > 0 && { depth: 2, slug: 'related', text: t('site.story.related', undefined, locals) },
+].filter((h) => !!h);
+const description = pageDescription('storyType', { name, kind, label, description: value.description }, locals, lang);
+const seoTitle = searchTitle(category === 'event' ? 'storyEvent' : 'storyReward', { name }, locals);
+---
+<StarlightPage frontmatter={{ title: name, description, tableOfContents: false, head: [{ tag: 'title', content: seoTitle }] }} headings={headings}>
+  <Datasheet rail={rail} title={name} subtitle={subtitle} outline={headings}>
+    {text && <div class="lead"><Prose lines={textLines(text)} /></div>}
+    <Notes notes={value.notes} />
+    {
+      params.length > 0 && (
+        <section>
+          <SectionHeading level={2} icon="symbol-parameter" label={t('site.heading.parameters', undefined, locals)} id="parameters" />
+          <StoryParamTable value={value} category={category} index={index} />
+        </section>
+      )
+    }
+    {
+      mentions.length > 0 && (
+        <section>
+          <SectionHeading level={2} icon="book" label={t('site.story.mentions', undefined, locals)} id="mentions" />
+          <ul class="story-mentions">
+            {mentions.map((m) => <li><a href={m.url}>{m.title}</a></li>)}
+          </ul>
+        </section>
+      )
+    }
+    {
+      related.length > 0 && (
+        <section>
+          <SectionHeading level={2} icon="references" label={t('site.story.related', undefined, locals)} id="related" />
+          <p class="story-related">{family?.description}</p>
+          {related.map((c) => <RefList kind={STORY_REF_KIND[c]} names={siblings[c]} index={index} />)}
+        </section>
+      )
+    }
+    <SourceNote kind="schema" version={model.schemaTag} href={schemaSourceUrl(model.schemaTag, file)} file={file} />
+  </Datasheet>
+</StarlightPage>
+
+<style>
+  .story-mentions {
+    margin: 0;
+    padding-inline-start: 1.1rem;
+  }
+  .story-related {
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--sl-text-sm);
+  }
+</style>

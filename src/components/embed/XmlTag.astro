@@ -1,0 +1,30 @@
+---
+/**
+ * A tag's entry embedded in a hand-written MDX page: `<XmlTag name="Armor_Type" type="GameObjectType" />`.
+ * Renders the `XmlTagEntry` of the owner `type`, or of every owner when `type` is omitted. An
+ * unknown name or owner fails the build (hand-written references are strict).
+ */
+import { getRefIndex, getSiteModel } from '../../model/build-context';
+import type { RefIndex } from '../../model/refs';
+import type { SiteModel } from '../../model/site-model';
+import HoverPreview from '../HoverPreview.astro';
+import XmlTagEntry from '../XmlTagEntry.astro';
+
+interface Props {
+  name: string;
+  type?: string;
+  /** Override the build's model and index; for tests. */
+  model?: SiteModel;
+  index?: RefIndex;
+}
+
+const { name, type } = Astro.props;
+const model = Astro.props.model ?? (await getSiteModel());
+const index = Astro.props.index ?? (await getRefIndex());
+const group = model.tagGroups.find((g) => g.key === name.toLowerCase());
+if (!group) throw new Error(`Unknown xmlTag ${name} in MDX embed`);
+const owners = type ? group.owners.filter((o) => o.typeName === type) : group.owners;
+if (owners.length === 0) throw new Error(`Unknown xmlTag ${type}::${name} in MDX embed`);
+---
+{owners.map((owner) => <XmlTagEntry owner={owner} group={group} model={model} index={index} showHeading={false} card />)}
+<HoverPreview />

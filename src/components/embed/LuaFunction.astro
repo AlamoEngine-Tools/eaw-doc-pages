@@ -1,0 +1,27 @@
+---
+/**
+ * A Lua function's entry embedded in a hand-written MDX page: `<LuaFunction name="FindPlanet" />`.
+ * The last definition of the name wins, as on the function pages. An unknown name fails the build.
+ */
+import { allFunctions } from '../../loaders/lua';
+import { getRefIndex, getSiteModel } from '../../model/build-context';
+import type { RefIndex } from '../../model/refs';
+import type { SiteModel } from '../../model/site-model';
+import HoverPreview from '../HoverPreview.astro';
+import LuaFunctionEntry from '../LuaFunctionEntry.astro';
+
+interface Props {
+  name: string;
+  /** Override the build's model and index; for tests. */
+  model?: SiteModel;
+  index?: RefIndex;
+}
+
+const { name } = Astro.props;
+const model = Astro.props.model ?? (await getSiteModel());
+const index = Astro.props.index ?? (await getRefIndex());
+const fn = allFunctions(model.lua).findLast((f) => f.name === name);
+if (!fn) throw new Error(`Unknown luaFunction ${name} in MDX embed`);
+---
+<LuaFunctionEntry fn={fn} index={index} headingLevel={3} card />
+<HoverPreview />

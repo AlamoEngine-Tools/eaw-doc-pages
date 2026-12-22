@@ -1,0 +1,39 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import CommandsTable from '../../components/CommandsTable.astro';
+import Datasheet from '../../components/Datasheet.astro';
+import SourceNote from '../../components/SourceNote.astro';
+import { pageLang, t } from '../../lib/i18n';
+import { toAscii, truncate } from '../../lib/page-meta';
+import { formatCount } from '../../lib/rail';
+import { getSiteModel } from '../../model/build-context';
+import { extensionSourceUrl } from '../../model/site-model';
+
+const model = await getSiteModel();
+const ext = model.extension;
+const locals = Astro.locals;
+const lang = pageLang(Astro.currentLocale);
+const title = t('site.title.commands', undefined, locals);
+const count = formatCount(ext?.commands.length ?? 0, lang);
+const description = truncate(toAscii(ext ? t('site.describe.commands', { count }, locals) : t('site.editor.none', undefined, locals)));
+---
+<StarlightPage frontmatter={{ title, description, tableOfContents: false }}>
+  <Datasheet rail={[]} title={title} identifier={false}>
+    {
+      ext && model.extensionSource ? (
+        <>
+          <CommandsTable commands={ext.commands} lang={lang} />
+          <SourceNote kind="extension" version={model.extensionSource.tag} href={extensionSourceUrl(model.extensionSource, 'package.json')} file="package.json" />
+        </>
+      ) : (
+        <p class="catalogue-none">{t('site.editor.none', undefined, locals)}</p>
+      )
+    }
+  </Datasheet>
+</StarlightPage>
+
+<style>
+  .catalogue-none {
+    color: var(--muted);
+  }
+</style>

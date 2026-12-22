@@ -1,0 +1,10 @@
+{
+  "entryPoints": [
+    {
+      "name": "Base_Definitions",
+      "caller": "engine",
+      "kinds": ["object", "story"],
+      "description": "Called once when the script state is created."
+    }
+  ]
+}

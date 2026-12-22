@@ -1,0 +1,17 @@
+---
+/** One page per story event type (`StoryEventType`). */
+import StoryTypePage from '../../../components/StoryTypePage.astro';
+import { storyValues } from '../../../lib/story-types';
+import { assertCaseUnique } from '../../../lib/xml-pages';
+import type { EnumValue } from '../../../loaders/xml-types';
+import { getSiteModel } from '../../../model/build-context';
+
+export async function getStaticPaths() {
+  const values = storyValues(await getSiteModel(), 'event');
+  assertCaseUnique(values.map((v) => v.name), 'story/events');
+  return values.map((value) => ({ params: { name: value.name }, props: { value } }));
+}
+
+const { value } = Astro.props as { value: EnumValue };
+---
+<StoryTypePage value={value} category="event" />

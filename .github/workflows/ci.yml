@@ -1,0 +1,25 @@
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # The showcase downloads are archived from their tag, and the last-updated dates come from git log.
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - uses: errata-ai/vale-action@v3
+        with:
+          files: src/content/docs
+          fail_on_error: true
+          # reviewdog fails past 10 annotations per step, so only errors reach it. npm run lint:prose shows the rest.
+          min_alert_level: error
+      - run: npm run build
+      - run: npm run check

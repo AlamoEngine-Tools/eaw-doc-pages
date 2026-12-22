@@ -1,0 +1,174 @@
+{
+  "name": "aet-eaw-edit",
+  "displayName": "Empire at War Edit",
+  "version": "0.5.2",
+  "engines": {
+    "vscode": "^1.107.0"
+  },
+  "contributes": {
+    "jsonValidation": [
+      {
+        "fileMatch": "*.json",
+        "url": "https://example.com/other.schema.json"
+      },
+      {
+        "fileMatch": "*.pgproj",
+        "url": "./resources/pgproj.schema.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "aet-eaw-edit.lsp.restartServer",
+        "title": "%command.lsp.restartServer.title%",
+        "enablement": "aet-eaw-edit.lsp.running"
+      },
+      {
+        "command": "aet-eaw-edit.lsp.openStoryFile",
+        "title": "%command.lsp.openStoryFile.title%"
+      },
+      {
+        "command": "aet-eaw-edit.luaDebug.refreshScripts",
+        "title": "Refresh Scripts",
+        "category": "Lua Debug",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "aet-eaw-edit.lsp.previewModel",
+        "title": "%command.lsp.previewModel.title%"
+      },
+      {
+        "command": "aet-eaw-edit.lsp.notInTable",
+        "title": "%command.notInTable.title%"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        { "command": "aet-eaw-edit.lsp.openStoryFile", "when": "false" },
+        { "command": "aet-eaw-edit.lsp.previewModel", "when": "resourceExtname == .alo" }
+      ],
+      "editor/context": [
+        { "command": "aet-eaw-edit.lsp.openStoryFile", "when": "resourceExtname == .xml" },
+        { "command": "aet-eaw-edit.lsp.previewModel", "group": "navigation" }
+      ],
+      "explorer/context": [
+        { "command": "aet-eaw-edit.lsp.previewModel", "when": "resourceExtname == .alo" }
+      ],
+      "view/title": [
+        { "command": "aet-eaw-edit.luaDebug.refreshScripts", "when": "view == aet-eaw-edit.luaDebug.scripts", "group": "navigation" }
+      ],
+      "view/item/context": [
+        { "command": "aet-eaw-edit.luaDebug.refreshScripts", "when": "viewItem == aetLuaScript", "group": "inline@1" }
+      ]
+    },
+    "configuration": [
+      {
+        "id": "aet-eaw-edit.game",
+        "title": "%config.section.game.title%",
+        "order": 1,
+        "type": "object",
+        "properties": {
+          "aet-eaw-edit.lsp.source.baseGameDirectory": {
+            "order": 1,
+            "type": "string",
+            "default": "",
+            "markdownDescription": "%config.lsp.source.baseGameDirectory.markdownDescription%",
+            "scope": "machine-overridable"
+          },
+          "aet-eaw-edit.lsp.source.expansionDirectory": {
+            "order": 2,
+            "type": "string",
+            "markdownDescription": "%config.lsp.source.expansionDirectory.markdownDescription%"
+          }
+        }
+      },
+      {
+        "id": "aet-eaw-edit.localisation",
+        "title": "%config.section.localisation.title%",
+        "order": 2,
+        "type": "object",
+        "properties": {
+          "aet-eaw-edit.lsp.localisation.language": {
+            "order": 1,
+            "type": "string",
+            "default": "ENGLISH",
+            "markdownDescription": "%config.lsp.localisation.language.markdownDescription%",
+            "enum": ["ENGLISH", "GERMAN", "FRENCH"],
+            "enumItemLabels": ["English", "German", "French"],
+            "markdownEnumDescriptions": [
+              "%config.lsp.localisation.language.enum.0%",
+              "The game's **German** text.",
+              ""
+            ]
+          }
+        }
+      },
+      {
+        "id": "aet-eaw-edit.tools",
+        "title": "%config.section.tools.title%",
+        "order": 3,
+        "type": "object",
+        "properties": {
+          "aet-eaw-edit.tools.aloViewerExecutable": {
+            "type": "string",
+            "description": "%config.tools.aloViewerExecutable.description%"
+          }
+        }
+      },
+      {
+        "id": "aet-eaw-edit.experimental",
+        "title": "%config.section.experimental.title%",
+        "order": 5,
+        "type": "object",
+        "properties": {
+          "aet-eaw-edit.experimental.storyEditing": {
+            "type": "boolean",
+            "default": false,
+            "markdownDescription": "%config.experimental.storyEditing.markdownDescription%",
+            "tags": ["experimental"]
+          }
+        }
+      },
+      {
+        "id": "aet-eaw-edit.development",
+        "title": "%config.section.development.title%",
+        "order": 6,
+        "type": "object",
+        "properties": {
+          "aet-eaw-edit.lsp.debug.logLevel": {
+            "type": "string",
+            "default": "Information",
+            "description": "Verbosity of the server log.",
+            "enum": ["Information", "Debug"],
+            "enumDescriptions": ["Default output.", "Adds trace detail."],
+            "tags": ["advanced"]
+          }
+        }
+      }
+    ],
+    "debuggers": [
+      {
+        "type": "eaw-lua",
+        "label": "%debugger.eaw-lua.label%",
+        "languages": ["lua"],
+        "configurationAttributes": {
+          "attach": {
+            "properties": {
+              "host": { "type": "string", "default": "127.0.0.1", "description": "%debugger.eaw-lua.attach.host.description%" },
+              "sourceRoots": { "type": "array", "items": { "type": "string" }, "description": "Folders the sources map to." }
+            }
+          },
+          "launch": {
+            "properties": {
+              "program": { "type": "string", "description": "%debugger.eaw-lua.launch.program.description%" },
+              "sourceRoots": { "type": "array", "items": { "type": "string" }, "description": "Folders the sources map to." }
+            }
+          }
+        },
+        "initialConfigurations": [
+          { "type": "eaw-lua", "request": "attach", "name": "%debugger.eaw-lua.initial.attach.name%" },
+          { "type": "eaw-lua", "request": "launch", "name": "Launch it", "program": "" }
+        ]
+      }
+    ]
+  }
+}

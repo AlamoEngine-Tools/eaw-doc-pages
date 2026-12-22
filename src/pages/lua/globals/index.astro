@@ -1,0 +1,52 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import Datasheet from '../../../components/Datasheet.astro';
+import IndexFilter from '../../../components/IndexFilter.astro';
+import LuaGlobalsTable from '../../../components/LuaGlobalsTable.astro';
+import Prose from '../../../components/Prose.astro';
+import SectionHeading from '../../../components/SectionHeading.astro';
+import SourceNote from '../../../components/SourceNote.astro';
+import { pageLang, t } from '../../../lib/i18n';
+import { hostGlobals } from '../../../lib/lua-pages';
+import { toAscii, truncate } from '../../../lib/page-meta';
+import { formatCount, sourceGroup } from '../../../lib/rail';
+import { schemaTreeUrl } from '../../../lib/xml-pages';
+import { getRefIndex, getSiteModel } from '../../../model/build-context';
+import { slugify } from '../../../model/site-model';
+
+const model = await getSiteModel();
+const index = await getRefIndex();
+const locals = Astro.locals;
+const lang = pageLang(Astro.currentLocale);
+const files = hostGlobals(model);
+const total = files.reduce((n, f) => n + f.globals.length, 0);
+const count = formatCount(total, lang);
+const slugOf = (file: string) => slugify(file);
+// A section is named for what its globals are; a stub file the catalogue does not know keeps its name.
+const labelOf = (file: string) => {
+  const key = `site.globals.${file.replace(/\.d\.lua$/, '')}`;
+  const label = t(key, undefined, locals);
+  return label === key ? file : label;
+};
+const headings = files.map((f) => ({ depth: 2, slug: slugOf(f.file), text: labelOf(f.file) }));
+const title = t('site.title.luaGlobals', undefined, locals);
+const description = truncate(toAscii(t('site.describe.luaGlobals', { count }, locals)));
+const rail = [
+  sourceGroup(model.schemaTag, locals, files.map((f) => ({ file: f.file }))),
+];
+---
+<StarlightPage frontmatter={{ title, description, tableOfContents: false }} headings={headings}>
+  <Datasheet rail={rail} title={title} outline={headings} identifier={false} index={index}>
+    {total > 0 && <IndexFilter total={total} lang={lang} />}
+    {
+      files.map((f) => (
+        <section>
+          <SectionHeading level={2} icon="symbol-variable" label={labelOf(f.file)} id={slugOf(f.file)} />
+          <Prose lines={f.intro} />
+          <LuaGlobalsTable globals={f.globals} index={index} />
+        </section>
+      ))
+    }
+    <SourceNote kind="schema" version={model.schemaTag} href={schemaTreeUrl(model.schemaTag)} />
+  </Datasheet>
+</StarlightPage>

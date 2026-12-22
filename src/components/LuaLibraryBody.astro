@@ -1,0 +1,32 @@
+---
+/**
+ * The content of a Lua library page in stub order: prose, section headings, the globals the library
+ * assigns as tables, and every function as an anchored entry.
+ */
+import type { LibraryItem } from '../lib/lua-pages';
+import type { RefIndex } from '../model/refs';
+import LuaFunctionEntry from './LuaFunctionEntry.astro';
+import LuaGlobalsTable from './LuaGlobalsTable.astro';
+import Prose from './Prose.astro';
+import SectionHeading from './SectionHeading.astro';
+
+interface Props {
+  items: LibraryItem[];
+  index: RefIndex;
+}
+
+const { items, index } = Astro.props;
+---
+{
+  items.map((item) =>
+    item.kind === 'text' ? (
+      <Prose lines={item.lines} />
+    ) : item.kind === 'heading' ? (
+      <SectionHeading level={2} icon="symbol-variable" label={item.text} />
+    ) : item.kind === 'globals' ? (
+      <LuaGlobalsTable globals={item.globals} index={index} />
+    ) : (
+      <LuaFunctionEntry fn={item.fn} index={index} headingLevel={2} />
+    ),
+  )
+}

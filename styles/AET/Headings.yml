@@ -1,0 +1,38 @@
+extends: capitalization
+message: "'%s' should use title case (Chicago style)."
+link: https://www.chicagomanualofstyle.org/qanda/data/faq/topics/CapitalizationTitles.html
+level: warning
+scope: heading
+match: $title
+style: Chicago
+indicators:
+  - ':'
+exceptions:
+  - Empire at War
+  - Forces of Corruption
+  - Star Wars
+  - Alamo
+  - Alamo Engine Tools
+  - Petroglyph
+  - LucasArts
+  - Map Editor
+  - Campaign Editor
+  - Terrain Editor
+  - Particle Editor
+  - AloViewer
+  - VS Code
+  - Blender
+  - Substance
+  - Lua
+  - LuaCATS
+  - XML
+  - AI
+  - Ids
+  - Galactic Conquest
+  - Steam
+  - GitHub
+  - Read the Docs
+  - Mod Browser
+  - Marketplace
+  - Windows
+  - I

@@ -1,0 +1,82 @@
+---
+/**
+ * The content of a Lua class page: the doc text, the fields table (when the class has fields),
+ * then every `Class.Member` function as an anchored entry (`#Member`), in stub order. Each part
+ * only when present.
+ */
+import { t } from '../lib/i18n';
+import { inlineHtml } from '../lib/inline';
+import type { LuaClass, LuaFunction } from '../loaders/lua-types';
+import type { RefIndex } from '../model/refs';
+import LuaFunctionEntry from './LuaFunctionEntry.astro';
+import LuaTypeLinks from './LuaTypeLinks.astro';
+import Prose from './Prose.astro';
+import SectionHeading from './SectionHeading.astro';
+
+interface Props {
+  cls: LuaClass;
+  members: LuaFunction[];
+  index: RefIndex;
+}
+
+const { cls, members, index } = Astro.props;
+const locals = Astro.locals;
+---
+{cls.doc.length > 0 && <div class="lead"><Prose lines={cls.doc} /></div>}
+{
+  cls.fields.length > 0 && (
+    <section class="lua-fields">
+      <SectionHeading level={2} icon="symbol-field" label={t('site.heading.fields', undefined, locals)} id="fields" />
+      <table class="lua-fields__table">
+        <thead>
+          <tr>
+            <th scope="col">{t('site.table.name', undefined, locals)}</th>
+            <th scope="col">{t('site.table.type', undefined, locals)}</th>
+            <th scope="col">{t('site.table.description', undefined, locals)}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {cls.fields.map((f) => (
+            <tr>
+              <td class="mono">{f.name}</td>
+              <td><LuaTypeLinks type={f.type} index={index} /></td>
+              <td set:html={inlineHtml(f.doc)} />
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  )
+}
+{
+  members.length > 0 && (
+    <section class="lua-members">
+      {members.map((fn) => <LuaFunctionEntry fn={fn} index={index} headingLevel={2} />)}
+    </section>
+  )
+}
+
+<style>
+  .lua-fields__table {
+    display: table;
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--sl-text-sm);
+  }
+  th {
+    color: var(--muted);
+    font-size: var(--text-group);
+    font-weight: 600;
+    text-align: start;
+  }
+  th,
+  td {
+    padding: 0.35rem 0.5rem;
+    border-bottom: 1px solid var(--line);
+    vertical-align: baseline;
+  }
+  .mono {
+    font-family: var(--font-mono);
+    overflow-wrap: anywhere;
+  }
+</style>

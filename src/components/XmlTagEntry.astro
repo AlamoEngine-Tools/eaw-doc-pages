@@ -1,0 +1,165 @@
+---
+/**
+ * One owner's section of a tag page: the description (or a `Describe this tag` link), the facts
+ * (value, slots, target, repeats, repeat and variant mode, validation), the enum inline, the notes,
+ * the editor fact. `card` frames it as the tag's hover card (`<Type>::<Tag>` with the value shape
+ * as status), for an embed in a hand-written page. A tag with one owner leaves out what the facts
+ * rail of its page already says.
+ */
+import type { TagGroup } from '../loaders/xml';
+import { pageLang, t } from '../lib/i18n';
+import { textLines } from '../lib/inline';
+import { resolveText } from '../lib/text';
+import { tagDiagnostics, tagTarget } from '../lib/xml-pages';
+import type { RefIndex } from '../model/refs';
+import { schemaSourceUrl, type SiteModel } from '../model/site-model';
+import EditorFact from './EditorFact.astro';
+import EnumValues from './EnumValues.astro';
+import HoverCard from './HoverCard.astro';
+import PlainEntry from './PlainEntry.astro';
+import Notes from './Notes.astro';
+import Prose from './Prose.astro';
+import Ref from './Ref.astro';
+import SchemaTarget from './SchemaTarget.astro';
+import SectionHeading from './SectionHeading.astro';
+
+interface Props {
+  owner: TagGroup['owners'][number];
+  group: TagGroup;
+  model: SiteModel;
+  index: RefIndex;
+  showHeading: boolean;
+  /** The section's id; defaults to the owner's type name. */
+  anchor?: string;
+  /** Frames the entry as a hover card (embeds). */
+  card?: boolean;
+}
+
+const { owner, group, model, index, showHeading, anchor = owner.typeName, card = false } = Astro.props;
+const { entry } = owner;
+const Frame = card ? HoverCard : PlainEntry;
+// The page of a tag with one owner says value, repeats and checks in its rail.
+const full = card || showHeading;
+const locals = Astro.locals;
+const lang = pageLang(Astro.currentLocale);
+const pair = t('site.sep.pair', undefined, locals);
+const sep = t('site.sep.facts', undefined, locals);
+const source = { file: owner.file, line: owner.line || undefined, context: `${owner.typeName}.${owner.spelling}` };
+
+const description = resolveText(entry.description, lang);
+const describeHref = schemaSourceUrl(model.schemaTag, owner.file, owner.line);
+
+const enumFile = entry.enumName ? model.xml.enums.find((e) => e.name === entry.enumName) : undefined;
+const validationId = entry.validationOverride?.validationId;
+const { validating, crossTag } = tagDiagnostics(model, entry, group.key);
+const diagnosticIds = [...validating, ...crossTag].map((d) => d.id);
+const levels = Object.fromEntries([...validating, ...crossTag].map((d) => [d.id, d.level]));
+
+const { input: targetInput, target, completes } = tagTarget(index, entry);
+const facts = completes ? [t('site.editor.completion', undefined, locals)] : [];
+
+const hasFacts = full || (entry.slots?.length ?? 0) > 0 || !!target || !!entry.repeatMode || !!entry.variantMode || !!validationId;
+
+const since = entry.notes?.find((n) => n.kind === 'Since')?.value;
+// The card shows `Since` in its status.
+const otherNotes = card ? entry.notes?.filter((n) => n.kind !== 'Since') : entry.notes;
+---
+<section class="xml-tag-entry" data-owner={owner.typeName}>
+  {showHeading && <SectionHeading level={2} icon="symbol-class" label={owner.typeName} id={anchor} identifier />}
+  <Frame>
+    <code slot="header">{owner.typeName}::{owner.spelling}</code>
+    <span slot="status" class="status">
+      <code>{entry.type}</code>
+      {since && <span>{t('site.note.since', { value: since }, locals)}</span>}
+    </span>
+    {
+      description ? (
+        card ? <Prose lines={textLines(description)} /> : <div class="lead"><Prose lines={textLines(description)} /></div>
+      ) : (
+        <p class="describe"><a href={describeHref}>{t('site.tag.describe', undefined, locals)}</a></p>
+      )
+    }
+    {hasFacts && <ul class="fact-grid">
+      {full && <li>{t('site.tag.value', undefined, locals)}{pair}<code>{entry.type}</code></li>}
+      {
+        entry.slots && entry.slots.length > 0 && (
+          <li>
+            {t('site.tag.slots', undefined, locals)}
+            {pair}(
+            {entry.slots.map((slot, i) => (
+              <>
+                {i > 0 && t('site.sep.list', undefined, locals)}
+                <code>{slot.label}</code>
+                {slot.referenceKind && (
+                  <>
+                    {pair}
+                    <SchemaTarget of={slot} index={index} source={{ ...source, context: `${source.context} slot ${slot.label}` }} />
+                  </>
+                )}
+              </>
+            ))}
+            )
+          </li>
+        )
+      }
+      {
+        target && (
+          <li>
+            {t('site.tag.target', undefined, locals)}
+            {pair}
+            <SchemaTarget of={targetInput!} index={index} source={source} />
+          </li>
+        )
+      }
+      {full && entry.multipleAllowed && <li>{t('site.tag.repeats', { value: t('site.value.yes', undefined, locals) }, locals)}</li>}
+      {entry.caseSensitive && <li>{t('site.tag.caseExact', undefined, locals)}</li>}
+      {entry.repeatMode && <li>{t('site.tag.repeatMode', { value: entry.repeatMode }, locals)}</li>}
+      {entry.variantMode && <li>{t('site.tag.variantMode', { value: entry.variantMode }, locals)}</li>}
+      {
+        validationId && (
+          <li>
+            {t('site.tag.validation', undefined, locals)}
+            {pair}
+            <code>{validationId}</code>
+            {validating.map((d) => (
+              <>
+                {sep}
+                <Ref kind="diagnostic" name={d.id} level={d.level} strict={false} code icon source={source} index={index} />
+              </>
+            ))}
+          </li>
+        )
+      }
+    </ul>}
+    {enumFile && <EnumValues enum={enumFile} />}
+    <Notes notes={otherNotes} />
+  </Frame>
+  {full && <EditorFact facts={facts} diagnosticIds={diagnosticIds} levels={levels} index={index} />}
+</section>
+
+<style>
+  .status {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .fact-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.75rem;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--sl-text-sm);
+  }
+  .fact-grid li {
+    margin: 0;
+    min-width: 0;
+  }
+  .fact-grid code {
+    font-family: var(--font-mono);
+  }
+  .describe a {
+    font-size: var(--sl-text-sm);
+  }
+</style>

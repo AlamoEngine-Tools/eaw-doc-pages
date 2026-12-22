@@ -1,0 +1,28 @@
+---
+title: Lua
+description: "How the game's Lua 5.0 scripts work: the engine functions, classes, and globals a script can use, the vanilla libraries, and the entry points the game calls."
+---
+
+The game runs Lua 5.0 scripts for units and structures, story plots, AI plans and evaluators,
+free stores, and the scoring hooks. The reference comes in two groups, followed by the concepts.
+
+1. [Engine functions](/lua/engine/): the functions, classes, and globals the engine registers for
+   scripts, and the functions it calls. Generated from the language server's stubs.
+   - [Functions](/lua/functions/) and [classes](/lua/classes/): every function and object, with
+     argument counts and types as the engine checks them.
+   - [Globals](/lua/globals/): the values the game sets in a script before it runs.
+   - [Entry points](/lua/entry-points/): the functions the game or a library calls, with the
+     script kinds that use them.
+2. [Libraries](/lua/libraries/): the vanilla `PG*.lua` libraries most scripts require, one page
+   each. Generated from the same stubs.
+
+The concepts, in reading order:
+
+1. [Script lifecycle](/lua/script-lifecycle/): how the engine creates, services, pools, and
+   reuses a script state, what a save game contains and what a load rebuilds, and the setup rules
+   that follow from it. If you read one page, read this one.
+2. [Script categories](/lua/script-categories/): the script folders and what each kind of script
+   is for, which entry points the game calls, and the dialog file syntax.
+3. [Tips](/lua/tips/): script errors, the cinematic camera, reloading a changed script, and spawning units.
+4. [Known issues and quirks](/lua/known-issues/): upvalues that crash the game after a load, and
+   the limits of `Prevent_AI_Usage` and `Resume_Hyperspace_In`.

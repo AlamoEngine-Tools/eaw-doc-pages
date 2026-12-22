@@ -1,0 +1,28 @@
+---
+/** The whole page for one XML index list (`/xml/types/`, `/xml/enums/`, ...): the shared index page with its table. */
+import { pageLang, t } from '../lib/i18n';
+import { xmlIndexRows, type XmlIndexList } from '../lib/xml-pages';
+import { getSiteModel } from '../model/build-context';
+import IndexPage from './IndexPage.astro';
+
+interface Props {
+  list: XmlIndexList;
+}
+
+const { list } = Astro.props;
+const model = await getSiteModel();
+const locals = Astro.locals;
+// The count column per list: tags of a type, values of an enum; kinds have none.
+const COUNT_KEYS: Record<XmlIndexList, string | undefined> = {
+  types: 'site.rail.tags',
+  enums: 'site.rail.values',
+  kinds: undefined,
+};
+const countKey = COUNT_KEYS[list];
+---
+<IndexPage
+  titleKey={`site.title.${list}`}
+  describeKey={`site.describe.${list}`}
+  rows={xmlIndexRows(model, list, pageLang(Astro.currentLocale))}
+  countLabel={countKey && t(countKey, undefined, locals)}
+/>

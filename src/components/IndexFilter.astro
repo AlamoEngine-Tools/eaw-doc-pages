@@ -1,0 +1,74 @@
+---
+/**
+ * The filter control of an index page: a search box and the `Rows: <n>` line. The client script
+ * (`src/scripts/index-filter.ts`) narrows every `tr[data-name]` and `[data-filter-item]` of the
+ * page as the reader types, and hides a `[data-filter-group]` left with no visible item.
+ * Without JavaScript the full table and the static count stay. Use once per page.
+ */
+import { pageLang, t } from '../lib/i18n';
+import { formatCount } from '../lib/rail';
+
+interface Props {
+  /** The number of rows the filter covers. */
+  total: number;
+  lang?: string;
+  /** The count line's catalogue template, with a `{count}` placeholder (default `site.index.rows`). */
+  countKey?: string;
+}
+
+const { total, countKey = 'site.index.rows' } = Astro.props;
+const lang = Astro.props.lang ?? pageLang(Astro.currentLocale);
+const locals = Astro.locals;
+const label = t('site.index.filter', undefined, locals);
+// The count line's template with its placeholder kept, for the script to fill.
+const template = t(countKey, { count: '{count}' }, locals);
+---
+<div class="index-filter" data-index-filter>
+  <input
+    class="index-filter__input"
+    type="search"
+    aria-label={label}
+    placeholder={t('site.index.filterPlaceholder', undefined, locals)}
+    autocomplete="off"
+    spellcheck="false"
+    data-index-query
+  />
+  <p class="index-filter__count" aria-live="polite" data-index-count data-template={template} data-lang={lang}>
+    {t(countKey, { count: formatCount(total, lang) }, locals)}
+  </p>
+</div>
+
+<script>
+  import '../scripts/index-filter.ts';
+</script>
+
+<style>
+  .index-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    margin: 0 0 0.75rem;
+  }
+  .index-filter__input {
+    flex: 1 1 14rem;
+    min-width: 0;
+    max-width: 28rem;
+    padding: 0.35rem 0.6rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    background: var(--panel);
+    color: var(--ink);
+    font: inherit;
+    font-size: var(--sl-text-sm);
+  }
+  .index-filter__input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+  .index-filter__count {
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--sl-text-sm);
+  }
+</style>

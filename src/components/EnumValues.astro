@@ -1,0 +1,70 @@
+---
+/** An enum's values with their descriptions; past `collapsedAfter` the list folds into `<details>`. */
+import type { EnumFile } from '../loaders/xml-types';
+import { pageLang, t } from '../lib/i18n';
+import { inlineHtml } from '../lib/inline';
+import { resolveText } from '../lib/text';
+
+interface Props {
+  enum: EnumFile;
+  collapsedAfter?: number;
+}
+
+const { enum: e, collapsedAfter = 12 } = Astro.props;
+const lang = pageLang(Astro.currentLocale);
+const values = (e.values ?? []).map((v) => ({ name: v.name, text: resolveText(v.description, lang) }));
+const collapsed = values.length > collapsedAfter;
+const summary = t('site.enum.values', { count: new Intl.NumberFormat(lang).format(values.length) }, Astro.locals);
+---
+{
+  values.length > 0 &&
+    (collapsed ? (
+      <details class="enum-values">
+        <summary>{summary}</summary>
+        <ul>
+          {values.map((v) => (
+            <li>
+              <code>{v.name}</code>
+              {v.text && <span class="enum-values__text" set:html={inlineHtml(v.text)} />}
+            </li>
+          ))}
+        </ul>
+      </details>
+    ) : (
+      <ul class="enum-values">
+        {values.map((v) => (
+          <li>
+            <code>{v.name}</code>
+            {v.text && <span class="enum-values__text" set:html={inlineHtml(v.text)} />}
+          </li>
+        ))}
+      </ul>
+    ))
+}
+
+<style>
+  .enum-values {
+    font-size: var(--sl-text-sm);
+  }
+  ul {
+    padding-inline-start: 0;
+    list-style: none;
+  }
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.75rem;
+    padding-block: 0.2rem;
+    border-bottom: 1px dotted var(--line);
+  }
+  li code {
+    font-family: var(--font-mono);
+  }
+  .enum-values__text {
+    color: var(--muted);
+  }
+  summary {
+    cursor: pointer;
+    color: var(--muted);
+  }
+</style>

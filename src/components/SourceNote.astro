@@ -1,0 +1,49 @@
+---
+/** The last line of a generated page: `Source: eaw-schema <version>[, <file>[:<line>]]` (or the extension, the diagnostics, an LSP release), linked. */
+import Codicon from './Codicon.astro';
+import { t } from '../lib/i18n';
+import { shortRef } from '../loaders/schema-fetch';
+
+interface Props {
+  kind: 'schema' | 'diagnostics' | 'extension' | 'release';
+  version: string;
+  href: string;
+  file?: string;
+  line?: number;
+}
+
+const { kind, version, href, file, line } = Astro.props;
+const key =
+  kind === 'diagnostics'
+    ? 'site.source.diagnostics'
+    : kind === 'extension'
+      ? 'site.source.extension'
+      : kind === 'release'
+      ? 'site.source.release'
+      : file && line
+      ? 'site.source.schemaLine'
+      : file
+        ? 'site.source.schemaFile'
+        : 'site.source.schema';
+const text = t(key, { version: shortRef(version), file: file ?? '', line: line ?? '' }, Astro.locals);
+---
+<p class="source-note"><Codicon name="github" /><a href={href}>{text}</a></p>
+
+<style>
+  .source-note {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    margin-top: 2.5rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: var(--sl-text-xs);
+  }
+  .source-note a {
+    color: var(--muted);
+  }
+  .source-note a:hover {
+    color: var(--accent);
+  }
+</style>

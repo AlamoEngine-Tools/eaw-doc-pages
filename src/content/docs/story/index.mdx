@@ -1,0 +1,93 @@
+---
+title: "Story Mode"
+description: "How Empire at War story mode works: a campaign loads plot manifests, plots hold events, and a triggered event runs its reward. Writing story XML."
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+import Published from '../../../components/Published.astro';
+import Ref from '../../../components/Ref.astro';
+
+Story mode is the scripting system behind the campaigns and tutorials of Empire at War and Forces
+of Corruption. You write it in XML: an event waits for something to happen in the game, and when
+it triggers, it runs a reward, such as credits, a new unit, a dialog, or a tactical battle. Lua
+scripts can raise events and react to them.
+
+The [guide](#guide) covers how to write plots, events, battles, and dialogs. The
+[reference](#reference) has a page for every event and reward type, with its parameters.
+Empire at War Edit, the VS Code extension, draws a campaign's events as a
+[story graph](/eaw-edit/story/) and checks them as you type.
+
+Source: based on Story Mode and Tutorial Scripting System, LucasArts and Petroglyph Games, May
+2006, which shipped with the Map Editor.
+
+## Structure
+
+1. A campaign in a file that
+   <Ref kind="xmlFile" name="data/xml/campaignfiles.xml" label="CampaignFiles.xml" code />
+   registers names a plot manifest for each faction that plays it.
+2. The plot manifest (`Story_Plots_*.xml`, root element `Story_Mode_Plots`) lists the plots and
+   the Lua scripts that load with them.
+3. A plot (`Story_*.xml`, root element `Story`) is one story thread: a list of events.
+4. An event names a trigger, an optional reward, and an optional story dialog. Prerequisites chain
+   events into a story.
+5. A tactical battle that the story starts can load a plot manifest of its own, and report its
+   outcome back to the galactic plots.
+
+## Terms
+
+- **Plot manifest**: the file a campaign names; it loads plots and Lua scripts.
+- **Plot**: one story thread file. Petroglyph's document also calls it a story file or a plot
+  thread. A plot is active or suspended.
+- **Event**: one `Event` element of a plot, with a name, a trigger (`Event_Type`), and an optional
+  reward (`Reward_Type`).
+- **Armed**: an event whose prerequisites have triggered. Only an armed event can trigger.
+- **Flag**: a named number that rewards set and events compare. All plots share the flags.
+- **Branch**: a name that groups events, so that one reward can switch or reset them all.
+
+## The Running Example
+
+The examples on these pages come from the site's showcase mod, Steve's Ewok Mod, in the site's
+repository as `showcase/StevesEwokMod`. It extends the sample mod of the
+[2006 mod tools](/tools/eaw/mod-tools/) with a small campaign, `Campaign_Endor_Bigger`:
+
+- The Rebels arrive at Endor, and an Ewok party joins them.
+- A linked land battle at Endor follows, with a plot and a Lua script of its own.
+- Winning the battle sets a flag that the galactic plot listens for. Losing it brings two more
+  Ewok parties for the next attempt.
+
+| File | Role |
+| --- | --- |
+| `Data/XML/Campaigns_Endor_Bigger.xml` | The campaign; names the Rebel plot manifest |
+| `Data/XML/Story_Plots_Endor_Bigger.xml` | The galactic plot manifest |
+| `Data/XML/Story_Endor_Bigger.xml` | The galactic plot |
+| `Data/XML/Story_Plots_Endor_Bigger_Land.xml` | The battle's plot manifest, with the Lua script |
+| `Data/XML/Story_Endor_Bigger_Land.xml` | The battle's plot |
+| `Data/Scripts/Story/Story_Endor_Bigger.lua` | The battle's Lua script |
+
+## Guide
+
+<CardGrid>
+  <LinkCard title="Plots and Manifests" href="/story/plots/" description="How a campaign loads its plots, active and suspended plots, and the manifest tags." />
+  <LinkCard title="Events and Prerequisites" href="/story/events-and-prerequisites/" description="The event block, parameters, arming, prerequisites, filters, and the plot's local player." />
+  <LinkCard title="Reward Behaviour" href="/story/reward-behaviour/" description="The reward tags, where spawned units appear, the movie pause, tutorial flashes, and input locks." />
+  <LinkCard title="Flags and Branches" href="/story/flags-and-branches/" description="Story flags, branches, and the rewards that disable, reset, and trigger events." />
+  <LinkCard title="Tactical Battles" href="/story/tactical-battles/" description="Linking a battle, giving it its own plot, and reporting the outcome back to the galaxy." />
+  <LinkCard title="Story Dialogs" href="/story/dialogs/" description="The dialog tags of an event, the dialog script format, and a sample chapter." />
+  <LinkCard title="Lua and Multiplayer" href="/story/lua-and-multiplayer/" description="Plot scripts, raising events from Lua, AI story triggers, and story mode in multiplayer." />
+</CardGrid>
+
+## Reference
+
+- [Events](/story/events/): every `Event_Type`, what triggers it, and its parameters
+- [Rewards](/story/rewards/): every `Reward_Type`, what it does, and its parameters
+- [Names](/story/names/): the names a story declares, such as flags and branches
+- <Ref kind="xmlEnum" name="StoryDialogCommand" label="Dialog commands" />: the commands of a
+  dialog file
+
+Related pages in other sections:
+
+- [Story plot scripts](/lua/script-lifecycle/#32-story-plot-scripts-lua_script-on-a-story-plot):
+  how the game loads, keeps, and saves them
+- <Ref kind="luaLibrary" name="PGStoryMode" code />: the library most story scripts use
+- [Story mode in Empire at War Edit](/eaw-edit/story/): the story graph and the simulation<Published slug="eaw-edit/tutorials/story">, with
+  a [tutorial](/eaw-edit/tutorials/story/)</Published>

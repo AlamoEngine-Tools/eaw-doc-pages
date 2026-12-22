@@ -1,0 +1,166 @@
+/* Design tokens for both themes (spec: "Visual direction").
+   Starlight toggles `data-theme` on <html>; these rules are unlayered, so they win over
+   Starlight's layered defaults. Every colour a component uses comes from a token here. */
+
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  /* Palette, light: VS Code's Light Modern neutrals */
+  --ground: #ffffff;
+  --panel: #f8f8f8;
+  --sidebar: #f8f8f8;
+  --ink: #3b3b3b;
+  --muted: #616161;
+  --line: #e5e5e5;
+  --line-strong: #cecece;
+  --accent: #005fb8;
+  --accent-soft: #e1edfb;
+  --hover: #f2f2f2;
+  --selection: #e8e8e8;
+  --focus: #005fb8;
+  --widget-border: #c8c8c8;
+  /* VS Code's primary button, light */
+  --button: #005fb8;
+  --button-hover: #0258a8;
+  --button-ink: #ffffff;
+  /* VS Code's keybinding label, light */
+  --key-bg: rgb(221 221 221 / 0.4);
+  --key-border: rgb(204 204 204 / 0.4);
+  --key-border-bottom: rgb(187 187 187 / 0.4);
+  --key-ink: #555555;
+
+  /* Kind colours, light: VS Code's symbol icon colours (class, enum, constant, method, field) */
+  --kind-type: #d67e00;
+  --kind-enum: #d67e00;
+  --kind-lua: #652d90;
+  --kind-warning: #bf8803;
+  --kind-error: #e51400;
+  --kind-note: #1a85ff;
+  --kind-tag: #007acc;
+  --kind-story: #388a34;
+
+  /* Cards on the page are flat, as VS Code's inline widgets; only floating ones cast a shadow. */
+  --shadow-card: none;
+  --shadow-widget: 0 0 8px 2px rgb(0 0 0 / 0.16);
+
+  /* Starlight mapping, light */
+  --sl-color-white: var(--ink);
+  --sl-color-gray-1: var(--ink);
+  --sl-color-gray-2: #3b3b3b;
+  --sl-color-gray-3: var(--muted);
+  --sl-color-gray-4: #8b8b8b;
+  --sl-color-gray-5: var(--line);
+  --sl-color-gray-6: var(--sidebar);
+  --sl-color-gray-7: var(--ground);
+  --sl-color-black: var(--panel);
+  --sl-color-accent-low: var(--accent-soft);
+  --sl-color-accent: var(--accent);
+  --sl-color-accent-high: #004a90;
+  --sl-color-text: var(--ink);
+  --sl-color-text-accent: var(--accent);
+  --sl-color-bg: var(--ground);
+  --sl-color-bg-nav: var(--panel);
+  --sl-color-bg-sidebar: var(--sidebar);
+  --sl-color-bg-inline-code: var(--sidebar);
+  --sl-color-hairline: var(--line);
+  --sl-color-hairline-light: var(--line);
+  --sl-color-hairline-shade: var(--line);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Palette, dark: VS Code's Dark Modern neutrals */
+  --ground: #1f1f1f;
+  --panel: #252526;
+  --sidebar: #181818;
+  --ink: #cccccc;
+  --muted: #9d9d9d;
+  --line: #2b2b2b;
+  --line-strong: #3c3c3c;
+  --accent: #4daafc;
+  --accent-soft: #04395e;
+  --hover: #2a2d2e;
+  --selection: #37373d;
+  --focus: #0078d4;
+  --widget-border: #454545;
+  /* VS Code's primary button, dark */
+  --button: #0078d4;
+  --button-hover: #026ec1;
+  --button-ink: #ffffff;
+  /* VS Code's keybinding label, dark */
+  --key-bg: rgb(128 128 128 / 0.17);
+  --key-border: rgb(51 51 51 / 0.6);
+  --key-border-bottom: rgb(68 68 68 / 0.6);
+  --key-ink: #cccccc;
+
+  /* Kind colours, dark: VS Code's symbol icon colours (class, enum, constant, method, field) */
+  --kind-type: #ee9d28;
+  --kind-enum: #ee9d28;
+  --kind-lua: #b180d7;
+  --kind-warning: #cca700;
+  --kind-error: #f14c4c;
+  --kind-note: #3794ff;
+  --kind-tag: #75beff;
+  --kind-story: #89d185;
+
+  --shadow-card: none;
+  --shadow-widget: 0 0 8px 2px rgb(0 0 0 / 0.36);
+
+  /* Starlight mapping, dark */
+  --sl-color-white: #ececec;
+  --sl-color-gray-1: #dddddd;
+  --sl-color-gray-2: var(--ink);
+  --sl-color-gray-3: var(--muted);
+  --sl-color-gray-4: #6e7681;
+  --sl-color-gray-5: #3c3c3c;
+  --sl-color-gray-6: var(--line);
+  --sl-color-black: var(--ground);
+  --sl-color-accent-low: var(--accent-soft);
+  --sl-color-accent: var(--accent);
+  --sl-color-accent-high: #a8d4fe;
+  --sl-color-text: var(--ink);
+  --sl-color-text-accent: var(--accent);
+  --sl-color-bg: var(--ground);
+  --sl-color-bg-nav: var(--sidebar);
+  --sl-color-bg-sidebar: var(--sidebar);
+  --sl-color-bg-inline-code: var(--panel);
+  --sl-color-hairline: var(--line);
+  --sl-color-hairline-light: var(--line);
+  --sl-color-hairline-shade: var(--sidebar);
+}
+
+:root {
+  /* Type: IBM Plex, self-hosted through @fontsource (see astro.config.mjs customCss). */
+  --sl-font: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
+  --sl-font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', 'Courier New',
+    monospace;
+  --font-mono: var(--__sl-font-mono);
+
+  /* Geometry */
+  --radius-card: 4px;
+  --radius-pill: 999px;
+  --text-badge: 0.75rem;
+  --text-group: var(--sl-text-sm);
+}
+
+/* Keyboard focus is always visible: VS Code's 1px focus border. */
+:where(a, button, summary, input, select, [tabindex]):focus-visible {
+  outline: 1px solid var(--focus);
+  outline-offset: 1px;
+  border-radius: 2px;
+}
+
+/* No motion for readers who ask for none. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,9 @@
+kinds:
+  - kind: Planet
+    behaviors: [PLANET]
+    description:
+      en: "A planet on the galactic map."
+    notes:
+      - kind: Remark
+        text:
+          en: "Every shipped planet also carries PRODUCTION and SELECTABLE, but the engine tests PLANET alone."

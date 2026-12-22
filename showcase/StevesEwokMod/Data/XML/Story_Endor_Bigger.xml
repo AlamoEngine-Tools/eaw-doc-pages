@@ -1,0 +1,85 @@
+<?xml version="1.0" ?>
+
+<!--
+	Steve's Ewok Mod: galactic events of Campaign_Endor_Bigger.
+
+	Rebels_Arrive_Endor -> Ewoks_Notice -> Endor_Scoreboard_Zeroed -> Battle_Of_Endor_Again -> won or lost.
+	The battle runs its own plot, Story_Plots_Endor_Bigger_Land.xml, with the script.
+-->
+
+<Story>
+
+	<!-- Any Rebel unit entering Endor orbit. -->
+	<Event Name="Rebels_Arrive_Endor">
+		<Event_Type>STORY_ENTER</Event_Type>
+		<Event_Param1>Endor</Event_Param1>
+		<Event_Param2>FILTER_FRIENDLY_ONLY</Event_Param2>
+	</Event>
+
+	<!-- The Ewoks join the fleet at Endor. -->
+	<Event Name="Ewoks_Notice">
+		<Event_Type>STORY_TRIGGER</Event_Type>
+		<Reward_Type>UNIQUE_UNIT</Reward_Type>
+		<Reward_Param1>Endor_Ewok_Enlargement_Party</Reward_Param1>
+		<Reward_Param2>Endor</Reward_Param2>
+		<Reward_Param3>1</Reward_Param3>
+		<Prereq>Rebels_Arrive_Endor</Prereq>
+	</Event>
+
+	<!--
+		Nobody has won at Endor yet, and the game wants that in writing: INCREMENT_FLAG refuses to
+		count on a flag that SET_FLAG never created.
+	-->
+	<Event Name="Endor_Scoreboard_Zeroed">
+		<Event_Type>STORY_TRIGGER</Event_Type>
+		<Reward_Type>SET_FLAG</Reward_Type>
+		<Reward_Param1>ENDOR_BIGGER_WON</Reward_Param1>
+		<Reward_Param2>0</Reward_Param2>
+		<Prereq>Ewoks_Notice</Prereq>
+	</Event>
+
+	<!--
+		Land battle at Endor on the planet's own map, Rebel attacking. Sandbox units, as every
+		vanilla link: the Rebel player fields the units the map places for the Rebels; the Empire,
+		an AI side that never gets sandbox units, fields its Endor garrison.
+	-->
+	<Event Name="Battle_Of_Endor_Again">
+		<Event_Type>STORY_TRIGGER</Event_Type>
+		<Reward_Type>LINK_TACTICAL</Reward_Type>
+		<Reward_Param1>Endor</Reward_Param1>
+		<Reward_Param2>GROUND</Reward_Param2>
+		<Reward_Param3>Rebel</Reward_Param3>
+		<Reward_Param4>_Land_Planet_Endor_02.ted</Reward_Param4>
+		<Reward_Param5>Empire</Reward_Param5>
+		<Reward_Param6></Reward_Param6>
+		<Reward_Param7>Story_Plots_Endor_Bigger_Land.xml</Reward_Param7>
+		<Reward_Param8>1</Reward_Param8>
+		<Prereq>Endor_Scoreboard_Zeroed</Prereq>
+	</Event>
+
+	<!-- Won: the battle's plot counts ENDOR_BIGGER_WON up to 1 (Story_Endor_Bigger_Land.xml). -->
+	<Event Name="Battle_Of_Endor_Again_Won">
+		<Event_Type>STORY_FLAG</Event_Type>
+		<Event_Param1>ENDOR_BIGGER_WON</Event_Param1>
+		<Event_Param2>1</Event_Param2>
+		<Event_Param3>GREATER_THAN_EQUAL_TO</Event_Param3>
+	</Event>
+
+	<!-- Lost: armed with the link, before the battle starts. -->
+	<Event Name="Battle_Of_Endor_Again_Lost">
+		<Event_Type>STORY_MISSION_LOST</Event_Type>
+		<Event_Param1>Story_Plots_Endor_Bigger_Land.xml</Event_Param1>
+		<Prereq>Battle_Of_Endor_Again</Prereq>
+	</Event>
+
+	<!-- Lost: two more parties at Endor for the next attempt. -->
+	<Event Name="Ewoks_Grow_Further">
+		<Event_Type>STORY_TRIGGER</Event_Type>
+		<Reward_Type>UNIQUE_UNIT</Reward_Type>
+		<Reward_Param1>Endor_Ewok_Enlargement_Party</Reward_Param1>
+		<Reward_Param2>Endor</Reward_Param2>
+		<Reward_Param3>2</Reward_Param3>
+		<Prereq>Battle_Of_Endor_Again_Lost</Prereq>
+	</Event>
+
+</Story>

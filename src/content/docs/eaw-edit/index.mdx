@@ -1,0 +1,78 @@
+---
+title: "Empire at War Edit"
+description: "Empire at War Edit for VS Code: requirements, installation, and the manual's sections, from setup and XML editing to the Lua debugger and the diagnostics."
+---
+
+import { CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
+import Capture from '../../../components/Capture.astro';
+import Published from '../../../components/Published.astro';
+import Ref from '../../../components/Ref.astro';
+import VscodeMinimum from '../../../components/VscodeMinimum.astro';
+
+Empire at War Edit is the Alamo Engine Tools extension for VS Code. It runs a language server for
+the XML and Lua files of Empire at War and Forces of Corruption mods.
+
+The extension is a preview release: some features aren't complete, and behaviour can change between
+versions.
+
+<Capture id="overview/hero" alt="The XML of Ewok_Hunter with the hover card of Max_Speed open, and the Problems panel with two errors, two warnings, and an information message, each with its id" caption="Empire at War Edit in VS Code" />
+
+## Requirements
+
+- VS Code <VscodeMinimum /> or later
+- Windows 11, x64. Windows 10 isn't supported (end of support: October 2025).
+
+The language server and the Lua analyzer ship inside the extension, self-contained, so you don't
+install a .NET runtime. The extension ships for Windows x64 only.
+
+## Installation
+
+<Steps>
+
+1. Install the extension in one of these ways:
+
+   - From the Marketplace,
+     [`AlamoEngineTools.aet-eaw-edit`](https://marketplace.visualstudio.com/items?itemName=AlamoEngineTools.aet-eaw-edit),
+     in the Extensions view or with `code --install-extension AlamoEngineTools.aet-eaw-edit`.
+   - From the [Releases page](https://github.com/AlamoEngine-Tools/pg-starwarsgame-lsp/releases):
+     take `aet-eaw-edit-x.x.x.vsix` and run **Extensions: Install from VSIX**, or
+     `code --install-extension aet-eaw-edit-x.x.x.vsix` in a terminal.
+
+   After you install or update the extension, the What's New page opens once with the release
+   notes. <Ref kind="editorCommand" name="EaWEdit: What's New" /> opens it again.
+
+2. Open the mod folder, either a folder with a `.pgproj` or one laid out like a mod.
+   [Setup](/eaw-edit/setup/#mod-folder) lists what counts.
+
+3. Accept the project file. When the extension offers one, select **Create project file** to write
+   a `.pgproj` from what the folder holds. [Setup](/eaw-edit/setup/#project-file) has the offer and
+   every key.
+
+</Steps>
+
+## Sections
+
+<CardGrid>
+  <LinkCard title="Setup" href="/eaw-edit/setup/" description="The mod folder, the .pgproj project file, several projects in one window, and upgrading from 0.1.x." />
+  <LinkCard title="XML Editing" href="/eaw-edit/xml/" description="Completion, hover, diagnostics, navigation, rename, and formatting, with the XML structure as the game reads it." />
+  <LinkCard title="Lua Editing" href="/eaw-edit/lua/" description="String-argument completion, the engine stubs, the game's state machine, and the bundled Lua analyzer." />
+  <LinkCard title="Lua Debugger" href="/eaw-edit/lua-debugger/" description="Breakpoints, call stack, locals, and the Debug Console, connected to the game's debug build." />
+  <LinkCard title="Suppressions" href="/eaw-edit/suppressions/" description="Diagnostic ids, quick fixes, directives in XML, Lua, and dialog files, and project-wide suppressions." />
+  <LinkCard title="Story Mode" href="/eaw-edit/story/" description="A campaign's events as a graph to read, edit, and simulate, and the campaign diagnostics." />
+  <LinkCard title="Model Preview" href="/eaw-edit/model-preview/" description="Models, animations, the assembled unit with hardpoints and turrets, the gameplay lens, and particles." />
+  <LinkCard title="Encyclopedia Preview" href="/eaw-edit/encyclopedia/" description="The in-game encyclopedia card of a unit, wrapped as the game wraps it." />
+  <LinkCard title="Mod Browser" href="/eaw-edit/mod-browser/" description="Every object, asset, script, text file, and story of the project, with its relations and a preview. Texture viewer and sound player." />
+  <LinkCard title="Localisation Editor" href="/eaw-edit/localisation/" description="Text and credits files as a grid: staged edits, languages, inherited rows, and the credits crawl." />
+  <Published slug="eaw-edit/tutorials"><LinkCard title="Tutorials" href="/eaw-edit/tutorials/" description="One task per feature on Steve's Ewok Mod, the Map Editor's 2006 sample mod, from the project file to the credits crawl." /></Published>
+  <LinkCard title="Downloads" href="/eaw-edit/downloads/" description="The three data sources the extension fetches, when it fetches them, and how to turn each one off." />
+  <LinkCard title="Troubleshooting" href="/eaw-edit/troubleshooting/" description="Symptoms and fixes: no diagnostics, server start, debugger connection, and bug reports." />
+</CardGrid>
+
+## Reference Pages
+
+- [Commands](/eaw-edit/commands/): every command, with its id and where it appears
+- [Settings](/eaw-edit/settings/): every setting, with its type and default
+- [Diagnostics](/eaw-edit/diagnostics/): every rule by group, with its level, meaning, and suppression
+- [What's new](/eaw-edit/whats-new/): the release notes, newest first
+- [XML](/xml/) and [Lua](/lua/): the tag, type, enum, function, and library pages that hover and
+  completion draw from

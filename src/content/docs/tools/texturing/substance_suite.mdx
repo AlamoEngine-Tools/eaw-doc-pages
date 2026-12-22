@@ -1,0 +1,45 @@
+---
+title: "Substance 3D"
+description: "Adobe Substance 3D Painter for texturing the game's models: where to get it, licenses, installation, and the conversion to DDS the game needs."
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Adobe Substance 3D Painter paints textures directly on a 3D model. It's commercial software, by
+subscription or as a perpetual license.
+
+## Installation
+
+### Download
+
+Adobe sells Substance 3D Painter in two ways:
+
+- **Subscription**: through Adobe, installed and updated with the Creative Cloud desktop app. A
+  30-day trial is available there.
+- **Perpetual license on Steam**: one app, with the updates of the year you buy it. Features that
+  need the Creative Cloud desktop app, such as **Send to**, aren't available.
+
+### Install Steps
+
+<Steps>
+
+1. Install Substance 3D Painter from the Creative Cloud desktop app, or from your Steam library.
+
+2. Start it and sign in or activate the license, as
+   [Activation and licenses](https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/getting-started/activation-and-licenses)
+   describes for both licenses.
+
+</Steps>
+
+### Verification
+
+Select **File** > **New**, choose a mesh, and select **OK**. The mesh opens in the viewport, ready
+to paint.
+
+## Textures for the Game
+
+The game's textures are DDS files, and Painter doesn't export DDS. Its [export settings](https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/export/export-window/export-settings)
+offer formats such as PNG, TGA, and PSD. Export to one of them, then convert the result to DDS
+with a separate tool before the game uses it.
+
+For the model itself, see [Blender](/tools/modelling/blender/).

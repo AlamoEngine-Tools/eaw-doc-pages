@@ -1,0 +1,8 @@
+metafiles:
+  - path: data/xml/factionfiles.xml
+    metaFileType: fileRegistry
+    duplicateNames: firstByName
+    types:
+      - Faction
+    description:
+      en: "All files registered in FactionFiles.xml can be assumed to be of type Faction."

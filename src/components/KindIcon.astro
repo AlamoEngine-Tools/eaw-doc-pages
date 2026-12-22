@@ -1,0 +1,94 @@
+---
+/**
+ * The glyph for a reference kind or a severity: VS Code's symbol or severity Codicon, in VS Code's
+ * symbol colour for the kind. The localised word is the accessible name and the tooltip;
+ * `decorative` hides it when the word is already visible beside it.
+ */
+import type { CodiconName } from '../lib/codicons';
+import { t } from '../lib/i18n';
+import type { RefKind } from '../model/refs';
+import Codicon from './Codicon.astro';
+
+export type Severity = 'error' | 'warning' | 'note';
+export type IconKind = RefKind | Severity;
+
+interface Props {
+  kind: IconKind;
+  decorative?: boolean;
+}
+
+const ICONS: Record<IconKind, CodiconName> = {
+  xmlType: 'symbol-class',
+  xmlTag: 'symbol-property',
+  xmlEnum: 'symbol-enum',
+  xmlKind: 'symbol-namespace',
+  xmlReference: 'symbol-key',
+  xmlFile: 'file-code',
+  storyEvent: 'rocket',
+  storyReward: 'star-full',
+  luaFunction: 'symbol-method',
+  luaClass: 'symbol-class',
+  luaAlias: 'symbol-interface',
+  luaGlobal: 'symbol-variable',
+  luaEntryPoint: 'symbol-event',
+  luaLibrary: 'library',
+  diagnostic: 'issues',
+  editorCommand: 'terminal',
+  editorSetting: 'settings-gear',
+  error: 'error',
+  warning: 'warning',
+  note: 'info',
+};
+
+const { kind, decorative = false } = Astro.props;
+const severity = kind === 'error' || kind === 'warning' || kind === 'note';
+const label = t(severity ? `site.severity.${kind}` : `site.kind.${kind}`, undefined, Astro.locals);
+---
+<span class="kind-icon" data-icon-kind={kind} title={decorative ? undefined : label}
+  ><Codicon name={ICONS[kind]} label={decorative ? undefined : label} /></span
+>
+
+<style>
+  .kind-icon {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    line-height: 1;
+  }
+  .kind-icon :global(svg) {
+    width: 1em;
+    height: 1em;
+  }
+  [data-icon-kind='xmlType'],
+  [data-icon-kind='xmlKind'],
+  [data-icon-kind='luaClass'] {
+    color: var(--kind-type);
+  }
+  [data-icon-kind='xmlEnum'] {
+    color: var(--kind-enum);
+  }
+  [data-icon-kind='xmlTag'],
+  [data-icon-kind='luaGlobal'] {
+    color: var(--kind-tag);
+  }
+  [data-icon-kind='storyEvent'],
+  [data-icon-kind='storyReward'],
+  [data-icon-kind='xmlReference'] {
+    color: var(--kind-story);
+  }
+  [data-icon-kind='luaFunction'],
+  [data-icon-kind='luaAlias'],
+  [data-icon-kind='luaEntryPoint'],
+  [data-icon-kind='luaLibrary'] {
+    color: var(--kind-lua);
+  }
+  [data-icon-kind='error'] {
+    color: var(--kind-error);
+  }
+  [data-icon-kind='warning'] {
+    color: var(--kind-warning);
+  }
+  [data-icon-kind='note'] {
+    color: var(--kind-note);
+  }
+</style>

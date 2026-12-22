@@ -1,0 +1,10 @@
+name: AbilityFlagType
+description:
+  en: "C++ enum identifying a named boolean modifier flag."
+values:
+  - name: CAN_BE_SQUASHED
+    description:
+      en: "When true, the target can be squashed by vehicles."
+  - name: WEAPONS_ENABLED_FLAG
+    description:
+      en: "Controls whether weapons are enabled."

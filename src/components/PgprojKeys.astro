@@ -1,0 +1,50 @@
+---
+/**
+ * The key table of the `.pgproj` file, from the JSON schema the pinned extension validates it with:
+ * Key (dotted path, `[]` for array items; flagged when its parent requires it), Type (the `enum`
+ * or `const` values when the schema lists them), Default (JSON, empty when none) and Description
+ * (as the schema writes it). Each row's anchor is `pgproj-<key>` with dots as hyphens. `$schema`
+ * is left out: the Setup page advises against the line. Without `keys`, the pinned release's keys;
+ * nothing when the manifest names no schema.
+ */
+import { defaultText } from '../lib/editor-pages';
+import { pageLang, t } from '../lib/i18n';
+import { escapeHtml, inlineHtml } from '../lib/inline';
+import type { IndexRow } from '../lib/index-table';
+import type { PgprojKey } from '../loaders/extension';
+import { getSiteModel } from '../model/build-context';
+import IndexTable from './IndexTable.astro';
+
+interface Props {
+  keys?: PgprojKey[];
+  lang?: string;
+}
+
+const keys = (Astro.props.keys ?? (await getSiteModel()).extension?.pgproj?.keys ?? []).filter((k) => !k.key.startsWith('$'));
+const lang = Astro.props.lang ?? pageLang(Astro.currentLocale);
+const locals = Astro.locals;
+const list = t('site.sep.list', undefined, locals);
+const required = t('site.pgproj.required', undefined, locals);
+const columns = [
+  { key: 'type', label: t('site.table.type', undefined, locals) },
+  { key: 'default', label: t('site.table.default', undefined, locals) },
+  { key: 'description', label: t('site.table.description', undefined, locals) },
+];
+/** The anchor of a key: `localisation.credits.detection` is `pgproj-localisation-credits-detection`. */
+const anchor = (key: string) => `pgproj-${key.replace(/\[\]/g, '').replace(/[^0-9A-Za-z_]+/g, '-').toLowerCase()}`;
+const rows: IndexRow[] = keys.map((k) => ({
+  name: k.key,
+  id: anchor(k.key),
+  mono: true,
+  ...(k.required ? { flag: required } : {}),
+  ...(k.description ? { text: k.description } : {}),
+  cells: {
+    type: k.values
+      ? { html: k.values.map((v) => `<code>${escapeHtml(v)}</code>`).join(escapeHtml(list)) }
+      : { text: k.type, mono: true },
+    default: { text: defaultText(k.default), mono: true },
+    description: { html: k.description ? inlineHtml(k.description) : '' },
+  },
+}));
+---
+<IndexTable rows={rows} columns={columns} nameLabel={t('site.table.key', undefined, locals)} filter={false} lang={lang} />

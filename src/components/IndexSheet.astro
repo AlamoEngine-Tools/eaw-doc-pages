@@ -1,0 +1,28 @@
+---
+/**
+ * The datasheet of a generated index page: the sorted, filterable index table (which counts its
+ * rows), then the source note; no rail. `IndexPage` wraps it in the Starlight page; it is separate
+ * so container tests can render it.
+ */
+import type { IndexRow } from '../lib/index-table';
+import { schemaTreeUrl } from '../lib/xml-pages';
+import type { RefIndex } from '../model/refs';
+import Datasheet from './Datasheet.astro';
+import IndexTable from './IndexTable.astro';
+import SourceNote from './SourceNote.astro';
+
+interface Props {
+  title: string;
+  rows: IndexRow[];
+  /** The count column's header; no count column without it. */
+  countLabel?: string;
+  schemaTag: string;
+  index?: RefIndex;
+}
+
+const { title, rows, countLabel, schemaTag, index } = Astro.props;
+---
+<Datasheet rail={[]} title={title} identifier={false} index={index}>
+  <IndexTable rows={rows} countLabel={countLabel} index={index} />
+  <SourceNote kind="schema" version={schemaTag} href={schemaTreeUrl(schemaTag)} />
+</Datasheet>

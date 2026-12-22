@@ -1,0 +1,31 @@
+---
+title: "Encyclopedia Preview"
+description: "Empire at War Edit encyclopedia preview: the in-game tooltip card of a game object with its icon, name, class line, and text, by faction and screen size."
+---
+
+import Ref from '../../../components/Ref.astro';
+import HoverPreview from '../../../components/HoverPreview.astro';
+
+The encyclopedia preview draws the in-game tooltip card of a game object, read-only.
+
+## Reference
+
+- **Preview Encyclopedia Popup** (<Ref kind="editorCommand" name="EaWEdit: Preview Encyclopedia Popup" />
+  and the GameObject code lens): the in-game tooltip card
+  - Icon, name, class line
+  - <Ref kind="xmlTag" name="Encyclopedia_Text" code /> wrapped as the game wraps it
+  - Ship names from the game's tables
+  - Faction switch
+  - Zoom by slider or wheel
+  - Target screen: the game sizes the glyphs from its display. 1920x1080 unless you pick another,
+    kept per user
+- **Language**: <Ref kind="editorSetting" name="aet-eaw-edit.lsp.localisation.language" code />
+  (the game's language, not the extension's)
+- **Icons**: from the mega texture
+  - Game icons baked into the baseline
+  - A project's own `mt_commandbar` (`.pgproj` [`icons`](/eaw-edit/setup/#project-file)) replaces
+    them wholesale
+  - Missing everywhere: error
+  - In sources but not in the mega texture: warning to rebuild
+
+<HoverPreview />

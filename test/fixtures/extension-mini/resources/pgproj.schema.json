@@ -1,0 +1,68 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PG StarWarsGame Mod Project",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "_type": {
+      "description": "What this document is.",
+      "type": "string",
+      "const": "aetswg.ModProject"
+    },
+    "game": {
+      "description": "The game this mod is built for.",
+      "type": "string",
+      "enum": ["eaw", "foc"]
+    },
+    "directories": {
+      "type": "object",
+      "properties": {
+        "xml": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "localisation": {
+      "description": "The project's single localisation source.",
+      "type": "object",
+      "required": ["type", "directory"],
+      "properties": {
+        "type": {
+          "description": "Storage format: CSV, DAT, XML or NLS.",
+          "type": "string",
+          "pattern": "^(csv|dat)$"
+        },
+        "directory": {
+          "type": "string"
+        },
+        "credits": {
+          "type": "object",
+          "properties": {
+            "detection": {
+              "description": "convention: files whose name begins with 'credits' (the default).",
+              "markdownDescription": "`convention`: files whose name begins with `credits` (the default).",
+              "type": "string",
+              "enum": ["convention", "explicit", "none"],
+              "default": "convention"
+            }
+          }
+        }
+      }
+    },
+    "projectReferences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path"],
+        "properties": {
+          "path": { "type": "string" }
+        }
+      }
+    },
+    "untyped": {},
+    "notAnObject": 3
+  }
+}

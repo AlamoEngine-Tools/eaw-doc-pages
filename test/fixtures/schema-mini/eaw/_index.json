@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "3.0.0",
+  "types": [
+    "types.yaml"
+  ],
+  "kinds": [
+    "kinds.yaml"
+  ],
+  "tags": [
+    "tags/Faction.yaml",
+    "tags/GameObjectType.yaml",
+    "tags/StoryPlotManifest.yaml"
+  ],
+  "enums": [
+    "enums/AbilityFlagType.yaml",
+    "enums/AbilityType.yaml"
+  ],
+  "meta": [
+    "meta/metafiles.yaml"
+  ],
+  "references": [
+    "references.yaml"
+  ],
+  "baselineHash": "4860733570c2abba363278200fa922a542cbd142bff46bb0ffa1638c9449ab98"
+}

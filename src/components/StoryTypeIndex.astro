@@ -1,0 +1,90 @@
+---
+/**
+ * The list page of one category, `/story/events/` or `/story/rewards/`: a filterable table
+ * whose rows link each type's own page, with the display name, the family, and a short description.
+ */
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { pageLang, t } from '../lib/i18n';
+import { firstSentence, type IndexRow } from '../lib/index-table';
+import { inlineHtml, textLines } from '../lib/inline';
+import { toAscii, truncate } from '../lib/page-meta';
+import { formatCount } from '../lib/rail';
+import { STORY_ENUMS, STORY_REF_KIND, storyFamily, storyLabel, type StoryCategory } from '../lib/story-types';
+import { resolveText } from '../lib/text';
+import { getSiteModel } from '../model/build-context';
+import { schemaSourceUrl } from '../model/site-model';
+import Codicon from './Codicon.astro';
+import Datasheet from './Datasheet.astro';
+import IndexTable from './IndexTable.astro';
+import Prose from './Prose.astro';
+import SourceNote from './SourceNote.astro';
+
+interface Props {
+  category: StoryCategory;
+}
+
+const { category } = Astro.props;
+const model = await getSiteModel();
+const locals = Astro.locals;
+const lang = pageLang(Astro.currentLocale);
+const entry = model.xml.enums.find((e) => e.name === STORY_ENUMS[category]);
+if (!entry) throw new Error(`${STORY_ENUMS[category]} is missing from the schema`);
+const values = entry.values ?? [];
+const file = `enums/${STORY_ENUMS[category]}.yaml`;
+/** The hand-written guide page about the category. */
+const GUIDE: Record<StoryCategory, string> = { event: '/story/events-and-prerequisites/', reward: '/story/reward-behaviour/' };
+
+const columns = [
+  { key: 'label', label: t('site.story.label', undefined, locals) },
+  { key: 'family', label: t('site.story.family', undefined, locals) },
+  { key: 'description', label: t('site.table.description', undefined, locals) },
+];
+const rows: IndexRow[] = values.map((v) => {
+  const label = storyLabel(v, lang) ?? '';
+  const family = storyFamily(category, v.name)?.label ?? '';
+  const text = resolveText(v.description, lang) ?? '';
+  return {
+    name: v.name,
+    kind: STORY_REF_KIND[category],
+    text: [label, family, text].join(' '),
+    cells: { label: { text: label }, family: { text: family }, description: { html: inlineHtml(firstSentence(text) ?? '') } },
+  };
+});
+
+const title = t(`site.story.title.${category}`, undefined, locals);
+const lead = resolveText(entry.description, lang);
+const description = truncate(toAscii(t(`site.story.describe.${category}`, { count: formatCount(values.length, lang) }, locals)));
+---
+<StarlightPage frontmatter={{ title, description, tableOfContents: false }}>
+  <Datasheet rail={[]} title={title} identifier={false}>
+    {lead && <div class="lead"><Prose lines={textLines(lead)} /></div>}
+    <p class="story-background">
+      <Codicon name="book" /><a href={GUIDE[category]}>{t(`site.story.guide.${category}`, undefined, locals)}</a>
+    </p>
+    <IndexTable rows={rows} columns={columns} tableClass="story-table" lang={lang} />
+    <SourceNote kind="schema" version={model.schemaTag} href={schemaSourceUrl(model.schemaTag, file)} file={file} />
+  </Datasheet>
+</StarlightPage>
+
+<style>
+  .story-background {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+    font-size: var(--sl-text-sm);
+  }
+  .story-background :global(svg) {
+    flex: none;
+    color: var(--muted);
+  }
+  /* The display name and the family wrap between words; the description takes the rest. */
+  :global(.index-table .story-table td:nth-child(2)),
+  :global(.index-table .story-table td:nth-child(3)) {
+    width: 10rem;
+  }
+  :global(.index-table .story-table td:nth-child(4)) {
+    width: auto;
+    min-width: 16rem;
+  }
+</style>

@@ -1,0 +1,54 @@
+---
+title: "Mod Browser Tutorial"
+description: "Tutorial: find every object that uses an armour type in the Empire at War Edit Mod Browser, and follow one object to its definition."
+draft: true
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Capture from '../../../../components/Capture.astro';
+
+Find every object of the Ewok mod and the game that uses one armour type, then find Steve's
+`Ewok_Hunter` in the list and open the XML that defines it. The Mod Browser lists everything the
+mod and the game define, without opening a single file.
+
+## Preparation
+
+Unzip [`StevesEwokMod-finished.zip`](/downloads/StevesEwokMod-finished.zip) and open the
+`StevesEwokMod` folder in VS Code with **File** > **Open Folder**.
+
+## Armour Type
+
+<Steps>
+
+1. In the bar on the far left, select the Empire at War Edit icon. The Mod Browser view opens.
+   Select **Schema**. The Mod Browser opens in a tab.
+
+2. The tree on the left of the tab lists what the game's XML can hold. Unfold **Enums**, then
+   `ArmorType`, then **Values**, and select `Armor_Infantry`. Its page lists the objects of the mod
+   and the game that use this armour type.
+
+   <Capture id="mod-browser/schema" alt="The page of the ArmorType enum in the Mod Browser: its documentation, its values with Armor_Infantry among them, and the tags that use it" caption="An enum's page" />
+
+</Steps>
+
+## Steve's Ewok
+
+<Steps>
+
+1. In the Mod Browser view, select **Game Data**. The tab shows the game objects as a table.
+
+2. Select the magnifier in the lower right corner of the table and type `Ewok`. The table lists
+   each object once, in the version the game uses. The **Origin** column shows where that version
+   comes from: **Game**, or the mod's name.
+
+   <Capture id="mod-browser/list" alt="The game objects list filtered to Ewok, with the origin column showing the mod for Ewok_Hunter and Game for the others" caption="A filtered list" />
+
+3. Double-click `Ewok_Hunter`. Its origin is the mod, and it overrides the game's own
+   `Ewok_Hunter`. The page shows the object's details, its problems, its encyclopedia box, and the
+   objects that refer to it.
+
+   <Capture id="mod-browser/entry" alt="The entry of Ewok_Hunter: header with the mod as origin and the game's definition it overrides, problems, encyclopedia card, and references" caption="An entry's tiles" />
+
+4. Press `F12`. `GroundIndigenous_Ewoks.xml` opens at Steve's definition.
+
+</Steps>

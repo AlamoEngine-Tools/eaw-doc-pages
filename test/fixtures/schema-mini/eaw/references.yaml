@@ -1,0 +1,7 @@
+referenceTypes:
+  - name: StoryFlag
+    description:
+      en: "A story flag: a named value a story keeps."
+  - name: StoryBranch
+    description:
+      en: "A story branch: the Branch name a story's Event blocks share."

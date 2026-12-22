@@ -1,0 +1,87 @@
+---
+title: "Troubleshooting"
+description: "Empire at War Edit troubleshooting: no diagnostics, server start failures, version mismatch, unindexed files, debugger connection, and bug reports."
+---
+
+import Capture from '../../../components/Capture.astro';
+import Ref from '../../../components/Ref.astro';
+
+Symptoms and fixes for the language server, the project file, and the Lua debugger.
+
+## Reference
+
+### Language Server
+
+**No diagnostics**: check that the workspace has a `.pgproj` or a mod's `Data` folder
+([Setup](/eaw-edit/setup/#mod-folder)). Check that
+<Ref kind="editorSetting" name="aet-eaw-edit.lsp.executable" code /> is empty (the
+bundled server) or points to a `PG.StarWarsGame.LSP.Server.exe`. Then run
+<Ref kind="editorCommand" name="EaWEdit: Restart LSP Server" />. If no server came up at all,
+<Ref kind="editorCommand" name="EaWEdit: Force LSP Startup" /> stops every server in the window, checks
+that the executable exists, and starts one per project.
+
+**Outdated diagnostics**: <Ref kind="editorCommand" name="EaWEdit: Re-validate Workspace" /> checks
+every indexed XML file and every open file of the other languages again, in every project of the window.
+
+**Models or textures of the game missing in the previews**: set
+<Ref kind="editorSetting" name="aet-eaw-edit.lsp.source.baseGameDirectory" code /> and
+<Ref kind="editorSetting" name="aet-eaw-edit.lsp.source.expansionDirectory" code /> to the folder that
+holds the game's `Data`, not to `Data` itself. A notification names a folder that doesn't fit.
+
+**`LSP server failed to start`**: Windows might have blocked the downloaded executable. Open
+Properties for `PG.StarWarsGame.LSP.Server.exe`, select **Unblock**, and restart the server.
+Otherwise, select **Show Output** in the notification.
+
+**Version mismatch**: the extension reports it only for a server set in
+<Ref kind="editorSetting" name="aet-eaw-edit.lsp.executable" code />. The bundled
+server always matches. Clear the setting to use it.
+
+**Features in some files only**: the server indexes only the directories listed in the `.pgproj`.
+The paths belong in `directories.xml` or `directories.scripts`
+([Project file](/eaw-edit/setup/#project-file)).
+
+**`'directories.text'/'directories.textResourceType' were removed`**: a `.pgproj` from before
+0.2.0. See [Upgrading from 0.1.x](/eaw-edit/setup/#upgrading-from-01x).
+
+**Raw server output**: set
+<Ref kind="editorSetting" name="aet-eaw-edit.lsp.debug.trace.server" code /> to
+`messages` and open the **EaWEdit LSP Trace** output channel. With several projects open, each
+project has its own, with the project name in brackets.
+
+**No diagnostics at all, for any file**: set
+<Ref kind="editorSetting" name="aet-eaw-edit.lsp.debug.logLevel" code /> to `Debug`
+and restart the server. Then read the **Alamo Engine Tools - Empire at War Edit** output channel: it
+says whether the server registered for XML documents, and whether each opened document reached it.
+At the default level neither line appears. With several projects open, each project has its own
+channel, with the project name in brackets.
+
+**Log file**: set
+<Ref kind="editorSetting" name="aet-eaw-edit.lsp.debug.fileLogLevel" strict={false} code /> to a
+level such as `Debug` and restart the server. It then writes `aetswg-<project>-<date>.log` to the workspace's folder under
+`~/.aetswg/logs/`, which <Ref kind="editorCommand" name="EaWEdit: Copy Bug Report Info" /> names.
+The server deletes log files after 14 days, and the folder of a workspace after 30 days without a new
+line. You can delete the `aetswg-*.log` files that versions before 0.6.0 left in the project.
+
+**Development settings**: the settings page hides the log and trace settings. Search it for `@tag:advanced` to show them, or write them in `settings.json`.
+
+### Debugger
+
+**`The game did not answer on 127.0.0.1:1234 within 60 s`**: you need a debug build with
+`luadebug` run in its console. Retail builds never answer. A second game instance listens on 1235,
+so set `port`. For a remote machine, allow UDP to that port. For the attributes, see
+[Lua debugger](/eaw-edit/lua-debugger/#configuration).
+
+**Breakpoint: `The file is under none of the configured script roots`**: the file is outside
+every project layer's script directories. Move it, or add its root to `sourceRoots`.
+
+**Launch refused: layer not runnable**: each layer needs its declared directories under `Data/`
+and no space in its path. Otherwise, pass the folders with `modPaths`. See
+[Launch and the mod chain](/eaw-edit/lua-debugger/#launch-and-the-mod-chain).
+
+### Bug Reports
+
+<Ref kind="editorCommand" name="EaWEdit: Copy Bug Report Info" /> copies the client and server
+status for a public issue, without paths. Report issues at
+[AlamoEngine-Tools/pg-starwarsgame-lsp/issues](https://github.com/AlamoEngine-Tools/pg-starwarsgame-lsp/issues).
+
+<Capture id="troubleshooting/output" alt="The language server's output channel, and the client and server status that Copy Bug Report Info puts on the clipboard" caption="Server output and bug report info" />

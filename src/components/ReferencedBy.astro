@@ -1,0 +1,89 @@
+---
+/**
+ * Who points at an entity: tags grouped by their owning type (`Referenced by`) and Lua functions
+ * whose parameters carry an `@aetref` to it (`Lua references`), and story events and rewards with
+ * a parameter that names it. Each section only when non-empty.
+ */
+import { t } from '../lib/i18n';
+import { STORY_CATEGORIES, STORY_REF_KIND, type StoryCategory } from '../lib/story-types';
+import { groupByOwner } from '../lib/xml-pages';
+import type { TagRef } from '../loaders/xml';
+import type { RefIndex } from '../model/refs';
+import RefList from './RefList.astro';
+import Ref from './Ref.astro';
+import SectionHeading from './SectionHeading.astro';
+
+interface Props {
+  tags: TagRef[];
+  lua: string[];
+  story?: Record<StoryCategory, string[]>;
+  /** Overrides the build-wide index; for tests. */
+  index?: RefIndex;
+}
+
+const { tags, lua, story, index } = Astro.props;
+const locals = Astro.locals;
+const owners = groupByOwner(tags);
+const storyGroups = STORY_CATEGORIES.filter((c) => (story?.[c].length ?? 0) > 0);
+---
+{
+  owners.length > 0 && (
+    <section class="referenced-by">
+      <SectionHeading level={2} icon="references" label={t('site.heading.referencedBy', undefined, locals)} id="referenced-by" />
+      <dl>
+        {owners.map((o) => (
+          <div class="referenced-by__owner">
+            <dt>
+              <Ref kind="xmlType" name={o.typeName} strict={false} code index={index} />
+            </dt>
+            <dd>
+              <RefList kind="xmlTag" names={o.tags} index={index} />
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  )
+}
+{
+  story && storyGroups.length > 0 && (
+    <section class="story-references">
+      <SectionHeading level={2} icon="rocket" label={t('site.heading.storyReferences', undefined, locals)} id="story-references" />
+      {storyGroups.map((c) => <RefList kind={STORY_REF_KIND[c]} names={story[c]} index={index} />)}
+    </section>
+  )
+}
+{
+  lua.length > 0 && (
+    <section class="lua-references">
+      <SectionHeading level={2} icon="symbol-method" label={t('site.heading.luaReferences', undefined, locals)} id="lua-references" />
+      <RefList kind="luaFunction" names={lua} index={index} />
+    </section>
+  )
+}
+
+<style>
+  dl {
+    margin: 0;
+  }
+  .referenced-by__owner {
+    display: grid;
+    grid-template-columns: minmax(10rem, max-content) minmax(0, 1fr);
+    gap: 0.5rem 1rem;
+    align-items: baseline;
+    padding-block: 0.5rem;
+    border-bottom: 1px dotted var(--line);
+  }
+  dt,
+  dd {
+    margin: 0;
+  }
+  dd :global(.ref-list) {
+    margin: 0;
+  }
+  @media (max-width: 40rem) {
+    .referenced-by__owner {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

@@ -1,0 +1,53 @@
+---
+/**
+ * A wrapping list of names of one kind, each linked (lenient: an unknown name is plain text).
+ * Diagnostics carry their severity icon.
+ */
+import type { DiagnosticLevel } from '../loaders/sarif';
+import type { RefIndex, RefKind, RefSource } from '../model/refs';
+import Ref from './Ref.astro';
+
+interface Props {
+  kind: RefKind;
+  names: string[];
+  source?: RefSource;
+  /** Level per diagnostic name, for the severity icon. */
+  levels?: Record<string, DiagnosticLevel | undefined>;
+  /** Overrides the build-wide index; for tests. */
+  index?: RefIndex;
+}
+
+const { kind, names, source, levels = {}, index } = Astro.props;
+---
+{
+  names.length > 0 && (
+    <ul class="ref-list">
+      {names.map((name) => (
+        <li>
+          <Ref kind={kind} name={name} level={levels[name]} strict={false} code icon={kind === 'diagnostic'} source={source} index={index} />
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+<style>
+  .ref-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 1.1rem;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ref-list li {
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+  }
+  /* A name never breaks inside the word: the link is nowrap (Ref); one wider than the column
+     scrolls inside its item instead of widening the page. */
+  .ref-list li {
+    overflow-x: auto;
+  }
+</style>

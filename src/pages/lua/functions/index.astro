@@ -1,0 +1,6 @@
+---
+import IndexPage from '../../../components/IndexPage.astro';
+import { luaIndexRows } from '../../../lib/lua-pages';
+import { getSiteModel } from '../../../model/build-context';
+---
+<IndexPage titleKey="site.title.luaFunctions" describeKey="site.describe.luaFunctions" rows={luaIndexRows(await getSiteModel(), 'functions')} />

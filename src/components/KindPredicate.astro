@@ -1,0 +1,71 @@
+---
+/**
+ * A kind's predicate: any of the behaviors, any of the flags true, or listed in any of the
+ * memberOf tags of another object. Each list appears only when the kind has one.
+ */
+import type { KindEntry } from '../loaders/xml-types';
+import { t } from '../lib/i18n';
+import type { RefIndex } from '../model/refs';
+import Ref from './Ref.astro';
+
+interface Props {
+  kind: KindEntry;
+  /** Overrides the build-wide index; for tests. */
+  index?: RefIndex;
+}
+
+const { kind, index } = Astro.props;
+const locals = Astro.locals;
+const lists = [
+  { label: t('site.predicate.behaviors', undefined, locals), items: kind.behaviors ?? [], tags: false },
+  { label: t('site.predicate.flags', undefined, locals), items: kind.flags ?? [], tags: false },
+  { label: t('site.predicate.memberOf', undefined, locals), items: kind.memberOf ?? [], tags: true },
+].filter((l) => l.items.length > 0);
+---
+{
+  lists.length > 0 && (
+    <dl class="kind-predicate">
+      {lists.map((l) => (
+        <div class="kind-predicate__list">
+          <dt>{l.label}</dt>
+          <dd>
+            <ul>
+              {l.items.map((item) => (
+                <li>{l.tags ? <Ref kind="xmlTag" name={item} strict={false} code index={index} /> : <code>{item}</code>}</li>
+              ))}
+            </ul>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
+
+<style>
+  .kind-predicate__list + .kind-predicate__list {
+    margin-top: 0.75rem;
+  }
+  dt {
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--text-group);
+    font-weight: 600;
+  }
+  dd {
+    margin: 0.25rem 0 0;
+  }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 1.1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    margin: 0;
+  }
+  code {
+    font-family: var(--font-mono);
+  }
+</style>

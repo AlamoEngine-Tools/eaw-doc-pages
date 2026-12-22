@@ -1,0 +1,7 @@
+- `<!-- aetswg:suppress <id> -->`: XML, next element
+- `-- aetswg:suppress <id>`: Lua, next statement
+- `# aetswg:suppress <id>`: Story dialog, next command
+- `aetswg:suppress-object`: Enclosing object element, function or `[CHAPTER n]` section
+- `aetswg:suppress-file`: Whole file
+- Several ids: Comma-separated; note after `reason::`
+- Project-wide: `.aetswg/suppressions.json`

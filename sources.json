@@ -1,0 +1,16 @@
+{
+  "schema": {
+    "repository": "AlamoEngine-Tools/eaw-schema",
+    "tag": "fe81fc6a3fe0f3e182b1afb6cb4697017e81b26c"
+  },
+  "diagnostics": {
+    "file": "data/diagnostics.sarif.json",
+    "repository": "AlamoEngine-Tools/pg-starwarsgame-lsp",
+    "generatedFrom": "88d7d1a"
+  },
+  "extension": {
+    "repository": "AlamoEngine-Tools/pg-starwarsgame-lsp",
+    "tag": "88d7d1a62da6cbfcb21fa823c81922ae74434dab",
+    "path": "PG.StarWarsGame.LSP.Client.VSCode/aet-eaw-edit"
+  }
+}

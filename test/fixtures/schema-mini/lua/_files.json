@@ -1,0 +1,5 @@
+{
+  "files": ["api.d.lua", "pgbase.d.lua"],
+  "libraries": { "PGBase": "pgbase.d.lua" },
+  "entryPoints": "entrypoints.json"
+}

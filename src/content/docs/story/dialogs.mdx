@@ -1,0 +1,115 @@
+---
+title: "Story Dialogs"
+description: "Empire at War story dialogs: the dialog and chapter tags of an event, the story log, planet variables in text, and the dialog file format, with an example."
+---
+
+import Ref from '../../../components/Ref.astro';
+
+A story dialog is the briefing window that opens when an event triggers: a title, text, an image,
+sound, and movies. The event also runs its reward, if it has one. The dialog itself is a separate
+text file, not XML, divided into chapters.
+
+## Dialog Tags of an Event
+
+| Tag | Value |
+| --- | --- |
+| <Ref kind="xmlTag" name="Story_Dialog" /> | The dialog file name, without extension |
+| <Ref kind="xmlTag" name="Story_Chapter" /> | The chapter of the file to show, counted from 0 |
+| <Ref kind="xmlTag" name="Story_Tag" /> | A unique name for the entry in the story log |
+| <Ref kind="xmlTag" name="Story_Var" /> | A variable whose value goes into the dialog text |
+| <Ref kind="xmlTag" name="Story_Dialog_Popup" /> | `true` (default) for a window in the middle of the screen |
+
+```xml
+<Story_Dialog>SampleStory</Story_Dialog>
+<Story_Chapter>0</Story_Chapter>
+```
+
+This opens `SampleStory` at chapter 0.
+
+## File Location
+
+Both games keep their story dialog files in `Data/Scripts/Story/`, beside the story Lua scripts:
+85 files in Empire at War and 92 in Forces of Corruption, each named `Dialog_*.txt`. Put the
+dialog files of your mod in its own `Data/Scripts/Story/`. `Story_Dialog` gives the file name
+without the `.txt`; the shipped events write `Dialog_E_FocusDemo` for the file
+`Dialog_e_focusdemo.txt`.
+
+## The Story Log
+
+`Story_Tag` names the dialog's entry in the player's story log, where the player can read it
+again. Rewards that change the entry name it by this tag.
+
+- With `Story_Dialog_Popup` set to `false`, the dialog doesn't open by itself. The player gets a
+  notice on the radar screen and reads the briefing in the story log.
+- [`STORY_GOAL_COMPLETED`](/story/rewards/STORY_GOAL_COMPLETED/) marks the entry of
+  a tag as completed: it stays readable, greyed out.
+- [`REMOVE_STORY_GOAL`](/story/rewards/REMOVE_STORY_GOAL/) removes the entry.
+
+## Planets in the Dialog Text
+
+[`PICK_PLANET`](/story/rewards/PICK_PLANET/) stores a planet name under a variable
+name. A dialog shows it through `Story_Var`; tutorial text, such as
+[`SCREEN_TEXT`](/story/rewards/SCREEN_TEXT/), inserts it where the text line has
+`%s`.
+
+`PICK_PLANET` doesn't pick at random: it takes the first planet, in the game's object order, that
+fulfils its filter.
+
+## The Dialog File
+
+A dialog file is a list of chapters. Each chapter starts with a `[CHAPTER n]` heading and holds
+commands, which the dialog plays in order. The commands are the
+<Ref kind="xmlEnum" name="StoryDialogCommand" code /> values; they match in any letter case.
+
+The game reads the file as a stream of words, and a line break only separates two of them. One
+command per line keeps the file readable, but a command takes the words after it as its arguments
+wherever they stand, so a missing argument swallows the next command. A word that starts with `#`
+where a command is expected starts a comment to the end of the line.
+
+:::caution
+A word that is no command makes the game drop the whole file, not only the line.
+:::
+
+- `TEXTCOLOR` sets the colour of every `TEXT` and `NEWLINE` line after it, in red, green, blue, and
+  alpha values from 0 to 255. Always write all four: the game takes the next word as the alpha
+  value.
+- `TEXT` and `TITLE` take localisation keys.
+- `WAIT` counts in milliseconds: `WAIT 1000` is one second.
+- `DIALOG` stops any speech that plays or is queued and starts its own. The commands after it don't
+  wait for the speech to end, and no command does: `WAIT SPEECH`, as the shipped files write it, and
+  `WAIT_SPEECH` continue at once. Put a `WAIT` with the length of the speech after the `DIALOG`.
+- `PAUSE 1` pauses the game while the player reads; remember the `PAUSE 0` that ends it.
+
+### Sample Chapter
+
+```text
+[CHAPTER 0]
+
+# Window title and mission name
+TITLE TEXT_STORY_TRANSMISSION_17
+TEXTCOLOR 255 255 255 255
+TEXT TEXT_STORY_ENDOR_BIGGER_00
+IMAGE Mon_Mothma.tga
+
+# The briefing, spoken
+WAIT 500
+SFX Button_Press
+NEWLINE 1
+TEXTCOLOR 255 255 255 176
+TEXT TEXT_STORY_ENDOR_BIGGER_01
+
+# One second later, the first task, with the game paused
+WAIT 1000
+PAUSE 1
+SFX Button_Press
+NEWLINE 2
+TEXTCOLOR 255 255 255 176
+TEXT TEXT_STORY_ENDOR_BIGGER_02
+
+# Ten seconds later, the game runs again
+WAIT 10000
+PAUSE 0
+```
+
+Empire at War Edit checks dialog files that your `.pgproj` declares and shows the localised text of
+`TEXT` and `TITLE` lines beside them; see [Dialog scripts](/eaw-edit/story/#dialog-scripts).

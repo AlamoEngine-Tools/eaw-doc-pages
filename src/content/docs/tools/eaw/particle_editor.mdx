@@ -1,0 +1,71 @@
+---
+title: "Particle Editor"
+description: "The community editor for the game's particle effects: where to get it, how to install it, how it finds the game's textures and shaders, and the basic controls."
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+The Particle Editor opens, edits, and creates the game's particle effects: engines, explosions,
+and every other effect stored as a particle `.alo` file. It previews the effect with the game's
+own textures and shaders. It's part of the community GlyphX tools, released under the MIT
+license.
+
+## Installation
+
+### Download
+
+The [`GlyphXTools/particle-editor`](https://github.com/GlyphXTools/particle-editor) repository on
+GitHub. The current release, [Particle Editor 1.4](https://github.com/GlyphXTools/particle-editor/releases/tag/v1.4.0),
+is the 2008 version, published on GitHub in October 2026.
+
+### Supported Versions
+
+Windows. The editor renders with DirectX 9, and reads Empire at War and Forces of Corruption.
+
+### Install Steps
+
+<Steps>
+
+1. Download `ParticleEditor.exe` from the release page. The release is the program file alone,
+   with no installer.
+
+2. Put it in a folder of your choice.
+
+3. If it reports a missing `d3dx9_` DLL when it starts, install the
+   [DirectX End-User Runtime](https://www.microsoft.com/en-us/download/details.aspx?id=35) from
+   Microsoft.
+
+</Steps>
+
+### Game Folder
+
+The editor needs a game folder, the one that holds `Data\MegaFiles.xml`: `GameData` for
+Empire at War, `corruption` for Forces of Corruption. It reads textures and shaders from the MEG
+files that `MegaFiles.xml` lists and from `Data\Art\Textures` and `Data\Art\Shaders`, as the game
+does. It looks for the folder in this order:
+
+1. The folders you pass on the command line, for example
+   `ParticleEditor.exe "C:\Games\Star Wars Empire at War\corruption"`.
+2. The folder you start it in.
+3. If neither has `Data\MegaFiles.xml`, it asks you to select the game folder that contains the
+   `Data` folder.
+
+The editor doesn't remember the folder between starts, so pass it on the command line or start
+the editor from the game folder.
+
+### Verification
+
+Start the editor and select the game folder if it asks. Open a particle file with **File** >
+**Open**, then hold Shift and select a point on the ground. The effect plays there, with its
+textures.
+
+## Basic Use
+
+- Open a particle file in one of these ways: drag it onto `ParticleEditor.exe`, drag it onto the
+  3D window, select **File** > **Open**, or select one of the last 9 files in the **File** menu.
+- Move the camera: drag with the left mouse button to pan, with the right mouse button to rotate;
+  use the mouse wheel or Ctrl+drag to zoom.
+- Spawn the effect: hold Shift and select a point on the ground.
+
+To see an effect on its unit, attached to the model's bones, use the
+[model preview](/eaw-edit/model-preview/) of Empire at War Edit.

@@ -1,0 +1,10 @@
+extends: existence
+message: "Reference pages stay nominal: avoid second person ('%s')."
+level: error
+ignorecase: true
+scope: text
+tokens:
+  - '\byou\b'
+  - '\byour\b'
+  - '\byours\b'
+  - '\byourself\b'

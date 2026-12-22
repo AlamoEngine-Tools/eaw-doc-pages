@@ -1,0 +1,136 @@
+# Moves the eaw-schema pin and the VS Code extension pin in sources.json to the newest release and
+# opens one pull request per change. Triggered by a repository_dispatch of type `schema-released`
+# or `extension-released` (sent by the release workflow of the respective repository, an optional
+# step there; the payload may carry `tag`), by the daily schedule as a fallback, or by hand.
+# The extension counts pre-releases while it is pre-1.0. When a pin is already current its step
+# prints `unchanged` and the job goes on.
+name: Bump source releases
+
+on:
+  repository_dispatch:
+    types: [schema-released, extension-released]
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Schema release tag to pin (vX.Y.Z); empty for the newest release'
+        required: false
+        default: ''
+      extension_tag:
+        description: 'Extension release tag to pin (vX.Y.Z); empty for the newest release'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: bump-sources
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # The build needs the showcase's tag and git log, as in ci.yml.
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      # The schema
+
+      - name: Bump the schema pin
+        id: bump
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REQUESTED_TAG: ${{ (github.event.action != 'extension-released' && github.event.client_payload.tag) || github.event.inputs.tag || '' }}
+        run: |
+          result=$(node scripts/bump-sources.mjs --repo AlamoEngine-Tools/eaw-schema --tag "$REQUESTED_TAG")
+          echo "$result"
+          echo "result=$result" >> "$GITHUB_OUTPUT"
+
+      - name: Build and check
+        if: startsWith(steps.bump.outputs.result, 'changed')
+        run: npm run build && npm run check
+
+      - name: Fetch the release notes
+        if: startsWith(steps.bump.outputs.result, 'changed')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ steps.bump.outputs.result }}
+        run: |
+          old=$(echo "$RESULT" | awk '{print $2}')
+          new=$(echo "$RESULT" | awk '{print $4}')
+          echo "OLD_TAG=$old" >> "$GITHUB_ENV"
+          echo "NEW_TAG=$new" >> "$GITHUB_ENV"
+          {
+            gh release view "$new" --repo AlamoEngine-Tools/eaw-schema --json body -q .body
+            echo
+            echo "Bumps the pinned eaw-schema release from $old to $new."
+          } > "$RUNNER_TEMP/release-notes.md"
+
+      - name: Open the pull request
+        if: startsWith(steps.bump.outputs.result, 'changed')
+        uses: peter-evans/create-pull-request@v8
+        with:
+          branch: chore/bump-schema
+          delete-branch: true
+          commit-message: 'chore: eaw-schema ${{ env.NEW_TAG }}'
+          title: 'chore: eaw-schema ${{ env.NEW_TAG }}'
+          body-path: ${{ runner.temp }}/release-notes.md
+          add-paths: sources.json
+
+      # The extension: starts from the base commit again, so each pull request carries one change.
+
+      - name: Reset the working tree
+        # Only matters after a schema pull request step, which may leave its branch checked out.
+        run: git reset --hard "$GITHUB_SHA"
+
+      - name: Bump the extension pin
+        id: bump_extension
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REQUESTED_TAG: ${{ (github.event.action == 'extension-released' && github.event.client_payload.tag) || github.event.inputs.extension_tag || '' }}
+        run: |
+          result=$(node scripts/bump-sources.mjs --target extension --repo AlamoEngine-Tools/pg-starwarsgame-lsp --tag "$REQUESTED_TAG")
+          echo "$result"
+          echo "result=$result" >> "$GITHUB_OUTPUT"
+
+      - name: Build and check the extension bump
+        if: startsWith(steps.bump_extension.outputs.result, 'changed')
+        run: npm run build && npm run check
+
+      - name: Fetch the extension release notes
+        if: startsWith(steps.bump_extension.outputs.result, 'changed')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ steps.bump_extension.outputs.result }}
+        run: |
+          old=$(echo "$RESULT" | awk '{print $2}')
+          new=$(echo "$RESULT" | awk '{print $4}')
+          echo "EXT_NEW_TAG=$new" >> "$GITHUB_ENV"
+          {
+            gh release view "$new" --repo AlamoEngine-Tools/pg-starwarsgame-lsp --json body -q .body
+            echo
+            echo "Bumps the pinned aet-eaw-edit release from $old to $new."
+          } > "$RUNNER_TEMP/extension-release-notes.md"
+
+      - name: Open the extension pull request
+        if: startsWith(steps.bump_extension.outputs.result, 'changed')
+        uses: peter-evans/create-pull-request@v8
+        with:
+          branch: chore/bump-extension
+          delete-branch: true
+          commit-message: 'chore: aet-eaw-edit ${{ env.EXT_NEW_TAG }}'
+          title: 'chore: aet-eaw-edit ${{ env.EXT_NEW_TAG }}'
+          body-path: ${{ runner.temp }}/extension-release-notes.md
+          add-paths: sources.json

@@ -1,0 +1,78 @@
+---
+/**
+ * The generated XML index pages as one short table on the `/xml/` intro: each list (types, enums,
+ * kinds) links to its sorted, filterable index page, with its entry count. A list without
+ * entries is left out. Used inside `src/content/docs/xml/index.mdx`.
+ */
+import { pageLang, t } from '../lib/i18n';
+import { formatCount } from '../lib/rail';
+import { getSiteModel } from '../model/build-context';
+import type { SiteModel } from '../model/site-model';
+import SectionHeading from './SectionHeading.astro';
+
+interface Props {
+  /** Overrides the build's model; for tests. */
+  model?: SiteModel;
+}
+
+const model = Astro.props.model ?? (await getSiteModel());
+const locals = Astro.locals;
+const lang = pageLang(Astro.currentLocale);
+const lists = [
+  { list: 'types', href: '/xml/types/', count: model.xml.types.length },
+  { list: 'enums', href: '/xml/enums/', count: model.xml.enums.length },
+  { list: 'kinds', href: '/xml/kinds/', count: model.xml.kinds.length },
+].filter((l) => l.count > 0);
+---
+{
+  lists.length > 0 && (
+    <section class="xml-index-lists">
+      <SectionHeading level={2} icon="list-unordered" label={t('site.heading.indexes', undefined, locals)} id="indexes" />
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">{t('site.table.name', undefined, locals)}</th>
+            <th scope="col" class="count">{t('site.rail.count', undefined, locals)}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {lists.map((l) => (
+            <tr data-list={l.list}>
+              <th scope="row"><a href={l.href}>{t(`site.heading.${l.list}`, undefined, locals)}</a></th>
+              <td class="count">{formatCount(l.count, lang)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  )
+}
+
+<style>
+  table {
+    display: table;
+    width: auto;
+    min-width: min(20rem, 100%);
+    border-collapse: collapse;
+    font-size: var(--sl-text-sm);
+  }
+  th,
+  td {
+    padding: 0.3rem 0.75rem 0.3rem 0;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    text-align: start;
+  }
+  thead th {
+    color: var(--muted);
+    font-size: var(--text-group);
+    font-weight: 600;
+  }
+  tbody th {
+    font-weight: 400;
+  }
+  .count {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+  }
+</style>

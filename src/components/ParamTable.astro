@@ -1,0 +1,151 @@
+---
+/**
+ * A Lua function's parameters (name, type, `---@aetref` target, doc), the vararg as a last row,
+ * then the returns when there are any, then the return cast.
+ */
+import { luaType } from '../loaders/lua';
+import type { LuaFunction, LuaParam } from '../loaders/lua-types';
+import { t } from '../lib/i18n';
+import { inlineHtml } from '../lib/inline';
+import type { RefIndex } from '../model/refs';
+import Ref from './Ref.astro';
+import SchemaTarget from './SchemaTarget.astro';
+import SectionHeading from './SectionHeading.astro';
+import LuaTypeLinks from './LuaTypeLinks.astro';
+
+interface Props {
+  fn: LuaFunction;
+  index: RefIndex;
+  /** Heading level of the Parameters and Returns headings. */
+  headingLevel?: 2 | 3 | 4 | 5;
+}
+
+const { fn, index, headingLevel = 4 } = Astro.props;
+const locals = Astro.locals;
+
+type Target = { schema: { referenceKind: string; referenceType: string } } | { enumName: string } | { text: string };
+function targetOf(p: LuaParam): Target | undefined {
+  if (!p.aetref) return undefined;
+  const { kind, target } = p.aetref;
+  if (!target) return { text: kind };
+  const lower = kind.toLowerCase();
+  if (lower === 'xmlobject') return { schema: { referenceKind: 'xmlObject', referenceType: target } };
+  if (lower === 'enum') return { enumName: target };
+  return { text: `${kind}:${target}` };
+}
+
+const rows = fn.params.map((p) => ({ p, target: targetOf(p) }));
+const hasTarget = rows.some((r) => r.target);
+// A column nothing fills is left out.
+const hasDoc = fn.params.some((p) => p.doc);
+const hasReturnDoc = fn.returns.some((r) => r.doc);
+const hasParams = rows.length > 0 || !!fn.vararg;
+const source = (p: { name: string }) => ({ file: fn.file, line: fn.line, context: `${fn.name} parameter ${p.name}` });
+---
+{
+  hasParams && (
+    <>
+      <SectionHeading level={headingLevel} icon="symbol-parameter" label={t('site.heading.parameters', undefined, locals)} />
+      <div class="lua-table-scroll"><table class="lua-table">
+        <thead>
+          <tr>
+            <th scope="col">{t('site.table.name', undefined, locals)}</th>
+            <th scope="col">{t('site.table.type', undefined, locals)}</th>
+            {hasTarget && <th scope="col">{t('site.table.target', undefined, locals)}</th>}
+            {hasDoc && <th scope="col">{t('site.table.description', undefined, locals)}</th>}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(({ p, target }) => (
+            <tr>
+              <td class="mono">{p.name}{p.optional && '?'}</td>
+              <td><LuaTypeLinks type={p.type} index={index} /></td>
+              {hasTarget && (
+                <td>
+                  {target &&
+                    ('schema' in target ? (
+                      <SchemaTarget of={target.schema} index={index} source={source(p)} />
+                    ) : 'enumName' in target ? (
+                      <Ref kind="xmlEnum" name={target.enumName} strict={false} code source={source(p)} index={index} />
+                    ) : (
+                      <code>{target.text}</code>
+                    ))}
+                </td>
+              )}
+              {hasDoc && <td set:html={inlineHtml(p.doc)} />}
+            </tr>
+          ))}
+          {fn.vararg && (
+            <tr>
+              <td class="mono">...</td>
+              <td><LuaTypeLinks type={luaType(fn.vararg)} index={index} /></td>
+              {hasTarget && <td />}
+              {hasDoc && <td />}
+            </tr>
+          )}
+        </tbody>
+      </table></div>
+    </>
+  )
+}
+{
+  fn.returns.length > 0 && (
+    <>
+      <SectionHeading level={headingLevel} icon="arrow-right" label={t('site.heading.returns', undefined, locals)} />
+      <div class="lua-table-scroll"><table class="lua-table">
+        <thead>
+          <tr>
+            <th scope="col">{t('site.table.type', undefined, locals)}</th>
+            {hasReturnDoc && <th scope="col">{t('site.table.description', undefined, locals)}</th>}
+          </tr>
+        </thead>
+        <tbody>
+          {fn.returns.map((r) => (
+            <tr>
+              <td><LuaTypeLinks type={r.type} index={index} /></td>
+              {hasReturnDoc && <td set:html={inlineHtml(r.doc)} />}
+            </tr>
+          ))}
+        </tbody>
+      </table></div>
+    </>
+  )
+}
+{fn.returnCast && <p class="return-cast">{t('site.lua.returnCast', { value: fn.returnCast }, locals)}</p>}
+
+<style>
+  .lua-table-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .lua-table {
+    display: table;
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--sl-text-sm);
+  }
+  th {
+    color: var(--muted);
+    font-size: var(--text-group);
+    font-weight: 600;
+    text-align: start;
+  }
+  th,
+  td {
+    padding: 0.35rem 0.5rem;
+    border-bottom: 1px solid var(--line);
+    vertical-align: baseline;
+  }
+  .mono {
+    font-family: var(--font-mono);
+    overflow-wrap: normal;
+    white-space: nowrap;
+  }
+  td:first-child {
+    width: 1%;
+  }
+  .return-cast {
+    color: var(--muted);
+    font-size: var(--sl-text-sm);
+  }
+</style>

@@ -1,0 +1,84 @@
+---
+title: "Markers and Structures"
+description: "The Map Editor's skirmish markers and structures: spawn and position markers, reinforcement points, build pads, and structures by object name."
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+A faction-against-faction skirmish map needs spawn markers, reinforcement points, and the base
+structures of both factions. This page covers land maps.
+
+The **Add Object** list shows each object by its XML name in capitals. For example,
+`Player_0_Spawn_Point_Marker` in `Markers.xml` shows as `PLAYER_0_SPAWN_POINT_MARKER`, and
+`Attacker Entry Position` as `ATTACKER_ENTRY_POSITION`. Markers are objects of the
+[Marker](/xml/kinds/Marker/) kind.
+
+## Skirmish Rules
+
+- It's always Rebellion against Empire. Players of one faction can't ally with players of the
+  other.
+- Base structures belong to the faction, not to a player. In the XML they're
+  [`Is_Community_Property`](/xml/tags/Is_Community_Property/).
+- Spawn markers belong to a faction. You place one set per faction.
+
+## Spawn Markers
+
+`PLAYER_0_SPAWN_POINT_MARKER` to `PLAYER_7_SPAWN_POINT_MARKER`, in the **MARKER** category, set
+where each player's starting units appear. Each has a `PLAYER_n_POSITION_MARKER` partner. The
+game ships markers for players 0 to 7, so a map supports up to 8 players per side.
+
+- For a 4-against-4 map, place `PLAYER_0_SPAWN_POINT_MARKER` to `PLAYER_3_SPAWN_POINT_MARKER` for
+  each faction, 8 markers in all.
+- After you place a marker, set its faction in **Player Owner**, at the bottom of the **Objects**
+  panel.
+- You can place several markers of the same type for the same faction, for example two
+  `PLAYER_0_SPAWN_POINT_MARKER` for the Rebellion. The game then spreads that player's starting
+  forces across them.
+- The player's starting camera looks at their spawn marker. With several, it looks at the one
+  placed first in the editor.
+
+<Aside type="note" title="Measured">
+The 2006 walkthrough speaks of players 0 to 8 and calls the owner field **Owned by Player**. The
+shipped `Markers.xml` defines players 0 to 7, and the field is **Player Owner**.
+</Aside>
+
+## Reinforcement Points
+
+Players bring in reinforcements only at a [reinforcement point](/xml/kinds/ReinforcementPoint/).
+The **MARKER** category has one per faction, `REINFORCEMENT_POINT_REBEL` and
+`REINFORCEMENT_POINT_EMPIRE`, and `REINFORCEMENT_POINT` without a faction. Variants with
+`_PLUS1_CAP` to `_PLUS10_CAP` in the name also exist.
+
+## Skirmish Structures
+
+Skirmish maps use the same structures as maps spawned in galactic mode. Most are build pads in the
+**GROUNDBUILDABLE** category; the tech facility and the base shields are in
+**SPECIALSTRUCTURE**.
+
+| Structure | Rebellion | Empire | Purpose |
+| --- | --- | --- | --- |
+| Command center | `REBEL_COMMAND_CENTER_BUILD_PAD` | `IMPERIAL_COMMAND_CENTER_BUILD_PAD` | Unit production during the battle, with the same interface as production in galactic mode |
+| Mining facility | `REBEL_GROUND_MINING_FACILITY_BUILD_PAD`, `REBEL_MINERAL_PROCESSOR` | `EMPIRE_GROUND_MINING_FACILITY_BUILD_PAD`, `EMPIRE_MINERAL_PROCESSOR` | The main source of credits |
+| Power generator | `POWER_GENERATOR_R_BUILD_PAD` | `POWER_GENERATOR_E_BUILD_PAD` | Powers the base shield and gives the base defenses extra power |
+| Infantry barracks | `R_GROUND_BARRACKS_BUILD_PAD` | `E_GROUND_BARRACKS_BUILD_PAD` | Unlocks infantry at the command center, and produces the infiltrator upgrade, which unlocks infiltrators |
+| Light vehicle factory | `R_GROUND_LIGHT_VEHICLE_FACTORY_BUILD_PAD` | `E_GROUND_LIGHT_VEHICLE_FACTORY_BUILD_PAD` | Unlocks light vehicles at the command center, and can unlock vehicle heroes |
+| Heavy vehicle factory | `R_GROUND_HEAVY_VEHICLE_FACTORY_BUILD_PAD` | `E_GROUND_HEAVY_VEHICLE_FACTORY_BUILD_PAD` | Unlocks heavy vehicles at the command center, and produces vehicle upgrades |
+| Tech facility | `R_GROUND_RESEARCH_FACILITY` | `E_GROUND_RESEARCH_FACILITY` | Produces upgrades for structures and super weapons |
+| Base shield | `R_GROUND_BASE_SHIELD`, `R_GROUND_BASE_SHIELD_SMALL`; pads `R_GROUND_BASE_SHIELD_BUILD_PAD`, `R_SMALL_GROUND_BASE_SHIELD_BUILD_PAD` | `E_GROUND_BASE_SHIELD`, `E_GROUND_BASE_SHIELD_SMALL`; pads `E_GROUND_BASE_SHIELD_BUILD_PAD`, `E_SMALL_GROUND_BASE_SHIELD_BUILD_PAD` | A [base shield](/xml/kinds/BaseShield/); the tech facility upgrades it |
+
+<Aside type="note" title="Measured">
+The 2006 walkthrough names the base shields `R_BASE_SHIELD`, `R_BASE_SHIELD_SMALL`,
+`E_BASE_SHIELD`, and `E_BASE_SHIELD_SMALL`. No object has those names; the names in the table
+are the ones in the shipped `SpecialStructures.xml` and `GroundBuildablesSkirmish.xml`. The
+walkthrough also calls the Rebel tech facility a structure that "hasn't been created yet";
+`R_Ground_Research_Facility`, with its own model, is in the XML that shipped with the editor.
+</Aside>
+
+## Starting Object
+
+After you place a structure, set its **Starting Object** to the option other than **None**. For
+the Rebel command center, that's **Rebel Build Site**. The option's name differs per structure.
+Without it, the structure explodes when the map loads, and the player pays credits to repair it.
+If **None** is the only option, the structure doesn't need it.
+
+![The Starting Object dropdown open with the options None and Rebel Build Site, Rebel Build Site highlighted.](../../../../../assets/tools/map-editor/starting-object-dropdown.jpg)

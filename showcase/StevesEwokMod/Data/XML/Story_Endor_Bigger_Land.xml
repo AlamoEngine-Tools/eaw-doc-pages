@@ -1,0 +1,22 @@
+<?xml version="1.0" ?>
+
+<!-- Steve's Ewok Mod: events of Battle_Of_Endor_Again. -->
+
+<Story>
+
+	<!-- Raised by Story_Endor_Bigger.lua once the first Ewok_Hunter is on the map. -->
+	<Event Name="Ewoks_Enlarged">
+		<Event_Type>STORY_AI_NOTIFICATION</Event_Type>
+		<Event_Param2>EWOKS_ENLARGED</Event_Param2>
+	</Event>
+
+	<!-- Reports a Rebel win to the galactic plot (Battle_Of_Endor_Again_Won). -->
+	<Event Name="Endor_Bigger_Victory">
+		<Event_Type>STORY_VICTORY</Event_Type>
+		<Event_Param1>Rebel</Event_Param1>
+		<Reward_Type>INCREMENT_FLAG</Reward_Type>
+		<Reward_Param1>ENDOR_BIGGER_WON</Reward_Param1>
+		<Reward_Param2>1</Reward_Param2>
+	</Event>
+
+</Story>

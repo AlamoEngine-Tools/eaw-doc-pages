@@ -1,0 +1,15 @@
+---
+/**
+ * Starlight's page frame, followed by the back-to-top button. The button sits outside the frame:
+ * inside the content column it shares that column's isolated stacking context, and the fixed
+ * "On this page" sidebar on wide screens would cover it and take its clicks.
+ */
+import Default from '@astrojs/starlight/components/PageFrame.astro';
+import BackToTop from '../BackToTop.astro';
+---
+<Default>
+  <slot name="header" slot="header" />
+  <slot name="sidebar" slot="sidebar" />
+  <slot />
+</Default>
+<BackToTop />

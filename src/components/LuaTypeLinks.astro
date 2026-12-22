@@ -1,0 +1,21 @@
+---
+/** A Lua type with each member linked when it is a class or an alias with a page; `?` kept. */
+import type { LuaType } from '../loaders/lua-types';
+import { resolveLuaType, type RefIndex } from '../model/refs';
+
+interface Props {
+  type: LuaType;
+  index: RefIndex;
+}
+
+const { type, index } = Astro.props;
+const members = resolveLuaType(index, type);
+const optional = type.text.endsWith('?');
+---
+<span class="lua-type">{members.map((m, i) => (<>{i > 0 && '|'}{m.url ? <a href={m.url}>{m.member}</a> : <span>{m.member}</span>}</>))}{optional && '?'}</span>
+
+<style>
+  .lua-type {
+    font-family: var(--font-mono);
+  }
+</style>

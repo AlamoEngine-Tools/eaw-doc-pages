@@ -1,0 +1,74 @@
+---
+/**
+ * The one way a generated page links to another. `code` sets an entry's name as code and gives it
+ * the hover preview; without it, a plain link.
+ */
+import type { DiagnosticLevel } from '../loaders/sarif';
+import { t } from '../lib/i18n';
+import { PREVIEW_KINDS, previewUrl } from '../lib/preview';
+import { getRefIndex } from '../model/build-context';
+import { resolveRef, type RefIndex, type RefKind, type RefSource } from '../model/refs';
+import KindIcon from './KindIcon.astro';
+
+interface Props {
+  kind: RefKind;
+  name: string;
+  strict?: boolean;
+  source?: RefSource;
+  label?: string;
+  code?: boolean;
+  /** The kind icon before the name: where entries of different kinds (or levels) sit together. */
+  icon?: boolean;
+  /** A diagnostic's level: the icon is its severity. */
+  level?: DiagnosticLevel;
+  /** Overrides the build-wide index; for tests. */
+  index?: RefIndex;
+}
+
+const { kind, name, strict = true, source, label, code = false, icon = false, level, index } = Astro.props;
+const severity = kind === 'diagnostic' && level && level !== 'none' ? level : undefined;
+const url = resolveRef(index ?? (await getRefIndex()), kind, name);
+if (!url && strict) throw new Error(`Unresolved reference ${kind}:${name} in ${source?.file ?? 'page'}`);
+const text = label ?? name;
+// The hover preview's JSON next to the target page, for kinds that have one (not anchors, not a
+// diagnostic group's wildcard: group pages have no preview).
+const group = kind === 'diagnostic' && name.endsWith('-*');
+const preview = code && url && !group && PREVIEW_KINDS.has(kind) ? previewUrl(url) : undefined;
+// The CSS-only fallback: the kind word and the name as the native tooltip.
+const title = code ? t('site.ref.title', { kind: t(`site.kind.${kind}`, undefined, Astro.locals), name }, Astro.locals) : undefined;
+---
+{
+  code ? (
+    url ? (
+      <a class="ref-name" href={url} data-kind={kind} data-preview={preview} title={title}
+        >{icon && <KindIcon kind={severity ?? kind} />}{text}</a
+      >
+    ) : (
+      <span class="ref-name ref-name--unresolved" data-kind={kind} title={title}
+        >{icon && <KindIcon kind={severity ?? kind} />}{text}</span
+      >
+    )
+  ) : url ? (
+    <a href={url} data-kind={kind}>{text}</a>
+  ) : (
+    <code data-kind={kind}>{text}</code>
+  )
+}
+
+<style>
+  .ref-name {
+    font-family: var(--font-mono);
+    font-size: 0.9375em;
+    white-space: nowrap;
+  }
+  a.ref-name {
+    color: var(--accent);
+  }
+  .ref-name--unresolved {
+    color: var(--muted);
+  }
+  .ref-name :global(.kind-icon) {
+    margin-inline-end: 0.35em;
+    vertical-align: -0.125em;
+  }
+</style>

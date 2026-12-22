@@ -1,0 +1,59 @@
+---
+/**
+ * The content of the diagnostics pages. Without a `group` it is the group index (a table of
+ * groups with their rule counts; the `Catalogue: none` line when the catalogue has no rules).
+ * With a `group` it is that group's rule table; the Syntax group also carries the parser-error band.
+ */
+import { groupName } from '../lib/diagnostic-pages';
+import { t } from '../lib/i18n';
+import type { IndexRow } from '../lib/index-table';
+import type { DiagnosticRule } from '../loaders/sarif';
+import type { RefIndex } from '../model/refs';
+import { diagnosticGroupUrl } from '../model/site-model';
+import IndexTable from './IndexTable.astro';
+import SectionHeading from './SectionHeading.astro';
+
+type Group = { group?: string; groupNumber: number; rules: DiagnosticRule[] };
+
+interface Props {
+  groups?: Group[];
+  group?: Group;
+  lang?: string;
+  /** Overrides the build-wide index; for tests. */
+  index?: RefIndex;
+}
+
+const { groups = [], group, lang = 'en', index } = Astro.props;
+const locals = Astro.locals;
+const SYNTAX_GROUP = 12;
+const retired = t('site.diagnostic.retired', undefined, locals);
+const ruleRows = (g: Group): IndexRow[] =>
+  g.rules.map((r) => ({
+    name: r.id,
+    kind: 'diagnostic',
+    level: r.level,
+    description: r.shortDescription ?? r.name,
+    ...(r.retired ? { flag: retired } : {}),
+  }));
+const groupRows: IndexRow[] = groups.map((g) => ({ name: groupName(g, locals), href: diagnosticGroupUrl(g), count: g.rules.length }));
+---
+{
+  group ? (
+    <>
+      {group.groupNumber === SYNTAX_GROUP && <p class="syntax-band">{t('site.diagnostics.syntaxBand', undefined, locals)}</p>}
+      <SectionHeading level={2} icon="issues" label={t('site.heading.rules', undefined, locals)} id="rules" />
+      <IndexTable rows={ruleRows(group)} lang={lang} index={index} />
+    </>
+  ) : groups.length === 0 ? (
+    <p class="catalogue-none">{t('site.diagnostics.none', undefined, locals)}</p>
+  ) : (
+    <IndexTable rows={groupRows} countLabel={t('site.rail.rules', undefined, locals)} lang={lang} index={index} />
+  )
+}
+
+<style>
+  .catalogue-none,
+  .syntax-band {
+    color: var(--muted);
+  }
+</style>

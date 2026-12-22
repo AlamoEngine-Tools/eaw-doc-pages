@@ -1,0 +1,20 @@
+{
+  "command.lsp.restartServer.title": "EaWEdit: Restart LSP Server",
+  "command.lsp.openStoryFile.title": "EaWEdit: Open Story File",
+  "command.lsp.previewModel.title": "EaWEdit: Preview Model",
+  "config.section.game.title": "Game",
+  "config.section.localisation.title": "Localisation",
+  "config.section.tools.title": "Tools",
+  "config.section.experimental.title": "Experimental",
+  "config.section.development.title": "Development",
+  "config.lsp.source.baseGameDirectory.markdownDescription": "Folder of the **base game**, for example `C:\\Games\\EaW`. Read by the `.pgproj` loader.",
+  "config.lsp.source.expansionDirectory.markdownDescription": "Folder of the expansion; see [the set-up page](/eaw-edit/setup/).",
+  "config.lsp.localisation.language.markdownDescription": "Which of the game's languages to resolve.",
+  "config.lsp.localisation.language.enum.0": "The game's English text.",
+  "config.tools.aloViewerExecutable.description": "Path of the ALO viewer.",
+  "config.experimental.storyEditing.markdownDescription": "Turns on story editing.",
+  "debugger.eaw-lua.label": "Empire at War Lua",
+  "debugger.eaw-lua.attach.host.description": "Host the debug server listens on.",
+  "debugger.eaw-lua.launch.program.description": "The game executable.",
+  "debugger.eaw-lua.initial.attach.name": "Attach to the game"
+}
