@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { loadDiagnostics, type DiagnosticRule } from '../loaders/sarif';
 import { ensureExtension, loadExtension, type ExtensionModel } from '../loaders/extension';
+import { ensureSbom, type SbomModel } from '../loaders/sbom';
 import { ensureSchema } from '../loaders/schema-fetch';
 import { loadLuaApi } from '../loaders/lua';
 import type { LuaApi } from '../loaders/lua-types';
@@ -36,6 +37,8 @@ export type SiteModel = {
   /** The extension's manifest and changelog at the pinned tag; absent when `sources.json` has no pin. */
   extension?: ExtensionModel;
   extensionSource?: ExtensionSource;
+  /** The SBOMs of the release that describes the extension pin; absent without a pin. */
+  sbom?: SbomModel;
 };
 
 export type LoadSiteModelOptions = {
@@ -43,6 +46,8 @@ export type LoadSiteModelOptions = {
   cacheDir: string;
   /** Where the extension download is cached (`<dir>/<tag>`); defaults to `<cacheDir>/extension`. */
   extensionCacheDir?: string;
+  /** Where the release SBOMs are cached (`<dir>/<release>`); defaults to `<cacheDir>/sbom`. */
+  sbomCacheDir?: string;
   warn: (m: string) => void;
   /** Injectable for tests; defaults to the global fetch. */
   fetch?: typeof fetch;
@@ -78,9 +83,18 @@ export async function loadSiteModel(opts: LoadSiteModelOptions): Promise<SiteMod
   const diagnosticsSourceUrl = repository && generatedFrom ? `https://github.com/${repository}/tree/${generatedFrom}` : undefined;
 
   let extension: ExtensionModel | undefined;
+  let sbom: SbomModel | undefined;
   if (sources.extension) {
     const dir = await ensureExtension({ ...sources.extension, cacheDir: opts.extensionCacheDir ?? resolve(cacheDir, 'extension'), fetch: opts.fetch, warn });
     extension = await loadExtension(dir, warn);
+    sbom = await ensureSbom({
+      repository: sources.extension.repository,
+      tag: sources.extension.tag,
+      version: extension.version,
+      cacheDir: opts.sbomCacheDir ?? resolve(cacheDir, 'sbom'),
+      fetch: opts.fetch,
+      warn,
+    });
   } else {
     warn('extension: no "extension" pin in sources.json; no editor commands, settings or what\'s new pages');
   }
@@ -96,6 +110,7 @@ export async function loadSiteModel(opts: LoadSiteModelOptions): Promise<SiteMod
     diagnosticsSourceUrl,
     extension,
     extensionSource: extension ? sources.extension : undefined,
+    sbom,
   };
 }
 

@@ -202,6 +202,7 @@ export default defineConfig({
             { slug: 'eaw-edit/troubleshooting' },
             { label: 'Diagnostics', translations: {}, link: '/eaw-edit/diagnostics/' },
             { label: "What's New", translations: {}, link: '/eaw-edit/whats-new/' },
+            { label: 'SBOM', translations: {}, link: '/eaw-edit/sbom/' },
           ],
         },
         { slug: 'contributing' },

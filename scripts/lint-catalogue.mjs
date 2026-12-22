@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-const ACRONYMS = new Set(['XML', 'LUA', 'MIT', 'URL', 'SARIF', 'JSON', 'CSV', 'DAT', 'MEG', 'ALO', 'ALA', 'TED', 'NLS', 'MDX', 'HTML', 'CSS', 'API', 'LSP', 'SDK', 'GUI', 'UI', 'AI', 'FOC', 'EAW', 'PDF']);
+const ACRONYMS = new Set(['XML', 'LUA', 'MIT', 'URL', 'SARIF', 'JSON', 'CSV', 'DAT', 'MEG', 'ALO', 'ALA', 'TED', 'NLS', 'MDX', 'HTML', 'CSS', 'API', 'LSP', 'SDK', 'GUI', 'UI', 'AI', 'FOC', 'EAW', 'PDF', 'SBOM', 'SPDX']);
 const SECOND_PERSON = /\b(you|your|yours|yourself)\b/i;
 
 export function lintCatalogue(catalogue) {

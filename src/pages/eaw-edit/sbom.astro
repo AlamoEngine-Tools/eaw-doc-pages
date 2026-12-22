@@ -1,0 +1,70 @@
+---
+import { Aside } from '@astrojs/starlight/components';
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import Datasheet from '../../components/Datasheet.astro';
+import type { FactGroup } from '../../components/FactsRail.astro';
+import SbomBody from '../../components/SbomBody.astro';
+import SourceNote from '../../components/SourceNote.astro';
+import { pageLang, t } from '../../lib/i18n';
+import { toAscii, truncate } from '../../lib/page-meta';
+import { formatCount } from '../../lib/rail';
+import { isReleasePin, type SbomDocument } from '../../loaders/sbom';
+import { getSiteModel } from '../../model/build-context';
+
+const model = await getSiteModel();
+const sbom = model.sbom;
+const locals = Astro.locals;
+const lang = pageLang(Astro.currentLocale);
+const title = t('site.title.sbom', undefined, locals);
+const total = (sbom?.extension?.packages.length ?? 0) + (sbom?.server?.packages.length ?? 0);
+const description = truncate(
+  toAscii(
+    !sbom
+      ? t('site.editor.none', undefined, locals)
+      : total > 0
+        ? t('site.describe.sbom', { version: sbom.version, count: formatCount(total, lang) }, locals)
+        : t('site.describe.sbomNone', { version: sbom.version }, locals),
+  ),
+);
+/** `syft-1.42.3` reads `syft 1.42.3`. */
+const toolText = (tool: string) => tool.replace(/-(?=\d)/, ' ');
+const facts = (key: 'extension' | 'server', doc: SbomDocument | undefined): FactGroup => ({
+  title: t(`site.sbom.${key}`, undefined, locals),
+  icon: key === 'extension' ? 'extensions' : 'package',
+  rows: doc
+    ? [
+        { key: t('site.sbom.packages', undefined, locals), value: formatCount(doc.packages.length, lang) },
+        ...(doc.created ? [{ key: t('site.sbom.created', undefined, locals), value: doc.created.slice(0, 10) }] : []),
+        ...(doc.tool ? [{ key: t('site.sbom.generator', undefined, locals), value: toolText(doc.tool) }] : []),
+        ...(doc.spdxVersion ? [{ key: t('site.sbom.format', undefined, locals), value: doc.spdxVersion }] : []),
+      ]
+    : [],
+});
+const rail = sbom ? [facts('extension', sbom.extension), facts('server', sbom.server)] : [];
+const outline = sbom
+  ? (['extension', 'server'] as const).map((key) => ({ slug: `sbom-${key}`, text: t(`site.sbom.${key}`, undefined, locals) }))
+  : [];
+const repository = model.extensionSource?.repository;
+---
+<StarlightPage frontmatter={{ title, description, tableOfContents: false }}>
+  <Datasheet rail={rail} outline={outline} title={title} identifier={false}>
+    {
+      sbom && model.extensionSource && repository ? (
+        <>
+          <p>{t('site.sbom.lead', { version: sbom.version }, locals)}</p>
+          {!isReleasePin(model.extensionSource.tag) && <Aside type="note">{t('site.sbom.commitPin', { version: sbom.version }, locals)}</Aside>}
+          <SbomBody sbom={sbom} lang={lang} />
+          <SourceNote kind="release" version={sbom.version} href={`https://github.com/${repository}/releases/tag/${sbom.release}`} />
+        </>
+      ) : (
+        <p class="catalogue-none">{t('site.editor.none', undefined, locals)}</p>
+      )
+    }
+  </Datasheet>
+</StarlightPage>
+
+<style>
+  .catalogue-none {
+    color: var(--muted);
+  }
+</style>

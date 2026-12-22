@@ -1,11 +1,11 @@
 ---
-/** The last line of a generated page: `Source: eaw-schema <version>[, <file>[:<line>]]`, linked. */
+/** The last line of a generated page: `Source: eaw-schema <version>[, <file>[:<line>]]` (or the extension, the diagnostics, an LSP release), linked. */
 import Codicon from './Codicon.astro';
 import { t } from '../lib/i18n';
 import { shortRef } from '../loaders/schema-fetch';
 
 interface Props {
-  kind: 'schema' | 'diagnostics' | 'extension';
+  kind: 'schema' | 'diagnostics' | 'extension' | 'release';
   version: string;
   href: string;
   file?: string;
@@ -18,6 +18,8 @@ const key =
     ? 'site.source.diagnostics'
     : kind === 'extension'
       ? 'site.source.extension'
+      : kind === 'release'
+      ? 'site.source.release'
       : file && line
       ? 'site.source.schemaLine'
       : file

@@ -24,7 +24,7 @@ const holder = globalThis as unknown as Holder;
 export function getSiteModel(load: typeof loadSiteModel = loadSiteModel, root = process.cwd()): Promise<SiteModel> {
   holder[MEMO] ??= (async () => {
     const sources = JSON.parse(await readFile(resolve(root, 'sources.json'), 'utf8')) as Sources;
-    return load({ sources, cacheDir: resolve(root, '.cache', 'schema'), extensionCacheDir: resolve(root, '.cache', 'extension'), warn, root });
+    return load({ sources, cacheDir: resolve(root, '.cache', 'schema'), extensionCacheDir: resolve(root, '.cache', 'extension'), sbomCacheDir: resolve(root, '.cache', 'sbom'), warn, root });
   })();
   return holder[MEMO];
 }

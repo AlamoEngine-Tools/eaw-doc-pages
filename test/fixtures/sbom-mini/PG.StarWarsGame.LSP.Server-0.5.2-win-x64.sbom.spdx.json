@@ -1,0 +1,107 @@
+{
+ "spdxVersion": "SPDX-2.3",
+ "dataLicense": "CC0-1.0",
+ "SPDXID": "SPDXRef-DOCUMENT",
+ "name": "PG.StarWarsGame.LSP/PG.StarWarsGame.LSP.Server/bin/Release",
+ "documentNamespace": "https://anchore.com/syft/dir/PG.StarWarsGame.LSP/PG.StarWarsGame.LSP.Server/bin/Release",
+ "creationInfo": {
+  "licenseListVersion": "3.27",
+  "creators": [
+   "Organization: Anchore, Inc",
+   "Tool: syft-1.42.3"
+  ],
+  "created": "2026-11-10T01:08:13Z"
+ },
+ "packages": [
+  {
+   "name": "AlamoEngineTools.PG.Commons",
+   "SPDXID": "SPDXRef-Package-f",
+   "versionInfo": "5.0.2",
+   "supplier": "NOASSERTION",
+   "downloadLocation": "NOASSERTION",
+   "filesAnalyzed": false,
+   "licenseConcluded": "NOASSERTION",
+   "licenseDeclared": "MIT",
+   "copyrightText": "NOASSERTION",
+   "externalRefs": [
+    {
+     "referenceCategory": "PACKAGE-MANAGER",
+     "referenceType": "purl",
+     "referenceLocator": "pkg:nuget/AlamoEngineTools.PG.Commons@5.0.2"
+    }
+   ]
+  },
+  {
+   "name": "OmniSharp.Extensions.JsonRpc",
+   "SPDXID": "SPDXRef-Package-g",
+   "versionInfo": "0.19.11",
+   "supplier": "NOASSERTION",
+   "downloadLocation": "NOASSERTION",
+   "filesAnalyzed": false,
+   "licenseConcluded": "NOASSERTION",
+   "licenseDeclared": "LicenseRef-NuGet-OmniSharp.Extensions.JsonRpc-0.19.11",
+   "copyrightText": "NOASSERTION",
+   "externalRefs": [
+    {
+     "referenceCategory": "PACKAGE-MANAGER",
+     "referenceType": "purl",
+     "referenceLocator": "pkg:nuget/OmniSharp.Extensions.JsonRpc@0.19.11"
+    }
+   ]
+  },
+  {
+   "name": "Pfim",
+   "SPDXID": "SPDXRef-Package-h",
+   "versionInfo": "0.11.4",
+   "supplier": "NOASSERTION",
+   "downloadLocation": "NOASSERTION",
+   "filesAnalyzed": false,
+   "licenseConcluded": "NOASSERTION",
+   "licenseDeclared": "NOASSERTION",
+   "copyrightText": "NOASSERTION",
+   "externalRefs": [
+    {
+     "referenceCategory": "PACKAGE-MANAGER",
+     "referenceType": "purl",
+     "referenceLocator": "pkg:nuget/Pfim@0.11.4"
+    }
+   ]
+  },
+  {
+   "name": "Microsoft.Bcl",
+   "SPDXID": "SPDXRef-Package-i",
+   "versionInfo": "1.0.0",
+   "supplier": "NOASSERTION",
+   "downloadLocation": "NOASSERTION",
+   "filesAnalyzed": false,
+   "licenseConcluded": "NOASSERTION",
+   "licenseDeclared": "MS-PL OR Apache-2.0",
+   "copyrightText": "NOASSERTION",
+   "externalRefs": [
+    {
+     "referenceCategory": "PACKAGE-MANAGER",
+     "referenceType": "purl",
+     "referenceLocator": "pkg:nuget/Microsoft.Bcl@1.0.0"
+    }
+   ]
+  },
+  {
+   "name": "PG.StarWarsGame.LSP/PG.StarWarsGame.LSP.Server/bin/Release",
+   "SPDXID": "SPDXRef-DocumentRoot-Directory-x",
+   "supplier": "NOASSERTION",
+   "downloadLocation": "NOASSERTION",
+   "filesAnalyzed": false,
+   "primaryPackagePurpose": "FILE",
+   "licenseConcluded": "NOASSERTION",
+   "licenseDeclared": "NOASSERTION",
+   "copyrightText": "NOASSERTION"
+  }
+ ],
+ "relationships": [],
+ "hasExtractedLicensingInfos": [
+  {
+   "licenseId": "LicenseRef-NuGet-OmniSharp.Extensions.JsonRpc-0.19.11",
+   "extractedText": "MIT License text"
+  }
+ ]
+}

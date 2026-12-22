@@ -18,6 +18,8 @@ const extPrefix = rawUrl(extRepo, 'v0.5.2', `${extPath}/`);
 
 const fakeFetch = (async (input: string | URL | Request) => {
   const url = String(input);
+  const release = `https://github.com/${extRepo}/releases/download/v0.5.2/`;
+  if (url.startsWith(release)) return new Response(new Uint8Array(await readFile(join(fixtureRoot, 'sbom-mini', url.slice(release.length)))), { status: 200 });
   const file = url.startsWith(extPrefix) ? join(fixtureRoot, 'extension-mini', url.slice(extPrefix.length)) : join(fixtureRoot, 'schema-mini', url.slice(schemaPrefix.length));
   return new Response(new Uint8Array(await readFile(file)), { status: 200 });
 }) as typeof fetch;
@@ -38,6 +40,17 @@ describe('site model with the extension', () => {
     expect(model.extension?.version).toBe('0.5.2');
     expect(model.extension?.commands).toHaveLength(5);
     expect(model.extensionSource).toEqual(pinned);
+  });
+
+  test('loads the SBOMs of the pinned release', () => {
+    expect(model.sbom?.release).toBe('v0.5.2');
+    expect(model.sbom?.extension?.packages).toHaveLength(5);
+    expect(model.sbom?.server?.packages).toHaveLength(4);
+  });
+
+  test('without a pin the model has no SBOM', async () => {
+    const bare = await loadSiteModel({ sources: base, cacheDir, warn: () => {}, fetch: fakeFetch });
+    expect(bare.sbom).toBeUndefined();
   });
 
   test('without a pin the model has no extension and the build says so', async () => {
