@@ -75,3 +75,4 @@ eaw-schema
 eaw-emmyluadoc
 mip
 (?i)minimap
+[Cc]atalogues?
