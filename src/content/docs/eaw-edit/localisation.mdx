@@ -17,7 +17,7 @@ row per language and the files that hold it.
 
 - A file opened beneath a language shows that language's column alone. **Open file** on the Text list
   shows every language.
-- Files of one language each that belong together (`.properties`, `.dat`) open as one table.
+- Files that belong together (`.properties`, `.dat`), one per language, open as one table.
 - From the Command Palette, <Ref kind="editorCommand" name="EaWEdit: Open Localisation Editor" /> asks
   for the file and opens it the same way.
 - **Open as text**, in the file's context menu, opens it in VS Code's text editor, as does
@@ -42,7 +42,7 @@ row per language and the files that hold it.
 - **Inherited rows**: rows whose texts equal the parent project's in every language, hidden at first.
   **Hide identical parent translations**, beside the search, shows them and carries their count.
   Overridden rows offer **Reset to inherited value**.
-- **Search**: the magnifier on the table's lower right corner filters the rows by plain text, wildcard
+- **Search**: the magnifier on the table's lower-right corner filters the rows by plain text, wildcard
   (`*`, `?`), or regular expression. **Search in** limits it to the key or one language and can be
   [pinned](/eaw-edit/mod-browser/#pins).
 - **Columns**: the gear at the end of the header row shows and hides languages. Empty languages are
@@ -52,7 +52,7 @@ A save rewrites changed rows only. Untouched rows keep their quoting, comments, 
 
 ### Credits Files
 
-Ordered lists that can repeat a key. The Localisation Editor addresses rows by position, so duplicates, spacer
+Credits files are ordered lists that can repeat a key. The Localisation Editor addresses rows by position, so duplicates, spacer
 rows, and order survive editing.
 
 - Line kinds, offered as tiles to drag into the table:
@@ -61,7 +61,7 @@ rows, and order survive editing.
   - `[TBL]`: blank spacer
 - <Ref kind="editorCommand" name="EaWEdit: Open Credits Preview to the Side" /> and
   <Ref kind="editorCommand" name="EaWEdit: Play Credits Crawl Full Screen" /> play the staged rows
-  as the game does. Both also stand in the editor's title bar while a credits file is open. The full
+  as the game does. Both also appear in the editor's title bar while a credits file is open. The full
   screen covers the whole tab.
 
 Detection: engine naming (`credits*`), or `localisation.credits` in the `.pgproj`. For the
@@ -85,7 +85,7 @@ One format per project: a CSV project's credits file is a `.csv`.
 
 - **Export to DAT**: <Ref kind="editorCommand" name="EaWEdit: Export Localisation to DAT" /> writes the
   compiled `.dat` files the game loads, one per language. It stops at an entry a `.dat` can't hold,
-  such as a key that ends in a space, names it, and writes nothing.
+  such as a key that ends in a space. It names that entry and writes nothing.
 - **Conversion**: <Ref kind="editorCommand" name="EaWEdit: Convert Localisation File to Another Format" />
   writes a CSV, XML, properties, or DAT file as CSV, XML, or properties, keeps the original, and sets
   the project to the new format.

@@ -24,11 +24,11 @@ The rules for flags:
   galactic plot waits for; [Tactical battles](/story/tactical-battles/) shows this.
 - Flag names are case-insensitive and cut to 31 characters, so two names that differ only after
   the 31st character are the same flag.
-- Create a flag with `SET_FLAG` before you increment it. The game reports `INCREMENT_FLAG` on a
-  flag that doesn't exist as an error.
+- Create a flag with `SET_FLAG` before you increment it. The game reports an error when
+  `INCREMENT_FLAG` targets a flag that doesn't exist.
 - Lua's <Ref kind="luaFunction" name="Check_Story_Flag" code /> doesn't see these
   flags. It reads the separate triggers that
-  [`TRIGGER_AI`](/story/rewards/TRIGGER_AI/) sets; see [Lua and multiplayer](/story/lua-and-multiplayer/#ai-story-triggers).
+  [`TRIGGER_AI`](/story/rewards/TRIGGER_AI/) sets. See [Lua and multiplayer](/story/lua-and-multiplayer/#ai-story-triggers).
 
 ### Comparing a Flag
 
@@ -84,7 +84,7 @@ These rewards act on one event by its name:
 
 - [`DISABLE_STORY_EVENT`](/story/rewards/DISABLE_STORY_EVENT/) disables an event
   (Param 2 `1`) or enables it (`0`). With Param 3 set to `1`, it affects every event of that name in
-  all plots; otherwise only the event in the reward's own plot.
+  all plots. Otherwise, it affects only the event in the reward's own plot.
 - [`RESET_EVENT`](/story/rewards/RESET_EVENT/) resets an event and its counters, so
   that it can trigger a second time.
 - [`TRIGGER_EVENT`](/story/rewards/TRIGGER_EVENT/) forces an event to trigger. It

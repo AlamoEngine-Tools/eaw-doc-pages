@@ -29,7 +29,7 @@ reader and reports what the game would reject or misread.
   - Comparisons between tags of one object
   - Variant-inheritance rules
 - **Go to definition**: `F12` / `Ctrl+Click`, across files. On a texture's name, it opens the file the game
-  opens for it, and on a model's name the model preview. A file that exists only in an archive opens
+  opens for it, and on a model's name it opens the model preview. A file that exists only in an archive opens
   nothing.
 - **Find all references**: `Shift+F12`
 - **Rename**: `F2`, workspace-wide
@@ -62,7 +62,7 @@ as standard XML.
 - **Mismatched end tags** (<Ref kind="diagnostic" name="aetswg-012-3002" code /> and
   <Ref kind="diagnostic" name="aetswg-012-3003" code />): Empire at War reads the file with a message,
   and Forces of Corruption drops it. They're warnings in a project whose `game` is `eaw`, and errors
-  in one for Forces of Corruption
+  in a project for Forces of Corruption
 - **Comments inside values**: read as the game reads them. The game cuts the comment out and
   joins the text around it
 
@@ -75,7 +75,7 @@ as standard XML.
 | <Ref kind="diagnostic" name="aetswg-012-3005" code icon level="error" /> | No root element, or a root without child elements | - |
 | <Ref kind="diagnostic" name="aetswg-012-3006" code icon level="error" /> | A second root element | - |
 | <Ref kind="diagnostic" name="aetswg-012-3007" code icon level="error" /> | Attribute without `=` or without double quotes | Use double quotes, unless the value holds `"` |
-| <Ref kind="diagnostic" name="aetswg-012-3008" code icon level="error" /> | `--` inside a comment, or a comment never closed | Separate the hyphens (`--` only) |
+| <Ref kind="diagnostic" name="aetswg-012-3008" code icon level="error" /> | `--` inside a comment, or a comment never closed | Separate the hyphens. A comment never closed has no fix |
 | <Ref kind="diagnostic" name="aetswg-012-3009" code icon level="error" /> | File ends inside markup, or with an element open | Close the element left open |
 | <Ref kind="diagnostic" name="aetswg-015-0001" code icon level="warning" /> | Declaration ending in `>` instead of `?>` | End the declaration with `?>` |
 | <Ref kind="diagnostic" name="aetswg-015-0002" code icon level="warning" /> | `&` that starts no entity | None: escaping changes the value the game reads |
@@ -87,8 +87,8 @@ as standard XML.
 - **An element left open**: the end tag goes where the file shows the element ends
   - An element with a value closes right after it
   - Never past the next element of the same name
-  - Otherwise where the indentation puts it, or, with nothing indented deeper, as the other
-    elements of that name are built
+  - Otherwise where the indentation puts it, or, with nothing indented deeper, after its value or
+    its children, whichever most other elements of that name in the file hold
   - Vanilla: 24,922 of 24,941 deleted end tags restored to the original tree
 - **Fix all**: lightbulb **Fix all repairable XML structure problems in this file**
   - Repeats until nothing repairable is left, at most 50 passes

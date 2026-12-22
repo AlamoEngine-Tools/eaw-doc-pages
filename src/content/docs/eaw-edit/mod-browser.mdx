@@ -38,7 +38,7 @@ editor tab.
 
 The rail on the left is a tree of the lists, their loaded entries, and each entry's relations. An
 entry has the same relations wherever it stands in the tree. The breadcrumb over the page shows the
-path to the open entry, and **Reveal in tree** in front of it goes back to that entry in the rail.
+path to the open entry. **Reveal in tree**, at its left end, goes back to that entry in the rail.
 
 | Key | Effect |
 |---|---|
@@ -67,7 +67,7 @@ dependency that defines it, by name, or `Game`) and what it overrides.
   under the table says how many rows are shown, loaded, and listed.
 - **Loading**: a list opens with 5,000 rows, **Load more** adds as many, and **Load all** loads the
   rest. <Ref kind="editorSetting" name="aet-eaw-edit.editors.modBrowserMaxRows" strict={false} code />
-  sets the number. When it's empty, every list loads whole.
+  sets the number. When the setting is empty, every list loads whole.
 
 #### Pins
 
@@ -120,11 +120,11 @@ and one with nothing to show says why.
   and the tree of its bones, meshes, and effects
 - **Particle system**: header, problems, textures, references
 - **Animation**: header, problems, its model, and both lists of the objects that play it. A clip the
-  game never opens, because of its name or a missing earlier take, says so under **Problems**.
+  game never opens, because of its name or a missing earlier take, is noted under **Problems**.
 - **Texture**: its picture, with its dimensions, format, mip levels, and alpha channel
 - **Sound**: its waveform, with its length, sample rate, channels, encoding, and size. This page and the
   texture's also list the objects using the file.
-- **Lua script**: header (size, lines, and dates), loaded by, requires
+- **Lua script**: header (size, lines, and dates), **Loaded by**, and **Requires**
 - **Schema type, tag, behaviour, and enum**: the documentation, with the tags of a type, the values of
   an enum or a tag, and the objects of a behaviour
 

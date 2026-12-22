@@ -28,8 +28,10 @@ Calling `Prevent_AI_Usage` on a unit whose owner has no active AI in the current
 This differs from a Lua runtime error (a thrown error inside a thread), which removes only that thread. The script's other threads keep running.
 :::
 
+---
+
 ## `Resume_Hyperspace_In` Problems
 
 :::danger[Only Usable While the Fleet Is Held in Hyperspace]
-`Resume_Hyperspace_In` exists. It releases an attacking fleet that `LINK_TACTICAL` reward parameter 9 set to `2` holds in hyperspace, and it acts only in space battles. Older documentation states (unverified) that you can effectively use it only for the duration of the intro cinematic, because fighter icons appear on the map and the fleet spawns if the player uses cinematic mode.
+`Resume_Hyperspace_In` exists. It releases an attacking fleet that holds in hyperspace when `LINK_TACTICAL` reward parameter 9 is set to `2`, and it acts only in space battles. Older documentation states (unverified) that you can use it only during the intro cinematic, because fighter icons appear on the map and the fleet spawns if the player uses cinematic mode.
 :::

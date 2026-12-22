@@ -6,7 +6,7 @@ description: "The Empire at War story event block: the Event element and its tag
 import Ref from '../../../components/Ref.astro';
 
 An event waits for one condition, such as a fleet's arrival at a planet. When the condition holds,
-the event triggers and runs its reward. An event with prerequisites starts to wait only after they
+the event triggers and runs its reward. An event with prerequisites checks its condition only after they
 have triggered.
 
 ## The Event Block
@@ -53,7 +53,7 @@ their parameters the same way.
 
 - A parameter you leave out is empty. The parameter's description says what empty means:
   often any planet, any count, or the default comparison.
-- A list puts several values in one parameter, separated by spaces; some parameters also accept
+- A list puts several values in one parameter, separated by spaces. Some parameters also accept
   commas.
 - Whether a list means any of the values or all of them depends on the parameter. Most lists mean
   any (an OR condition). The required unit types of
@@ -70,7 +70,7 @@ An event goes through these states:
 
 An event triggers once. With <Ref kind="xmlTag" name="Perpetual" /> set to `true`, it triggers
 every time its condition holds again. A reward can also reset an event so that it can trigger a
-second time; see [Flags and branches](/story/flags-and-branches/).
+second time. See [Flags and branches](/story/flags-and-branches/).
 
 Arming is the moment events count from:
 
@@ -138,7 +138,7 @@ Some parameters look like filters but are their own kind:
   `GROUND`, or `EITHER` as Param 2 (<Ref kind="xmlEnum" name="StoryBattleMode" code />).
 - **Containment filter**: their Param 3 is a
   <Ref kind="xmlEnum" name="StoryContainmentFilter" code /> value followed by unit
-  categories. The game reads it only when it holds at least two entries; a single
+  categories. The game reads it only when it holds at least two entries. A single
   `FILTER_FRIENDLY_ONLY` there is ignored.
 - **Destruction type**:
   [`STORY_CHECK_DESTROYED`](/story/events/STORY_CHECK_DESTROYED/) takes one of the
@@ -152,7 +152,7 @@ and never uses it, so put the filter in the parameter the event's page names ins
 Each plot belongs to one player: the player the campaign definition assigns the plot to.
 
 - A galactic plot belongs to the player of the faction whose story tag in the campaign names its
-  manifest; see [From the campaign to the manifest](/story/plots/#from-the-campaign-to-the-manifest).
+  manifest. See [From the campaign to the manifest](/story/plots/#from-the-campaign-to-the-manifest).
 - A battle's plot belongs to the same player as the galactic plot that started the battle, with
   [`LINK_TACTICAL`](/story/rewards/LINK_TACTICAL/),
   [`STORY_LAND_TACTICAL`](/story/events/STORY_LAND_TACTICAL/), or
@@ -178,7 +178,7 @@ rewards act for this player only, whatever their names suggest:
 [`STORY_LAND_ON`](/story/events/STORY_LAND_ON/), and
 [`STORY_PLANET_DESTROYED`](/story/events/STORY_PLANET_DESTROYED/) read their
 parameters the way [`STORY_ENTER`](/story/events/STORY_ENTER/) does. Param 1 is the
-planet, Param 2 the filter, Param 3 the unit types that must all arrive, Param 4 unit types already
+planet, Param 2 the filter, Param 3 the unit types that must all arrive, Param 4 the unit types already
 in orbit, and Params 5 to 7 the stealth, count, and raid switches. A planet name in Param 2 is read
 as a filter name, so with Param 1 empty such an event triggers for any planet.
 
@@ -199,7 +199,7 @@ names are the <Ref kind="xmlEnum" name="StoryGenericTriggerType" code /> values.
 ## Event Names to Check
 
 Two event names you may meet in older scripts aren't in the game's event table, and one event is
-easily taken for a reward:
+easy to mistake for a reward:
 
 - The base destruction event is
   [`STORY_DESTROY_BASE`](/story/events/STORY_DESTROY_BASE/), not

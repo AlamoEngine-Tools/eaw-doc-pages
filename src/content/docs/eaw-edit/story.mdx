@@ -82,7 +82,7 @@ An edge's colour and dash show its kind:
 An edge that comes from a reward leaves at the dot on the reward's strip. The dot is hollow while
 nothing is linked to it.
 
-The **Colour key**, on the canvas's lower right corner, names every outline, edge, and branch colour.
+The **Colour key**, on the canvas's lower-right corner, names every outline, edge, and branch colour.
 
 <Capture id="story/colour-key" alt="The colour key flyout over a story graph: node lifecycle colours, junction shapes, and edge styles" caption="Colour key" />
 
@@ -101,13 +101,13 @@ The **Colour key**, on the canvas's lower right corner, names every outline, edg
 
 #### Filters
 
-The magnifier on the canvas's lower right corner opens the event filter: the name as plain text,
+The magnifier on the canvas's lower-right corner opens the event filter: the name as plain text,
 wildcard, or regular expression, with the branch, the lifecycle, and the plot state. The filter on an
 event's headband shows its incoming or outgoing chain, which runs through a battle's portal. The
 filter icon clears them all.
 
-To start every graph of the project with a branch, lifecycle, or plot state, pin it in the last row
-of its list ([Pins](/eaw-edit/mod-browser/#pins)).
+To start every graph of the project with a branch, lifecycle, or plot state, pick it and select
+**Pin the selection**, the last row of the filter's list ([Pins](/eaw-edit/mod-browser/#pins)).
 
 ### Edit Mode
 
@@ -146,7 +146,7 @@ Setting: <Ref kind="editorSetting" name="aet-eaw-edit.experimental.storySimulato
   building or destroying a unit, winning or losing a battle, sending a script event, or treating
   the trigger as met.
   Pickers list what fits the facts first and accept any name.
-- **Battles as their own session**, as the game plays them: the galactic simulation arms the
+- **Battles as their own session**: as in the game, the galactic simulation arms the
   galactic listeners only. Entering a battle (from its portal, its row in the dock, or the
   decision that waits on it) opens its panel into Simulation on its own clock, seeded with the
   galaxy's flags and world, and the galaxy stands still until the battle resolves. When the battle
@@ -154,21 +154,22 @@ Setting: <Ref kind="editorSetting" name="aet-eaw-edit.experimental.storySimulato
   into the galaxy, and the galactic outcome listeners fire. A rewind replays the outcome as one
   step without replaying the battle.
 - **`Continue_Tutorial` listener**: a decision only while a tutorial dialog shows. The Continue
-  button of the dialog raises it, a
+  button of the dialog raises it. A
   [`TUTORIAL_DIALOG`](/story/rewards/TUTORIAL_DIALOG/) reward puts the dialog up,
   and continuing closes it. A flag poll that already holds is the clock's work, not a wait: the
   story isn't waiting for input while a chain behind a flag write is still landing.
 - **Rule out**: a decision you know won't come in this run (for example, the defeat listener of a
   battle you mean to win) leaves the list from its flyout. The listener stays armed, as in the
-  game. The Ruled out group at the end of the decisions reverses the call, and the listener firing
-  after all clears it.
-- **Linked battle pending**, as in the game's pending-battle panel: a
+  game. **Reconsider** in the Ruled out group at the end of the decisions reverses the call. A
+  listener that fires after all leaves the group by itself.
+- **Linked battle pending**: as in the game's pending-battle panel, a
   [`LINK_TACTICAL`](/story/rewards/LINK_TACTICAL/) reward makes the battle pending
   and holds gameplay time. The story keeps running (pushes, flag polls, scripts, generic and GUI
   events). Only [`STORY_ELAPSED`](/story/events/STORY_ELAPSED/) timers stand
   still. The decision sits on the battle's portal:
   - **Fight** opens the battle's panel straight into its session.
-  - **Auto-resolve** leaves won or lost and the flag picks to you.
+  - **Auto-resolve** lets you pick the outcome, **Won** or **Lost**, and which of the flags the
+    battle can write it wrote.
   - A [`FORCE_CLICK_GUI`](/story/rewards/FORCE_CLICK_GUI/) on the left choice
     button fights by itself, as the tutorial does, and on the right one autoresolves.
   - While a battle is pending or running, the `battle_end_closed` listener is the battle's to
@@ -178,7 +179,7 @@ Setting: <Ref kind="editorSetting" name="aet-eaw-edit.experimental.storySimulato
   <Ref kind="luaLibrary" name="PGStateMachine" code />: a fired event enters the
   state, and its `OnEnter` thread sleeps and sends
   <Ref kind="luaFunction" name="Story_Event" code /> ids back into the graph, drawn
-  as state nodes and links
+  as state nodes and links.
 - **Dock**:
   - Header: the tick and what stopped the clock
   - Content: decisions, world, flags, and scripts, each row opening beside the dock
@@ -188,7 +189,7 @@ Setting: <Ref kind="editorSetting" name="aet-eaw-edit.experimental.storySimulato
   - Open decisions never hold the clock back: a real campaign has hundreds of armed listeners
     from tick 0
 - **Switches**, at the end of the transport, all on except Break on gates:
-  - Break on gates
+  - Break on gates: the run pauses after any tick in which an event behind a clock or a flag fires.
   - Resume after an answer: play picks itself up once you answer the decision it stopped for.
     The setting is kept per user.
   - Speech and movies finish on their own: the session's option, changed from the next tick on
@@ -211,8 +212,9 @@ Group <Ref kind="diagnostic" name="aetswg-009-*" code />.
   another plot file
 - Two events of one name in one plot file
 - Events that can never fire
-- Suspended plots nothing activates
-- The problems bar can follow the branch filter. Jumping to a hidden problem lifts it.
+- Suspended plots that nothing activates
+- **Show Only Problems in View** limits the problems bar to the filtered graph. Jumping to a problem
+  outside the view clears the filters.
 
 ### Cross-Language Symbols
 
